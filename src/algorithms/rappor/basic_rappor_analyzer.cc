@@ -74,9 +74,9 @@ bool BasicRapporAnalyzer::AddObservation(const BasicRapporObservation& obs) {
 }
 
 std::vector<BasicRapporAnalyzer::CategoryResult> BasicRapporAnalyzer::Analyze() {
-  double q = config_->prob_1_stays_1();
-  double p = config_->prob_0_becomes_1();
-  double N = num_observations_;
+  double q = config_->prob_1_stays_1().get();
+  double p = config_->prob_0_becomes_1().get();
+  double N = static_cast<double>(num_observations_);
   double one_minus_q_plus_p = 1.0 - (q + p);
   double Npq = N * p * q;
   double correction = p * N;
@@ -96,7 +96,7 @@ std::vector<BasicRapporAnalyzer::CategoryResult> BasicRapporAnalyzer::Analyze() 
   // Iterate through the vector and fill in the results.
   for (auto& result : results) {
     result.category = config_->categories().at(category_index);
-    double Y = category_counts_[category_index];
+    double Y = static_cast<double>(category_counts_[category_index]);
     // See go/cobalt-basic-rappor-analysis for an explanation of the
     // formulas we use for count_estimate and std_error.
     result.count_estimate = (Y - correction) / divisor;

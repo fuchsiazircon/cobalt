@@ -14,21 +14,17 @@ config("rappor_gn_config") {
 
 source_set("rappor_config") {
   sources = [ "rappor_config.h" ]
-  deps = [
-    ":strong_types",
-    "$cobalt_root/src:logging",
-  ]
+  deps = [ ":strong_types" ]
+  public_deps = [ "$cobalt_root/src:logging" ]
 }
 
 source_set("rappor_config_validator") {
   sources = [ "rappor_config_validator.cc" ]
 
-  deps = [
-    ":rappor_config",
-    "$cobalt_root/src:logging",
-  ]
+  deps = [ "$cobalt_root/src:logging" ]
 
   public_deps = [
+    ":rappor_config",
     "$cobalt_root/src/pb",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/system_data:client_secret",
@@ -70,14 +66,25 @@ source_set("rappor_config_helper") {
   configs += [ ":rappor_gn_config" ]
 }
 
+source_set("basic_rappor_analyzer") {
+  sources = [
+    "basic_rappor_analyzer.cc",
+    "basic_rappor_analyzer.h",
+  ]
+
+  deps = [ ":rappor_config_validator" ]
+}
+
 test("rappor_tests") {
   sources = [
+    "basic_rappor_analyzer_test.cc",
     "rappor_config_helper_test.cc",
     "rappor_encoder_test.cc",
     "rappor_test_utils.cc",
     "rappor_test_utils_test.cc",
   ]
   deps = [
+    ":basic_rappor_analyzer",
     ":rappor_config_helper",
     ":rappor_encoder",
     "$cobalt_root/src:logging",
