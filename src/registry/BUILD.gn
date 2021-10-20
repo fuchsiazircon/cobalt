@@ -105,6 +105,11 @@ source_set("packed_event_codes_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("buckets_config") {
+  sources = [ "buckets_config.h" ]
+  deps = [ ":cobalt_registry_proto" ]
+}
+
 group("tests") {
   testonly = true
 

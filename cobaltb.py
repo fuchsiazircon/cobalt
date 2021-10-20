@@ -26,6 +26,7 @@ import tools.gitfmt as gitfmt
 import tools.lint_visibility as lint_visibility
 import tools.sync_with_fuchsia as sync_with_fuchsia
 import tools.error_calculator as error_calculator
+import tools.lint_gn_rules_present as lint_gn_rules_present
 
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 SYSROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'sysroot'))
@@ -167,22 +168,30 @@ def _build(args):
       start_goma = True
     if start_goma:
       try:
-        if subprocess.check_output([PYTHON_CMD, '%s/goma_auth.py' % goma_dir, 'info']).strip() == 'Not logged in':
+        if subprocess.check_output(
+            [PYTHON_CMD, '%s/goma_auth.py' % goma_dir,
+             'info']).strip() == 'Not logged in':
           print()
           print()
-          print("Goma is not logged in and will not be used. Please run: `./cobaltb.py goma_login`")
+          print(
+              'Goma is not logged in and will not be used. Please run: `./cobaltb.py goma_login`'
+          )
           print()
           print()
           use_goma = False
       except subprocess.CalledProcessError:
         print()
         print()
-        print("Goma is not logged in and will not be used. Please run: `./cobaltb.py goma_login`")
+        print(
+            'Goma is not logged in and will not be used. Please run: `./cobaltb.py goma_login`'
+        )
         print()
         print()
         use_goma = False
       if use_goma:
-        subprocess.check_call([PYTHON_CMD, '%s/goma_ctl.py' % goma_dir, 'ensure_start'])
+        subprocess.check_call(
+            [PYTHON_CMD,
+             '%s/goma_ctl.py' % goma_dir, 'ensure_start'])
 
   if args.release:
     gn_args.append('is_debug=false')
@@ -316,6 +325,10 @@ def _lint(args):
 
   result = lint_visibility.main()
   failure_list.append(('lint_visibility', result))
+  status += result
+
+  result = lint_gn_rules_present.main()
+  failure_list.append(('lint_gn_rules_present', result))
   status += result
 
   if status > 0:
@@ -674,7 +687,9 @@ def main():
   # goma_login command
   ########################################################
   sub_parser = subparsers.add_parser(
-      'goma_login', parents=[parent_parser], help='Logs in to the goma service.')
+      'goma_login',
+      parents=[parent_parser],
+      help='Logs in to the goma service.')
   sub_parser.add_argument(
       '--goma_dir',
       default='',
