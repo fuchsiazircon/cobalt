@@ -4,9 +4,14 @@
 # found in the LICENSE file.
 """Checks that all source files are present in exactly 1 gn target"""
 
+import sys
+import os
+# Ensure that this file can import from cobalt root even if run as a script.
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import subprocess
 import json
-import os
+
 from tools import get_files
 
 # Find the root directory of the cobalt core repository (One directory up from the tools/ directory)
