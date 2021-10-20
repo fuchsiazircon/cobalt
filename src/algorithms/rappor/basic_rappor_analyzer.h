@@ -10,8 +10,7 @@
 
 #include "src/algorithms/rappor/rappor_config_validator.h"
 
-namespace cobalt {
-namespace rappor {
+namespace cobalt::rappor {
 
 class BasicRapporAnalyzer {
  public:
@@ -86,7 +85,6 @@ class BasicRapporAnalyzer {
   size_t num_encoding_bytes_;
 };
 
-}  // namespace rappor
-}  // namespace cobalt
+}  // namespace cobalt::rappor
 
 #endif  // COBALT_SRC_ALGORITHMS_RAPPOR_BASIC_RAPPOR_ANALYZER_H_

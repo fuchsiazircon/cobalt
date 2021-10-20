@@ -34,7 +34,7 @@ BasicRapporObservation BasicRapporObservationFromString(const std::string& binar
 }
 
 // Makes a BasicRapporConfig with the given data.
-BasicRapporConfig Config(int num_categories, float p, float q) {
+BasicRapporConfig Config(int num_categories, Prob0Becomes1 p, Prob1Stays1 q) {
   BasicRapporConfig config;
   config.prob_0_becomes_1 = p;
   config.prob_1_stays_1 = q;
@@ -71,12 +71,12 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
 
   // Uses |encoder_| to encode |num_observations| observations for the given
   // |category| and adds each of the observations to |analyzer_|.
-  void EncodeAndAdd(int category, int num_observations) {
+  void EncodeAndAdd(int category, int num_observations) const {
     BasicRapporObservation obs;
     ValuePart value;
     value.set_string_value(CategoryName(category));
     for (int i = 0; i < num_observations; i++) {
-      EXPECT_EQ(kOK, encoder_->Encode(value, &obs));
+      EXPECT_EQ(util::StatusCode::OK, encoder_->Encode(value, &obs).error_code());
       EXPECT_TRUE(analyzer_->AddObservation(obs));
     }
   }
@@ -104,24 +104,25 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
   }
 
   // Checks that analyzer_ has the expected number observations and errors.
-  void CheckState(size_t expected_num_observations, size_t expected_observation_errors) {
+  void CheckState(size_t expected_num_observations, size_t expected_observation_errors) const {
     EXPECT_EQ(expected_num_observations, analyzer_->num_observations());
     EXPECT_EQ(expected_observation_errors, analyzer_->observation_errors());
   }
 
   // Checks that analyzer_ has the expected raw count.
-  void ExpectRawCount(size_t index, size_t expected_count) {
+  void ExpectRawCount(size_t index, size_t expected_count) const {
     EXPECT_EQ(expected_count, analyzer_->raw_category_counts()[index]);
   }
 
   // Checks that analyzer_ has the expected raw counts.
-  void ExpectRawCounts(const std::vector<size_t>& expected_counts) {
+  void ExpectRawCounts(const std::vector<size_t>& expected_counts) const {
     EXPECT_EQ(expected_counts, analyzer_->raw_category_counts());
   }
 
   // Invokes analyzer_->Analyze() and checks the count and std_error in
   // the given position.
-  void AnalyzeAndCheckOnePosition(int position, double expected_estimate, double expected_std_err) {
+  void AnalyzeAndCheckOnePosition(int position, double expected_estimate,
+                                  double expected_std_err) const {
     auto results = analyzer_->Analyze();
     EXPECT_FLOAT_EQ(expected_estimate, results[position].count_estimate) << "position=" << position;
     EXPECT_FLOAT_EQ(expected_std_err, results[position].std_error) << "position=" << position;
@@ -200,7 +201,7 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
   // q = 1 minus the probability that a 1 is flipped to a 0.
   // n = number of observations
   // y = number of true 1's
-  void OneCategoryTest(float p, float q, int n, int y) {
+  void OneCategoryTest(Prob0Becomes1 p, Prob1Stays1 q, int n, int y) {
     // Set p and q.
     prob_0_becomes_1_ = p;
     prob_1_stays_1_ = q;
@@ -253,8 +254,8 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
 
  public:
   // By default this test uses p=0, q=1. Individual tests may override this.
-  float prob_0_becomes_1_ = 0.0;
-  float prob_1_stays_1_ = 1.0;
+  Prob0Becomes1 prob_0_becomes_1_ = Prob0Becomes1(0.0);
+  Prob1Stays1 prob_1_stays_1_ = Prob1Stays1(1.0);
   std::unique_ptr<BasicRapporEncoder> encoder_;
   std::unique_ptr<BasicRapporAnalyzer> analyzer_;
   int add_bad_observation_call_count_ = 0;
@@ -402,7 +403,7 @@ TEST_F(BasicRapporAnalyzerTest, RawCountsThousandCategories) {
 // provided to the constructor.
 TEST_F(BasicRapporAnalyzerTest, InvalidConfig) {
   // Set prob_0_becomes_1 to an invalid value.
-  prob_0_becomes_1_ = 1.1;  // NOLINT
+  prob_0_becomes_1_ = Prob0Becomes1(1.1);  // NOLINT
 
   // Construct an analyzer for BasicRappor with 8 categories using the
   // invalid config.
@@ -448,8 +449,8 @@ TEST_F(BasicRapporAnalyzerTest, OneBitTestN100P0Q1) {
 
 // Invokes OneBitTest on various y using n=100, p=0.2, q=0.8
 TEST_F(BasicRapporAnalyzerTest, OneBitTestN100P02Q08) {
-  prob_0_becomes_1_ = 0.2;  // NOLINT
-  prob_1_stays_1_ = 0.8;    // NOLINT
+  prob_0_becomes_1_ = Prob0Becomes1(0.2);  // NOLINT
+  prob_1_stays_1_ = Prob1Stays1(0.8);      // NOLINT
   const int n = 100;
 
   // This is the formula for computing expected_estimate when n=100, p=0.2,
@@ -469,8 +470,8 @@ TEST_F(BasicRapporAnalyzerTest, OneBitTestN100P02Q08) {
 
 // Invokes OneBitTest on various y using n=1000, p=0.15, q=0.85
 TEST_F(BasicRapporAnalyzerTest, OneBitTestN1000P015Q085) {
-  prob_0_becomes_1_ = 0.15;  // NOLINT
-  prob_1_stays_1_ = 0.85;    // NOLINT
+  prob_0_becomes_1_ = Prob0Becomes1(0.15);  // NOLINT
+  prob_1_stays_1_ = Prob1Stays1(0.85);      // NOLINT
   const int n = 1000;
 
   // This is the formula for computing expected_estimate when n=1000, p=0.15,
@@ -493,8 +494,8 @@ TEST_F(BasicRapporAnalyzerTest, OneBitTestN1000P015Q085) {
 // Invokes OneBitTest on various y using n=5000, p=0.5, q=0.9. Notice that
 // p + q > 1
 TEST_F(BasicRapporAnalyzerTest, OneBitTestN5000P05Q09) {
-  prob_0_becomes_1_ = 0.5;  // NOLINT
-  prob_1_stays_1_ = 0.9;    // NOLINT
+  prob_0_becomes_1_ = Prob0Becomes1(0.5);  // NOLINT
+  prob_1_stays_1_ = Prob1Stays1(0.9);      // NOLINT
   const int n = 5000;
 
   // This is the formula for computing expected_estimate when n=5000, p=0.5,
@@ -517,8 +518,8 @@ TEST_F(BasicRapporAnalyzerTest, OneBitTestN5000P05Q09) {
 // Invokes OneBitTest on various y using n=5000, p=0.05, q=0.5. Notice that
 // p + q < 1
 TEST_F(BasicRapporAnalyzerTest, OneBitTestN5000P005Q05) {
-  prob_0_becomes_1_ = 0.05;  // NOLINT
-  prob_1_stays_1_ = 0.5;     // NOLINT
+  prob_0_becomes_1_ = Prob0Becomes1(0.05);  // NOLINT
+  prob_1_stays_1_ = Prob1Stays1(0.5);       // NOLINT
   const int n = 5000;
 
   // This is the formula for computing expected_estimate when n=5000, p=0.05,
@@ -541,39 +542,39 @@ TEST_F(BasicRapporAnalyzerTest, OneBitTestN5000P005Q05) {
 TEST_F(BasicRapporAnalyzerTest, OneCategoryTest) {
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.1, 0.9, 1000, 800);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.1), Prob1Stays1(0.1), 1000, 800);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.1, 0.9, 1000, 500);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.1), Prob1Stays1(0.1), 1000, 500);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.1, 0.9, 1000, 100);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.1), Prob1Stays1(0.1), 1000, 100);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.2, 0.8, 1000, 900);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.2), Prob1Stays1(0.2), 1000, 900);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.25, 0.75, 1000, 600);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.25), Prob1Stays1(0.25), 1000, 600);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.3, 0.7, 1000, 200);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.3), Prob1Stays1(0.3), 1000, 200);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.3, 0.85, 1000, 700);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.3), Prob1Stays1(0.3), 1000, 700);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.1, 0.85, 1000, 400);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.1), Prob1Stays1(0.1), 1000, 400);  // NOLINT
   }
   {
     SCOPED_TRACE("");
-    OneCategoryTest(0.05, 0.7, 1000, 300);  // NOLINT
+    OneCategoryTest(Prob0Becomes1(0.05), Prob1Stays1(0.05), 1000, 300);  // NOLINT
   }
 }
 
