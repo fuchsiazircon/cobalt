@@ -13,4 +13,9 @@ group("tests") {
     "privacy:tests",
     "util:tests",
   ]
+
+  if (!is_fuchsia_tree) {
+    # This dep is not part of the cobalt binary, and fuchsia does not have the needed dependencies. (namely //third_party/eigen)
+    deps += [ "lossmin:tests" ]
+  }
 }
