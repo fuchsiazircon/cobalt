@@ -27,6 +27,7 @@ import tools.lint_visibility as lint_visibility
 import tools.sync_with_fuchsia as sync_with_fuchsia
 import tools.error_calculator as error_calculator
 import tools.lint_gn_rules_present as lint_gn_rules_present
+import tools.lint_todos as lint_todos
 
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 SYSROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'sysroot'))
@@ -329,6 +330,11 @@ def _lint(args):
 
   result = lint_gn_rules_present.main()
   failure_list.append(('lint_gn_rules_present', result))
+  status += result
+
+  # TODO(http://fxbug.dev/80701) Switch should_error and strict on once possible.
+  result = lint_todos.main(should_error=False, strict=False)
+  failure_list.append(('lint_todos', result))
   status += result
 
   if status > 0:
