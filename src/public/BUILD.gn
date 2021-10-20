@@ -106,5 +106,6 @@ group("tests") {
   deps = [
     ":cobalt_config_test",
     ":cobalt_service_test",
+    "testing:tests",
   ]
 }
