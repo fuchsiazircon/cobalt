@@ -367,8 +367,8 @@ bool CheckUniqueActivesObservations(const ExpectedUniqueActivesObservations& exp
   basic_rappor_config.prob_0_becomes_1 = Prob0Becomes1(0.0);
   basic_rappor_config.prob_1_stays_1 = Prob1Stays1(1.0);
   basic_rappor_config.categories.set_indexed(1u);
-  std::unique_ptr<BasicRapporEncoder> encoder(
-      new BasicRapporEncoder(basic_rappor_config, ClientSecret::GenerateNewSecret()));
+  auto secret = ClientSecret::GenerateNewSecret();
+  std::unique_ptr<BasicRapporEncoder> encoder(new BasicRapporEncoder(basic_rappor_config, &secret));
   for (const auto& id_pair : expected_obs) {
     expected_values[id_pair.first] = {};
     expected_params.metric_report_ids.insert(id_pair.first.first);
