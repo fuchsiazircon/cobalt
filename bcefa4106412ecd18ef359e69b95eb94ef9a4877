@@ -22,6 +22,30 @@
       },
       "revId": "bcefa4106412ecd18ef359e69b95eb94ef9a4877",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ce613a_e6eb2f2d",
+        "filename": "src/algorithms/experimental/archived/two_dim_rappor_histogram_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:22:56Z",
+      "side": 1,
+      "message": "I\u0027ll add a check, I\u0027m not sure what \u0027validates\u0027 the TODOs, but it does look nices.",
+      "parentUuid": "8c3617a3_1ed683b3",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "bcefa4106412ecd18ef359e69b95eb94ef9a4877",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
