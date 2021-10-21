@@ -52,6 +52,24 @@
       "parentUuid": "43e4e466_6fba8a06",
       "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5252ee43_d7c9a7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:48:23Z",
+      "side": 1,
+      "message": "Actually, the references I saw were in experimental, so not a problem. Since the copybara import doesn\u0027t use the GN files, this should be essentially a noop so it shouldn\u0027t cause any problems.\n\nAlso, yes this CL will fail until http://fxrev.dev/596433 is merged, which needs another +2 before it can merge.",
+      "parentUuid": "8f4253a4_45430070",
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
