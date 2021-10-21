@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903d5355_d3d9f8ce",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T09:54:18Z",
+      "side": 0,
+      "message": "Just double-checking, is there anything left to to on this TODO?",
+      "range": {
+        "startLine": 1358,
+        "startChar": 4,
+        "endLine": 1358,
+        "endChar": 71
+      },
+      "revId": "7a3da4812ed991567d089b76ba0a8992f796d817",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

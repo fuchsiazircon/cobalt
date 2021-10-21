@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71519594_56e0a803",
+        "filename": "src/algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T09:54:18Z",
+      "side": 1,
+      "message": "This change was probably meant for a different CL? Looks like this is what\u0027s causing CQ+1 to fail.",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "9efef3ed5ff7dd500d42182eacdf76a3411f1308",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a068e3c9_5d3f9514",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T09:54:18Z",
+      "side": 1,
+      "message": "This will crash the whole Cobalt service, right? I agree we shouldn\u0027t create a ShippingManager if it can\u0027t encrypt observations, but it would be nice if Cobalt could continue to accept events in the meantime or at least shut down gracefully. What could cause this to be created with a null EncryptedMessageMaker? Is there any way to recover without restarting Cobalt?\n\n(Maybe move this to a separate CL as well?)",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "9efef3ed5ff7dd500d42182eacdf76a3411f1308",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
