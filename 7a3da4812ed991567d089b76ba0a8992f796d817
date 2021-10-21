@@ -46,6 +46,30 @@
       },
       "revId": "7a3da4812ed991567d089b76ba0a8992f796d817",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aad6cd_733ebaa3",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T13:49:39Z",
+      "side": 0,
+      "message": "Sorry, forgot to reply to this. This is probably referring to ninai@\u0027s refactor of the Cobalt 1.0 local aggregator in 2019. Since Cobalt 1.0 is getting deprecated soon (and there\u0027s no obvious problem here) it seems totally fine to delete the TODO.",
+      "parentUuid": "7e049630_03bf0f9b",
+      "range": {
+        "startLine": 1358,
+        "startChar": 4,
+        "endLine": 1358,
+        "endChar": 71
+      },
+      "revId": "7a3da4812ed991567d089b76ba0a8992f796d817",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
