@@ -26,7 +26,8 @@ void TestBasicRapporConfig(const BasicRapporConfig& config, util::StatusCode exp
   // Make a ClientSecret once and statically store the token.
   static const std::string kClientSecretToken = ClientSecret::GenerateNewSecret().GetToken();
   // Each time this function is invoked reconstitute the secret from the token.
-  BasicRapporEncoder encoder(config, ClientSecret::FromToken(kClientSecretToken));
+  auto secret = ClientSecret::FromToken(kClientSecretToken);
+  BasicRapporEncoder encoder(config, &secret);
   BasicRapporObservation obs;
   ValuePart value;
   value.set_string_value("cat");
@@ -102,7 +103,8 @@ TEST(RapporEncoderTest, BasicRapporConfigValidation) {
   TEST_BASIC_RAPPOR_CONFIG(config, util::StatusCode::OUT_OF_RANGE);
 
   // Test with an invalid ClientSecret
-  BasicRapporEncoder encoder(config, ClientSecret::FromToken("Invalid Token"));
+  auto secret = ClientSecret::FromToken("Invalid Token");
+  BasicRapporEncoder encoder(config, &secret);
   BasicRapporObservation obs;
   ValuePart value;
   value.set_string_value("dummy");
@@ -120,7 +122,8 @@ TEST(RapporEncoderTest, BasicRapporWithIntsConfigValidation) {
   config.categories.set_int_range(-1, 1);
 
   // Construct the encoder
-  BasicRapporEncoder encoder(config, ClientSecret::GenerateNewSecret());
+  auto secret = ClientSecret::GenerateNewSecret();
+  BasicRapporEncoder encoder(config, &secret);
 
   // Perform an encode with a value equal to one of the listed categories
   BasicRapporObservation obs;
@@ -180,7 +183,8 @@ void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
 
   // Construct a BasicRapporEncoder.
   static const std::string kClientSecretToken = ClientSecret::GenerateNewSecret().GetToken();
-  BasicRapporEncoder encoder(config, ClientSecret::FromToken(kClientSecretToken));
+  auto secret = ClientSecret::FromToken(kClientSecretToken);
+  BasicRapporEncoder encoder(config, &secret);
 
   // The expected number of bits in the encoding is the least multiple of 8
   // greater than or equal to num_categories.
@@ -240,8 +244,8 @@ class BasicRapporDeterministicTest : public ::testing::Test {
 
     // Construct a BasicRapporEncoder.
     static const std::string kClientSecretToken = ClientSecret::GenerateNewSecret().GetToken();
-    std::unique_ptr<BasicRapporEncoder> encoder(
-        new BasicRapporEncoder(config, ClientSecret::FromToken(kClientSecretToken)));
+    auto secret = ClientSecret::FromToken(kClientSecretToken);
+    std::unique_ptr<BasicRapporEncoder> encoder(new BasicRapporEncoder(config, &secret));
 
     // Give the encoder a deterministic RNG.
     encoder->SetRandomForTesting(
@@ -440,7 +444,8 @@ TEST(BasicRapporEncoderTest, BadCategory) {
 
   // Construct a BasicRapporEncoder.
   static const std::string kClientSecretToken = ClientSecret::GenerateNewSecret().GetToken();
-  BasicRapporEncoder encoder(config, ClientSecret::FromToken(kClientSecretToken));
+  auto secret = ClientSecret::FromToken(kClientSecretToken);
+  BasicRapporEncoder encoder(config, &secret);
 
   // Attempt to encode a string that is not one of the categories. Expect
   // to receive util::StatusCode::INVALID_ARGUMENT.
@@ -462,7 +467,8 @@ TEST(BasicRapporEncoderTest, EncodeIndex) {
 
   // Construct a BasicRapporEncoder.
   static const std::string kClientSecretToken = ClientSecret::GenerateNewSecret().GetToken();
-  BasicRapporEncoder encoder(config, ClientSecret::FromToken(kClientSecretToken));
+  auto secret = ClientSecret::FromToken(kClientSecretToken);
+  BasicRapporEncoder encoder(config, &secret);
 
   BasicRapporObservation obs;
   // Validate that category indices 0, 1 and 4 yield the correct data.

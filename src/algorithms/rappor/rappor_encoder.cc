@@ -72,10 +72,13 @@ constexpr uint32_t kBitsPerByte = 8;
 
 }  // namespace
 
-BasicRapporEncoder::BasicRapporEncoder(const BasicRapporConfig& config, ClientSecret client_secret)
+BasicRapporEncoder::BasicRapporEncoder(const BasicRapporConfig& config,
+                                       const ClientSecret* client_secret)
     : config_(new RapporConfigValidator(config)),
       random_(new crypto::Random()),
-      client_secret_(std::move(client_secret)) {}
+      client_secret_(client_secret) {
+  CHECK(client_secret_) << "null ClientSecret provided to BasicRapporEncoder";
+}
 
 util::Status BasicRapporEncoder::Encode(const ValuePart& value,
                                         BasicRapporObservation* observation_out) {
@@ -101,7 +104,7 @@ util::Status BasicRapporEncoder::Encode(const ValuePart& value,
   // Set the appropriate bit.
   data[data.size() - (byte_index + 1)] = static_cast<char>(1 << bit_in_byte_index);
 
-  // TODO(rudominer) Consider supporting prr in future versions of Cobalt.
+  // TODO(http://fxbug.dev/87116) Consider supporting prr in future versions of Cobalt.
 
   // Randomly flip some of the bits based on the probabilities p and q.
   status = FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(), random_.get(), &data);
@@ -134,7 +137,7 @@ util::Status BasicRapporEncoder::InitializeObservationData(std::string* data) {
   if (!config_->valid()) {
     return util::Status(util::StatusCode::OUT_OF_RANGE, "Invalid configuration");
   }
-  if (!client_secret_.valid()) {
+  if (!client_secret_->valid()) {
     std::stringstream err;
     err << "client_secret is not valid";
     LOG(ERROR) << err.str();

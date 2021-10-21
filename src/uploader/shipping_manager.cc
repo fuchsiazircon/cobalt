@@ -42,6 +42,7 @@ ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
       next_scheduled_send_time_(std::chrono::system_clock::now() + upload_scheduler_.Interval()),
       activity_listener_(std::move(activity_listener)),
       protected_fields_(observation_store) {
+  CHECK(encrypt_to_analyzer_) << "non-null encrypt_to_analyzer must be provided to ShippingManager";
   if (activity_listener_ != nullptr) {
     activity_listener_->Start([this](ActivityState state) {
       auto locked = protected_fields_.lock();
@@ -404,8 +405,7 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
 
   if (!encrypt_to_shuffler_->Encrypt(envelope,
                                      log_extension->mutable_cobalt_encrypted_envelope())) {
-    // TODO(rudominer) log
-    // Drop on floor.
+    LOG(ERROR) << "Failed to encrypt an envelope to the shuffler. Dropping envelope.";
     return util::Status::OK;
   }
 

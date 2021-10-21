@@ -23,7 +23,8 @@ namespace cobalt::rappor {
 // The |client_secret| is used to determine the PRR.
 class BasicRapporEncoder {
  public:
-  BasicRapporEncoder(const BasicRapporConfig& config, system_data::ClientSecret client_secret);
+  BasicRapporEncoder(const BasicRapporConfig& config,
+                     const system_data::ClientSecret* client_secret);
   ~BasicRapporEncoder() = default;
 
   // Encodes |value| using Basic RAPPOR encoding. |value| must be one
@@ -53,7 +54,7 @@ class BasicRapporEncoder {
 
   std::unique_ptr<RapporConfigValidator> config_;
   std::unique_ptr<crypto::Random> random_;
-  system_data::ClientSecret client_secret_;
+  const system_data::ClientSecret* client_secret_;  // Not owned
 };
 
 }  // namespace cobalt::rappor
