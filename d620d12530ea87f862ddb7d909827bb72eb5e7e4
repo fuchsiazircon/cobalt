@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7b84cd_748b8110",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5a8a0b_c860f0b8",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "d620d12530ea87f862ddb7d909827bb72eb5e7e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e42e271_d185f7ae",
