@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ccc1dd_88967fd7",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T18:52:48Z",
+      "side": 1,
+      "message": "What\u0027s the difference between is_fuchsia and is_fuchsia_tree? If I am running a cobaltb.py build/test/lint in a Cobalt checkout that is part of the fuchsia tree (i.e. from ~/fuchsia/third_party/cobalt/), will this cause the lint to fail due to being in the fuchsia tree?",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

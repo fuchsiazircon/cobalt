@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0862d1c_97cb4cf6",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T18:52:48Z",
+      "side": 1,
+      "message": "Perhaps there should a different rule to capture this use case? \"default\" sounds to me like something I need to depend on in order for Cobalt to work. How about \"for_linting_purposes\", and maybe a comment explaining that?\n\nAre all these dependencies not needed in the fuchsia tree? If so, perhaps the entire rule should be wrapped in the if !is_fuchsia_tree?",
+      "parentUuid": "aca3e99a_732236d6",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38a931ae_3fa3a9d0",
         "filename": "tools/lint_gn_rules_present.py",
         "patchSetId": 11
