@@ -327,8 +327,7 @@ def _lint(args):
   failure_list.append(('lint_visibility', result))
   status += result
 
-  # TODO(http://fxbug.dev/80701) Switch should_error and strict on once possible.
-  result = lint_todos.main(should_error=False, strict=False)
+  result = lint_todos.main(should_error=True, strict=True)
   failure_list.append(('lint_todos', result))
   status += result
 
