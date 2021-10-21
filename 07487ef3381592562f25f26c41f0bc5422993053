@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1db9a08c_21d8f30f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:05:52Z",
+      "side": 1,
+      "message": "Not yet, I\u0027ll work on testing that.",
+      "parentUuid": "bbe9577b_7d88f4c2",
+      "revId": "07487ef3381592562f25f26c41f0bc5422993053",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9397749a_848f75e3",
         "filename": "src/lib/util/status_builder.cc",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-21T18:58:38Z",
       "side": 1,
       "message": "Is this set in google3 (there is a glog there)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "07487ef3381592562f25f26c41f0bc5422993053",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e47bc06_40f8c06a",
+        "filename": "src/lib/util/status_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:05:52Z",
+      "side": 1,
+      "message": "No, in google3 it will fall through to the third case.",
+      "parentUuid": "9397749a_848f75e3",
       "range": {
         "startLine": 33,
         "startChar": 7,
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-21T18:58:38Z",
       "side": 1,
       "message": "Why is the util:: prefix needed now? This is still in the cobalt::util namespace, same as SourceLocation.",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "07487ef3381592562f25f26c41f0bc5422993053",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc4f093_2efc39f6",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:05:52Z",
+      "side": 1,
+      "message": "It\u0027s not strictly necessary, but it makes the copybara replacement clearer.",
+      "parentUuid": "c4cd4368_f67fcec9",
       "range": {
         "startLine": 24,
         "startChar": 25,
