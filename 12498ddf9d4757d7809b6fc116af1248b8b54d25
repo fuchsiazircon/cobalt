@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167aa95c_6eaaa51c",
+        "filename": "src/pb/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T18:17:19Z",
+      "side": 1,
+      "message": "The style guide suggests the \"http://\" should not be included: https://fuchsia.dev/fuchsia-src/development/languages/c-cpp/cpp-style#todo_comments",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "12498ddf9d4757d7809b6fc116af1248b8b54d25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
