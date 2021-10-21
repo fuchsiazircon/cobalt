@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee43d38f_b6693a81",
+        "filename": "src/lib/util/status_builder_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T19:04:43Z",
+      "side": 1,
+      "message": "Why is this in this separate file, and why is the file named like it is (I don\u0027t see an implementation of a status builder here)?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabfe000_a387ae2f",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T19:04:43Z",
+      "side": 1,
+      "message": "What about logging the project?",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c057b43_14380ec8",
+        "filename": "src/logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T19:04:43Z",
+      "side": 1,
+      "message": "Why is this here?",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
