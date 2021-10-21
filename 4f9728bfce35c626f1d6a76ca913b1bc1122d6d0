@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b335165c_030343b8",
+        "filename": "src/lib/util/status_builder_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T21:42:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8127fdb9_92aee31c",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dabfe000_a387ae2f",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "Add comments describing the purpose and why it is here.",
       "parentUuid": "fdc27ee9_c2bed3f6",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4b692a_bd821881",
+        "filename": "src/logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T21:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ef13bc_7569b118",
       "range": {
         "startLine": 170,
         "startChar": 6,
