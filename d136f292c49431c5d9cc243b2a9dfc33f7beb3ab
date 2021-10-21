@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b732c932_3024462d",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T18:22:05Z",
+      "side": 1,
+      "message": "Should just be \"fxbug.dev\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "d136f292c49431c5d9cc243b2a9dfc33f7beb3ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
