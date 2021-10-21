@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8127fdb9_92aee31c",
+        "filename": "src/lib/util/status_builder_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T21:17:05Z",
+      "side": 1,
+      "message": "It seems an odd choice of location. I suggest keeping it with the status_builder, or if you foresee needing a lot of these for protos where there isn\u0027t another good place to put them then the file name should be changed.\n\nAlso add comments.",
+      "parentUuid": "bce303cf_a777e77b",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dabfe000_a387ae2f",
         "filename": "src/logger/encoder.cc",
         "patchSetId": 9
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "It\u0027s a concrete implementation of ContextFormatter for the logger::MetricRef class so it prints nicely, and also works with WithContexts",
       "parentUuid": "7c057b43_14380ec8",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ef13bc_7569b118",
+        "filename": "src/logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T21:17:05Z",
+      "side": 1,
+      "message": "Add comments describing the purpose and why it is here.",
+      "parentUuid": "fdc27ee9_c2bed3f6",
       "range": {
         "startLine": 170,
         "startChar": 6,
