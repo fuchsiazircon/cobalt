@@ -46,6 +46,30 @@
       },
       "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05efb8eb_ca90ff0c",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T19:29:47Z",
+      "side": 1,
+      "message": "I use cobaltb.py from a fuchsia checkout, and I don\u0027t think there\u0027s any reason not to support it (after all, it\u0027s just a Git checkout to a different location, and I assume we support different locations than ~/cobalt/). It makes it a lot easier to test your change in the fuchsia build and deploy it to a fuchsia device, which is a good thing to encourage.\n\nFrom fuchsia\u0027s build/config/BUILDCONFIG.gn\n```\n# This is set to allow third party projects to configure their GN build based\n# on the knowledge that they\u0027re being built in the Fuchsia tree. In the\n# subproject this can be tested with\n#   `if (defined(is_fuchsia_tree) \u0026\u0026 is_fuchsia_tree) { ... }`\n# thus allowing configuration without requiring all users of the subproject to\n# set this variable.\nis_fuchsia_tree \u003d true\n```\n\nFrom cobalt\u0027s third_party/cobalt/build/config/BUILDCONFIG.gn:\n```\n# If this BUILDCONFIG is in use, that means we are running the standalone cobalt\n# build, and as such are not in the fuchsia tree.\nis_fuchsia_tree \u003d false\n```\n\nI think this means is_fuchsia_tree will be false, even when running cobaltb.py from third_party/cobalt/ in a Fuchsia tree, as the cobalt BUILDCONFIG.gn will be used.\n\nI\u0027m still not sure why we sometimes use is_fuchsia vs is_fuchsia_tree in our code. Is there ever a use case where we would do a fuchsia build (is_fuchsia \u003d true) in the Cobalt repo (is_fuchsia_tree \u003d false)? I don\u0027t think such a build would succeed.",
+      "parentUuid": "f034109e_91606d4f",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

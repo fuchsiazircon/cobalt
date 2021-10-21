@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f300cb5_de339554",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T19:29:47Z",
+      "side": 1,
+      "message": "What makes \"default\" special such that it defines what is built in Cobalt\u0027s CQ?",
+      "parentUuid": "c80c2ea8_73cce77a",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38a931ae_3fa3a9d0",
         "filename": "tools/lint_gn_rules_present.py",
         "patchSetId": 11
