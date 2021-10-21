@@ -34,6 +34,24 @@
       "parentUuid": "92870847_c7192f7d",
       "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4253a4_45430070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:41:35Z",
+      "side": 1,
+      "message": "I don\u0027t know if it\u0027s necessarily a standard policy, but I believe it to be a good one. \n\nGood point on the copybara check, there\u0027s a few places that reference src/registry/buckets_config.h",
+      "parentUuid": "43e4e466_6fba8a06",
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
