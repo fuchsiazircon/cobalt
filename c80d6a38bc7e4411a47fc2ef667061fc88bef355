@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92870847_c7192f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T10:21:27Z",
+      "side": 1,
+      "message": "I think that CQ+1 just needs the builder to pick up fxr/596433 - I\u0027ll check back later today?\n\nIt looks like this will cause each compilation error to get printed exactly once, which is magnificent! Thanks!\n\nIgnorant question: is this a standard policy for build targets (i.e. that each source file should appear in exactly 1 target)? I think this isn\u0027t true in the Fuchsia build, but I\u0027m not sure if there are constraints that make it impossible there.",
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
