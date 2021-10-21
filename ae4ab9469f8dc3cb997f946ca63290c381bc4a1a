@@ -22,6 +22,30 @@
       },
       "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f034109e_91606d4f",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:00:02Z",
+      "side": 1,
+      "message": "as far as I\u0027m aware, running cobaltb.py while under a fuchsia checkout has never been a supported use case. \n\nI\u0027m not 100% sure what the intended difference is, but the cobalt standalone build files *always* assume that is_fuchsia \u003d false and is_fuchsia_tree \u003d false",
+      "parentUuid": "21ccc1dd_88967fd7",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

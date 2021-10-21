@@ -143,6 +143,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80c2ea8_73cce77a",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:00:02Z",
+      "side": 1,
+      "message": "I\u0027ll move them into a separate group, but I\u0027m going to include that target as a dep of :default, to ensure that the files are actually built in cobalt CQ, even if they aren\u0027t used anywhere.",
+      "parentUuid": "c0862d1c_97cb4cf6",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a931ae_3fa3a9d0",
