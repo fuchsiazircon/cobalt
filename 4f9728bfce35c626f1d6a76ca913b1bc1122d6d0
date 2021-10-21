@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce303cf_a777e77b",
+        "filename": "src/lib/util/status_builder_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:16:16Z",
+      "side": 1,
+      "message": "It\u0027s in a separate file to avoid polluting status_builder.h with these declarations. I can move it back though.",
+      "parentUuid": "ee43d38f_b6693a81",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dabfe000_a387ae2f",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cba8a40_c1dd51f2",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:16:16Z",
+      "side": 1,
+      "message": "If you see the declaration in project_context.h, this will print \u0027FullyQualifiedName\u0027 which includes customer/project/and metric.",
+      "parentUuid": "dabfe000_a387ae2f",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c057b43_14380ec8",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-21T19:04:43Z",
       "side": 1,
       "message": "Why is this here?",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "4f9728bfce35c626f1d6a76ca913b1bc1122d6d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc27ee9_c2bed3f6",
+        "filename": "src/logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:16:16Z",
+      "side": 1,
+      "message": "It\u0027s a concrete implementation of ContextFormatter for the logger::MetricRef class so it prints nicely, and also works with WithContexts",
+      "parentUuid": "7c057b43_14380ec8",
       "range": {
         "startLine": 170,
         "startChar": 6,
