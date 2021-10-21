@@ -22,6 +22,30 @@
       },
       "revId": "7a3da4812ed991567d089b76ba0a8992f796d817",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e049630_03bf0f9b",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:34:00Z",
+      "side": 0,
+      "message": "Honestly, I don\u0027t even know what refactor this comment is referring to.",
+      "parentUuid": "903d5355_d3d9f8ce",
+      "range": {
+        "startLine": 1358,
+        "startChar": 4,
+        "endLine": 1358,
+        "endChar": 71
+      },
+      "revId": "7a3da4812ed991567d089b76ba0a8992f796d817",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

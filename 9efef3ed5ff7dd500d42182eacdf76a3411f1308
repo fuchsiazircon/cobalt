@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53535a61_90aa58b2",
+        "filename": "src/algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:34:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71519594_56e0a803",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "9efef3ed5ff7dd500d42182eacdf76a3411f1308",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a068e3c9_5d3f9514",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-21T09:54:18Z",
       "side": 1,
       "message": "This will crash the whole Cobalt service, right? I agree we shouldn\u0027t create a ShippingManager if it can\u0027t encrypt observations, but it would be nice if Cobalt could continue to accept events in the meantime or at least shut down gracefully. What could cause this to be created with a null EncryptedMessageMaker? Is there any way to recover without restarting Cobalt?\n\n(Maybe move this to a separate CL as well?)",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "9efef3ed5ff7dd500d42182eacdf76a3411f1308",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eaa708e_235ee128",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:34:00Z",
+      "side": 1,
+      "message": "I\u0027ll do this in a later CL.",
+      "parentUuid": "a068e3c9_5d3f9514",
       "range": {
         "startLine": 45,
         "startChar": 2,
