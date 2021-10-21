@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3617a3_1ed683b3",
+        "filename": "src/algorithms/experimental/archived/two_dim_rappor_histogram_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-21T19:15:09Z",
+      "side": 1,
+      "message": "All these bugprone lines are also missing a colon. Can you add it? (Also, maybe your TODO linter should check that there is a colon? I don\u0027t think a TODO is valid without it.)",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "bcefa4106412ecd18ef359e69b95eb94ef9a4877",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
