@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7362b7ff_1695da5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T13:47:17Z",
+      "side": 1,
+      "message": "LGTM with one nit.",
+      "revId": "6921a1b5aacb3852ace8ca263d703b5fc402768c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb694e5b_e0e848ed",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T13:47:17Z",
+      "side": 1,
+      "message": "suggestion: LOG_FIRST_N here instead? If this fails for one envelope, I think it\u0027s more likely to be an encrypter problem than an envelope problem, so it\u0027ll likely happen many times in a row.",
+      "range": {
+        "startLine": 407,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 14
+      },
+      "revId": "6921a1b5aacb3852ace8ca263d703b5fc402768c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
