@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f8fbc9_9ae4da54",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T22:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a76d77f_0a7a8181",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "240c7f837283b5481ddb4bd1ab3f99fe9395b14f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ca0e08_c0a6066e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-21T22:08:28Z",
       "side": 1,
       "message": "I assume this results in a compile-time failure, and not a run-time one?",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 97
+      },
+      "revId": "240c7f837283b5481ddb4bd1ab3f99fe9395b14f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547f7a90_af0228da",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T22:14:04Z",
+      "side": 1,
+      "message": "Correct, see line 137:\n\n    static_assert(std::is_constructible\u003cContextFormatter\u003cV\u003e, V\u003e::value,\n                  \"All arguments to StatusBuilder::WithContext *must* have a ContextFormatter \"\n                  \"implementation\");",
+      "parentUuid": "45ca0e08_c0a6066e",
       "range": {
         "startLine": 18,
         "startChar": 15,
