@@ -45,6 +45,30 @@
       },
       "revId": "d620d12530ea87f862ddb7d909827bb72eb5e7e4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d059eb2b_20a93c20",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T10:24:32Z",
+      "side": 1,
+      "message": "I think that\u0027s a discussion for another CL. This CL is mostly focused on making sure that the TODO refers to *some* valid bug. Whether or not to use b/ bugs seems out of scope for this CL.",
+      "parentUuid": "0e42e271_d185f7ae",
+      "range": {
+        "startLine": 19,
+        "startChar": 46,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "d620d12530ea87f862ddb7d909827bb72eb5e7e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
