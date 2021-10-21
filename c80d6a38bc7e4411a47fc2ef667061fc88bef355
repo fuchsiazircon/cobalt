@@ -95,6 +95,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca3e99a_732236d6",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T18:42:09Z",
+      "side": 1,
+      "message": "In order for a file to be \u0027seen\u0027 by GN it must be referenced somewhere. Putting it in default means it will be seen, and thus pass the lint.",
+      "parentUuid": "3ea5f41f_beab2f44",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a931ae_3fa3a9d0",
@@ -108,6 +132,30 @@
       "writtenOn": "2021-10-21T18:36:46Z",
       "side": 1,
       "message": "I think this should be a set.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab906a0e_96066f5d",
+        "filename": "tools/lint_gn_rules_present.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T18:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a931ae_3fa3a9d0",
       "range": {
         "startLine": 40,
         "startChar": 2,
