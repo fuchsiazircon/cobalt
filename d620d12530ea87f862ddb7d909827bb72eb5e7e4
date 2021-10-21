@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5a8a0b_c860f0b8",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T10:13:47Z",
+      "side": 1,
+      "message": "Comment needs an update",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "d620d12530ea87f862ddb7d909827bb72eb5e7e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e42e271_d185f7ae",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-10-21T10:13:47Z",
+      "side": 1,
+      "message": "I think we should usually prefer Monorail bugs for TODOs since it\u0027s easier to make them public (if they aren\u0027t already) if needed or to give access to specific external contributors. Do we want to allow `b/` at all?",
+      "range": {
+        "startLine": 19,
+        "startChar": 46,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "d620d12530ea87f862ddb7d909827bb72eb5e7e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
