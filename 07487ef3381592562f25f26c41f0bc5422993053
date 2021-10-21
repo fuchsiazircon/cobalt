@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f231aac_1f4016e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T19:12:00Z",
+      "side": 1,
+      "message": "I tested it manually in google3, and it seems to work. I\u0027ll need to modify the copybara config to make it roll though.",
+      "parentUuid": "1db9a08c_21d8f30f",
+      "revId": "07487ef3381592562f25f26c41f0bc5422993053",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9397749a_848f75e3",
