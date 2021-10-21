@@ -191,6 +191,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a967a0_14789723",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T20:00:03Z",
+      "side": 1,
+      "message": "\"//default\" is the target that gn will build if no other targets are specified. https://fuchsia.dev/fuchsia-src/concepts/build_system/intro#dependency_graph_and_buildgn_files",
+      "parentUuid": "6f300cb5_de339554",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "c80d6a38bc7e4411a47fc2ef667061fc88bef355",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a931ae_3fa3a9d0",

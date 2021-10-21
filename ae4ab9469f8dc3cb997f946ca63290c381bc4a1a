@@ -70,6 +70,30 @@
       },
       "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29803a43_ffdf7b63",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-21T20:00:03Z",
+      "side": 1,
+      "message": "Huh, I\u0027ve tried doing that in the past and ran into issues, I\u0027ll have to re-asses. \n\nThat being said, as long as the submodules are checked out in the cobalt repo, it being under a fuchsia checkout shouldn\u0027t be a problem. (is_fuchsia_tree means the *build* context is the fuchsia tree, cobalt will always use the cobalt root as the build context)\n\nAs for why there is both, I do not know, but I always try to use is_fuchsia_tree for consistency.",
+      "parentUuid": "05efb8eb_ca90ff0c",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "ae4ab9469f8dc3cb997f946ca63290c381bc4a1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
