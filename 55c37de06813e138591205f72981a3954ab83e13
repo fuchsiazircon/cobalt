@@ -46,6 +46,30 @@
       },
       "revId": "55c37de06813e138591205f72981a3954ab83e13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37260f7_9e27c5d6",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-25T23:38:26Z",
+      "side": 1,
+      "message": "As we discussed in our meeting today, that depends on how the proto storage implementation works. If it propagates data for unknown field tags, deleting the field will have no effect on the stored data.",
+      "parentUuid": "646ce893_4c669a22",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "55c37de06813e138591205f72981a3954ab83e13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
