@@ -22,6 +22,30 @@
       },
       "revId": "55c37de06813e138591205f72981a3954ab83e13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646ce893_4c669a22",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-25T23:31:18Z",
+      "side": 1,
+      "message": "Good point. In that case, I think a better solution is just to delete the \u0027by_system_profile\u0027 field entirely. That will necessarily delete the data stored there when the LocalAggregate data is next written to disk.",
+      "parentUuid": "2715740e_083c0cd4",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "55c37de06813e138591205f72981a3954ab83e13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
