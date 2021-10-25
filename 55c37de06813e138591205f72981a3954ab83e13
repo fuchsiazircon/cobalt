@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2715740e_083c0cd4",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-25T22:34:39Z",
+      "side": 1,
+      "message": "I think we should always clear it, regardless of the system_profile_selection. When adding this feature back, we will need to use a new field anyway. And I think you will need to make a change that ensures all the reports in the registry are not using REPORT_ALL anyway, so the code in the else branch should always run. But moving it out of the else branch makes sure it always runs, and also makes sure that when we start using REPORT_ALL again that we don\u0027t forget to move the code out of the else branch.",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "55c37de06813e138591205f72981a3954ab83e13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
