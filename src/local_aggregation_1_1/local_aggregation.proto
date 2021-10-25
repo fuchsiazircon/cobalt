@@ -21,18 +21,12 @@ message ProjectAggregates {
 }
 
 message MetricAggregate {
+  // This field number was once by_system_profile but was deleted due to a bug in implementation.
+  reserved 3;
+
   uint32 version = 1;
 
   // Map from report_id to ReportAggregate
-  map<uint32, ReportAggregate> by_report_id = 2;
-
-  // Map from SystemProfile to report aggregates
-  repeated SystemProfileAggregate by_system_profile = 3;
-}
-
-message SystemProfileAggregate {
-  SystemProfile profile = 1;
-
   map<uint32, ReportAggregate> by_report_id = 2;
 }
 
