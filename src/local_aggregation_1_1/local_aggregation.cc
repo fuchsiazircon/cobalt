@@ -71,6 +71,9 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
           }
           by_report_id = sp_agg->mutable_by_report_id();
         }
+      } else {
+        // If we are not in REPORT_ALL mode, the by_system_profiles will simply be deleted.
+        aggregate.aggregate()->mutable_by_system_profile()->Clear();
       }
       ReportAggregate &report_aggregate = (*by_report_id)[report.id()];
       procedure->UpdateAggregate(event_record, &report_aggregate);
