@@ -94,6 +94,30 @@
       },
       "revId": "55c37de06813e138591205f72981a3954ab83e13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb6b959_9cb53954",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-26T16:55:38Z",
+      "side": 1,
+      "message": "Darn. It looks like Message has the method ClearUnknownFields(), but that doesn\u0027t appear to be available on MessageLite. I\u0027ll add a field so we can explicitly delete the data.",
+      "parentUuid": "304e88f7_0d876abc",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "55c37de06813e138591205f72981a3954ab83e13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
