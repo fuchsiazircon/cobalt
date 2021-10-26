@@ -70,6 +70,30 @@
       },
       "revId": "55c37de06813e138591205f72981a3954ab83e13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304e88f7_0d876abc",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-26T00:25:29Z",
+      "side": 1,
+      "message": "I verified that the parsing/serializing behavior retains unknown fields, so I don\u0027t think deleting the field is a solution to the size problem:\n\nhttps://developers.google.com/protocol-buffers/docs/proto3#unknowns",
+      "parentUuid": "c37260f7_9e27c5d6",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "55c37de06813e138591205f72981a3954ab83e13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
