@@ -371,6 +371,13 @@ TEST_F(FileObservationStoreTest, HandlesCorruptFiles) {
   EXPECT_EQ(read_env.batch_size(), 0);
 }
 
+#ifndef __has_feature
+#define __has_feature(x) 0
+#endif
+
+#if __has_feature(address_sanitizer) && defined(__Fuchsia__)
+// Skip this test under ASAN in Fuchsia
+#else
 TEST_F(FileObservationStoreTest, StressTest) {
   std::random_device rd;
   for (int i = 0; i < 5000; i++) {  // NOLINT
@@ -400,6 +407,7 @@ TEST_F(FileObservationStoreTest, StressTest) {
     ASSERT_EQ(store_->Size(), 0u);
   }
 }
+#endif
 
 TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
   auto observation = std::make_unique<Observation>();
