@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36cd0ef_b96a7d32",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-27T22:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1bfc567_7f0c979e",
+      "range": {
+        "startLine": 318,
+        "startChar": 68,
+        "endLine": 318,
+        "endChar": 83
+      },
+      "revId": "7f4166dbb5ba08fdbdeb6693255e705b9b269721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14fb0352_9fa2c01b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-27T18:28:46Z",
       "side": 1,
       "message": "Some of these code choices seem wrong. This one should probably be FAILED_PRECONDITION or INTERNAL. I think you\u0027re choosing this one because it gets mapped to kInvalidConfig. But perhaps other errors should also map to that for now?\n\nFor reference: https://grpc.github.io/grpc/core/md_doc_statuscodes.html",
+      "range": {
+        "startLine": 763,
+        "startChar": 33,
+        "endLine": 763,
+        "endChar": 45
+      },
+      "revId": "7f4166dbb5ba08fdbdeb6693255e705b9b269721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bf601f_5a47d4f6",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-27T22:33:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14fb0352_9fa2c01b",
       "range": {
         "startLine": 763,
         "startChar": 33,
