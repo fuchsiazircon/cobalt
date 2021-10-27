@@ -12,6 +12,8 @@
 
 namespace cobalt::local_aggregation {
 
+constexpr char kSeenSystemProfilesFile[] = "_seen_system_profiles.proto";
+
 ImmediateLocalAggregateStorage::ImmediateLocalAggregateStorage(
     std::string base_directory, util::FileSystem *fs,
     const logger::ProjectContextFactory *global_project_context_factory)
@@ -24,6 +26,9 @@ ImmediateLocalAggregateStorage::ImmediateLocalAggregateStorage(
 
   DeleteOutdatedMetrics();
   InitializePersistentStore();
+
+  proto_store_.Read(absl::StrCat(base_directory_, "/", kSeenSystemProfilesFile),
+                    &seen_system_profiles_);
 }
 
 void ImmediateLocalAggregateStorage::DeleteData() {
@@ -151,9 +156,22 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
       absl::StrCat("Project (", customer_id, ", ", project_id, ") not found in registry"));
 }
 
+uint32_t ImmediateLocalAggregateStorage::GetIndexForSystemProfile(const SystemProfile &profile) {
+  auto [index, write_needed] = LocalAggregateStorage::GetIndexFromSeenSystemProfiles(profile);
+  must_write_seen_system_profiles_ = write_needed;
+  return index;
+}
+
 util::Status ImmediateLocalAggregateStorage::SaveMetricAggregate(const uint32_t customer_id,
                                                                  const uint32_t project_id,
                                                                  const uint32_t metric_id) {
+  if (must_write_seen_system_profiles_) {
+    util::Status status = proto_store_.Write(
+        absl::StrCat(base_directory_, "/", kSeenSystemProfilesFile), seen_system_profiles_);
+    if (!status.ok()) {
+      LOG(ERROR) << "Failed to write seen_system_profiles_: " << status;
+    }
+  }
   auto aggregate = aggregates_.find(std::make_tuple(customer_id, project_id, metric_id));
   if (aggregate != aggregates_.end()) {
     return proto_store_.Write(

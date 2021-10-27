@@ -68,9 +68,18 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
     internal_metrics_.reset(internal_metrics);
   }
 
+  uint32_t GetIndexForSystemProfile(const SystemProfile &profile) override;
+  SeenSystemProfiles *seen_system_profiles() override {
+    return aggregates_.mutable_seen_system_profiles();
+  }
+
  protected:
   util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
                                    uint32_t metric_id) override;
+
+  const SystemProfile &GetProfile(uint32_t index) override {
+    return aggregates_.seen_system_profiles().profile(static_cast<int>(index));
+  }
 
  private:
   // DeleteOutdatedMetrics walks the filesystem from the |base_directory_| down and deletes

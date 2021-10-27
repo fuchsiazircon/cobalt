@@ -135,13 +135,44 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
               return status;
             }
           }
+
+          for (auto [profile_index, sp_agg] : *aggregate.aggregate()->mutable_by_system_profile()) {
+            if (sp_agg.mutable_by_report_id()->contains(report.id())) {
+              ReportAggregate* report_aggregate = &sp_agg.mutable_by_report_id()->at(report.id());
+              util::Status status = GenerateObservationsForReportAggregate(
+                  report_aggregate, procedure.get(), end_time_info, metric, metric_ref, report,
+                  &aggregate_storage_->GetProfile(profile_index));
+              if (!status.ok()) {
+                return status;
+              }
+            }
+          }
         }
+      }
+
+      // Clean up by_system_profile entries that will never be used again.
+      std::vector<uint32_t> to_remove;
+      for (auto [profile_index, sp_agg] : aggregate.aggregate()->by_system_profile()) {
+        bool should_remove = true;
+        for (auto [report_id, rep_agg] : sp_agg.by_report_id()) {
+          if ((rep_agg.has_daily() && rep_agg.daily().by_day_index_size() > 0) ||
+              (rep_agg.has_hourly() && rep_agg.hourly().by_hour_id_size() > 0)) {
+            should_remove = false;
+          }
+        }
+        if (should_remove) {
+          to_remove.push_back(profile_index);
+        }
+      }
+      for (uint32_t ix : to_remove) {
+        aggregate.aggregate()->mutable_by_system_profile()->erase(ix);
       }
 
       aggregate.Save();
     }
   }
 
+  aggregate_storage_->GCSeenSystemProfiles(global_project_context_factory_);
   metadata_builder_->CleanupBefore(kOneDay * kBackfillManagerDays + kOneDay * WindowSize_MAX +
                                    kOneDay);
 
