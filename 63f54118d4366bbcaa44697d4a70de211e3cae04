@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20b76d1f_eef3b111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-27T00:01:42Z",
+      "side": 1,
+      "message": "I see no reason why it wouldn\u0027t, but I\u0027ll test it to be sure.",
+      "parentUuid": "95855066_190ece9a",
+      "revId": "63f54118d4366bbcaa44697d4a70de211e3cae04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dff9c981_ef948ff1",
         "filename": "src/logger/event_record.h",
         "patchSetId": 56
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-26T23:36:15Z",
       "side": 1,
       "message": "Add comments.",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "63f54118d4366bbcaa44697d4a70de211e3cae04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247fec87_f813ae5c",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-27T00:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff9c981_ef948ff1",
       "range": {
         "startLine": 73,
         "startChar": 6,
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-26T23:36:15Z",
       "side": 1,
       "message": "Log the returned status object here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "63f54118d4366bbcaa44697d4a70de211e3cae04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b631c46_937de40f",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-27T00:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8fb828_cc56863b",
       "range": {
         "startLine": 84,
         "startChar": 8,
