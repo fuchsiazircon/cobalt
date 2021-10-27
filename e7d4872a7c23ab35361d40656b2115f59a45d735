@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebfdef9_84837a91",
+        "filename": "src/observation_store/file_observation_store_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-27T18:04:10Z",
+      "side": 1,
+      "message": "I assume this is being done because __has_feature doesn\u0027t work in one of our builds? Where is this defined in the Fuchsia build? Should we define it somewhere more central in our build?",
+      "range": {
+        "startLine": 375,
+        "startChar": 8,
+        "endLine": 375,
+        "endChar": 21
+      },
+      "revId": "e7d4872a7c23ab35361d40656b2115f59a45d735",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
