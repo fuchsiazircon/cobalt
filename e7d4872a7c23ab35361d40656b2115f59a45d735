@@ -22,6 +22,30 @@
       },
       "revId": "e7d4872a7c23ab35361d40656b2115f59a45d735",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463227f8_d71ab1ff",
+        "filename": "src/observation_store/file_observation_store_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-27T20:12:03Z",
+      "side": 1,
+      "message": "Honestly, I guess I just did it out of paranoia. Since this code is always built with clang, this shouldn\u0027t be necessary.",
+      "parentUuid": "2ebfdef9_84837a91",
+      "range": {
+        "startLine": 375,
+        "startChar": 8,
+        "endLine": 375,
+        "endChar": 21
+      },
+      "revId": "e7d4872a7c23ab35361d40656b2115f59a45d735",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
