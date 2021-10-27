@@ -76,9 +76,11 @@ Encoder::Result Encoder::EncodeBasicRapporObservation(
   BasicRapporEncoder basic_rappor_encoder(basic_rappor_config, client_secret_);
   ValuePart index_value;
   index_value.set_index_value(value_index);
-  result.status = EncoderError(
-      util::StatusBuilder(basic_rappor_encoder.Encode(index_value, basic_rappor_observation)),
-      metric, report);
+  result.status =
+      EncoderError(
+          util::StatusBuilder(basic_rappor_encoder.Encode(index_value, basic_rappor_observation)),
+          metric, report)
+          .Build();
   return result;
 }
 
@@ -91,9 +93,10 @@ Encoder::Result Encoder::EncodeIntegerEventObservation(
   integer_event_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    integer_event_observation->mutable_component_name_hash())) {
-    result.status = EncoderError(
-        util::StatusBuilder(util::StatusCode::INTERNAL, "Hashing the component name failed"),
-        metric, report);
+    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INTERNAL,
+                                                     "Hashing the component name failed"),
+                                 metric, report)
+                        .Build();
   }
   integer_event_observation->set_value(value);
   return result;
@@ -111,9 +114,10 @@ Encoder::Result Encoder::EncodeHistogramObservation(MetricRef metric,
   histogram_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    histogram_observation->mutable_component_name_hash())) {
-    result.status = EncoderError(
-        util::StatusBuilder(util::StatusCode::INTERNAL, "Hashing the component name failed"),
-        metric, report);
+    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INTERNAL,
+                                                     "Hashing the component name failed"),
+                                 metric, report)
+                        .Build();
   }
   histogram_observation->mutable_buckets()->Swap(histogram.get());
   return result;
@@ -189,17 +193,19 @@ Encoder::Result Encoder::EncodePerDeviceHistogramObservation(
   histogram_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    histogram_observation->mutable_component_name_hash())) {
-    result.status = EncoderError(
-        util::StatusBuilder(util::StatusCode::INTERNAL, "Hashing the component name failed"),
-        metric, report);
+    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INTERNAL,
+                                                     "Hashing the component name failed"),
+                                 metric, report)
+                        .Build();
     return result;
   }
 
   auto integer_bucket_config = IntegerBucketConfig::CreateFromProto(report->int_buckets());
   if (integer_bucket_config == nullptr) {
-    result.status = EncoderError(
-        util::StatusBuilder(util::StatusCode::INVALID_ARGUMENT, "Invalid IntBucketConfig"), metric,
-        report);
+    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INVALID_ARGUMENT,
+                                                     "Invalid IntBucketConfig"),
+                                 metric, report)
+                        .Build();
     return result;
   }
   HistogramBucket* bucket = histogram_observation->add_buckets();
@@ -320,9 +326,11 @@ Encoder::Result Encoder::EncodeNullBasicRapporObservation(
   // TODO(fxbug.dev/87143): Stop copying the client_secret_ on each Encode*()
   // operation.
   BasicRapporEncoder basic_rappor_encoder(basic_rappor_config, client_secret_);
-  result.status = EncoderError(
-      util::StatusBuilder(basic_rappor_encoder.EncodeNullObservation(basic_rappor_observation)),
-      metric, report);
+  result.status =
+      EncoderError(
+          util::StatusBuilder(basic_rappor_encoder.EncodeNullObservation(basic_rappor_observation)),
+          metric, report)
+          .Build();
   return result;
 }
 
