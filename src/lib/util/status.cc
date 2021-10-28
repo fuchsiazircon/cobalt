@@ -6,9 +6,6 @@
 
 namespace cobalt::util {
 
-const Status &Status::OK = Status();
-const Status &Status::CANCELLED = Status(StatusCode::CANCELLED, "");
-
 [[nodiscard]] inline std::string Status::ToString() const {
   if (ok()) {
     return "OK";
