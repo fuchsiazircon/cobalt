@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c55fe11_90ec2f15",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-28T23:11:40Z",
+      "side": 1,
+      "message": "I don\u0027t think the \"\u0026\u0026\" should be here. Less because I understand exactly what it does, and more because I don\u0027t see that used on any other Build() methods of other builder classes.",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "af021579f0a736f71a8ed41a7a57a64aecf80662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f086a61f_308bd059",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-28T23:11:40Z",
+      "side": 1,
+      "message": "I think you can do the Build() in this method and have it return a Status instead.",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "af021579f0a736f71a8ed41a7a57a64aecf80662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
