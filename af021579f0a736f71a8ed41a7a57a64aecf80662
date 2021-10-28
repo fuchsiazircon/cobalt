@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "642e4b43_543b88d3",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-28T23:23:19Z",
+      "side": 1,
+      "message": "Good point. (FYI, the \u0026\u0026 means that it requires an \u0027owned\u0027 version of this (also called rvalue in c++, but since this is being converted directly into a Status, it\u0027s not necessary.)",
+      "parentUuid": "2c55fe11_90ec2f15",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "af021579f0a736f71a8ed41a7a57a64aecf80662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f086a61f_308bd059",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-28T23:11:40Z",
       "side": 1,
       "message": "I think you can do the Build() in this method and have it return a Status instead.",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "af021579f0a736f71a8ed41a7a57a64aecf80662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331d157e_843abe89",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-28T23:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f086a61f_308bd059",
       "range": {
         "startLine": 47,
         "startChar": 20,
