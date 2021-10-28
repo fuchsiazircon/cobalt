@@ -46,6 +46,13 @@ class [[nodiscard]] StatusBuilder {
   StatusBuilder(StatusCode status_code, const std::string& initial_message,
                 util::SourceLocation location = util::SourceLocation::current());
 
+  template <typename... MessageParts>
+  explicit StatusBuilder(StatusCode status_code, MessageParts... args,
+                         util::SourceLocation location = util::SourceLocation::current())
+      : StatusBuilder(status_code, location) {
+    AppendMsg(std::forward<MessageParts>(args)...);
+  }
+
   // Make StatusBuilder move-only.
   StatusBuilder(const StatusBuilder& sb) = delete;
   StatusBuilder& operator=(const StatusBuilder& sb) = delete;
@@ -172,6 +179,19 @@ class [[nodiscard]] StatusBuilder {
   template <typename V>
   [[nodiscard]] inline StatusBuilder&& AppendMsg(const V& value) && {
     return std::move(AppendMsg(value));
+  }
+
+  // AppendMsg that supports multiple arguments.
+  template <typename V, typename... MessageParts>
+  inline StatusBuilder& AppendMsg(const V& v, MessageParts&&... args) & {
+    AppendMsg(v);
+    return AppendMsg(std::forward<MessageParts>(args)...);
+  }
+
+  // "Owned" (rvalue) version of the above AppendMsg implementation.
+  template <typename V, typename... MessageParts>
+  inline StatusBuilder&& AppendMsg(const V& v, MessageParts&&... args) && {
+    return std::move(AppendMsg(v, std::forward<MessageParts>(args)...));
   }
 
  private:
