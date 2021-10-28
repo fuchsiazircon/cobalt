@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bbca2b_cbc27c0d",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-28T19:02:58Z",
+      "side": 1,
+      "message": "There may be, and it may be turned on by default now. I was unable to reproduce the error yesterday, but I added this section anyway as it may come back, or I may just not have triggered the error successfully.",
+      "parentUuid": "6760dc28_718fa8ab",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 73
+      },
+      "revId": "fe4e21de97b37e6e9a435969a278394656ab4937",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed65f36_8bbf2f70",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-28T17:56:43Z",
       "side": 1,
       "message": "I don\u0027t think this is necessary. I believe fx build should work from any directory under a fuchsia checkout.",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 14
+      },
+      "revId": "fe4e21de97b37e6e9a435969a278394656ab4937",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504a06da_3199b089",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-28T19:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed65f36_8bbf2f70",
       "range": {
         "startLine": 138,
         "startChar": 1,
