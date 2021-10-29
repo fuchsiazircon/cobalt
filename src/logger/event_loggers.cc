@@ -257,7 +257,7 @@ void EventLogger::TraceLogSuccess(const EventRecord& event_record, const std::st
                             << event_record->metric()->meta_data().max_release_stage()
                             << ") is lower than the device's current release_stage: "
                             << system_data_->release_stage();
-      return ::cobalt::Status::OK;
+      return ::cobalt::Status::OkStatus();
     }
   }
 
@@ -308,7 +308,7 @@ void EventLogger::TraceLogSuccess(const EventRecord& event_record, const std::st
   }
 
   TraceLogSuccess(*event_record, trace);
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status EventLogger::PrepareAndValidateEvent(uint32_t metric_id,
@@ -343,7 +343,7 @@ void EventLogger::FinalizeEvent(EventRecord* event_record,
 }
 
 ::cobalt::Status EventLogger::ValidateEvent(const EventRecord& /*event_record*/) {
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status EventLogger::ValidateEventCodes(const MetricDefinition& metric,
@@ -366,7 +366,7 @@ void EventLogger::FinalizeEvent(EventRecord* event_record,
   // single zero value to the Encoder: It will produce the same Observation
   // whether or not we do.
   if (metric.metric_dimensions_size() == 0 && event_codes.size() == 1 && event_codes.Get(0) == 0) {
-    return ::cobalt::Status::OK;
+    return ::cobalt::Status::OkStatus();
   }
   // When new dimensions are added to a metric, they can only be appended, not deleted or inserted.
   // Because of this, and because metric definitions may change before the matching code does, we
@@ -429,7 +429,7 @@ void EventLogger::FinalizeEvent(EventRecord* event_record,
       }
     }
   }
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 // The default implementation of MaybeUpdateLocalAggregation does nothing
@@ -441,7 +441,7 @@ void EventLogger::FinalizeEvent(EventRecord* event_record,
     return ::cobalt::Status(StatusCode::UNIMPLEMENTED,
                             "MaybeUpdateLocalAggregation is not available in Cobalt 1.1");
   }
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status EventLogger::MaybeGenerateImmediateObservation(const ReportDefinition& report,
@@ -459,7 +459,7 @@ void EventLogger::FinalizeEvent(EventRecord* event_record,
     return encoder_result.status;
   }
   if (encoder_result.observation == nullptr) {
-    return ::cobalt::Status::OK;
+    return ::cobalt::Status::OkStatus();
   }
   return observation_writer_->WriteObservation(encoder_result.observation,
                                                std::move(encoder_result.metadata), false);
@@ -516,7 +516,7 @@ Encoder::Result EventLogger::BadReportType(const std::string& full_metric_name,
         .LogError()
         .Build();
   }
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 Encoder::Result EventOccurredEventLogger::MaybeEncodeImmediateObservation(
@@ -556,7 +556,7 @@ Encoder::Result EventOccurredEventLogger::MaybeEncodeImmediateObservation(
       return event_aggregator()->AddUniqueActivesEvent(report.id(), event_record);
     }
     default:
-      return ::cobalt::Status::OK;
+      return ::cobalt::Status::OkStatus();
   }
 }
 
@@ -610,7 +610,7 @@ Encoder::Result EventCountEventLogger::MaybeEncodeImmediateObservation(
       return event_aggregator()->AddEventCountEvent(report.id(), event_record);
     }
     default:
-      return ::cobalt::Status::OK;
+      return ::cobalt::Status::OkStatus();
   }
 }
 
@@ -678,7 +678,7 @@ int64_t ElapsedTimeEventLogger::IntValue(const Event& event) {
       return event_aggregator()->AddElapsedTimeEvent(report.id(), event_record);
     }
     default:
-      return ::cobalt::Status::OK;
+      return ::cobalt::Status::OkStatus();
   }
 }
 
@@ -714,7 +714,7 @@ int64_t FrameRateEventLogger::IntValue(const Event& event) {
       return event_aggregator()->AddFrameRateEvent(report.id(), event_record);
     }
     default:
-      return ::cobalt::Status::OK;
+      return ::cobalt::Status::OkStatus();
   }
 }
 
@@ -749,7 +749,7 @@ int64_t MemoryUsageEventLogger::IntValue(const Event& event) {
       return event_aggregator()->AddMemoryUsageEvent(report.id(), event_record);
     }
     default:
-      return ::cobalt::Status::OK;
+      return ::cobalt::Status::OkStatus();
   }
 }
 
@@ -813,7 +813,7 @@ int64_t MemoryUsageEventLogger::IntValue(const Event& event) {
     }
   }
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
@@ -964,7 +964,7 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
     }
   }
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ///////////// StringEventLogger method implementations //////////////////////////
@@ -993,7 +993,7 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
 
 ::cobalt::Status CustomEventLogger::ValidateEvent(const EventRecord& /*event_record*/) {
   // TODO(fxbug.dev/87108): Add proto validation.
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 Encoder::Result CustomEventLogger::MaybeEncodeImmediateObservation(const ReportDefinition& report,
