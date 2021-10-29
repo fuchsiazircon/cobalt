@@ -25,7 +25,6 @@
 #include "src/logger/observation_writer.h"
 #include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
-#include "src/logger/status.h"
 #include "src/logger/types.h"
 #include "src/observation_store/file_observation_store.h"
 #include "src/observation_store/observation_store.h"
@@ -388,8 +387,8 @@ class BasicLogger : public logger::testing::FakeLogger {
  public:
   explicit BasicLogger(ObservationGeneratorTest* test) : test_(test) {}
 
-  ::cobalt::Status LogInteger2(uint32_t metric_id, int64_t value,
-                               const std::vector<uint32_t>& event_codes) override {
+  Status LogInteger2(uint32_t metric_id, int64_t value,
+                     const std::vector<uint32_t>& event_codes) override {
     // Lock the aggregate store to simulate actually performing log.
     test_->aggregate_storage_->GetMetricAggregate(
         lib::CustomerIdentifier(1).ForProject(1).ForMetric(1));
