@@ -50,7 +50,7 @@ void ObservationWriter::AddRandomId(Observation* observation) const {
   if (update_recipient_) {
     update_recipient_->NotifyObservationsAdded();
   }
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 }  // namespace cobalt::logger

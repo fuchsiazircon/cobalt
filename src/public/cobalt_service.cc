@@ -117,10 +117,10 @@ CobaltService::CobaltService(CobaltConfig cfg)
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &local_aggregation_,
           &observation_writer_, &system_data_)),
       validated_clock_(cfg.validated_clock),
-      internal_logger_(
-          (global_project_context_factory_)
-              ? NewLogger(cobalt::logger::kCustomerId, cobalt::logger::kProjectId, false)
-              : nullptr),
+      internal_logger_((global_project_context_factory_)
+                           ? NewLogger(cobalt::logger::kCustomerId.get(),
+                                       cobalt::logger::kProjectId.get(), false)
+                           : nullptr),
       internal_metrics_(
           logger::InternalMetrics::NewWithLogger(internal_logger_.get(), diagnostics_.get())),
       start_worker_threads_(cfg.start_worker_threads) {
