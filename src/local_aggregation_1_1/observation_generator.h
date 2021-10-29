@@ -15,7 +15,6 @@
 #include "src/logger/observation_writer.h"
 #include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
-#include "src/logger/status.h"
 #include "src/pb/metadata_builder.h"
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
