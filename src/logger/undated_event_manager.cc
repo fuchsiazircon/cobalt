@@ -63,7 +63,7 @@ UndatedEventManager::UndatedEventManager(const Encoder* encoder, EventAggregator
   lock->saved_records_.emplace_back(std::move(saved_record));
   lock->num_events_cached_[id] += 1;
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status UndatedEventManager::Flush(util::SystemClockInterface* system_clock,
@@ -110,7 +110,7 @@ UndatedEventManager::UndatedEventManager(const Encoder* encoder, EventAggregator
 
   lock->flushed = true;
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status UndatedEventManager::FlushSavedRecord(

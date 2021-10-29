@@ -41,9 +41,6 @@ class LoggerInterface {
   // if there is no natural notion of event type.
   //
   virtual ::cobalt::Status LogEvent(MetricId metric_id, uint32_t event_code) = 0;
-  Status LogEvent(uint32_t metric_id, uint32_t event_code) {
-    return StatusFromUtilStatus(LogEvent(MetricId(metric_id), event_code));
-  }
 
   // Logs that an event has occurred a given number of times.
   //
@@ -71,19 +68,6 @@ class LoggerInterface {
                                          const std::vector<uint32_t>& event_codes,
                                          const std::string& component,
                                          int64_t period_duration_micros, uint32_t count) = 0;
-  Status LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                       const std::string& component, int64_t period_duration_micros,
-                       uint32_t count) {
-    return StatusFromUtilStatus(
-        LogEventCount(MetricId(metric_id), event_codes, component, period_duration_micros, count));
-  }
-
-  // DEPRECATED. TODO(fxbug.dev/87107): Remove
-  Status LogEventCount(uint32_t metric_id, uint32_t event_code, const std::string& component,
-                       int64_t period_duration_micros, uint32_t count) {
-    return LogEventCount(metric_id, (std::vector<uint32_t>){event_code}, component,
-                         period_duration_micros, count);
-  }
 
   // Logs that an event lasted a given amount of time.
   //
@@ -103,18 +87,6 @@ class LoggerInterface {
   virtual ::cobalt::Status LogElapsedTime(MetricId metric_id,
                                           const std::vector<uint32_t>& event_codes,
                                           const std::string& component, int64_t elapsed_micros) = 0;
-  Status LogElapsedTime(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                        const std::string& component, int64_t elapsed_micros) {
-    return StatusFromUtilStatus(
-        LogElapsedTime(MetricId(metric_id), event_codes, component, elapsed_micros));
-  }
-
-  // DEPRECATED. TODO(fxbug.dev/87107): Remove
-  Status LogElapsedTime(uint32_t metric_id, uint32_t event_code, const std::string& component,
-                        int64_t elapsed_micros) {
-    return LogElapsedTime(metric_id, (std::vector<uint32_t>){event_code}, component,
-                          elapsed_micros);
-  }
 
   // Logs a measured average frame rate.
   //
@@ -133,16 +105,6 @@ class LoggerInterface {
   virtual ::cobalt::Status LogFrameRate(MetricId metric_id,
                                         const std::vector<uint32_t>& event_codes,
                                         const std::string& component, float fps) = 0;
-  Status LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                      const std::string& component, float fps) {
-    return StatusFromUtilStatus(LogFrameRate(MetricId(metric_id), event_codes, component, fps));
-  }
-
-  // DEPRECATED. TODO(fxbug.dev/87107): Remove
-  Status LogFrameRate(uint32_t metric_id, uint32_t event_code, const std::string& component,
-                      float fps) {
-    return LogFrameRate(metric_id, (std::vector<uint32_t>){event_code}, component, fps);
-  }
 
   // Logs a measured memory usage.
   //
@@ -161,16 +123,6 @@ class LoggerInterface {
   virtual ::cobalt::Status LogMemoryUsage(MetricId metric_id,
                                           const std::vector<uint32_t>& event_codes,
                                           const std::string& component, int64_t bytes) = 0;
-  Status LogMemoryUsage(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                        const std::string& component, int64_t bytes) {
-    return StatusFromUtilStatus(LogMemoryUsage(MetricId(metric_id), event_codes, component, bytes));
-  }
-
-  // DEPRECATED. TODO(fxbug.dev/87107): Remove
-  Status LogMemoryUsage(uint32_t metric_id, uint32_t event_code, const std::string& component,
-                        int64_t bytes) {
-    return LogMemoryUsage(metric_id, (std::vector<uint32_t>){event_code}, component, bytes);
-  }
 
   // Logs a histogram over a set of integer buckets. The meaning of the
   // Metric and the buckets is specified in the Metric definition.
@@ -193,18 +145,6 @@ class LoggerInterface {
                                            const std::vector<uint32_t>& event_codes,
                                            const std::string& component,
                                            HistogramPtr histogram) = 0;
-  Status LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                         const std::string& component, HistogramPtr histogram) {
-    return StatusFromUtilStatus(
-        LogIntHistogram(MetricId(metric_id), event_codes, component, std::move(histogram)));
-  }
-
-  // DEPRECATED. TODO(fxbug.dev/87107): Remove
-  Status LogIntHistogram(uint32_t metric_id, uint32_t event_code, const std::string& component,
-                         HistogramPtr histogram) {
-    return LogIntHistogram(metric_id, (std::vector<uint32_t>){event_code}, component,
-                           std::move(histogram));
-  }
 
   // New Logger Log* methods for use in Cobalt 1.1.
 
@@ -222,10 +162,6 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual ::cobalt::Status LogOccurrence(MetricId metric_id, uint64_t count,
                                          const std::vector<uint32_t>& event_codes) = 0;
-  Status LogOccurrence(uint32_t metric_id, uint64_t count,
-                       const std::vector<uint32_t>& event_codes) {
-    return StatusFromUtilStatus(LogOccurrence(MetricId(metric_id), count, event_codes));
-  }
 
   // Logs a measured integer value.
   //
@@ -240,9 +176,6 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual ::cobalt::Status LogInteger(MetricId metric_id, int64_t value,
                                       const std::vector<uint32_t>& event_codes) = 0;
-  Status LogInteger(uint32_t metric_id, int64_t value, const std::vector<uint32_t>& event_codes) {
-    return StatusFromUtilStatus(LogInteger(MetricId(metric_id), value, event_codes));
-  }
 
   // Logs a histogram over a set of integer buckets. The meaning of the
   // Metric and the buckets is specified in the Metric definition.
@@ -260,11 +193,6 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual ::cobalt::Status LogIntegerHistogram(MetricId metric_id, HistogramPtr histogram,
                                                const std::vector<uint32_t>& event_codes) = 0;
-  Status LogIntegerHistogram(uint32_t metric_id, HistogramPtr histogram,
-                             const std::vector<uint32_t>& event_codes) {
-    return StatusFromUtilStatus(
-        LogIntegerHistogram(MetricId(metric_id), std::move(histogram), event_codes));
-  }
 
   // Logs a string value that was observed.
   //
@@ -279,10 +207,6 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual ::cobalt::Status LogString(MetricId metric_id, const std::string& string_value,
                                      const std::vector<uint32_t>& event_codes) = 0;
-  Status LogString(uint32_t metric_id, const std::string& string_value,
-                   const std::vector<uint32_t>& event_codes) {
-    return StatusFromUtilStatus(LogString(MetricId(metric_id), string_value, event_codes));
-  }
 
   // Logs a custom event. The structure of the event is defined in a proto file
   // in the project's config folder.
@@ -297,9 +221,6 @@ class LoggerInterface {
   // therefore it is the client's responsibility to make sure the EventValues
   // contents match the proto defined.
   virtual ::cobalt::Status LogCustomEvent(MetricId metric_id, EventValuesPtr event_values) = 0;
-  Status LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
-    return StatusFromUtilStatus(LogCustomEvent(MetricId(metric_id), std::move(event_values)));
-  }
 
   // Logs a custom event. The structure of the event is defined in a proto file
   // in the project's config folder.
@@ -313,11 +234,6 @@ class LoggerInterface {
   // serialized proto matches the defined proto.
   virtual ::cobalt::Status LogSerializedCustomEvent(
       MetricId metric_id, std::unique_ptr<std::string> serialized_proto) = 0;
-  Status LogSerializedCustomEvent(uint32_t metric_id,
-                                  std::unique_ptr<std::string> serialized_proto) {
-    return StatusFromUtilStatus(
-        LogSerializedCustomEvent(MetricId(metric_id), std::move(serialized_proto)));
-  }
 
   // LoggerCalled (cobalt_internal::metrics::logger_calls_made) and
   // (cobalt_internal::metrics::per_project_logger_calls_made) are logged for
