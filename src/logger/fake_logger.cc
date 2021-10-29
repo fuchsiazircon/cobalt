@@ -46,7 +46,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   event.mutable_event_occurred_event()->set_event_code(event_code);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogEventCount(
@@ -63,7 +63,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   event_count_event->set_count(count);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogElapsedTime(MetricId metric_id,
@@ -78,7 +78,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   elapsed_time_event->set_elapsed_micros(elapsed_micros);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogFrameRate(MetricId metric_id,
@@ -94,7 +94,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogMemoryUsage(MetricId metric_id,
@@ -109,7 +109,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   memory_usage_event->set_bytes(bytes);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogIntHistogram(MetricId metric_id,
@@ -124,7 +124,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   int_histogram_event->mutable_buckets()->Swap(histogram.get());
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogOccurrence(MetricId metric_id, uint64_t count,
@@ -138,7 +138,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   occurrence_event->set_count(count);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogInteger(MetricId metric_id, int64_t value,
@@ -152,7 +152,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   integer_event->set_value(value);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogIntegerHistogram(MetricId metric_id, HistogramPtr histogram,
@@ -166,7 +166,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   integer_histogram_event->mutable_buckets()->Swap(histogram.get());
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogString(MetricId metric_id, const std::string& string_value,
@@ -180,7 +180,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   string_event->set_string_value(string_value);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogCustomEvent(MetricId metric_id, EventValuesPtr event_values) {
@@ -191,7 +191,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   event.mutable_custom_event()->mutable_values()->swap(*event_values);
   TrackEvent(event);
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 ::cobalt::Status FakeLogger::LogSerializedCustomEvent(
@@ -203,7 +203,7 @@ void CopyEventCodes(const std::vector<uint32_t>& event_codes, EventType* event) 
   event.mutable_custom_event()->mutable_serialized_proto()->swap(*serialized_proto);
   last_event_logged_ = event;
 
-  return ::cobalt::Status::OK;
+  return ::cobalt::Status::OkStatus();
 }
 
 }  // namespace cobalt::logger::testing
