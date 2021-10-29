@@ -13,7 +13,6 @@
 
 #include "src/algorithms/rappor/rappor_encoder.h"
 #include "src/logger/project_context.h"
-#include "src/logger/status.h"
 #include "src/logger/types.h"
 #include "src/pb/event.pb.h"
 #include "src/pb/metadata_builder.h"
@@ -109,7 +108,7 @@ class Encoder {
   // and, if the status is kOK, a new observation and its metadata. The
   // observation will have been assigned a new quasi-unique |random_id|.
   struct Result {
-    ::cobalt::Status status;
+    Status status;
     std::unique_ptr<Observation> observation;
     std::unique_ptr<ObservationMetadata> metadata;
   };
