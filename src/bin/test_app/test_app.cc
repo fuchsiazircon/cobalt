@@ -675,8 +675,8 @@ void TestApp::LogEvent(size_t num_clients, uint32_t event_code, uint32_t day_ind
           << ").";
   for (size_t i = 0; i < num_clients; i++) {
     auto logger = logger_factory_->NewLogger(day_index);
-    auto status = logger->LogEvent(current_metric_->id(), event_code);
-    if (status != logger::kOK) {
+    auto status = logger->LogEvent(MetricId(current_metric_->id()), event_code);
+    if (!status.ok()) {
       LOG(ERROR) << "LogEvent() failed with status " << status
                  << ". metric=" << current_metric_->metric_name() << ". event_code=" << event_code
                  << ". day_index=" << day_index;
@@ -739,9 +739,9 @@ void TestApp::LogEventCount(size_t num_clients, uint32_t event_code, const std::
           << ", " << duration << ", " << count << ", " << day_index << ").";
   for (size_t i = 0; i < num_clients; i++) {
     auto logger = logger_factory_->NewLogger(day_index);
-    auto status =
-        logger->LogEventCount(current_metric_->id(), event_code, component, duration, count);
-    if (status != logger::kOK) {
+    auto status = logger->LogEventCount(MetricId(current_metric_->id()), {event_code}, component,
+                                        duration, count);
+    if (!status.ok()) {
       LOG(ERROR) << "LogEventCount() failed with status " << status
                  << ". metric=" << current_metric_->metric_name() << ". event_code=" << event_code
                  << ". component=" << component << ". duration=" << duration << ". count=" << count
@@ -790,9 +790,9 @@ void TestApp::LogElapsedTime(uint64_t num_clients, uint32_t event_code,
           << ", " << elapsed_micros << ").";
   for (size_t i = 0; i < num_clients; i++) {
     auto logger = logger_factory_->NewLogger();
-    auto status =
-        logger->LogElapsedTime(current_metric_->id(), event_code, component, elapsed_micros);
-    if (status != logger::kOK) {
+    auto status = logger->LogElapsedTime(MetricId(current_metric_->id()), {event_code}, component,
+                                         elapsed_micros);
+    if (!status.ok()) {
       LOG(ERROR) << "LogElapsedTime() failed with status " << status
                  << ". metric=" << current_metric_->metric_name() << ". event_code=" << event_code
                  << ". component=" << component << ". elapsed_micros=" << elapsed_micros;
@@ -839,8 +839,9 @@ void TestApp::LogFrameRate(uint64_t num_clients, uint32_t event_code, const std:
           << ", " << fps << ").";
   for (size_t i = 0; i < num_clients; i++) {
     auto logger = logger_factory_->NewLogger();
-    auto status = logger->LogFrameRate(current_metric_->id(), event_code, component, fps);
-    if (status != logger::kOK) {
+    auto status =
+        logger->LogFrameRate(MetricId(current_metric_->id()), {event_code}, component, fps);
+    if (!status.ok()) {
       LOG(ERROR) << "LogFrameRate() failed with status " << status
                  << ". metric=" << current_metric_->metric_name() << ". event_code=" << event_code
                  << ". component=" << component << ". fps=" << fps;
@@ -887,8 +888,9 @@ void TestApp::LogMemoryUsage(uint64_t num_clients, uint32_t event_code,
           << ", " << bytes << ").";
   for (size_t i = 0; i < num_clients; i++) {
     auto logger = logger_factory_->NewLogger();
-    auto status = logger->LogMemoryUsage(current_metric_->id(), event_code, component, bytes);
-    if (status != logger::kOK) {
+    auto status =
+        logger->LogMemoryUsage(MetricId(current_metric_->id()), {event_code}, component, bytes);
+    if (!status.ok()) {
       LOG(ERROR) << "LogMemoryUsage() failed with status " << status
                  << ". metric=" << current_metric_->metric_name() << ". event_code=" << event_code
                  << ". component=" << component << ". bytes=" << bytes;
@@ -947,9 +949,9 @@ void TestApp::LogIntHistogram(uint64_t num_clients, uint32_t event_code,
     histogram->set_count(count);
 
     auto logger = logger_factory_->NewLogger();
-    auto status = logger->LogIntHistogram(current_metric_->id(), event_code, component,
+    auto status = logger->LogIntHistogram(MetricId(current_metric_->id()), {event_code}, component,
                                           std::move(histogram_ptr));
-    if (status != logger::kOK) {
+    if (!status.ok()) {
 #ifndef PROTO_LITE
       LOG(ERROR) << "LogIntHistogram() failed with status " << status
                  << ". metric=" << current_metric_->metric_name() << ". event_code=" << event_code
@@ -1003,8 +1005,8 @@ void TestApp::LogCustomEvent(uint64_t num_clients, const std::vector<std::string
   for (size_t i = 0; i < num_clients; i++) {
     auto logger = logger_factory_->NewLogger();
     EventValuesPtr event_values = NewCustomEvent(metric_parts, values);
-    auto status = logger->LogCustomEvent(current_metric_->id(), std::move(event_values));
-    if (status != logger::kOK) {
+    auto status = logger->LogCustomEvent(MetricId(current_metric_->id()), std::move(event_values));
+    if (!status.ok()) {
       LOG(ERROR) << "LogCustomEvent() failed with status " << status
                  << ". metric=" << current_metric_->metric_name();
       break;

@@ -163,7 +163,7 @@ TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
@@ -196,7 +196,7 @@ TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
@@ -231,7 +231,7 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
@@ -300,7 +300,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
   internal_metrics_->Flush();
   // Two internal metric calls for the number of cached and dropped events.
   EXPECT_EQ(2, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsDroppedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsDroppedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
