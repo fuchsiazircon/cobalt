@@ -11,7 +11,6 @@
 #include "src/lib/statusor/status_macros.h"
 #include "src/logger/event_loggers.h"
 #include "src/logger/event_record.h"
-#include "src/logger/status.h"
 #include "src/logging.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
@@ -79,7 +78,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   }
   // If we were passed an internal Logger then we are not an internal Logger.
   is_internal_logger_ = !internal_metrics;
-  ::cobalt::Status status = event_aggregator_->UpdateAggregationConfigs(*project_context_);
+  Status status = event_aggregator_->UpdateAggregationConfigs(*project_context_);
   if (!status.ok()) {
     LOG(ERROR) << "Failed to provide aggregation configurations to the "
                   "EventAggregator. "
@@ -88,9 +87,9 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
 }
 
 // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-::cobalt::Status Logger::LogEvent2(uint32_t metric_id, uint32_t event_code) {
+Status Logger::LogEvent2(uint32_t metric_id, uint32_t event_code) {
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
-  ::cobalt::Status replacement_status = ::cobalt::Status::OK;
+  Status replacement_status = Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
     CB_ASSIGN_OR_RETURN(auto replacement_event_record,
@@ -108,7 +107,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
         }
       } break;
       default:
-        replacement_status = ::cobalt::Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
+        replacement_status = Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
         LOG(WARNING) << "Unable to log replacement metric "
                      << replacement_event_record->FullMetricName() << " for metric "
                      << event_record->FullMetricName() << ": "
@@ -120,21 +119,20 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   internal_metrics_.LoggerCalled(LoggerMethod::LogEvent, project_context_->project());
   auto* event_occurred_event = event_record->event()->mutable_event_occurred_event();
   event_occurred_event->set_event_code(event_code);
-  ::cobalt::Status status =
-      Log(metric_id, MetricDefinition::EVENT_OCCURRED, std::move(event_record));
+  Status status = Log(metric_id, MetricDefinition::EVENT_OCCURRED, std::move(event_record));
   if (!replacement_status.ok()) {
     return replacement_status;
   }
   return status;
 }
 
-::cobalt::Status Logger::LogEventCount2(
+Status Logger::LogEventCount2(
     uint32_t metric_id, const std::vector<uint32_t>& event_codes,
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
     const std::string& component, int64_t period_duration_micros, uint32_t count) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogEventCount, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
-  ::cobalt::Status replacement_status = ::cobalt::Status::OK;
+  Status replacement_status = Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
     CB_ASSIGN_OR_RETURN(auto replacement_event_record,
@@ -176,7 +174,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
 
       } break;
       default:
-        replacement_status = ::cobalt::Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
+        replacement_status = Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
         LOG(WARNING) << "Unable to log replacement metric "
                      << replacement_event_record->FullMetricName() << " for metric "
                      << event_record->FullMetricName() << ": "
@@ -189,7 +187,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   CopyEventCodesAndComponent(event_codes, component, event_count_event);
   event_count_event->set_period_duration_micros(period_duration_micros);
   event_count_event->set_count(count);
-  ::cobalt::Status status = Log(metric_id, MetricDefinition::EVENT_COUNT, std::move(event_record));
+  Status status = Log(metric_id, MetricDefinition::EVENT_COUNT, std::move(event_record));
   if (!replacement_status.ok()) {
     return replacement_status;
   }
@@ -200,12 +198,11 @@ const int64_t kNanosecondsPerMicrosecond = 1000;
 const int64_t kMicrosecondsPerMillisecond = 1000;
 const int64_t kMicrosecondsPerSecond = kMicrosecondsPerMillisecond * 1000;
 const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
-::cobalt::Status Logger::LogElapsedTime2(uint32_t metric_id,
-                                         const std::vector<uint32_t>& event_codes,
-                                         const std::string& component, int64_t elapsed_micros) {
+Status Logger::LogElapsedTime2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                               const std::string& component, int64_t elapsed_micros) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogElapsedTime, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
-  ::cobalt::Status replacement_status = ::cobalt::Status::OK;
+  Status replacement_status = Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
     CB_ASSIGN_OR_RETURN(auto replacement_event_record,
@@ -245,7 +242,7 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
         }
       } break;
       default:
-        replacement_status = ::cobalt::Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
+        replacement_status = Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
         LOG(WARNING) << "Unable to log replacement metric "
                      << replacement_event_record->FullMetricName() << " for metric "
                      << event_record->FullMetricName() << ": "
@@ -257,18 +254,18 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   auto* elapsed_time_event = event_record->event()->mutable_elapsed_time_event();
   CopyEventCodesAndComponent(event_codes, component, elapsed_time_event);
   elapsed_time_event->set_elapsed_micros(elapsed_micros);
-  ::cobalt::Status status = Log(metric_id, MetricDefinition::ELAPSED_TIME, std::move(event_record));
+  Status status = Log(metric_id, MetricDefinition::ELAPSED_TIME, std::move(event_record));
   if (!replacement_status.ok()) {
     return replacement_status;
   }
   return status;
 }
 
-::cobalt::Status Logger::LogFrameRate2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                                       const std::string& component, float fps) {
+Status Logger::LogFrameRate2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                             const std::string& component, float fps) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogFrameRate, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
-  ::cobalt::Status replacement_status = ::cobalt::Status::OK;
+  Status replacement_status = Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
     CB_ASSIGN_OR_RETURN(auto replacement_event_record,
@@ -289,7 +286,7 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
         break;
       }
       default:
-        replacement_status = ::cobalt::Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
+        replacement_status = Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
         LOG(WARNING) << "Unable to log replacement metric "
                      << replacement_event_record->FullMetricName() << " for metric "
                      << event_record->FullMetricName() << ": "
@@ -302,19 +299,18 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   CopyEventCodesAndComponent(event_codes, component, frame_rate_event);
   // NOLINTNEXTLINE readability-magic-numbers
   frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
-  ::cobalt::Status status = Log(metric_id, MetricDefinition::FRAME_RATE, std::move(event_record));
+  Status status = Log(metric_id, MetricDefinition::FRAME_RATE, std::move(event_record));
   if (!replacement_status.ok()) {
     return replacement_status;
   }
   return status;
 }
 
-::cobalt::Status Logger::LogMemoryUsage2(uint32_t metric_id,
-                                         const std::vector<uint32_t>& event_codes,
-                                         const std::string& component, int64_t bytes) {
+Status Logger::LogMemoryUsage2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                               const std::string& component, int64_t bytes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogMemoryUsage, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
-  ::cobalt::Status replacement_status = ::cobalt::Status::OK;
+  Status replacement_status = Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
     CB_ASSIGN_OR_RETURN(auto replacement_event_record,
@@ -333,7 +329,7 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
         break;
       }
       default:
-        replacement_status = ::cobalt::Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
+        replacement_status = Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
         LOG(WARNING) << "Unable to log replacement metric "
                      << replacement_event_record->FullMetricName() << " for metric "
                      << event_record->FullMetricName() << ": "
@@ -345,19 +341,18 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   auto* memory_usage_event = event_record->event()->mutable_memory_usage_event();
   CopyEventCodesAndComponent(event_codes, component, memory_usage_event);
   memory_usage_event->set_bytes(bytes);
-  ::cobalt::Status status = Log(metric_id, MetricDefinition::MEMORY_USAGE, std::move(event_record));
+  Status status = Log(metric_id, MetricDefinition::MEMORY_USAGE, std::move(event_record));
   if (!replacement_status.ok()) {
     return replacement_status;
   }
   return status;
 }
 
-::cobalt::Status Logger::LogIntHistogram2(uint32_t metric_id,
-                                          const std::vector<uint32_t>& event_codes,
-                                          const std::string& component, HistogramPtr histogram) {
+Status Logger::LogIntHistogram2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                                const std::string& component, HistogramPtr histogram) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogIntHistogram, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
-  ::cobalt::Status replacement_status = ::cobalt::Status::OK;
+  Status replacement_status = Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
     CB_ASSIGN_OR_RETURN(auto replacement_event_record,
@@ -379,7 +374,7 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
         break;
       }
       default:
-        replacement_status = ::cobalt::Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
+        replacement_status = Status(StatusCode::OUT_OF_RANGE, "Invalid metric");
         LOG(WARNING) << "Unable to log replacement metric "
                      << replacement_event_record->FullMetricName() << " for metric "
                      << event_record->FullMetricName() << ": "
@@ -391,8 +386,7 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   auto* int_histogram_event = event_record->event()->mutable_int_histogram_event();
   CopyEventCodesAndComponent(event_codes, component, int_histogram_event);
   int_histogram_event->mutable_buckets()->Swap(histogram.get());
-  ::cobalt::Status status =
-      Log(metric_id, MetricDefinition::INT_HISTOGRAM, std::move(event_record));
+  Status status = Log(metric_id, MetricDefinition::INT_HISTOGRAM, std::move(event_record));
   if (!replacement_status.ok()) {
     return replacement_status;
   }
@@ -400,8 +394,8 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
 }
 
 // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-::cobalt::Status Logger::LogOccurrence2(uint32_t metric_id, uint64_t count,
-                                        const std::vector<uint32_t>& event_codes) {
+Status Logger::LogOccurrence2(uint32_t metric_id, uint64_t count,
+                              const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogOccurrence, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   OccurrenceEvent* occurrence_event = event_record->event()->mutable_occurrence_event();
@@ -411,8 +405,8 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
 }
 
 // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-::cobalt::Status Logger::LogInteger2(uint32_t metric_id, int64_t value,
-                                     const std::vector<uint32_t>& event_codes) {
+Status Logger::LogInteger2(uint32_t metric_id, int64_t value,
+                           const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogInteger, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   IntegerEvent* integer_event = event_record->event()->mutable_integer_event();
@@ -421,8 +415,8 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   return Log(metric_id, MetricDefinition::INTEGER, std::move(event_record));
 }
 
-::cobalt::Status Logger::LogIntegerHistogram2(uint32_t metric_id, HistogramPtr histogram,
-                                              const std::vector<uint32_t>& event_codes) {
+Status Logger::LogIntegerHistogram2(uint32_t metric_id, HistogramPtr histogram,
+                                    const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogIntegerHistogram, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   IntegerHistogramEvent* integer_histogram_event =
@@ -432,8 +426,8 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   return Log(metric_id, MetricDefinition::INTEGER_HISTOGRAM, std::move(event_record));
 }
 
-::cobalt::Status Logger::LogString2(uint32_t metric_id, const std::string& string_value,
-                                    const std::vector<uint32_t>& event_codes) {
+Status Logger::LogString2(uint32_t metric_id, const std::string& string_value,
+                          const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogString, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   StringEvent* string_event = event_record->event()->mutable_string_event();
@@ -442,7 +436,7 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   return Log(metric_id, MetricDefinition::STRING, std::move(event_record));
 }
 
-::cobalt::Status Logger::LogCustomEvent2(uint32_t metric_id, EventValuesPtr event_values) {
+Status Logger::LogCustomEvent2(uint32_t metric_id, EventValuesPtr event_values) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogCustomEvent, project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   auto* custom_event = event_record->event()->mutable_custom_event();
@@ -450,8 +444,8 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   return Log(metric_id, MetricDefinition::CUSTOM, std::move(event_record));
 }
 
-::cobalt::Status Logger::LogSerializedCustomEvent2(uint32_t metric_id,
-                                                   std::unique_ptr<std::string> serialized_proto) {
+Status Logger::LogSerializedCustomEvent2(uint32_t metric_id,
+                                         std::unique_ptr<std::string> serialized_proto) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogSerializedCustomEvent,
                                  project_context_->project());
   CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
@@ -460,14 +454,14 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
   return Log(metric_id, MetricDefinition::CUSTOM, std::move(event_record));
 }
 
-::cobalt::Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
-                             std::unique_ptr<EventRecord> event_record) {
+Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
+                   std::unique_ptr<EventRecord> event_record) {
   const int kVerboseLoggingLevel = (is_internal_logger_ ? 9 : 7);
   VLOG(kVerboseLoggingLevel) << "Received logged event for " << event_record->FullMetricName();
   auto event_logger =
       internal::EventLogger::Create(metric_type, encoder_, event_aggregator_, local_aggregation_,
                                     observation_writer_, system_data_);
-  ::cobalt::Status validation_result =
+  Status validation_result =
       event_logger->PrepareAndValidateEvent(metric_id, metric_type, event_record.get());
   if (!validation_result.ok()) {
     return validation_result;
@@ -489,15 +483,14 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
     now = validated_clock_->now();
     if (!now) {
       // This should never happen, if it does then it's a bug.
-      return ::cobalt::Status(
-          StatusCode::UNAVAILABLE,
-          "Clock is invalid but there is no UndatedEventManager that will save the "
-          "event, dropping event for metric: " +
-              std::to_string(metric_id));
+      return Status(StatusCode::UNAVAILABLE,
+                    "Clock is invalid but there is no UndatedEventManager that will save the "
+                    "event, dropping event for metric: " +
+                        std::to_string(metric_id));
     }
   }
 
-  ::cobalt::Status result = event_logger->Log(std::move(event_record), *now);
+  Status result = event_logger->Log(std::move(event_record), *now);
 
   // Flush queued internal metrics.
   internal_metrics_.Flush();
