@@ -19,7 +19,6 @@
 #include "src/local_aggregation/local_aggregation.pb.h"
 #include "src/logger/encoder.h"
 #include "src/logger/observation_writer.h"
-#include "src/logger/status.h"
 #include "src/public/cobalt_config.h"
 
 namespace cobalt {
