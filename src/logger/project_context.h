@@ -14,7 +14,6 @@
 
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/status_builder.h"
-#include "src/logger/status.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/project.pb.h"
