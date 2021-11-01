@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47523037_b13c8796",
+        "filename": "src/lib/util/status.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-01T17:25:09Z",
+      "side": 1,
+      "message": "What still references this? I couldn\u0027t find anything in some searching. There\u0027s some references to fuchsia::cobalt::Status::OK in Fuchsia, but that\u0027s a different enum.",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "d4a3b3aa0d3dc995f91ff216841b0e7135067f47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabaacda_8490eb6d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-01T17:25:09Z",
+      "side": 1,
+      "message": "Use the same string as is logged here, \"GenerateSingleObservation is UNIMPLEMENTED for ...\"?",
+      "range": {
+        "startLine": 186,
+        "startChar": 54,
+        "endLine": 186,
+        "endChar": 55
+      },
+      "revId": "d4a3b3aa0d3dc995f91ff216841b0e7135067f47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
