@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e608bf7_e06354e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-01T17:35:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure of the motivation for this. The client library in Fuchsia is somewhat deprecated, so I\u0027m not sure what would use these strong types. The Fuchsia Cobalt Logger is a FIDL interface, so I don\u0027t think these can be used with it. And the Cobalt Core Logger is not supposed to be exposed to clients.",
+      "revId": "ec8971044f6565c40f76772025cf74d89d2e617d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
