@@ -341,13 +341,13 @@ void FileObservationStore::ReturnEnvelopeHolder(
 size_t FileObservationStore::Size() const {
   auto fields = protected_fields_.const_lock();
   auto bytes = fields->finalized_bytes;
-  VLOG(4) << name_ << "::Size(): finalized_bytes=" << bytes;
+  VLOG(6) << name_ << "::Size(): finalized_bytes=" << bytes;
   if (fields->active_file) {
     bytes += fields->active_file->ByteCount();
   } else {
-    VLOG(4) << name_ << "::Size(): there is no active file.";
+    VLOG(6) << name_ << "::Size(): there is no active file.";
   }
-  VLOG(4) << name_ << "::Size(): total_bytes=" << bytes;
+  VLOG(6) << name_ << "::Size(): total_bytes=" << bytes;
   return bytes;
 }
 
