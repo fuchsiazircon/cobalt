@@ -6,8 +6,17 @@ syntax = "proto3";
 
 package cobalt.local_aggregation;
 
+import "src/pb/common.proto";
+
 message GlobalAggregates {
   map<uint32, CustomerAggregates> by_customer_id = 1;
+
+  // A list of filtered SystemProfiles for use with REPORT_ALL metrics.
+  SeenSystemProfiles seen_system_profiles = 2;
+}
+
+message SeenSystemProfiles {
+  repeated SystemProfile profile = 1;
 }
 
 message CustomerAggregates {
@@ -24,13 +33,16 @@ message MetricAggregate {
   // Map from report_id to ReportAggregate
   map<uint32, ReportAggregate> by_report_id = 2;
 
+  // Map from index in seen_system_profile to SystemProfileAggregate
+  map<uint32, SystemProfileAggregate> by_system_profile = 4;
+
   // DEPRECATED: Map from SystemProfile to report aggregates
   repeated DeprecatedSystemProfileAggregate DEPRECATED_by_system_profile = 3;
 }
 
-message DeprecatedSystemProfileAggregate {
-  reserved 1, 2;
-  reserved "profile", "by_report_id";
+message SystemProfileAggregate {
+  // Map from report_id to ReportAggregate
+  map<uint32, ReportAggregate> by_report_id = 1;
 }
 
 message ReportAggregate {
@@ -100,4 +112,9 @@ message IntegerHistogram {
 
 message StringHistogram {
   map<uint32, sint64> histogram = 2;
+}
+
+message DeprecatedSystemProfileAggregate {
+  reserved 1, 2;
+  reserved "profile", "by_report_id";
 }

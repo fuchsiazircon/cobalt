@@ -54,11 +54,18 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
 
   void DeleteData() override;
 
+  uint32_t GetIndexForSystemProfile(const SystemProfile &profile) override;
+  SeenSystemProfiles *seen_system_profiles() override { return &seen_system_profiles_; }
+
   // Since we write immediately, nothing needs to be done to shut down.
   void ShutDown() override {}
 
  protected:
   Status SaveMetricAggregate(lib::MetricIdentifier metric) override;
+
+  const SystemProfile &GetProfile(uint32_t index) override {
+    return seen_system_profiles_.profile(static_cast<int>(index));
+  }
 
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) override {}
 
@@ -80,6 +87,8 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   util::FileSystem *fs_;
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
+  bool must_write_seen_system_profiles_ = false;
+  SeenSystemProfiles seen_system_profiles_;
   std::map<lib::MetricIdentifier, MetricAggregate> aggregates_;
   std::mutex mutex_;
 };

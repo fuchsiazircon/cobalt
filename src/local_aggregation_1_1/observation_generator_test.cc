@@ -207,6 +207,7 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
     GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
+    ASSERT_TRUE(last_metadata);
     EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
     EXPECT_EQ(last_metadata->day_index(), util::HourIdToDayIndex(i)) << "Error for i: " << i;
     ASSERT_TRUE(last_observation);
@@ -257,7 +258,7 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
     GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
-    EXPECT_TRUE(last_metadata);
+    ASSERT_TRUE(last_metadata);
     EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
     EXPECT_EQ(last_metadata->day_index(), i);
     ASSERT_TRUE(last_observation);
@@ -325,6 +326,65 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
     EXPECT_EQ(StatusCode::OK,
               GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i))
                   .error_code());
+
+    EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
+    ASSERT_TRUE(last_metadata);
+    EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
+    EXPECT_EQ(last_metadata->day_index(), i);
+    ASSERT_TRUE(last_observation);
+    EXPECT_EQ(last_observation->random_id().size(), kRandomIdSize);
+    ASSERT_TRUE(last_observation->has_integer());
+    ASSERT_EQ(last_observation->integer().values_size(), 1);
+    EXPECT_EQ(last_observation->integer().values(0).value(), 1);
+  }
+}
+
+TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsWithReportAllAsExpected) {
+  SetRegistry(
+      testing::MutateProject(GetRegistry(), kCustomerId, kProjectId, [](ProjectConfig* project) {
+        project->mutable_metrics(kOccurrenceMetricMetricIndex)
+            ->mutable_reports(kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex)
+            ->set_system_profile_selection(SystemProfileSelectionPolicy::REPORT_ALL);
+      }));
+
+  const uint32_t kMaxDayIndex = 5;
+
+  {
+    MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+    uint32_t index = aggregate_storage_->GetIndexForSystemProfile(system_data_.system_profile());
+    SystemProfileAggregate& sp_agg = (*aggregate.aggregate()->mutable_by_system_profile())[index];
+    ReportAggregate* report =
+        &(*sp_agg.mutable_by_report_id())[kOccurrenceMetricUniqueDeviceCountsReport1DayReportId];
+    for (uint32_t i = 1; i <= kMaxDayIndex; i += 1) {
+      (*report->mutable_daily()->mutable_by_day_index())[i]
+          .add_by_event_code()
+          ->mutable_data()
+          ->set_at_least_once(true);
+    }
+    ASSERT_TRUE(aggregate.Save().ok());
+  }
+
+  std::unique_ptr<ObservationMetadata> last_metadata;
+  std::unique_ptr<Observation> last_observation;
+  std::string last_contribution_id;
+  TestObservationStoreWriter test_writer(
+      [&last_metadata, &last_observation, &last_contribution_id](
+          std::unique_ptr<observation_store::StoredObservation> observation,
+          std::unique_ptr<ObservationMetadata> metadata) {
+        if (metadata->report_id() == kOccurrenceMetricUniqueDeviceCountsReport1DayReportId) {
+          last_metadata = std::move(metadata);
+          if (observation->has_unencrypted()) {
+            last_observation = std::unique_ptr<Observation>(observation->release_unencrypted());
+            last_contribution_id = observation->contribution_id();
+          }
+        }
+      });
+
+  logger::ObservationWriter observation_writer(&test_writer, nullptr);
+  ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
+
+  for (uint32_t i = 1; i <= kMaxDayIndex; i += 1) {
+    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     ASSERT_TRUE(last_metadata);

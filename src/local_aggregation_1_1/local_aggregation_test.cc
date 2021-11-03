@@ -169,8 +169,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   ASSERT_EQ(last_observation.integer().values(0).value(), 4);
 }
 
-// TODO(fxbug.dev/87271): Re-enable once REPORT_ALL is re-implemented.
-TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
+TEST_F(LocalAggregationTest, MigrateToReportAll) {
   OverrideRegistry(report_all_test::default_system_profile_selection::kRegistryBase64);
   std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();
   system_data_.SetChannel(absl::StrCat("Channel 1"));
@@ -240,8 +239,7 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
   }
 }
 
-// TODO(fxbug.dev/87271): Re-enable once REPORT_ALL is re-implemented.
-TEST_F(LocalAggregationTest, DISABLED_ReportAllWorks) {
+TEST_F(LocalAggregationTest, ReportAllWorks) {
   const int32_t kNumPartitions = 15;
   OverrideRegistry(report_all_test::with_report_all_set::kRegistryBase64);
   std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();

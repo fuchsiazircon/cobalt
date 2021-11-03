@@ -74,6 +74,9 @@ class LocalAggregateStorage {
   virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       lib::MetricIdentifier metric) = 0;
 
+  virtual uint32_t GetIndexForSystemProfile(const SystemProfile &profile) = 0;
+  virtual const SystemProfile &GetProfile(uint32_t index) = 0;
+
   // When DeleteData is called, all aggregated data should be deleted and written to disk
   // immediately.
   virtual void DeleteData() = 0;
@@ -85,6 +88,10 @@ class LocalAggregateStorage {
 
   virtual ~LocalAggregateStorage() = default;
 
+  virtual SeenSystemProfiles *seen_system_profiles() = 0;
+
+  void GCSeenSystemProfiles(const logger::ProjectContextFactory *global_project_context_factory);
+
  protected:
   // SaveMetricAggregate writes the current state of the MetricAggregate for the given
   // (customer, project, metric) tuple to disk.
@@ -92,6 +99,13 @@ class LocalAggregateStorage {
   // Note: This should be called after modifying the MetricAggregate returned by
   // GetMetricAggregate.
   virtual Status SaveMetricAggregate(lib::MetricIdentifier metric) = 0;
+
+  // Gets an index into the SeenSystemProfiles array, adding it to the list if needed.
+  // Returns (<index>, <system_profile added>)
+  std::tuple<uint32_t, bool> GetIndexFromSeenSystemProfiles(const SystemProfile &profile);
+
+ private:
+  std::shared_mutex seen_system_profiles_mutex_;
 };
 
 }  // namespace cobalt::local_aggregation

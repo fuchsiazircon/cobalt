@@ -132,22 +132,59 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
                             AggregationProcedure::Get(*metric, report));
 
         if (procedure) {
-          if (aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
-            ReportAggregate* report_aggregate =
-                &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
+          if (report.system_profile_selection() == SystemProfileSelectionPolicy::REPORT_ALL) {
+            for (auto [profile_index, sp_agg] :
+                 *aggregate.aggregate()->mutable_by_system_profile()) {
+              if (sp_agg.mutable_by_report_id()->count(report.id())) {
+                ReportAggregate* report_aggregate = &sp_agg.mutable_by_report_id()->at(report.id());
+                Status status = GenerateObservationsForReportAggregate(
+                    report_aggregate, procedure.get(), end_time_info, metric, metric_ref, report,
+                    &aggregate_storage_->GetProfile(profile_index));
+                if (!status.ok()) {
+                  LOG(ERROR) << "    While trying to generate REPORT_ALL observations: " << status;
+                  generation_errors.push_back(status);
+                }
+              }
+            }
+          } else {
+            if (aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
+              ReportAggregate* report_aggregate =
+                  &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
 
-            Status status = GenerateObservationsForReportAggregate(
-                report_aggregate, procedure.get(), end_time_info, metric, metric_ref, report);
-            if (!status.ok()) {
-              generation_errors.push_back(status);
+              Status status = GenerateObservationsForReportAggregate(
+                  report_aggregate, procedure.get(), end_time_info, metric, metric_ref, report);
+              if (!status.ok()) {
+                generation_errors.push_back(status);
+              }
             }
           }
         }
       }
 
+      // Clean up by_system_profile entries that will never be used again.
+      std::vector<uint32_t> to_remove;
+      for (auto [profile_index, sp_agg] : aggregate.aggregate()->by_system_profile()) {
+        bool should_remove = true;
+        for (auto [report_id, rep_agg] : sp_agg.by_report_id()) {
+          if ((rep_agg.has_daily() && rep_agg.daily().by_day_index_size() > 0) ||
+              (rep_agg.has_hourly() && rep_agg.hourly().by_hour_id_size() > 0)) {
+            should_remove = false;
+          }
+        }
+        if (should_remove) {
+          to_remove.push_back(profile_index);
+        }
+      }
+      for (uint32_t ix : to_remove) {
+        aggregate.aggregate()->mutable_by_system_profile()->erase(ix);
+      }
+
       aggregate.Save();
     }
   }
+
+  // Any SystemProfiles that aren't referenced anywhere should now be deleted.
+  aggregate_storage_->GCSeenSystemProfiles(global_project_context_factory_);
 
   // We can guarantee that we will never need a metadata if it is older than:
   // BackfillManagerDays (currently 3 days) + WindowSize_MAX (currently 30 days).
