@@ -42,6 +42,7 @@ source_set("tests") {
     "$cobalt_root/src/local_aggregation_1_1/testing:test_registry",
     "$cobalt_root/src/logger:project_context_factory",
     "$cobalt_root/src/registry:cobalt_registry_proto",
+    "$cobalt_root/src/system_data:fake_system_data",
     "//third_party/googletest:gmock",
     "//third_party/googletest:gtest",
   ]
