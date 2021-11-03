@@ -224,12 +224,15 @@ Status ObservationGenerator::GenerateObservationsForReportAggregate(
       if (observation == nullptr) {
         continue;
       }
-      CB_RETURN_IF_ERROR(observation_writer_->WriteObservation(
-          observation,
-          profile ? MetadataBuilder::BuildFromProfile(metric_ref, report, time_info.day_index,
-                                                      *profile.value())
-                  : metadata_builder_->Build(metric_ref, report, time_info),
-          is_contribution));
+      std::unique_ptr<ObservationMetadata> metadata;
+      if (!profile) {
+        CB_ASSIGN_OR_RETURN(metadata, metadata_builder_->Build(metric_ref, report, time_info));
+      } else {
+        metadata = MetadataBuilder::BuildFromProfile(metric_ref, report, time_info.day_index,
+                                                     *profile.value());
+      }
+      CB_RETURN_IF_ERROR(
+          observation_writer_->WriteObservation(observation, std::move(metadata), is_contribution));
       is_contribution = false;
     }
 
