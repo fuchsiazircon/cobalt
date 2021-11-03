@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6e2ed6_ca494c70",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T17:35:58Z",
+      "side": 1,
+      "message": "Can we add a test that verifies this new feature?",
+      "range": {
+        "startLine": 17,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "f443d148fa59256f367d4f128d204786fbfa8fc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
