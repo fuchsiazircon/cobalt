@@ -7,6 +7,7 @@
 #include <chrono>
 
 #include "google/protobuf/repeated_field.h"
+#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/datetime_util.h"
@@ -155,16 +156,17 @@ std::unique_ptr<ObservationMetadata> MetadataBuilder::BuildFromProfile(
   return metadata;
 }
 
-std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::MetricRef& metric,
-                                                            const ReportDefinition& report,
-                                                            util::TimeInfo time_info) const {
+lib::statusor::StatusOr<std::unique_ptr<ObservationMetadata>> MetadataBuilder::Build(
+    const logger::MetricRef& metric, const ReportDefinition& report,
+    util::TimeInfo time_info) const {
   std::optional<const SystemProfile*> profile = std::nullopt;
 
   switch (report.system_profile_selection()) {
     case SystemProfileSelectionPolicy::REPORT_ALL:
-      LOG(FATAL) << "MetadataBuilder::Build should not be called for reports with "
-                    "SystemProfileSelectionPolicy::REPORT_ALL";
-      return nullptr;
+      return util::Status(util::StatusCode::INVALID_ARGUMENT,
+                          "MetadataBuilder::Build should not be called for reports with "
+                          "SystemProfileSelectionPolicy::REPORT_ALL (metric " +
+                              metric.FullyQualifiedName() + ")");
     case SystemProfileSelectionPolicy::SELECT_FIRST: {
       util::TimeInfo selected_time_info = time_info;
       switch (report.local_aggregation_period()) {
