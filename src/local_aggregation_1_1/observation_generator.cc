@@ -9,6 +9,7 @@
 
 #include "absl/strings/str_cat.h"
 #include "src/lib/statusor/status_macros.h"
+#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
@@ -79,7 +80,7 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
 
     const util::Status status = GenerateObservations(clock->now(), steady_clock_->now());
     if (!status.ok()) {
-      LOG(ERROR) << "Error occurred while generating observations: " << status.error_message();
+      LOG(ERROR) << "Error occurred while generating observations: " << status;
     }
   }
 }
@@ -103,15 +104,22 @@ util::Status ObservationGenerator::GenerateObservations(
 util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
                                                             util::TimeInfo local) {
   VLOG(5) << "ObservationGenerator::GenerateObservationsOnce utc:" << utc << " local:" << local;
+  std::vector<util::Status> errors;
   for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
     std::unique_ptr<logger::ProjectContext> project =
         global_project_context_factory_->NewProjectContext(customer_id, project_id);
 
     for (uint32_t metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
-      CB_ASSIGN_OR_RETURN(
-          LocalAggregateStorage::MetricAggregateRef aggregate,
-          aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id));
+      lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> aggregate_or =
+          aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id);
+      if (!aggregate_or.ok()) {
+        LOG(ERROR) << "    While trying to fetch aggregate: " << aggregate_or.status();
+        errors.push_back(aggregate_or.status());
+        continue;
+      }
+      LocalAggregateStorage::MetricAggregateRef aggregate = std::move(aggregate_or.ValueOrDie());
+
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;
@@ -131,7 +139,8 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
             util::Status status = GenerateObservationsForReportAggregate(
                 report_aggregate, procedure.get(), end_time_info, metric, metric_ref, report);
             if (!status.ok()) {
-              return status;
+              LOG(ERROR) << "    While trying to generate non-REPORT_ALL observations: " << status;
+              errors.push_back(status);
             }
           }
 
@@ -143,7 +152,8 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
                   report_aggregate, procedure.get(), end_time_info, metric, metric_ref, report,
                   &sp_agg.profile());
               if (!status.ok()) {
-                return status;
+                LOG(ERROR) << "    While trying to generate REPORT_ALL observations: " << status;
+                errors.push_back(status);
               }
             }
           }
@@ -156,6 +166,13 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
 
   metadata_builder_->CleanupBefore(kOneDay * kBackfillManagerDays + kOneDay * WindowSize_MAX +
                                    kOneDay);
+
+  if (!errors.empty()) {
+    return util::StatusBuilder(util::StatusCode::INTERNAL, "Encountered ")
+        .AppendMsg(errors.size())
+        .AppendMsg(" errors while generating observations")
+        .Build();
+  }
 
   return util::Status::OkStatus();
 }
