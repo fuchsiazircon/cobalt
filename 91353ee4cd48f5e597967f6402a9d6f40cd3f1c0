@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe6c561_1a231962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T21:19:36Z",
+      "side": 1,
+      "message": "LGTM with 1 nit",
+      "revId": "91353ee4cd48f5e597967f6402a9d6f40cd3f1c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb6c3b8_483ee3e7",
+        "filename": "src/public/lib/report_spec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T21:19:36Z",
+      "side": 1,
+      "message": "I tend to prefer #include \u003ccstdint\u003e instead of stdint.h",
+      "revId": "91353ee4cd48f5e597967f6402a9d6f40cd3f1c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
