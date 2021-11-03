@@ -33,6 +33,24 @@
       "message": "I tend to prefer #include \u003ccstdint\u003e instead of stdint.h",
       "revId": "91353ee4cd48f5e597967f6402a9d6f40cd3f1c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e11f5f_77c856e3",
+        "filename": "src/public/lib/report_spec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-03T21:28:21Z",
+      "side": 1,
+      "message": "As discussed, \u003ccstdint.h\u003e is needed for the types to be in the global namespace.",
+      "parentUuid": "3eb6c3b8_483ee3e7",
+      "revId": "91353ee4cd48f5e597967f6402a9d6f40cd3f1c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
