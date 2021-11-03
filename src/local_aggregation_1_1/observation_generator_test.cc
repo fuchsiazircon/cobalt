@@ -4,6 +4,8 @@
 
 #include "src/local_aggregation_1_1/observation_generator.h"
 
+#include <sys/types.h>
+
 #include <memory>
 
 #include <gtest/gtest.h>
@@ -168,9 +170,12 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+    uint32_t index = aggregate_storage_->GetIndexForSystemProfile(system_data_.system_profile());
+    SystemProfileAggregate& by_system_profile =
+        (*aggregate.aggregate()->mutable_by_system_profile())[index];
     ReportAggregate* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+        &(*by_system_profile
+               .mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
@@ -399,9 +404,12 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   int kNumPrivateObs = 2;
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    auto* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+    uint32_t index = aggregate_storage_->GetIndexForSystemProfile(system_data_.system_profile());
+    SystemProfileAggregate& by_system_profile =
+        (*aggregate.aggregate()->mutable_by_system_profile())[index];
+    ReportAggregate* report =
+        &(*by_system_profile
+               .mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
@@ -469,9 +477,12 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+    uint32_t index = aggregate_storage_->GetIndexForSystemProfile(system_data_.system_profile());
+    SystemProfileAggregate& by_system_profile =
+        (*aggregate.aggregate()->mutable_by_system_profile())[index];
     ReportAggregate* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+        &(*by_system_profile
+               .mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
