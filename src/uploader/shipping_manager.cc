@@ -384,6 +384,11 @@ void ClearcutV1ShippingManager::ResetInternalMetrics(logger::InternalMetrics* in
 std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend(
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
   auto envelope = envelope_to_send->GetEnvelope(encrypt_to_analyzer_);
+  for (const auto& batch : envelope.batch()) {
+    VLOG(4) << "Uploading " << batch.encrypted_observation_size() << " observations with `"
+            << batch.meta_data().system_profile().board_name() << "/"
+            << batch.meta_data().system_profile().product_name() << "`";
+  }
   envelope.set_api_key(api_key_);
 
   util::Status status = SendEnvelopeToClearcutDestination(envelope, envelope_to_send->Size());
