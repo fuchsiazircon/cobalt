@@ -10,6 +10,7 @@
 #include <set>
 
 #include "google/protobuf/repeated_field.h"
+#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/datetime_util.h"
