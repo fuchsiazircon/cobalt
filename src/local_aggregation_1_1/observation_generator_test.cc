@@ -169,8 +169,9 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+    SystemProfileAggregate* by_system_profile = aggregate.aggregate()->add_by_system_profile();
     ReportAggregate* report =
-        &(*aggregate.aggregate()
+        &(*by_system_profile
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
@@ -329,8 +330,9 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   int kNumPrivateObs = 2;
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    auto* report =
-        &(*aggregate.aggregate()
+    SystemProfileAggregate* by_system_profile = aggregate.aggregate()->add_by_system_profile();
+    ReportAggregate* report =
+        &(*by_system_profile
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
@@ -399,8 +401,9 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+    SystemProfileAggregate* by_system_profile = aggregate.aggregate()->add_by_system_profile();
     ReportAggregate* report =
-        &(*aggregate.aggregate()
+        &(*by_system_profile
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
