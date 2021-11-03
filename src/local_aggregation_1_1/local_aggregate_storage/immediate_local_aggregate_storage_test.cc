@@ -18,6 +18,7 @@
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
 #include "src/registry/cobalt_registry.pb.h"
+#include "src/system_data/fake_system_data.h"
 
 namespace cobalt::local_aggregation {
 using lib::statusor::StatusOr;
@@ -159,6 +160,47 @@ TEST_F(ImmediateLocalAggregateStorageTest, DeleteDataWorks) {
   storage_->DeleteData();
 
   ASSERT_THAT(fs()->ListFiles(test_folder()).ConsumeValueOrDie(), Not(Contains("123")));
+}
+
+TEST_F(ImmediateLocalAggregateStorageTest, GCSeenSystemProfilesWorks) {
+  system_data::FakeSystemData data;
+  data.SetChannel("Fake Channel 1");
+  storage_->GetIndexForSystemProfile(data.system_profile());
+  data.SetChannel("Fake Channel 2");
+  {
+    StatusOr<MetricAggregateRef> agg_or =
+        storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
+    ASSERT_TRUE(agg_or.ok());
+    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    uint32_t index = storage_->GetIndexForSystemProfile(data.system_profile());
+    ASSERT_EQ(1, index);
+    SystemProfileAggregate* sp_agg = &(*agg.aggregate()->mutable_by_system_profile())[index];
+    (*(*sp_agg->mutable_by_report_id())[1].mutable_daily()->mutable_by_day_index())[0]
+        .add_by_event_code()
+        ->mutable_data()
+        ->mutable_sum_and_count()
+        ->set_sum(10);
+    data.SetChannel("Fake Channel 3");
+    storage_->GetIndexForSystemProfile(data.system_profile());
+    // The used index should be 1.
+    ASSERT_TRUE(agg.aggregate()->by_system_profile().contains(1));
+    agg.Save();
+  }
+
+  // There should now be 3 entries in the seen system profiles set:
+  ASSERT_EQ(3, storage_->seen_system_profiles()->profile_size());
+  storage_->GCSeenSystemProfiles(global_project_context_factory_.get());
+  ASSERT_EQ(1, storage_->seen_system_profiles()->profile_size());
+
+  ReplaceRegistry();  // Reopen storage to make sure everything got written correctly.
+  ASSERT_EQ(1, storage_->seen_system_profiles()->profile_size());
+  StatusOr<MetricAggregateRef> agg_or =
+      storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
+  ASSERT_TRUE(agg_or.ok());
+  MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+
+  // The used index should have been rewritten to be 0.
+  ASSERT_TRUE(agg.aggregate()->by_system_profile().contains(0));
 }
 
 class ImmediateLocalAggregateStorageMissingDirectoryTest : public util::testing::TestWithFiles {

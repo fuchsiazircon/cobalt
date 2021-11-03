@@ -238,6 +238,10 @@ DelayedLocalAggregateStorage::GetMetricAggregate(lib::MetricIdentifier metric) {
                             std::move(data_lock));
 }
 
+uint32_t DelayedLocalAggregateStorage::GetIndexForSystemProfile(const SystemProfile &profile) {
+  return std::get<0>(LocalAggregateStorage::GetIndexFromSeenSystemProfiles(profile));
+}
+
 Status DelayedLocalAggregateStorage::SaveMetricAggregate(lib::MetricIdentifier /* metric */) {
   state_.lock()->data_modified = true;
   return Status::OkStatus();

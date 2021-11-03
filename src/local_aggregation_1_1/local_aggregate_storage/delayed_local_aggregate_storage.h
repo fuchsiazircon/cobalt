@@ -68,6 +68,11 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
     internal_metrics_.reset(internal_metrics);
   }
 
+  uint32_t GetIndexForSystemProfile(const SystemProfile &profile) override;
+  SeenSystemProfiles *seen_system_profiles() override {
+    return aggregates_.mutable_seen_system_profiles();
+  }
+
   // Causes the DelayedLocalAggregateStorage to shut down. If there is data to write, it will be
   // written to disk. All condition variables will be notified in order to wake up any waiting
   // threads.
@@ -75,6 +80,10 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
 
  protected:
   Status SaveMetricAggregate(lib::MetricIdentifier metric) override;
+
+  const SystemProfile &GetProfile(uint32_t index) override {
+    return aggregates_.seen_system_profiles().profile(static_cast<int>(index));
+  }
 
  private:
   // DeleteOutdatedMetrics walks the filesystem from the |base_directory_| down and deletes

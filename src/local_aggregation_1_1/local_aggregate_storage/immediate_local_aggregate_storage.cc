@@ -13,6 +13,8 @@
 
 namespace cobalt::local_aggregation {
 
+constexpr char kSeenSystemProfilesFile[] = "_seen_system_profiles.proto";
+
 ImmediateLocalAggregateStorage::ImmediateLocalAggregateStorage(
     std::string base_directory, util::FileSystem *fs,
     const logger::ProjectContextFactory *global_project_context_factory)
@@ -25,6 +27,9 @@ ImmediateLocalAggregateStorage::ImmediateLocalAggregateStorage(
 
   DeleteOutdatedMetrics();
   InitializePersistentStore();
+
+  proto_store_.Read(absl::StrCat(base_directory_, "/", kSeenSystemProfilesFile),
+                    &seen_system_profiles_);
 }
 
 void ImmediateLocalAggregateStorage::DeleteData() {
@@ -150,7 +155,20 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(lib::MetricIdentifier metric)
   return MetricAggregateRef(metric, &aggregates_[metric], this, mutex_);
 }
 
+uint32_t ImmediateLocalAggregateStorage::GetIndexForSystemProfile(const SystemProfile &profile) {
+  auto [index, write_needed] = LocalAggregateStorage::GetIndexFromSeenSystemProfiles(profile);
+  must_write_seen_system_profiles_ = write_needed;
+  return index;
+}
+
 Status ImmediateLocalAggregateStorage::SaveMetricAggregate(lib::MetricIdentifier metric) {
+  if (must_write_seen_system_profiles_) {
+    Status status = proto_store_.Write(absl::StrCat(base_directory_, "/", kSeenSystemProfilesFile),
+                                       seen_system_profiles_);
+    if (!status.ok()) {
+      LOG(ERROR) << "Failed to write seen_system_profiles_: " << status;
+    }
+  }
   auto aggregate = aggregates_.find(metric);
   if (aggregate != aggregates_.end()) {
     return proto_store_.Write(absl::StrCat(base_directory_, "/", metric.customer_id(), "/",
