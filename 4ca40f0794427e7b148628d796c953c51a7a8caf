@@ -39,6 +39,30 @@
       },
       "revId": "4ca40f0794427e7b148628d796c953c51a7a8caf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7777519_e52f98e7",
+        "filename": "src/public/diagnostics_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-03T18:11:27Z",
+      "side": 1,
+      "message": "The Fuchsia build fails without it:\n\n../../src/cobalt/bin/app/diagnostics_impl.h:26:47: error: unknown type name \u0027ReportSpec\u0027; did you mean \u0027lib::ReportSpec\u0027?\n\nI think because some places that use the ReportSpec don\u0027t include the cobalt_service_interface.h file. The next CL updates them to include the new file.",
+      "parentUuid": "7337c554_2597da06",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "4ca40f0794427e7b148628d796c953c51a7a8caf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
