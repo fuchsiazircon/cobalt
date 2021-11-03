@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffcb5f6_a20a7cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T17:34:11Z",
+      "side": 1,
+      "message": "LGTM with 1 nit.",
+      "revId": "4ca40f0794427e7b148628d796c953c51a7a8caf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7337c554_2597da06",
+        "filename": "src/public/diagnostics_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T17:34:11Z",
+      "side": 1,
+      "message": "Why is this needed when the alias already exists in cobalt_service_interface.h?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "4ca40f0794427e7b148628d796c953c51a7a8caf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
