@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdde291_3f2b5e77",
+        "filename": "src/lib/util/status.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T17:50:51Z",
+      "side": 1,
+      "message": "The bug describes where this is still used. (for example //src/cobalt/bin/app/configuration_data.cc:114)",
+      "parentUuid": "47523037_b13c8796",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "d4a3b3aa0d3dc995f91ff216841b0e7135067f47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fabaacda_8490eb6d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-01T17:25:09Z",
       "side": 1,
       "message": "Use the same string as is logged here, \"GenerateSingleObservation is UNIMPLEMENTED for ...\"?",
+      "range": {
+        "startLine": 186,
+        "startChar": 54,
+        "endLine": 186,
+        "endChar": 55
+      },
+      "revId": "d4a3b3aa0d3dc995f91ff216841b0e7135067f47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f832dd7_2acaa18c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-03T17:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabaacda_8490eb6d",
       "range": {
         "startLine": 186,
         "startChar": 54,
