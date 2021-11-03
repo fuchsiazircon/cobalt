@@ -13,8 +13,8 @@
 #include "absl/strings/str_cat.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/testing/test_with_files.h"
-#include "src/local_aggregation_1_1/testing/report_all_test_registry_default_system_profile_selection.cb.h"
 #include "src/local_aggregation_1_1/testing/report_all_test_registry_with_report_all_set.cb.h"
+#include "src/local_aggregation_1_1/testing/report_all_test_registry_with_select_last_set.cb.h"
 #include "src/local_aggregation_1_1/testing/test_registry.cb.h"
 #include "src/logger/event_record.h"
 #include "src/logger/logger_test_utils.h"
@@ -926,18 +926,17 @@ TEST_F(LocalAggregationTest, CrashesIfTooManyBytes) {
 }
 
 TEST_F(LocalAggregationTest, MigrateToReportAll) {
-  OverrideRegistry(report_all_test::default_system_profile_selection::kRegistryBase64);
+  OverrideRegistry(report_all_test::with_select_last_set::kRegistryBase64);
   std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();
 
   std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
   uint32_t day_index;
 
   {
-    auto record =
-        logger::EventRecord::MakeEventRecord(
-            project_context,
-            report_all_test::default_system_profile_selection::kOccurrenceMetricReportAllMetricId)
-            .ValueOrDie();
+    auto record = logger::EventRecord::MakeEventRecord(
+                      project_context,
+                      report_all_test::with_select_last_set::kOccurrenceMetricReportAllMetricId)
+                      .ValueOrDie();
     record->event()->mutable_occurrence_event()->set_count(1);
     time_t now = std::chrono::system_clock::to_time_t(mock_clock_->now());
     day_index = cobalt::util::TimeToDayIndex(now, record->metric()->time_zone_policy());
