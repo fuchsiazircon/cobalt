@@ -226,6 +226,10 @@ DelayedLocalAggregateStorage::GetMetricAggregate(uint32_t customer_id, uint32_t 
       absl::StrCat("Project (", customer_id, ", ", project_id, ") not found in registry"));
 }
 
+uint32_t DelayedLocalAggregateStorage::GetIndexForSystemProfile(const SystemProfile &profile) {
+  return std::get<0>(LocalAggregateStorage::GetIndexFromSeenSystemProfiles(profile));
+}
+
 util::Status DelayedLocalAggregateStorage::SaveMetricAggregate(uint32_t /* customer_id */,
                                                                uint32_t /* project_id */,
                                                                uint32_t /* metric_id */) {
