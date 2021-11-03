@@ -13,7 +13,6 @@ metric_definitions:
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
-        system_profile_selection: SELECT_LAST
       - id: 2
         report_name: "unique_device_counts_report_1_day"
         report_type: UNIQUE_DEVICE_COUNTS
@@ -278,6 +277,7 @@ metric_definitions:
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
+        system_profile_selection: SELECT_FIRST
       - id: 2
         report_name: "at_least_once_7_day"
         report_type: UNIQUE_DEVICE_COUNTS
@@ -287,6 +287,7 @@ metric_definitions:
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
+        system_profile_selection: SELECT_FIRST
       - id: 3
         report_name: "select_first_1_day"
         report_type: UNIQUE_DEVICE_COUNTS
@@ -296,6 +297,7 @@ metric_definitions:
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
+        system_profile_selection: SELECT_FIRST
       - id: 4
         report_name: "select_first_7_day"
         report_type: UNIQUE_DEVICE_COUNTS
@@ -305,3 +307,4 @@ metric_definitions:
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
+        system_profile_selection: SELECT_FIRST
