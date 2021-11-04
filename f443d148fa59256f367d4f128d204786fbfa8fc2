@@ -22,6 +22,30 @@
       },
       "revId": "f443d148fa59256f367d4f128d204786fbfa8fc2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d176e6d_56c2b3f7",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-04T23:17:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to test it here, as there\u0027s no testable code in this CL, just an interface. (Though I do test that the lack of a diagnostics implementation does work.)\n\nI could add a fake/mock implementation of the interface, and make sure that the internalmetrics code calls it, but then that feels like a change detector test that just makes sure that the one line of code is present: go/choose-test-double#prefer-testing-state\n\nI think the right place to add tests is in the Fuchsia build, which supplies an implementation of the interface, and the results of using it can be verified. Unfortunately the Fuchsia unit tests won\u0027t be able to verify this, as they use a fake CobaltService in their tests which will not use the provided implementation with the internal metrics. But I was able to verify some of this integration between the internal metrics in Cobalt Core and the interface\u0027s implementation in Fuchsia, using the cobalt_testapp integration test suite. This is coming in fxr/601227.",
+      "parentUuid": "dc6e2ed6_ca494c70",
+      "range": {
+        "startLine": 17,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "f443d148fa59256f367d4f128d204786fbfa8fc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
