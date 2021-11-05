@@ -46,6 +46,30 @@
       },
       "revId": "f443d148fa59256f367d4f128d204786fbfa8fc2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b127d4_07dae0df",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-05T21:15:17Z",
+      "side": 1,
+      "message": "I see what you mean. As long as there\u0027s a test for it in Fuchsia, I think this is fine.",
+      "parentUuid": "3d176e6d_56c2b3f7",
+      "range": {
+        "startLine": 17,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "f443d148fa59256f367d4f128d204786fbfa8fc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
