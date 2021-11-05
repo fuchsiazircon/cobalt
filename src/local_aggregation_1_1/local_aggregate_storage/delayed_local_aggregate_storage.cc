@@ -9,6 +9,7 @@
 #include "absl/strings/str_cat.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/file_system.h"
+#include "src/lib/util/status.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/logger/internal_metrics.h"
@@ -18,8 +19,12 @@
 
 namespace cobalt::local_aggregation {
 
+using util::Status;
+using util::StatusCode;
+
 constexpr std::chrono::milliseconds DelayedLocalAggregateStorage::kDefaultWritebackFrequency =
     std::chrono::minutes(5);
+constexpr std::chrono::milliseconds kMaxShutdownWait = std::chrono::seconds(5);
 
 DelayedLocalAggregateStorage::DelayedLocalAggregateStorage(
     std::string base_directory, util::FileSystem *fs,
@@ -45,11 +50,25 @@ DelayedLocalAggregateStorage::~DelayedLocalAggregateStorage() {
 }
 
 void DelayedLocalAggregateStorage::ShutDown() {
-  WaitUntilSave(writeback_frequency_);
+  {
+    auto locked = state_.lock();
+    locked->immediate_write = true;
+    locked->wakeup_notifier.notify_all();
+    if (locked->data_modified) {
+      VLOG(4) << "DelayedLocalAggregateStorage: Triggering immediate writeback.";
+    }
+  }
+  if (!WaitUntilSave(kMaxShutdownWait)) {
+    util::StatusBuilder(
+        StatusCode::DEADLINE_EXCEEDED,
+        "No write occurred while waiting for immediate writeback. Data loss likely.")
+        .LogError()
+        .Build();
+  }
   {
     auto locked = state_.lock();
     locked->shut_down = true;
-    locked->shutdown_notifier.notify_all();
+    locked->wakeup_notifier.notify_all();
     locked->data_save_notifier.notify_all();
   }
   VLOG(4) << "DelayedLocalAggregateStorage: shut-down requested.";
@@ -104,12 +123,13 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
   }
 }
 
-void DelayedLocalAggregateStorage::WaitUntilSave(std::chrono::milliseconds max_wait) {
+bool DelayedLocalAggregateStorage::WaitUntilSave(std::chrono::milliseconds max_wait) {
   auto locked = state_.lock();
   if (locked->shut_down || locked->data_modified) {
-    locked->data_save_notifier.wait_for(
+    return locked->data_save_notifier.wait_for(
         locked, max_wait, [&locked] { return !(locked->shut_down || locked->data_modified); });
   }
+  return true;
 }
 
 bool DelayedLocalAggregateStorage::WaitUntilSaveStart(std::chrono::milliseconds max_wait) {
@@ -124,15 +144,17 @@ void DelayedLocalAggregateStorage::Run() {
       return;
     }
 
-    VLOG(4) << "DelayedLocalAggregateStorage worker: sleeping for " << writeback_frequency_.count()
-            << " milliseconds.";
+    VLOG(4) << "DelayedLocalAggregateStorage worker: sleeping for "
+            << std::chrono::duration_cast<std::chrono::seconds>(writeback_frequency_).count()
+            << " seconds.";
     // We start each iteration of the loop with a sleep of writeback_frequency_. This ensures that
     // we never write to disk twice within one writeback_frequency_ period.
-    locked_state->shutdown_notifier.wait_for(locked_state, writeback_frequency_,
-                                             [&locked_state] { return locked_state->shut_down; });
+    locked_state->wakeup_notifier.wait_for(locked_state, writeback_frequency_, [&locked_state] {
+      return locked_state->shut_down || locked_state->immediate_write;
+    });
 
     VLOG(4) << "DelayedLocalAggregateStorage worker: waking up from sleep. shut_down="
-            << locked_state->shut_down;
+            << locked_state->shut_down << " immediate_write=" << locked_state->immediate_write;
     if (locked_state->shut_down) {
       return;
     }
@@ -168,13 +190,14 @@ void DelayedLocalAggregateStorage::Run() {
       locked_state.lock();
 
       VLOG(4) << "DelayedLocalAggregateStorage worker: data has been modified, writing to disk.";
-      util::Status status = proto_store_.Write(aggregates_);
+      Status status = proto_store_.Write(aggregates_);
       if (!status.ok()) {
         LOG(WARNING) << "Failed to snapshot GlobalAggregates to disk: " << status.error_message();
       }
       locked_state->data_save_notifier.notify_all();
       locked_state->data_modified = false;
     }
+    locked_state->immediate_write = false;
   }
 }
 
@@ -220,22 +243,20 @@ DelayedLocalAggregateStorage::GetMetricAggregate(uint32_t customer_id, uint32_t 
                                 &(*project.mutable_by_metric_id())[metric_id], this,
                                 std::move(data_lock));
     }
-    return util::Status(
-        util::StatusCode::NOT_FOUND,
-        absl::StrCat("Metric id `", metric_id, "` not found in registry for project (", customer_id,
-                     ", ", project_id, ")"));
+    return Status(StatusCode::NOT_FOUND,
+                  absl::StrCat("Metric id `", metric_id, "` not found in registry for project (",
+                               customer_id, ", ", project_id, ")"));
   }
 
-  return util::Status(
-      util::StatusCode::NOT_FOUND,
-      absl::StrCat("Project (", customer_id, ", ", project_id, ") not found in registry"));
+  return Status(StatusCode::NOT_FOUND, absl::StrCat("Project (", customer_id, ", ", project_id,
+                                                    ") not found in registry"));
 }
 
-util::Status DelayedLocalAggregateStorage::SaveMetricAggregate(uint32_t /* customer_id */,
-                                                               uint32_t /* project_id */,
-                                                               uint32_t /* metric_id */) {
+Status DelayedLocalAggregateStorage::SaveMetricAggregate(uint32_t /* customer_id */,
+                                                         uint32_t /* project_id */,
+                                                         uint32_t /* metric_id */) {
   state_.lock()->data_modified = true;
-  return util::Status::OkStatus();
+  return Status::OkStatus();
 }
 
 }  // namespace cobalt::local_aggregation
