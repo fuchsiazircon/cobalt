@@ -59,7 +59,7 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   void DeleteData() override;
 
   // Blocks for |max_wait| milliseconds or until the writeback thread has written data to disk.
-  void WaitUntilSave(std::chrono::milliseconds max_wait);
+  bool WaitUntilSave(std::chrono::milliseconds max_wait);
 
   // Blocks for |max_wait| milliseconds or until the writeback thread has begun to write data.
   bool WaitUntilSaveStart(std::chrono::milliseconds max_wait);
@@ -67,6 +67,11 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) override {
     internal_metrics_.reset(internal_metrics);
   }
+
+  // Causes the DelayedLocalAggregateStorage to shut down. If there is data to write, it will be
+  // written to disk. All condition variables will be notified in order to wake up any waiting
+  // threads.
+  void ShutDown() override;
 
  protected:
   util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
@@ -90,11 +95,6 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   // invoked.
   void Run();
 
-  // Causes the DelayedLocalAggregateStorage to shut down. If there is data to write, it will be
-  // written to disk. All condition variables will be notified in order to wake up any waiting
-  // therads.
-  void ShutDown();
-
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
   logger::InternalMetricsPtr internal_metrics_;
@@ -114,8 +114,10 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   struct State {
     // When ShutDown is called, this value will be set to true.
     bool shut_down = false;
-    // Used to wake up threads when a shutdown has been requested.
-    std::condition_variable_any shutdown_notifier;
+    // True if the data should be written immediately.
+    bool immediate_write = false;
+    // Used to wake up threads when a shutdown or immediate write has been requested.
+    std::condition_variable_any wakeup_notifier;
 
     // Set to true whenever SaveMetricAggregate is called.
     bool data_modified = false;
