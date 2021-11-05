@@ -9,6 +9,7 @@
 #include "absl/strings/str_cat.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/file_system.h"
+#include "src/lib/util/status.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/logger/internal_metrics.h"
@@ -45,7 +46,6 @@ DelayedLocalAggregateStorage::~DelayedLocalAggregateStorage() {
 }
 
 void DelayedLocalAggregateStorage::ShutDown() {
-  WaitUntilSave(writeback_frequency_);
   {
     auto locked = state_.lock();
     locked->shut_down = true;
@@ -124,8 +124,9 @@ void DelayedLocalAggregateStorage::Run() {
       return;
     }
 
-    VLOG(4) << "DelayedLocalAggregateStorage worker: sleeping for " << writeback_frequency_.count()
-            << " milliseconds.";
+    VLOG(4) << "DelayedLocalAggregateStorage worker: sleeping for "
+            << std::chrono::duration_cast<std::chrono::seconds>(writeback_frequency_).count()
+            << " seconds.";
     // We start each iteration of the loop with a sleep of writeback_frequency_. This ensures that
     // we never write to disk twice within one writeback_frequency_ period.
     locked_state->shutdown_notifier.wait_for(locked_state, writeback_frequency_,
@@ -133,9 +134,6 @@ void DelayedLocalAggregateStorage::Run() {
 
     VLOG(4) << "DelayedLocalAggregateStorage worker: waking up from sleep. shut_down="
             << locked_state->shut_down;
-    if (locked_state->shut_down) {
-      return;
-    }
 
     if (locked_state->data_modified) {
       locked_state->data_save_start_notifier.notify_all();
@@ -174,6 +172,10 @@ void DelayedLocalAggregateStorage::Run() {
       }
       locked_state->data_save_notifier.notify_all();
       locked_state->data_modified = false;
+    }
+
+    if (locked_state->shut_down) {
+      return;
     }
   }
 }
