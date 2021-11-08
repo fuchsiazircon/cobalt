@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a6a987_77d653fa",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-08T20:51:13Z",
+      "side": 1,
+      "message": "Refactored.",
+      "parentUuid": "69858125_a125bb19",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b995ff4_c25e1bf2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-08T19:00:34Z",
       "side": 1,
       "message": "This was already called above. Why do it again?",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08aea5d0_5f3cc124",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-08T20:51:13Z",
+      "side": 1,
+      "message": "Refactored.",
+      "parentUuid": "0b995ff4_c25e1bf2",
       "range": {
         "startLine": 71,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d0ac76_b02a3437",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-08T20:51:13Z",
+      "side": 1,
+      "message": "With the refactor, this is no longer necessary.",
+      "parentUuid": "fe691611_4b7ad156",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73fff1f7_27b5b4fa",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-08T19:00:34Z",
       "side": 1,
       "message": "Isn\u0027t an immediate write only requested on shutdown?",
+      "range": {
+        "startLine": 120,
+        "startChar": 32,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ec4531_61ce77e3",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-08T20:51:13Z",
+      "side": 1,
+      "message": "Fair. This is a side effect of my original implementation having it be two steps. I\u0027ll change it back.",
+      "parentUuid": "73fff1f7_27b5b4fa",
       "range": {
         "startLine": 120,
         "startChar": 32,
