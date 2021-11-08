@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69858125_a125bb19",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-08T19:00:34Z",
+      "side": 1,
+      "message": "Why are you building a Status object? It doesn\u0027t seem to be used.",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b995ff4_c25e1bf2",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-08T19:00:34Z",
+      "side": 1,
+      "message": "This was already called above. Why do it again?",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe691611_4b7ad156",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-08T19:00:34Z",
+      "side": 1,
+      "message": "Describe what the meaning is of the return value in the comments.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fff1f7_27b5b4fa",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-08T19:00:34Z",
+      "side": 1,
+      "message": "Isn\u0027t an immediate write only requested on shutdown?",
+      "range": {
+        "startLine": 120,
+        "startChar": 32,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "4f6f53646d4b4422b87b33aa02fb12884c415e18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
