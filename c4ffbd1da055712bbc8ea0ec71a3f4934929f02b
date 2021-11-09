@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a11559_8c0c486a",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-09T18:38:51Z",
+      "side": 1,
+      "message": "I think it should still be called, since otherwise the destructor hang forever if ShutDown hadn\u0027t previously been called.",
+      "parentUuid": "fda8876d_7612e621",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "c4ffbd1da055712bbc8ea0ec71a3f4934929f02b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac3420f8_7493a139",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-08T23:53:53Z",
       "side": 1,
       "message": "How do you know that the write will happen before the shutdown? It seems like all this does is release the DelayedLocalAggregateStorage::Run thread, but then returns immediately. So the writing won\u0027t be done.",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "c4ffbd1da055712bbc8ea0ec71a3f4934929f02b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cc83b8_25a668b1",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-09T18:38:51Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "ac3420f8_7493a139",
       "range": {
         "startLine": 48,
         "startChar": 35,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb503cc_5aa9e39c",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-09T18:38:51Z",
+      "side": 1,
+      "message": "This is mostly important for testing, but it makes sure that calls to WaitUntilSave and WaitUntilSaveStart wake up when a shutdown occurs.",
+      "parentUuid": "5ad73062_60eca7f0",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "c4ffbd1da055712bbc8ea0ec71a3f4934929f02b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73a6761_c62e4967",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-08T23:53:53Z",
       "side": 1,
       "message": "Why have this here? The check is going to happen again at the top of the loop anyway.",
+      "range": {
+        "startLine": 177,
+        "startChar": 22,
+        "endLine": 177,
+        "endChar": 31
+      },
+      "revId": "c4ffbd1da055712bbc8ea0ec71a3f4934929f02b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0900069_ddb937cc",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-09T18:38:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d73a6761_c62e4967",
       "range": {
         "startLine": 177,
         "startChar": 22,
