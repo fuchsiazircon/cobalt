@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34607695_0932b615",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-09T20:39:21Z",
+      "side": 1,
+      "message": "It would hang if we wait for the writeback_thread_.join() call. Calling ShutDown twice doesn\u0027t do any harm, so I think it\u0027s safer to just keep it in the destructor.",
+      "parentUuid": "628ce9f2_448ecc92",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "c4ffbd1da055712bbc8ea0ec71a3f4934929f02b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac3420f8_7493a139",
