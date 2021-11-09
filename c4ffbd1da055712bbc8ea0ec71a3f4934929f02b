@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "628ce9f2_448ecc92",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-09T19:11:38Z",
+      "side": 1,
+      "message": "Why would the destructor hang if ShutDown hadn\u0027t been called?",
+      "parentUuid": "26a11559_8c0c486a",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "c4ffbd1da055712bbc8ea0ec71a3f4934929f02b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac3420f8_7493a139",
         "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
         "patchSetId": 3
