@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8016e605_6c838ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-10T17:53:26Z",
+      "side": 1,
+      "message": "With this change, cobalt_core_tests pass again in Fuchsia. I still don\u0027t have a good answer as to why this issue is occurring only in Fuchsia, but this should get the roller unstuck while I continue to investigate. ",
+      "revId": "3451b8b49ed13a8e92d0aff2cbaae010f4fede01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
