@@ -14,8 +14,11 @@
 #include "absl/strings/escaping.h"
 #include "absl/strings/str_cat.h"
 #include "src/lib/statusor/statusor.h"
+#include "src/lib/util/consistent_proto_store.h"
+#include "src/lib/util/testing/test_posix_file_system.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
+#include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/local_aggregation_1_1/testing/test_registry.cb.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
@@ -61,7 +64,7 @@ class DelayedLocalAggregateStorageTest : public util::testing::TestWithFiles {
     global_project_context_factory_ =
         std::make_unique<logger::ProjectContextFactory>(std::move(registry));
     storage_ = std::make_unique<DelayedLocalAggregateStorage>(
-        test_folder(), fs(), global_project_context_factory_.get(), writeback_delay);
+        aggregate_store_path(), fs(), global_project_context_factory_.get(), writeback_delay);
   }
 
  protected:
@@ -104,7 +107,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldMetrics) {
   storage_->WaitUntilSave(kMaxWait);
 
   auto registry = GetRegistry();
-  google::protobuf::RepeatedPtrField<MetricDefinition>* metrics =
+  google::protobuf::RepeatedPtrField<MetricDefinition> *metrics =
       registry->mutable_customers(0)->mutable_projects(0)->mutable_metrics();
   metrics->erase(metrics->begin() + kOccurrenceMetricMetricIndex);
   InitStorage(std::move(registry));
@@ -146,8 +149,6 @@ TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
   ASSERT_FALSE(storage_->HasMetricAggregate(123, 100, 1));
 }
 
-// TODO(fxbug.dev/88444): Enable this test in fuchsia once failures have been root caused.
-#ifndef __Fuchsia__
 TEST_F(DelayedLocalAggregateStorageTest, ShutDownIsFast) {
   // Construct a storage with an extremely long writeback frequency.
   InitStorage(GetRegistry(), std::chrono::hours(99999));
@@ -159,7 +160,6 @@ TEST_F(DelayedLocalAggregateStorageTest, ShutDownIsFast) {
     agg.aggregate()->set_version(100);
     ASSERT_TRUE(agg.Save().ok());
   }
-  // Destroy the storage. Immediate writeback should occur.
   storage_ = nullptr;
 
   InitStorage(GetRegistry(), std::chrono::hours(99999));
@@ -171,7 +171,6 @@ TEST_F(DelayedLocalAggregateStorageTest, ShutDownIsFast) {
     ASSERT_EQ(agg.aggregate()->version(), 100);
   }
 }
-#endif
 
 class DelayedLocalAggregateStorageTestDeadlock : public util::testing::TestWithFiles {};
 TEST_F(DelayedLocalAggregateStorageTestDeadlock, NoDeadlock) {
