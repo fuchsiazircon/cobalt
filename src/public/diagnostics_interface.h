@@ -8,6 +8,7 @@
 #include <map>
 
 #include "src/lib/util/status.h"
+#include "src/public/lib/identifiers.h"
 #include "src/public/lib/report_spec.h"
 
 namespace cobalt {
@@ -29,6 +30,20 @@ class DiagnosticsInterface {
   virtual void ObservationStoreUpdated(
       const std::map<lib::ReportSpec, uint64_t>& num_obs_per_report, int64_t store_byte_count,
       int64_t max_store_bytes) = 0;
+
+  void ObservationStoreUpdated(const std::map<lib::ReportIdentifier, uint64_t>& num_obs_per_report,
+                               int64_t store_byte_count, int64_t max_store_bytes) {
+    std::map<lib::ReportSpec, uint64_t> map;
+    for (const auto& [key, value] : num_obs_per_report) {
+      map[{
+          .customer_id = key.customer_id(),
+          .project_id = key.project_id(),
+          .metric_id = key.metric_id(),
+          .report_id = key.report_id(),
+      }] = value;
+    }
+    ObservationStoreUpdated(map, store_byte_count, max_store_bytes);
+  }
 
   // Logged for every call to Logger along with which method was called and the project
   // that called it.
