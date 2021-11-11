@@ -15,6 +15,7 @@
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/status_builder.h"
 #include "src/logger/status.h"
+#include "src/public/lib/identifiers.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/project.pb.h"
@@ -47,6 +48,8 @@ class MetricRef {
 
   // Returns the string <customer_name>.<project_name>.<metric_name>
   [[nodiscard]] std::string FullyQualifiedName() const;
+
+  [[nodiscard]] lib::MetricIdentifier Identifier() const;
 
  private:
   friend class ProjectContext;
@@ -94,6 +97,9 @@ class ProjectContext {
   // Returns the MetricDefinition for the metric with the given ID, or
   // nullptr if there is no such metric.
   const MetricDefinition* GetMetric(uint32_t metric_id) const;
+  const MetricDefinition* GetMetric(const lib::MetricIdentifier& metric) const {
+    return GetMetric(metric.metric_id());
+  }
 
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
   // metric_definition (which should have been obtained via GetMetric()).
@@ -127,6 +133,8 @@ class ProjectContext {
 
   // ListMetrics returns a list of metric_ids that are present in this project.
   std::vector<uint32_t> ListMetrics() const;
+
+  [[nodiscard]] lib::ProjectIdentifier Identifier() const;
 
  private:
   // Constructs an instance of ProjectContext that may or may not own the

@@ -33,6 +33,7 @@
 #include "src/logger/testing_constants.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
+#include "src/public/lib/identifiers.h"
 #include "src/registry/packed_event_codes.h"
 #include "src/system_data/client_secret.h"
 #include "src/system_data/fake_system_data.h"
@@ -1757,11 +1758,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     std::unique_ptr<EventRecord> event_record =
         GetEventRecordWithMetricType(metric_id, metric_type);
     local_aggregation::LocalAggregateStorage::MetricAggregateRef aggregate =
-        store
-            ->GetMetricAggregate(event_record->project_context()->project().customer_id(),
-                                 event_record->project_context()->project().project_id(),
-                                 event_record->metric()->id())
-            .ConsumeValueOrDie();
+        store->GetMetricAggregate(event_record->Identifier()).ConsumeValueOrDie();
     return aggregate.aggregate()->by_report_id().at(report_id);
   }
 

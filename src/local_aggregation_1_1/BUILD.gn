@@ -38,6 +38,7 @@ source_set("tests") {
     "$cobalt_root/src/logger:internal_metrics",
     "$cobalt_root/src/logger:logger_test_utils",
     "$cobalt_root/src/logger:project_context_factory",
+    "$cobalt_root/src/public/lib:identifiers",
     "$cobalt_root/src/system_data:client_secret",
     "$cobalt_root/src/system_data:fake_system_data",
     "aggregation_procedures",
@@ -101,6 +102,7 @@ source_set("observation_generator") {
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:project_context_factory",
     "$cobalt_root/src/pb:metadata_builder",
+    "$cobalt_root/src/public/lib:identifiers",
     "aggregation_procedures",
     "local_aggregate_storage",
   ]

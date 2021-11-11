@@ -214,24 +214,29 @@ TEST_F(ProjectConfigsTest, GetMetricDefinitionById) {
   ProjectConfigs project_configs(NewTestRegistry());
   const MetricDefinition* metric;
 
-  metric = project_configs.GetMetricDefinition(1, 1, 1);
+  metric =
+      project_configs.GetMetricDefinition(lib::CustomerIdentifier(1).WithProject(1).WithMetric(1));
   EXPECT_NE(metric, nullptr);
   EXPECT_EQ(metric->id(), 1u);
 
-  metric = project_configs.GetMetricDefinition(1, 1, 2);
+  metric =
+      project_configs.GetMetricDefinition(lib::CustomerIdentifier(1).WithProject(1).WithMetric(2));
   EXPECT_NE(metric, nullptr);
   EXPECT_EQ(metric->id(), 2u);
 
   // Customer does not exist.
-  metric = project_configs.GetMetricDefinition(kNonExistent, 1, 2);
+  metric = project_configs.GetMetricDefinition(
+      lib::CustomerIdentifier(kNonExistent).WithProject(1).WithMetric(2));
   EXPECT_EQ(metric, nullptr);
 
   // Customer exists, project does not exist.
-  metric = project_configs.GetMetricDefinition(1, kNonExistent, 2);
+  metric = project_configs.GetMetricDefinition(
+      lib::CustomerIdentifier(1).WithProject(kNonExistent).WithMetric(2));
   EXPECT_EQ(metric, nullptr);
 
   // Customer exists, project exists, metric does not exist.
-  metric = project_configs.GetMetricDefinition(1, 1, kNonExistent);
+  metric = project_configs.GetMetricDefinition(
+      lib::CustomerIdentifier(1).WithProject(1).WithMetric(kNonExistent));
   EXPECT_EQ(metric, nullptr);
 }
 

@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "src/logging.h"
+#include "src/public/lib/identifiers.h"
 #include "src/registry/metric_definition.pb.h"
 
 namespace cobalt::logger {
@@ -46,6 +47,10 @@ const std::string& MetricRef::metric_name() const { return metric_definition_->m
 std::string MetricRef::FullyQualifiedName() const {
   return ProjectContext::FullMetricName(*project_, *metric_definition_);
 }
+
+[[nodiscard]] lib::MetricIdentifier MetricRef::Identifier() const {
+  return lib::MetricIdentifier(*metric_definition_);
+};
 
 ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer_name,
                                std::unique_ptr<ProjectConfig> project_config)
@@ -138,6 +143,10 @@ std::vector<uint32_t> ProjectContext::ListMetrics() const {
   }
 
   return out;
+}
+
+[[nodiscard]] lib::ProjectIdentifier ProjectContext::Identifier() const {
+  return lib::ProjectIdentifier(project_);
 }
 
 }  // namespace cobalt::logger

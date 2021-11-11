@@ -17,6 +17,7 @@
 #include "src/logger/observation_writer.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation_batch.pb.h"
+#include "src/public/lib/identifiers.h"
 #include "src/registry/window_size.pb.h"
 #include "src/system_data/system_data.h"
 
@@ -106,12 +107,14 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
   for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
     std::unique_ptr<logger::ProjectContext> project =
         global_project_context_factory_->NewProjectContext(customer_id, project_id);
+    lib::ProjectIdentifier project_identifier =
+        lib::CustomerIdentifier(customer_id).WithProject(project_id);
 
     for (uint32_t metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,
-          aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id));
+          aggregate_storage_->GetMetricAggregate(project_identifier.WithMetric(metric_id)));
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;
