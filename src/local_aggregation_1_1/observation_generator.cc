@@ -17,6 +17,7 @@
 #include "src/logger/observation_writer.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation_batch.pb.h"
+#include "src/public/lib/identifiers.h"
 #include "src/registry/window_size.pb.h"
 #include "src/system_data/system_data.h"
 
@@ -112,8 +113,7 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
       const MetricDefinition* metric = project->GetMetric(metric_id);
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,
-          aggregate_storage_->GetMetricAggregate(project_identifier.customer_id(),
-                                                 project_identifier.project_id(), metric_id));
+          aggregate_storage_->GetMetricAggregate(project_identifier.WithMetric(metric_id)));
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;

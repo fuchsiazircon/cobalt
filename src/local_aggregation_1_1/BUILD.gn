@@ -102,6 +102,7 @@ source_set("observation_generator") {
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:project_context_factory",
     "$cobalt_root/src/pb:metadata_builder",
+    "$cobalt_root/src/public/lib:identifiers",
     "aggregation_procedures",
     "local_aggregate_storage",
   ]

@@ -13,6 +13,7 @@
 #include "src/lib/util/status_builder.h"
 #include "src/pb/observation_batch.pb.h"
 #include "src/registry/metric_definition.pb.h"
+#include "src/registry/project.pb.h"
 
 namespace cobalt::lib {
 
@@ -27,11 +28,11 @@ class CustomerIdentifier {
       : customer_id_(metadata.customer_id()) {}
   explicit CustomerIdentifier(const MetricDefinition& metric)
       : customer_id_(metric.customer_id()) {}
+  explicit CustomerIdentifier(const Project& project) : customer_id_(project.customer_id()) {}
 
   virtual ~CustomerIdentifier() = default;
 
-  ProjectIdentifier WithProject(uint32_t project_id);
-
+  [[nodiscard]] ProjectIdentifier WithProject(uint32_t project_id) const;
   [[nodiscard]] uint32_t customer_id() const { return customer_id_; }
 
   bool operator<(const CustomerIdentifier& o) const { return customer_id_ < o.customer_id_; }
@@ -50,10 +51,11 @@ class ProjectIdentifier : public CustomerIdentifier {
       : CustomerIdentifier(metadata), project_id_(metadata.project_id()) {}
   explicit ProjectIdentifier(const MetricDefinition& metric)
       : CustomerIdentifier(metric), project_id_(metric.project_id()) {}
+  explicit ProjectIdentifier(const Project& project)
+      : CustomerIdentifier(project), project_id_(project.project_id()) {}
   ~ProjectIdentifier() override = default;
 
-  MetricIdentifier WithMetric(uint32_t metric_id);
-
+  [[nodiscard]] MetricIdentifier WithMetric(uint32_t metric_id) const;
   [[nodiscard]] uint32_t project_id() const { return project_id_; }
 
   bool operator<(const ProjectIdentifier& o) const {
@@ -77,8 +79,8 @@ class MetricIdentifier : public ProjectIdentifier {
   explicit MetricIdentifier(const MetricDefinition& metric)
       : ProjectIdentifier(metric), metric_id_(metric.id()) {}
   ~MetricIdentifier() override = default;
-  ReportIdentifier WithReport(uint32_t report_id);
 
+  [[nodiscard]] ReportIdentifier WithReport(uint32_t report_id) const;
   [[nodiscard]] uint32_t metric_id() const { return metric_id_; }
 
   bool operator<(const MetricIdentifier& o) const {
@@ -101,6 +103,7 @@ class ReportIdentifier : public MetricIdentifier {
   explicit ReportIdentifier(const ObservationMetadata& metadata)
       : MetricIdentifier(metadata), report_id_(metadata.report_id()) {}
   ~ReportIdentifier() override = default;
+
   [[nodiscard]] uint32_t report_id() const { return report_id_; }
 
   bool operator<(const ReportIdentifier& o) const {
