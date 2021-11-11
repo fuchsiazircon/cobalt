@@ -7,16 +7,28 @@
 
 #include <stdint.h>
 
+#include <string>
+#include <tuple>
+
 #include "src/lib/util/status_builder.h"
+#include "src/pb/observation_batch.pb.h"
+#include "src/registry/metric_definition.pb.h"
 #include "src/registry/project.pb.h"
 
 namespace cobalt::lib {
 
 class ProjectIdentifier;
 class MetricIdentifier;
+class ReportIdentifier;
+
 class CustomerIdentifier {
  public:
   explicit CustomerIdentifier(uint32_t customer_id) : customer_id_(customer_id) {}
+  explicit CustomerIdentifier(const ObservationMetadata& metadata)
+      : customer_id_(metadata.customer_id()) {}
+  explicit CustomerIdentifier(const MetricDefinition& metric)
+      : customer_id_(metric.customer_id()) {}
+
   virtual ~CustomerIdentifier() = default;
 
   // Conversion constructors
@@ -38,13 +50,13 @@ class ProjectIdentifier : public CustomerIdentifier {
  public:
   ProjectIdentifier(const CustomerIdentifier& customer_id, uint32_t project_id)
       : CustomerIdentifier(customer_id), project_id_(project_id) {}
+  explicit ProjectIdentifier(const ObservationMetadata& metadata)
+      : CustomerIdentifier(metadata), project_id_(metadata.project_id()) {}
+  explicit ProjectIdentifier(const MetricDefinition& metric)
+      : CustomerIdentifier(metric), project_id_(metric.project_id()) {}
   ~ProjectIdentifier() override = default;
 
-  // Conversion contstructors
-  explicit ProjectIdentifier(const Project& project)
-      : CustomerIdentifier(project), project_id_(project.project_id()) {}
-
-  [[nodiscard]] MetricIdentifier WithMetric(uint32_t metric_id) const;
+  MetricIdentifier WithMetric(uint32_t metric_id);
 
   [[nodiscard]] uint32_t project_id() const { return project_id_; }
 
@@ -64,7 +76,12 @@ class MetricIdentifier : public ProjectIdentifier {
  public:
   MetricIdentifier(const ProjectIdentifier& project_id, uint32_t metric_id)
       : ProjectIdentifier(project_id), metric_id_(metric_id) {}
+  explicit MetricIdentifier(const ObservationMetadata& metadata)
+      : ProjectIdentifier(metadata), metric_id_(metadata.metric_id()) {}
+  explicit MetricIdentifier(const MetricDefinition& metric)
+      : ProjectIdentifier(metric), metric_id_(metric.id()) {}
   ~MetricIdentifier() override = default;
+  ReportIdentifier WithReport(uint32_t report_id);
 
   [[nodiscard]] uint32_t metric_id() const { return metric_id_; }
 
@@ -79,6 +96,28 @@ class MetricIdentifier : public ProjectIdentifier {
 
  private:
   uint32_t metric_id_;
+};
+
+class ReportIdentifier : public MetricIdentifier {
+ public:
+  ReportIdentifier(const MetricIdentifier& metric_id, uint32_t report_id)
+      : MetricIdentifier(metric_id), report_id_(report_id) {}
+  explicit ReportIdentifier(const ObservationMetadata& metadata)
+      : MetricIdentifier(metadata), report_id_(metadata.report_id()) {}
+  ~ReportIdentifier() override = default;
+  [[nodiscard]] uint32_t report_id() const { return report_id_; }
+
+  bool operator<(const ReportIdentifier& o) const {
+    return std::tuple(customer_id(), project_id(), metric_id(), report_id_) <
+           std::tuple(o.customer_id(), o.project_id(), o.metric_id(), o.report_id_);
+  }
+
+  [[nodiscard]] std::string ToString() const override {
+    return MetricIdentifier::ToString() + "." + std::to_string(report_id_);
+  }
+
+ private:
+  uint32_t report_id_;
 };
 
 }  // namespace cobalt::lib
@@ -100,6 +139,7 @@ namespace cobalt::util {
 ID_FORMATTER(lib::CustomerIdentifier, "Customer");
 ID_FORMATTER(lib::ProjectIdentifier, "Project");
 ID_FORMATTER(lib::MetricIdentifier, "Metric");
+ID_FORMATTER(lib::ReportIdentifier, "Report");
 
 }  // namespace cobalt::util
 
