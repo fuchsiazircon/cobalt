@@ -14,6 +14,7 @@ TEST(RegistryIdentifiersTest, IdentifiersAreTriviallyCopyable) {
   EXPECT_TRUE(std::is_trivially_copyable<CustomerIdentifier>::value);
   EXPECT_TRUE(std::is_trivially_copyable<ProjectIdentifier>::value);
   EXPECT_TRUE(std::is_trivially_copyable<MetricIdentifier>::value);
+  EXPECT_TRUE(std::is_trivially_copyable<ReportIdentifier>::value);
 }
 
 TEST(RegistryIdentifiersTest, IdentifiersAreExpectedSizes) {
@@ -22,6 +23,11 @@ TEST(RegistryIdentifiersTest, IdentifiersAreExpectedSizes) {
   EXPECT_EQ(
       sizeof(MetricIdentifier(ProjectIdentifier(CustomerIdentifier(UINT_MAX), UINT_MAX), UINT_MAX)),
       12u);
+  EXPECT_EQ(
+      sizeof(ReportIdentifier(
+          MetricIdentifier(ProjectIdentifier(CustomerIdentifier(UINT_MAX), UINT_MAX), UINT_MAX),
+          UINT_MAX)),
+      16u);
 }
 
 }  // namespace cobalt::lib
