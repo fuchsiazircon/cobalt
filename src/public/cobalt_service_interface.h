@@ -8,6 +8,7 @@
 #include "src/lib/util/clock.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
+#include "src/public/lib/identifiers.h"
 #include "src/public/lib/report_spec.h"
 #include "src/system_data/system_data.h"
 
@@ -95,7 +96,20 @@ class CobaltServiceInterface {
   // Returns a vector containing the number of Observations that have been added
   // to the ObservationStore for each specified report.
   [[nodiscard]] virtual std::vector<uint64_t> num_observations_added_for_reports(
-      const std::vector<lib::ReportSpec>& report_specs) const = 0;
+      const std::vector<lib::ReportIdentifier>& report_specs) const = 0;
+
+  [[nodiscard]] std::vector<uint64_t> num_observations_added_for_reports(
+      const std::vector<lib::ReportSpec>& report_specs) const {
+    std::vector<lib::ReportIdentifier> identifiers;
+    identifiers.reserve(report_specs.size());
+    for (const lib::ReportSpec& spec : report_specs) {
+      identifiers.push_back(lib::CustomerIdentifier(spec.customer_id)
+                                .WithProject(spec.project_id)
+                                .WithMetric(spec.metric_id)
+                                .WithReport(spec.report_id));
+    }
+    return num_observations_added_for_reports(identifiers);
+  }
 
   using SendCallback = std::function<void(bool)>;
 

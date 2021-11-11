@@ -242,28 +242,34 @@ TEST_F(ProjectConfigsTest, GetReportDefinitionById) {
   ProjectConfigs project_configs(NewTestRegistry());
   const ReportDefinition* report;
 
-  report = project_configs.GetReportDefinition(1, 1, 1, 1);
+  report = project_configs.GetReportDefinition(
+      lib::CustomerIdentifier(1).WithProject(1).WithMetric(1).WithReport(1));
   EXPECT_NE(report, nullptr);
   EXPECT_EQ(report->id(), 1u);
 
-  report = project_configs.GetReportDefinition(1, 1, 1, 2);
+  report = project_configs.GetReportDefinition(
+      lib::CustomerIdentifier(1).WithProject(1).WithMetric(1).WithReport(2));
   EXPECT_NE(report, nullptr);
   EXPECT_EQ(report->id(), 2u);
 
   // Customer does not exist.
-  report = project_configs.GetReportDefinition(kNonExistent, 1, 2, 2);
+  report = project_configs.GetReportDefinition(
+      lib::CustomerIdentifier(kNonExistent).WithProject(1).WithMetric(1).WithReport(2));
   EXPECT_EQ(report, nullptr);
 
   // Customer exists, project does not exist.
-  report = project_configs.GetReportDefinition(1, kNonExistent, 2, 2);
+  report = project_configs.GetReportDefinition(
+      lib::CustomerIdentifier(1).WithProject(kNonExistent).WithMetric(2).WithReport(2));
   EXPECT_EQ(report, nullptr);
 
   // Customer exists, project exists, metric does not exist.
-  report = project_configs.GetReportDefinition(1, 1, kNonExistent, 2);
+  report = project_configs.GetReportDefinition(
+      lib::CustomerIdentifier(1).WithProject(1).WithMetric(kNonExistent).WithReport(2));
   EXPECT_EQ(report, nullptr);
 
   // Customer exists, project exists, metric exist, report does not exist.
-  report = project_configs.GetReportDefinition(1, 1, 1, kNonExistent);
+  report = project_configs.GetReportDefinition(
+      lib::CustomerIdentifier(1).WithProject(1).WithMetric(1).WithReport(kNonExistent));
   EXPECT_EQ(report, nullptr);
 }
 
