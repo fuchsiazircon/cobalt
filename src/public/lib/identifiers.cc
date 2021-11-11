@@ -14,4 +14,8 @@ MetricIdentifier ProjectIdentifier::WithMetric(uint32_t metric_id) const {
   return MetricIdentifier(*this, metric_id);
 }
 
+ReportIdentifier MetricIdentifier::WithReport(uint32_t report_id) const {
+  return ReportIdentifier(*this, report_id);
+}
+
 }  // namespace cobalt::lib
