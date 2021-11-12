@@ -121,80 +121,80 @@ class Logger : public LoggerInterface {
   // In order to import the LogEvent that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogEvent;
-  Status LogEvent2(uint32_t metric_id, uint32_t event_code) override;
+  Status LogEvent(uint32_t metric_id, uint32_t event_code) override;
 
   // In order to import the LogEventCount method that doesn't take a vector of
   // event_codes, we need to manually import it, since c++ won't do it
   // automatically.
   using LoggerInterface::LogEventCount;
-  Status LogEventCount2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                        const std::string& component, int64_t period_duration_micros,
-                        uint32_t count) override;
+  Status LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                       const std::string& component, int64_t period_duration_micros,
+                       uint32_t count) override;
 
   // In order to import the LogElapsedTime method that doesn't take a vector of
   // event_codes, we need to manually import it, since c++ won't do it
   // automatically.
   using LoggerInterface::LogElapsedTime;
-  Status LogElapsedTime2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                         const std::string& component, int64_t elapsed_micros) override;
+  Status LogElapsedTime(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                        const std::string& component, int64_t elapsed_micros) override;
 
   // In order to import the LogFrameRate method that doesn't take a vector of
   // event_codes, we need to manually import it, since c++ won't do it
   // automatically.
   using LoggerInterface::LogFrameRate;
-  Status LogFrameRate2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                       const std::string& component, float fps) override;
+  Status LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                      const std::string& component, float fps) override;
 
   // In order to import the LogMemoryUsage method that doesn't take a vector of
   // event_codes, we need to manually import it, since c++ won't do it
   // automatically.
   using LoggerInterface::LogMemoryUsage;
-  Status LogMemoryUsage2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                         const std::string& component, int64_t bytes) override;
+  Status LogMemoryUsage(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                        const std::string& component, int64_t bytes) override;
 
   // In order to import the LogIntHistogram method that doesn't take a vector of
   // event_codes, we need to manually import it, since c++ won't do it
   // automatically.
   using LoggerInterface::LogIntHistogram;
-  Status LogIntHistogram2(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                          const std::string& component, HistogramPtr histogram) override;
+  Status LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                         const std::string& component, HistogramPtr histogram) override;
 
   // Cobalt 1.1 Methods
 
   // In order to import the LogOccurrence that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogOccurrence;
-  Status LogOccurrence2(uint32_t metric_id, uint64_t count,
-                        const std::vector<uint32_t>& event_codes) override;
+  Status LogOccurrence(uint32_t metric_id, uint64_t count,
+                       const std::vector<uint32_t>& event_codes) override;
 
   // In order to import the LogInteger that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogInteger;
-  Status LogInteger2(uint32_t metric_id, int64_t value,
-                     const std::vector<uint32_t>& event_codes) override;
+  Status LogInteger(uint32_t metric_id, int64_t value,
+                    const std::vector<uint32_t>& event_codes) override;
 
   // In order to import the LogIntegerHistogram that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogIntegerHistogram;
-  Status LogIntegerHistogram2(uint32_t metric_id, HistogramPtr histogram,
-                              const std::vector<uint32_t>& event_codes) override;
+  Status LogIntegerHistogram(uint32_t metric_id, HistogramPtr histogram,
+                             const std::vector<uint32_t>& event_codes) override;
 
   // In order to import the LogString that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogString;
-  Status LogString2(uint32_t metric_id, const std::string& string_value,
-                    const std::vector<uint32_t>& event_codes) override;
+  Status LogString(uint32_t metric_id, const std::string& string_value,
+                   const std::vector<uint32_t>& event_codes) override;
 
   // In order to import the LogCustomEvent that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogCustomEvent;
-  Status LogCustomEvent2(uint32_t metric_id, EventValuesPtr event_values) override;
+  Status LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) override;
 
   // In order to import the LogSerializedCustomEvent that takes uint32_t metric_id, we need
   // to manually import it, since c++ won't do it automatically.
   using LoggerInterface::LogSerializedCustomEvent;
-  Status LogSerializedCustomEvent2(uint32_t metric_id,
-                                   std::unique_ptr<std::string> serialized_proto) override;
+  Status LogSerializedCustomEvent(uint32_t metric_id,
+                                  std::unique_ptr<std::string> serialized_proto) override;
 
   // LoggerCalled (cobalt_internal::metrics::logger_calls_made) and
   // (cobalt_internal::metrics::per_project_logger_calls_made) are logged for
