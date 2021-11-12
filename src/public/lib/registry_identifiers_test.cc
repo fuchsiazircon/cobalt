@@ -13,11 +13,15 @@ namespace cobalt::lib {
 TEST(RegistryIdentifiersTest, IdentifiersAreTriviallyCopyable) {
   EXPECT_TRUE(std::is_trivially_copyable<CustomerIdentifier>::value);
   EXPECT_TRUE(std::is_trivially_copyable<ProjectIdentifier>::value);
+  EXPECT_TRUE(std::is_trivially_copyable<MetricIdentifier>::value);
 }
 
 TEST(RegistryIdentifiersTest, IdentifiersAreExpectedSizes) {
   EXPECT_EQ(sizeof(CustomerIdentifier(UINT_MAX)), 4u);
   EXPECT_EQ(sizeof(ProjectIdentifier(CustomerIdentifier(UINT_MAX), UINT_MAX)), 8u);
+  EXPECT_EQ(
+      sizeof(MetricIdentifier(ProjectIdentifier(CustomerIdentifier(UINT_MAX), UINT_MAX), UINT_MAX)),
+      12u);
 }
 
 }  // namespace cobalt::lib
