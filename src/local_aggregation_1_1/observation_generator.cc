@@ -114,8 +114,7 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
     for (uint32_t metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
       lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> aggregate_or =
-          aggregate_storage_->GetMetricAggregate(project_identifier.customer_id(),
-                                                 project_identifier.project_id(), metric_id);
+          aggregate_storage_->GetMetricAggregate(project_identifier.ForMetric(metric_id));
       if (!aggregate_or.ok()) {
         generation_errors.push_back(aggregate_or.status());
         continue;
