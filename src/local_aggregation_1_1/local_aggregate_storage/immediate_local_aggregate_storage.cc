@@ -9,6 +9,7 @@
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
+#include "src/public/lib/identifiers.h"
 
 namespace cobalt::local_aggregation {
 
@@ -52,8 +53,8 @@ void ImmediateLocalAggregateStorage::DeleteOutdatedMetrics() {
         continue;
       }
 
-      auto project_context =
-          global_project_context_factory_->NewProjectContext(customer_id, project_id);
+      auto project_context = global_project_context_factory_->NewProjectContext(
+          lib::CustomerIdentifier(customer_id).WithProject(project_id));
       if (!project_context) {
         LOG(WARNING) << "Found customer/project that is not present in the registry: ("
                      << customer_id << ", " << project_id << "): Deleting it.";
@@ -89,8 +90,8 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
     fs_->MakeDirectory(base_directory_);
   }
   for (const auto &project : global_project_context_factory_->ListProjects()) {
-    auto customer_id = std::get<0>(project);
-    auto project_id = std::get<1>(project);
+    auto customer_id = project.customer_id();
+    auto project_id = project.project_id();
 
     auto customer_dir = absl::StrCat(base_directory_, "/", customer_id);
     if (!fs_->FileExists(customer_dir)) {
@@ -102,7 +103,7 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
       fs_->MakeDirectory(project_dir);
     }
 
-    auto ctx = global_project_context_factory_->NewProjectContext(customer_id, project_id);
+    auto ctx = global_project_context_factory_->NewProjectContext(project);
     for (const auto &metric_id : ctx->ListMetrics()) {
       auto metric_file = absl::StrCat(project_dir, "/", metric_id);
       if (!fs_->FileExists(metric_file)) {
@@ -125,7 +126,8 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
 
   // Try to read the file (if the customer_id/project_id/metric_id tuple actually exists in the
   // registry)
-  auto ctx = global_project_context_factory_->NewProjectContext(customer_id, project_id);
+  auto ctx = global_project_context_factory_->NewProjectContext(
+      lib::CustomerIdentifier(customer_id).WithProject(project_id));
   if (ctx) {
     if (ctx->GetMetric(metric_id)) {
       auto status = proto_store_.Read(
