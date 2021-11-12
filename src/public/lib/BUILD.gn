@@ -27,6 +27,9 @@ source_set("registry_identifiers") {
     "registry_identifiers.cc",
     "registry_identifiers.h",
   ]
-  deps = [ "$cobalt_root/src/lib/util:status_builder" ]
+  deps = [
+    "$cobalt_root/src/lib/util:status_builder",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }
