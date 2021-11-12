@@ -61,8 +61,8 @@ ProjectConfigs::ProjectConfigs(std::unique_ptr<CobaltRegistry> cobalt_registry)
       projects_by_name_[std::make_tuple(customer.customer_name(), project.project_name())] =
           &project;
       for (const auto& metric : project.metrics()) {
-        metrics_by_id_[std::make_tuple(customer.customer_id(), project.project_id(), metric.id())] =
-            &metric;
+        lib::MetricIdentifier metric_identifier = project_identifier.WithMetric(metric.id());
+        metrics_by_id_[metric_identifier] = &metric;
         for (const auto& report : metric.reports()) {
           reports_by_id_[std::make_tuple(customer.customer_id(), project.project_id(), metric.id(),
                                          report.id())] = &report;
@@ -107,10 +107,9 @@ const ProjectConfig* ProjectConfigs::GetProjectConfig(const lib::ProjectIdentifi
   return iter->second;
 }
 
-const MetricDefinition* ProjectConfigs::GetMetricDefinition(uint32_t customer_id,
-                                                            uint32_t project_id,
-                                                            uint32_t metric_id) const {
-  auto iter = metrics_by_id_.find(std::make_tuple(customer_id, project_id, metric_id));
+const MetricDefinition* ProjectConfigs::GetMetricDefinition(
+    const lib::MetricIdentifier& metric) const {
+  auto iter = metrics_by_id_.find(metric);
   if (iter == metrics_by_id_.end()) {
     return nullptr;
   }
