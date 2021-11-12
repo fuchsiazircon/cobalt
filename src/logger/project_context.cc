@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "src/logging.h"
+#include "src/public/lib/registry_identifiers.h"
 #include "src/registry/metric_definition.pb.h"
 
 namespace cobalt::logger {
@@ -138,6 +139,10 @@ std::vector<uint32_t> ProjectContext::ListMetrics() const {
   }
 
   return out;
+}
+
+[[nodiscard]] lib::ProjectIdentifier ProjectContext::Identifier() const {
+  return lib::ProjectIdentifier(project_);
 }
 
 }  // namespace cobalt::logger
