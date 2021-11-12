@@ -26,6 +26,9 @@ source_set("identifiers") {
     "identifiers.cc",
     "identifiers.h",
   ]
-  deps = [ "$cobalt_root/src/lib/util:status_builder" ]
+  deps = [
+    "$cobalt_root/src/lib/util:status_builder",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }
