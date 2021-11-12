@@ -32,6 +32,7 @@
 #include "src/observation_store/observation_store_internal.pb.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation_batch.pb.h"
+#include "src/public/lib/registry_identifiers.h"
 #include "src/system_data/client_secret.h"
 #include "src/system_data/fake_system_data.h"
 
@@ -42,6 +43,9 @@ using MetricAggregateRef = LocalAggregateStorage::MetricAggregateRef;
 
 // The expected size in bytes of an Observation's |random_id| field.
 constexpr size_t kRandomIdSize = 8u;
+
+const lib::ProjectIdentifier kProjectIdentifier =
+    lib::CustomerIdentifier(kCustomerId).ForProject(kProjectId);
 
 namespace {
 
@@ -108,7 +112,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   MetricAggregateRef GetMetricAggregate(uint32_t metric_id) {
     lib::statusor::StatusOr<MetricAggregateRef> metric_aggregate_or =
-        aggregate_storage_->GetMetricAggregate(kCustomerId, kProjectId, metric_id);
+        aggregate_storage_->GetMetricAggregate(kProjectIdentifier.ForMetric(metric_id));
     EXPECT_TRUE(metric_aggregate_or.ok());
 
     return metric_aggregate_or.ConsumeValueOrDie();
@@ -312,7 +316,8 @@ class BasicLogger : public logger::testing::FakeLogger {
   logger::Status LogInteger(uint32_t metric_id, int64_t value,
                             const std::vector<uint32_t>& event_codes) override {
     // Lock the aggregate store to simulate actually performing log.
-    test_->aggregate_storage_->GetMetricAggregate(1, 1, 1);
+    test_->aggregate_storage_->GetMetricAggregate(
+        lib::CustomerIdentifier(1).ForProject(1).ForMetric(1));
     return logger::testing::FakeLogger::LogInteger(metric_id, value, event_codes);
   }
 
