@@ -21,3 +21,12 @@ static_library("status") {
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }
+
+source_set("identifiers") {
+  sources = [
+    "identifiers.cc",
+    "identifiers.h",
+  ]
+  deps = [ "$cobalt_root/src/lib/util:status_builder" ]
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
