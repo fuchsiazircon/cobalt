@@ -27,6 +27,7 @@
 #include "src/pb/observation.pb.h"
 #include "src/public/cobalt_config.h"
 #include "src/public/cobalt_service.h"
+#include "src/public/lib/identifiers.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
@@ -303,7 +304,7 @@ class RealLoggerFactory : public LoggerFactory {
 
   RealLoggerFactory(std::unique_ptr<CobaltService> cobalt_service,
                     std::unique_ptr<ProjectContextFactory> project_context_factory,
-                    uint32_t customer_id, uint32_t project_id);
+                    const lib::ProjectIdentifier& project);
 
   std::unique_ptr<LoggerInterface> NewLogger(uint32_t day_index) override;
   size_t ObservationCount() override;
@@ -318,21 +319,21 @@ class RealLoggerFactory : public LoggerFactory {
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   uint32_t customer_id_;
   uint32_t project_id_;
+  lib::ProjectIdentifier project_;
   std::unique_ptr<ProjectContext> project_context_;
   std::unique_ptr<FakeValidatedClock> validated_clock_;
   std::unique_ptr<SystemClockInterface> mock_clock_;
 };
 
-RealLoggerFactory::RealLoggerFactory(
-    std::unique_ptr<CobaltService> cobalt_service,
-    std::unique_ptr<ProjectContextFactory> project_context_factory,
-    // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    uint32_t customer_id, uint32_t project_id)
+RealLoggerFactory::RealLoggerFactory(std::unique_ptr<CobaltService> cobalt_service,
+                                     std::unique_ptr<ProjectContextFactory> project_context_factory,
+                                     const lib::ProjectIdentifier& project)
     : cobalt_service_(std::move(cobalt_service)),
       project_context_factory_(std::move(project_context_factory)),
-      customer_id_(customer_id),
-      project_id_(project_id),
-      project_context_(project_context_factory_->NewProjectContext(customer_id_, project_id_)) {}
+      customer_id_(project.customer_id()),
+      project_id_(project.project_id()),
+      project_(project),
+      project_context_(project_context_factory_->NewProjectContext(project)) {}
 
 std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger(uint32_t day_index) {
   if (day_index != 0u) {
@@ -345,8 +346,7 @@ std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger(uint32_t day_index
   }
   validated_clock_ = std::make_unique<FakeValidatedClock>(mock_clock_.get());
 
-  return cobalt_service_->NewLogger(
-      project_context_factory_->NewProjectContext(customer_id_, project_id_));
+  return cobalt_service_->NewLogger(project_context_factory_->NewProjectContext(project_));
 }
 
 size_t RealLoggerFactory::ObservationCount() {
@@ -418,7 +418,8 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
   auto project_context_factory = LoadCobaltRegistry(registry_pb_path);
   // Attempt to create a new ProjetContext here even though we don't need one
   // yet in order to confirm that the customer and project names are good.
-  CHECK(project_context_factory->NewProjectContext(FLAGS_customer_id, FLAGS_project_id))
+  CHECK(project_context_factory->NewProjectContext(
+      lib::CustomerIdentifier(FLAGS_customer_id).WithProject(FLAGS_project_id)))
       << "The Cobalt Registry does not contain a project named: " << FLAGS_customer_id << "."
       << FLAGS_project_id;
 
@@ -460,9 +461,9 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
 
   auto cobalt_service = std::make_unique<CobaltService>(std::move(cfg));
 
-  std::unique_ptr<LoggerFactory> logger_factory(
-      new internal::RealLoggerFactory(std::move(cobalt_service), std::move(project_context_factory),
-                                      FLAGS_customer_id, FLAGS_project_id));
+  std::unique_ptr<LoggerFactory> logger_factory(new internal::RealLoggerFactory(
+      std::move(cobalt_service), std::move(project_context_factory),
+      lib::CustomerIdentifier(FLAGS_customer_id).WithProject(FLAGS_project_id)));
 
   std::unique_ptr<TestApp> test_app(
       new TestApp(std::move(logger_factory), FLAGS_metric_name, mode, &std::cout));

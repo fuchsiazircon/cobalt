@@ -104,15 +104,17 @@ util::Status ObservationGenerator::GenerateObservations(
 util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
                                                             util::TimeInfo local) {
   VLOG(5) << "ObservationGenerator::GenerateObservationsOnce utc:" << utc << " local:" << local;
-  for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
+  for (const lib::ProjectIdentifier& project_identifier :
+       global_project_context_factory_->ListProjects()) {
     std::unique_ptr<logger::ProjectContext> project =
-        global_project_context_factory_->NewProjectContext(customer_id, project_id);
+        global_project_context_factory_->NewProjectContext(project_identifier);
 
     for (uint32_t metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,
-          aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id));
+          aggregate_storage_->GetMetricAggregate(project_identifier.customer_id(),
+                                                 project_identifier.project_id(), metric_id));
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;
