@@ -6,8 +6,12 @@
 
 namespace cobalt::lib {
 
-ProjectIdentifier CustomerIdentifier::WithProject(uint32_t project_id) {
+ProjectIdentifier CustomerIdentifier::WithProject(uint32_t project_id) const {
   return ProjectIdentifier(*this, project_id);
+}
+
+MetricIdentifier ProjectIdentifier::WithMetric(uint32_t metric_id) const {
+  return MetricIdentifier(*this, metric_id);
 }
 
 }  // namespace cobalt::lib
