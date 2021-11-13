@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure the added types are the best use of strong types for this case. With our nested registry structure, most of the time we use these IDs in concert with other IDs, so for example a Project ID is almost always used along with a Customer ID.\n\nHow about instead creating a ProjectIdentifier (containing a Customer and a Project ID), a MetricIdentifier (containing a Customer, Project and Metric ID), and a ReportIdentifier (containing all 4 IDs). I think these would prove more useful in other scenarios than just differentiating two numeric inputs to a method. For example, we often want to log/stringify the identifier of a metric, and that could be handled efficiently by the MetricIdentifier type.\n\nThe ReportSpec in src/public/lib/report_spec.h could be replaced by this. I think there are also places in our internal serving code that could benefit from such types.",
       "revId": "01476f137d726f3ca5dd0a9e56e15a191c983f04",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b2bf87_2830fd23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-13T01:01:22Z",
+      "side": 1,
+      "message": "That\u0027s fair. I\u0027ve begun creating the identifier classes. I\u0027ll abandon this CL now.",
+      "parentUuid": "10d46d57_23f230ae",
+      "revId": "01476f137d726f3ca5dd0a9e56e15a191c983f04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
