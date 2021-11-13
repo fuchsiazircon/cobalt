@@ -16,6 +16,24 @@
       "message": "nit: I find it odd to have `using` directives in a header file unless you intended to expose it as part of this namespace as an alias (in google3, I think aliases are discouraged most of the time in headers go/totw/137).  Also, since its been a while since I\u0027ve tried putting a `using` directive in a header file, does this re-export Status into the `cobalt::lib::statusor::status_macros` namespace?  Or does it only re-export if you do `using Status \u003d cobalt::Status;`?\n\nSince this is a trivial renaming of the namespace, its fine to leave it in for now, but might want to consider removing the using directive from the header files later (this applies to many of the headers in this CL).",
       "revId": "6eb84b5a65cd70483bd4ec028d47c3318d7605d4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed5ad4e_96005b43",
+        "filename": "src/lib/statusor/status_macros.h",
+        "patchSetId": 61
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-13T00:33:27Z",
+      "side": 1,
+      "message": "Yeah, at the moment, it\u0027s just a re-export to cobalt::lib::statusor::status_macros::Status, which we probably don\u0027t want long term, but I\u0027ll fix this later I think.",
+      "parentUuid": "20da31ed_f6514816",
+      "revId": "6eb84b5a65cd70483bd4ec028d47c3318d7605d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
