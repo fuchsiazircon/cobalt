@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8086bf6d_8c83effd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-15T21:21:27Z",
+      "side": 1,
+      "message": "The design doc has been updated with the new implementation details.",
+      "revId": "03d465fb6b4d3bf4536871a2775bb504494f5937",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
