@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62253101_dcf79a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-15T17:40:16Z",
+      "side": 1,
+      "message": "This will allow cobalt to enable \"-Wextra-semi\" in our build config. ",
+      "revId": "84afa040d53ad453215f14bc027b2549c02b265c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
