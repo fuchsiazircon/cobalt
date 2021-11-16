@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeda88c6_c474cd7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-16T23:31:23Z",
+      "side": 1,
+      "message": "Perhaps some tests of the interaction between failing and succeeding generation? If you can test the scenarios I mention in my other comments, that would be good too.",
+      "revId": "c4ce8df77aaf970de5264d36bba5e9b4a9c1feeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deedd04c_b91b4c5c",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-16T23:31:23Z",
+      "side": 1,
+      "message": "What will trigger the re-generation of the data for the given time window if there was an intermittent failure?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "c4ce8df77aaf970de5264d36bba5e9b4a9c1feeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f0ecc3_e95c600a",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-16T23:31:23Z",
+      "side": 1,
+      "message": "Will this remove/cleanup data that could be needed if there were errors?\n\nSimilarly, I\u0027m not sure when stored aggregate data is removed, but I thought it was done in one place for all metrics and based on the time of the data.",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "c4ce8df77aaf970de5264d36bba5e9b4a9c1feeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
