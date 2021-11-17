@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55c1967_43e6e123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T18:31:38Z",
+      "side": 1,
+      "message": "I added a test case. Unfortunately, the causes of failures in ObservationGenerator are coding mistakes or misconfigured registry, so I used a misconfigured registry to trigger it.",
+      "parentUuid": "aeda88c6_c474cd7b",
+      "revId": "c4ce8df77aaf970de5264d36bba5e9b4a9c1feeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deedd04c_b91b4c5c",
@@ -41,6 +59,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a00b1db_e0569241",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T18:31:38Z",
+      "side": 1,
+      "message": "This bails out before generating observations, so it should re-generate later if the error was intermittent.",
+      "parentUuid": "deedd04c_b91b4c5c",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "c4ce8df77aaf970de5264d36bba5e9b4a9c1feeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38f0ecc3_e95c600a",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-11-16T23:31:23Z",
       "side": 1,
       "message": "Will this remove/cleanup data that could be needed if there were errors?\n\nSimilarly, I\u0027m not sure when stored aggregate data is removed, but I thought it was done in one place for all metrics and based on the time of the data.",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "c4ce8df77aaf970de5264d36bba5e9b4a9c1feeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5fb562_d15eed86",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T18:31:38Z",
+      "side": 1,
+      "message": "It\u0027s done in AggregationProcedure::GenerateObservation after an observation is successfully generated.",
+      "parentUuid": "38f0ecc3_e95c600a",
       "range": {
         "startLine": 150,
         "startChar": 21,
