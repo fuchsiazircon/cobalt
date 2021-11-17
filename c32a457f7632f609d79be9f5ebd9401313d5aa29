@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dcd344_22566b1b",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbd4a22_3cebef8b",
+      "range": {
+        "startLine": 320,
+        "startChar": 11,
+        "endLine": 320,
+        "endChar": 22
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1edd1fc6_a9b2001c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-17T22:27:45Z",
       "side": 1,
       "message": "I think this constructs a CustomerIdentifier, uses it to create the ProjectIdentifier, then throws away the first one. Constructing a ProjectIdentifier from two IDs would seem better. But then I think we have the same issue of having a method/constructor that takes two interchangeable uint32_ts, which is perhaps why you chose this pattern. But what if the ProjectIdentifier could be constructed using an initializer list that names the arguments, does that solve the swappable parameters issue?\n\n    lib::ProjectIdentifier({.customer_id\u003dfoo, .project_id\u003dbar})",
+      "range": {
+        "startLine": 421,
+        "startChar": 11,
+        "endLine": 421,
+        "endChar": 29
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8756681c_99ea54c8",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "I have modified ForProject to use move semantics, so there\u0027s no throwing away of objects. I personally prefer the builder-like interface better than creating a bespoke initializer struct to pass into ProjectIdentifier (also, named initializer fields aren\u0027t technically supported in c++17 by the spec, though they are in practice)\n\nI think this pattern will become clearer once the MetricIdentifier and ReportIdentifier classes have been created.",
+      "parentUuid": "1edd1fc6_a9b2001c",
       "range": {
         "startLine": 421,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c4bc0f_1500bd3e",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4798d9_27319532",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 8
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591fc341_1a1675d7",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-17T22:27:45Z",
       "side": 1,
       "message": "Shouldn\u0027t this method take the ProjectIdentifier?",
+      "range": {
+        "startLine": 117,
+        "startChar": 32,
+        "endLine": 117,
+        "endChar": 50
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a1eb7a_3d77cfa8",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "I guess it could, but the next CL will change it to take a MetricIdentifier.",
+      "parentUuid": "591fc341_1a1675d7",
       "range": {
         "startLine": 117,
         "startChar": 32,
@@ -116,6 +212,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f12b969_c52542ae",
+        "filename": "src/public/lib/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9a0203_cf966876",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a823e1_5a6b62a9",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-11-17T22:27:45Z",
       "side": 1,
       "message": "Is it worth adding this file just for a one-line method implementation? Unless you have plans to add more in the future, perhaps move this to the header file?",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583e637f_ecea29ee",
+        "filename": "src/public/lib/identifiers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "There will be more in the future.",
+      "parentUuid": "b8a823e1_5a6b62a9",
       "range": {
         "startLine": 9,
         "startChar": 38,
@@ -162,6 +306,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b52df6d_e7c34243",
+        "filename": "src/public/lib/identifiers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "I get your point, though I do like to keep this because of the \u0027ForProject\u0027 method makes construction very clear, and it will be a consistent pattern when I add MetricIdentifier and ReportIdentifier in later CLs.",
+      "parentUuid": "02016e93_25441cd6",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a54c84_a00f2e12",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-11-17T22:27:45Z",
       "side": 1,
       "message": "\"with\" doesn\u0027t sound quite right to me, is this an existing pattern I\u0027m unfamiliar with? I think I associate it with adding the value to the existing object, rather than creating a new one. Perhaps \"ForProject()\" is better (I\u0027m not sure)? Possibly just \"Project()\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91865e4_9ddccd67",
+        "filename": "src/public/lib/identifiers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to ForProject.",
+      "parentUuid": "49a54c84_a00f2e12",
       "range": {
         "startLine": 21,
         "startChar": 34,
@@ -208,6 +400,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7031d3f_62eff91b",
+        "filename": "src/public/lib/identifiers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "Fair point. Changed to has-a.",
+      "parentUuid": "dbb81315_e1ba1828",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35916591_cb1ac59b",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-11-17T22:27:45Z",
       "side": 1,
       "message": "This is another thing that makes me nervous about using inheritance. If someone added a ProjectIdentifier as a map key to this map, it\u0027s probably a bug. But the inheritance makes it \"work\" (I\u0027m not sure it actually works, since a CustomerIdentifier for the same customer as in the ProjectIdentifier could be added as a separate key/value in the map).",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96da5ee_f0cda567",
+        "filename": "src/registry/project_configs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:28:29Z",
+      "side": 1,
+      "message": "I agree. I\u0027ve changed it.",
+      "parentUuid": "35916591_cb1ac59b",
       "range": {
         "startLine": 121,
         "startChar": 16,
