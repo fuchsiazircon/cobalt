@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66236bc3_479cc1b2",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T23:29:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure why these {} are needed. Perhaps it is a problem with our StatusOr? I don\u0027t see that being used very much in our internal code.\n\nhttps://source.corp.google.com/search?q\u003dStatusOr%3Cstd::unique_ptr%3C%20return%5C%20std::make_unique%3C\nhttps://source.corp.google.com/search?q\u003dStatusOr%3Cstd::unique_ptr%3C%20return%5C%20%7Bstd::make_unique%3C",
+      "range": {
+        "startLine": 32,
+        "startChar": 73,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ad903b_c1cd9801",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T23:29:03Z",
+      "side": 1,
+      "message": "I had to look quite hard to understand how and why this works. Perhaps add a comment explaining this call and why it takes the calculation it does?",
+      "range": {
+        "startLine": 151,
+        "startChar": 21,
+        "endLine": 151,
+        "endChar": 34
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe0d872_4d8a2ea4",
+        "filename": "src/local_aggregation_1_1/observation_generator_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T23:29:03Z",
+      "side": 1,
+      "message": "Is it advisable to call a method in the definition of this method? Won\u0027t that result in the call happening when the file is loaded? Perhaps instead use nullptr as the default value and if unset then set it to GetRegistry() inside the method.",
+      "range": {
+        "startLine": 107,
+        "startChar": 62,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076ce049_a6cc06d7",
+        "filename": "src/registry/testing/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T23:29:03Z",
+      "side": 1,
+      "message": "Mark this testonly?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
