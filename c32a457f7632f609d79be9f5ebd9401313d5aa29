@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbd4a22_3cebef8b",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "Can these two be removed? I don\u0027t like the idea of two variables containing the same data, as then there could be sync issues.",
+      "range": {
+        "startLine": 320,
+        "startChar": 11,
+        "endLine": 320,
+        "endChar": 22
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edd1fc6_a9b2001c",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "I think this constructs a CustomerIdentifier, uses it to create the ProjectIdentifier, then throws away the first one. Constructing a ProjectIdentifier from two IDs would seem better. But then I think we have the same issue of having a method/constructor that takes two interchangeable uint32_ts, which is perhaps why you chose this pattern. But what if the ProjectIdentifier could be constructed using an initializer list that names the arguments, does that solve the swappable parameters issue?\n\n    lib::ProjectIdentifier({.customer_id\u003dfoo, .project_id\u003dbar})",
+      "range": {
+        "startLine": 421,
+        "startChar": 11,
+        "endLine": 421,
+        "endChar": 29
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4798d9_27319532",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "don\u0027t use auto",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 8
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591fc341_1a1675d7",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this method take the ProjectIdentifier?",
+      "range": {
+        "startLine": 117,
+        "startChar": 32,
+        "endLine": 117,
+        "endChar": 50
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9a0203_cf966876",
+        "filename": "src/public/lib/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "\"identifiers\" seems a little too general, especially for a public library. Since I don\u0027t think we will add identifiers for other things, I would say \"registry_identifiers\" will help people understand the purpose better.",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a823e1_5a6b62a9",
+        "filename": "src/public/lib/identifiers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "Is it worth adding this file just for a one-line method implementation? Unless you have plans to add more in the future, perhaps move this to the header file?",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02016e93_25441cd6",
+        "filename": "src/public/lib/identifiers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "Since the purpose of this work is to remove the easily-swappable-parameters issues, I thought I should point out that the CustomerIdentifier may not actually be needed to meet that goal. Since it only encapsulates a single integer, we could continue to use the customer_id integer in cases where it is the only parameter, and just solve the easily-swappable-parameters issues by replacing combinations of customer ID and other IDs with the new identifier objects. But I could see this object perhaps being desirable for other reasons.",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a54c84_a00f2e12",
+        "filename": "src/public/lib/identifiers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "\"with\" doesn\u0027t sound quite right to me, is this an existing pattern I\u0027m unfamiliar with? I think I associate it with adding the value to the existing object, rather than creating a new one. Perhaps \"ForProject()\" is better (I\u0027m not sure)? Possibly just \"Project()\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb81315_e1ba1828",
+        "filename": "src/public/lib/identifiers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "I think the \"is-a\" pattern is less desirable than the \"has-a\" pattern. Is there any reason we need to use inheritance here? It can lead to some strange behavior, like project_identifier.WithProject(project_id) for example. Also, I\u0027m not sure about using the operator\u003c when comparing a CustomerIdentifier to a ProjectIdentifier.",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35916591_cb1ac59b",
+        "filename": "src/registry/project_configs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-17T22:27:45Z",
+      "side": 1,
+      "message": "This is another thing that makes me nervous about using inheritance. If someone added a ProjectIdentifier as a map key to this map, it\u0027s probably a bug. But the inheritance makes it \"work\" (I\u0027m not sure it actually works, since a CustomerIdentifier for the same customer as in the ProjectIdentifier could be added as a separate key/value in the map).",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "revId": "c32a457f7632f609d79be9f5ebd9401313d5aa29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
