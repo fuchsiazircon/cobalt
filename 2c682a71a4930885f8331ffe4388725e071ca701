@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae313a4c_8d753ad8",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:59:09Z",
+      "side": 1,
+      "message": "I believe they are needed because std::unique_ptr\u003cCountAggregationProceduce\u003e (for example) isn\u0027t exactly the type \u0027std::unique_ptr\u003cAggregationProcedure\u003e\u0027, so the implicit StatusOr constructor doesn\u0027t trigger. the {} ensure that the StatusOr constructor is called.",
+      "parentUuid": "66236bc3_479cc1b2",
+      "range": {
+        "startLine": 32,
+        "startChar": 73,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ad903b_c1cd9801",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-17T23:29:03Z",
       "side": 1,
       "message": "I had to look quite hard to understand how and why this works. Perhaps add a comment explaining this call and why it takes the calculation it does?",
+      "range": {
+        "startLine": 151,
+        "startChar": 21,
+        "endLine": 151,
+        "endChar": 34
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901b87a2_b83fe1fe",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ad903b_c1cd9801",
       "range": {
         "startLine": 151,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b45715_854d403a",
+        "filename": "src/local_aggregation_1_1/observation_generator_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:59:09Z",
+      "side": 1,
+      "message": "This should be fine, according to cppreference.com: \"The names used in the default arguments are looked up, checked for accessibility, and bound at the point of declaration, but are executed at the point of the function call:\"\n\nhttps://en.cppreference.com/w/cpp/language/default_arguments",
+      "parentUuid": "ffe0d872_4d8a2ea4",
+      "range": {
+        "startLine": 107,
+        "startChar": 62,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076ce049_a6cc06d7",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-17T23:29:03Z",
       "side": 1,
       "message": "Mark this testonly?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "2c682a71a4930885f8331ffe4388725e071ca701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe137c6_236a9930",
+        "filename": "src/registry/testing/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-17T23:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076ce049_a6cc06d7",
       "range": {
         "startLine": 7,
         "startChar": 12,
