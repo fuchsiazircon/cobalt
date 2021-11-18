@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d2a7cce_d725e882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T21:30:34Z",
+      "side": 1,
+      "message": "There is an unrelated issue that is causing this to fail internally. I\u0027m working with Steve to get it fixed. This change doesn\u0027t remove anything from the public interface, so it shouldn\u0027t cause any issues internally.",
+      "parentUuid": "f226cf25_2af92f73",
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62b8b0e1_ec7152b1",
         "filename": "src/logger/fake_logger.cc",
         "patchSetId": 97
