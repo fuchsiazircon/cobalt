@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b17e64c_256216ad",
+        "filename": "src/public/lib/registry_identifiers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-18T00:49:50Z",
+      "side": 1,
+      "message": "Unless there\u0027s an existing pattern for using . to separate these, I would say \"-\" is a better choice, and something I\u0027ve used before. It also avoids the confusing \"1.2\" which looks like a decimal.",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "8c81e4f6a1caa86110526901cceb3f257960aad3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
