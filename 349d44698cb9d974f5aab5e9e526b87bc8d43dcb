@@ -101,6 +101,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31ce7a8_76de3fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T23:23:13Z",
+      "side": 1,
+      "message": "Looks like it builds successfully internally.",
+      "parentUuid": "8d2a7cce_d725e882",
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b8b0e1_ec7152b1",
