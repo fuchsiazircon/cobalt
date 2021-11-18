@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e98dd0_8ea3719c",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 101
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-18T22:51:30Z",
+      "side": 1,
+      "message": "6 more (here and below) usages of error_message that should just stream the Status object to the LOG.",
+      "range": {
+        "startLine": 279,
+        "startChar": 45,
+        "endLine": 279,
+        "endChar": 58
+      },
+      "revId": "a2b0a59cc5f3e18e89d8f3d0c956246d54a383e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
