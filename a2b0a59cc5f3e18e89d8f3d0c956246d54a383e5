@@ -22,6 +22,30 @@
       },
       "revId": "a2b0a59cc5f3e18e89d8f3d0c956246d54a383e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75bd5b7c_364d0247",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 101
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T22:58:03Z",
+      "side": 1,
+      "message": "Bizarre, I could have sworn I did this earlier. Oh well, Fixed.",
+      "parentUuid": "61e98dd0_8ea3719c",
+      "range": {
+        "startLine": 279,
+        "startChar": 45,
+        "endLine": 279,
+        "endChar": 58
+      },
+      "revId": "a2b0a59cc5f3e18e89d8f3d0c956246d54a383e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
