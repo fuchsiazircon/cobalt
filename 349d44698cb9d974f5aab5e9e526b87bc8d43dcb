@@ -82,6 +82,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc84987_96ed9225",
+        "filename": "src/logger/fake_logger.cc",
+        "patchSetId": 97
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T01:26:36Z",
+      "side": 1,
+      "message": "I unfortunately can\u0027t do that while cobalt::logger::Status exists. These will be renamed to just Status in the follow-up CL that deletes cobalt::logger::Status.",
+      "parentUuid": "62b8b0e1_ec7152b1",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f308fa_bd99aa37",
@@ -95,6 +119,30 @@
       "writtenOn": "2021-11-18T01:09:11Z",
       "side": 1,
       "message": "Using the \"::\" fully qualified prefix all over the place is discouraged (at least internally). Is it needed? If it\u0027s caused by the fuchsia::cobalt::Status in Fuchsia, can we fix it there instead? Otherwise I can\u0027t see why we need the fully qualified prefix.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f435bdf4_add5a1df",
+        "filename": "src/logger/fake_logger.h",
+        "patchSetId": 97
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T01:26:36Z",
+      "side": 1,
+      "message": "It\u0027s only intended to be a transitional state, to distinguish this from cobalt::logger::Status. In the follow-up CL, I rename all of these cases to just \u0027Status\u0027.\n\nIf you feel strongly about it, I can change it, but since it\u0027ll be removed in the next CL, I\u0027d rather just keep it as-is.",
+      "parentUuid": "46f308fa_bd99aa37",
       "range": {
         "startLine": 33,
         "startChar": 2,
@@ -128,6 +176,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "304c85ed_9e0dd8f0",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 97
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T01:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f559847_e1e64929",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 58
+      },
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4023c09_80df212e",
@@ -151,6 +223,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d3387d_b51ab5db",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 97
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T01:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4023c09_80df212e",
+      "range": {
+        "startLine": 492,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 12
+      },
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd370292_36bc7383",
@@ -164,6 +260,30 @@
       "writtenOn": "2021-11-18T01:09:11Z",
       "side": 1,
       "message": "I think FAILED_PRECONDITION is better here, as UNAVAILABLE usually means the errors will go away eventually.",
+      "range": {
+        "startLine": 493,
+        "startChar": 22,
+        "endLine": 493,
+        "endChar": 33
+      },
+      "revId": "349d44698cb9d974f5aab5e9e526b87bc8d43dcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b61fce4_87293bdc",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 97
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-18T01:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd370292_36bc7383",
       "range": {
         "startLine": 493,
         "startChar": 22,
