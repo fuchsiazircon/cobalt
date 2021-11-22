@@ -30,3 +30,25 @@ source_set("registry_identifiers") {
   deps = [ "$cobalt_root/src/lib/util:status_builder" ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }
+
+source_set("registry_identifiers_test") {
+  testonly = true
+
+  sources = [ "registry_identifiers_test.cc" ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+
+  deps = [
+    ":registry_identifiers",
+    "//third_party/googletest:gtest",
+  ]
+  public_deps = [ "//third_party/protobuf:protobuf_lite" ]
+}
+
+group("tests") {
+  testonly = true
+
+  deps = [
+    ":registry_identifiers_test",
+  ]
+}
