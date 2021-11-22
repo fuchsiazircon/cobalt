@@ -56,6 +56,9 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       lib::MetricIdentifier metric) override;
 
+  size_t AmountStored() override;
+  size_t AmountStored(lib::ProjectIdentifier project) override;
+
   void DeleteData() override;
 
   // Blocks for |max_wait| milliseconds or until the writeback thread has written data to disk.

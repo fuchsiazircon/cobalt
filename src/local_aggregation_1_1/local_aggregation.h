@@ -16,6 +16,7 @@
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
 #include "src/public/cobalt_config.h"
+#include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/status.h"
 #include "src/system_data/system_data.h"
 
@@ -25,6 +26,9 @@ namespace cobalt::local_aggregation {
 // aggregated observations.
 class LocalAggregation {
  public:
+  static const size_t kDefaultPerProjectReserved;
+  static const size_t kDefaultTotalCapacity;
+
   // Constructor for LocalAggregation
   //
   // |cfg|: A reference to the CobaltConfig used to construct the CobaltService.
@@ -35,7 +39,9 @@ class LocalAggregation {
   LocalAggregation(const CobaltConfig &cfg,
                    const logger::ProjectContextFactory *global_project_context_factory,
                    MetadataBuilder *metadata_builder, util::FileSystem *fs,
-                   const logger::ObservationWriter *observation_writer);
+                   const logger::ObservationWriter *observation_writer,
+                   size_t per_project_reserved = LocalAggregation::kDefaultPerProjectReserved,
+                   size_t total_capacity = LocalAggregation::kDefaultTotalCapacity);
 
   // Start should be called when the system is ready to start the background process for generating
   // observations based on the aggregated events.
@@ -74,12 +80,19 @@ class LocalAggregation {
     aggregate_storage_->ResetInternalMetrics(internal_metrics);
   }
 
+  bool CanStore(lib::ProjectIdentifier project) const;
+  size_t SlushSize() const;
+  size_t SlushUsed() const;
+
  private:
+  const logger::ProjectContextFactory *global_project_context_factory_;
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
   MetadataBuilder *metadata_builder_;
   ObservationGenerator observation_generator_;
   std::unique_ptr<util::SystemClockInterface> system_clock_;
   bool is_disabled_ = false;
+  size_t per_project_reserved_;
+  size_t total_capacity_;
 };
 
 }  // namespace cobalt::local_aggregation

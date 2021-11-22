@@ -74,6 +74,12 @@ class LocalAggregateStorage {
   virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       lib::MetricIdentifier metric) = 0;
 
+  // Returns the amount of data stored in the whole LocalAggregateStorage
+  virtual size_t AmountStored() = 0;
+
+  // Returns the amount of data stored for the given project
+  virtual size_t AmountStored(lib::ProjectIdentifier project) = 0;
+
   // When DeleteData is called, all aggregated data should be deleted and written to disk
   // immediately.
   virtual void DeleteData() = 0;
