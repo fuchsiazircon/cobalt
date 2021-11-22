@@ -14,15 +14,18 @@ namespace cobalt::local_aggregation {
 
 std::unique_ptr<LocalAggregateStorage> LocalAggregateStorage::New(
     StorageStrategy strategy, std::string base_directory, util::FileSystem* fs,
-    const logger::ProjectContextFactory* global_project_context_factory) {
+    const logger::ProjectContextFactory* global_project_context_factory,
+    size_t per_project_reserved_bytes) {
   switch (strategy) {
     case StorageStrategy::Immediate:
       return std::make_unique<ImmediateLocalAggregateStorage>(std::move(base_directory), fs,
-                                                              global_project_context_factory);
+                                                              global_project_context_factory,
+                                                              per_project_reserved_bytes);
 
     case StorageStrategy::Delayed:
       return std::make_unique<DelayedLocalAggregateStorage>(std::move(base_directory), fs,
-                                                            global_project_context_factory);
+                                                            global_project_context_factory,
+                                                            per_project_reserved_bytes);
   }
 }
 
