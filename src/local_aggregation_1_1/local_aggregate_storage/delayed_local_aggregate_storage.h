@@ -50,6 +50,7 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   DelayedLocalAggregateStorage(
       std::string filename, util::FileSystem *fs,
       const logger::ProjectContextFactory *global_project_context_factory,
+      int64_t per_project_reserved_bytes,
       std::chrono::milliseconds writeback_frequency = kDefaultWritebackFrequency);
 
   ~DelayedLocalAggregateStorage() override;
@@ -98,6 +99,10 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   // - data that is using deprecated fields, is migrated to use the new fields
   // - data is migrated to reflect registry changes that change the way data is stored
   void MigrateStoredData();
+
+  // InitializePersistentStore iterates through the GlobalAggregates and updates the project size
+  // for each of them.
+  void InitializePersistentStore();
 
   // InitializePersistentStore iterates through the registry and creates the customer/project
   // directories for all of the metrics in the registry (if they don't already exist). Additionally,
