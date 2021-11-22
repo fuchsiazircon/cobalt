@@ -4,6 +4,7 @@
 
 #include "src/local_aggregation_1_1/local_aggregation.h"
 
+#include <algorithm>
 #include <memory>
 
 #include "src/lib/statusor/status_macros.h"
@@ -15,26 +16,62 @@
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation_batch.pb.h"
+#include "src/public/lib/registry_identifiers.h"
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
 
 namespace cobalt::local_aggregation {
 
+const LocalAggregation::StorageQuotas LocalAggregation::kDefaultStorageQuotas = {
+    .per_project_reserved_bytes = size_t{1024} * 1024,   // Default to 1KiB
+    .total_capacity_bytes = size_t{1024} * 1024 * 1024,  // Default to 1MiB
+};
+
 LocalAggregation::LocalAggregation(
     const CobaltConfig &cfg, const logger::ProjectContextFactory *global_project_context_factory,
     MetadataBuilder *metadata_builder, util::FileSystem *fs,
-    const logger::ObservationWriter *observation_writer)
-    : aggregate_storage_(LocalAggregateStorage::New(cfg.local_aggregate_store_strategy,
-                                                    cfg.local_aggregate_store_dir, fs,
-                                                    global_project_context_factory)),
+    const logger::ObservationWriter *observation_writer, StorageQuotas storage_quotas)
+    : global_project_context_factory_(global_project_context_factory),
+      aggregate_storage_(LocalAggregateStorage::New(
+          cfg.local_aggregate_store_strategy, cfg.local_aggregate_store_dir, fs,
+          global_project_context_factory, storage_quotas.per_project_reserved_bytes)),
       metadata_builder_(metadata_builder),
       observation_generator_(aggregate_storage_.get(), global_project_context_factory,
                              metadata_builder_, observation_writer,
-                             logger::PrivacyEncoder::MakeSecurePrivacyEncoder()) {}
+                             logger::PrivacyEncoder::MakeSecurePrivacyEncoder()),
+      storage_quotas_(storage_quotas) {}
+
+size_t LocalAggregation::SlushUsed() const { return aggregate_storage_->SlushUsed(); }
+
+size_t LocalAggregation::SlushSize() const {
+  return storage_quotas_.total_capacity_bytes -
+         (storage_quotas_.per_project_reserved_bytes *
+          global_project_context_factory_->ListProjects().size());
+}
+
+bool LocalAggregation::CanStore(lib::ProjectIdentifier project) const {
+  size_t project_used = aggregate_storage_->AmountStored(project);
+  if (project_used < storage_quotas_.per_project_reserved_bytes) {
+    return true;
+  }
+  return SlushUsed() < SlushSize();
+}
 
 Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   if (IsDisabled()) {
     return Status::OkStatus();
+  }
+
+  lib::ProjectIdentifier proj = event_record.project_context()->Identifier();
+  if (!CanStore(proj)) {
+    return util::StatusBuilder(StatusCode::RESOURCE_EXHAUSTED,
+                               "There is not enough space to add event: ")
+        .AppendMsg(event_record)
+        .WithContext("project_bytes", aggregate_storage_->AmountStored(proj))
+        .WithContext("per_project_reserved_bytes", storage_quotas_.per_project_reserved_bytes)
+        .WithContext("SlushUsed", SlushUsed())
+        .WithContext("SlushSize", SlushSize())
+        .Build();
   }
 
   CB_ASSIGN_OR_RETURN(LocalAggregateStorage::MetricAggregateRef aggregate,
