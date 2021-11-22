@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa0e7eb_e23f129d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-22T21:08:58Z",
+      "side": 1,
+      "message": "I found this recommendation about the use of const ref: https://yaqs.corp.google.com/eng/q/5785250695479296\n\nIn order to be sure these recommendations for using it are met, what do you think about adding tests? See fxr/609989 for example.\n\nAlternatively, the recommendation also says: \"When in doubt, just pass by reference. Erring by passing by reference is a tiny inefficiency. Erring by passing by value can be really bad.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "99f7d9d47035e9f7520c076aa266454461084803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
