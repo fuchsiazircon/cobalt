@@ -13,6 +13,7 @@
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/logger/project_context_factory.h"
+#include "src/public/lib/registry_identifiers.h"
 #include "src/registry/cobalt_registry.pb.h"
 
 namespace cobalt::local_aggregation {
@@ -57,6 +58,10 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
 
   // Since we write immediately, nothing needs to be done to shut down.
   void ShutDown() override {}
+
+  // TODO(zmbush): Implement
+  size_t AmountStored() override { return 0; }
+  size_t AmountStored(lib::ProjectIdentifier project) override { return 0; }
 
  protected:
   Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,

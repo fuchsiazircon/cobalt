@@ -20,6 +20,7 @@
 #include "src/logger/internal_metrics.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context_factory.h"
+#include "src/public/lib/registry_identifiers.h"
 #include "src/registry/cobalt_registry.pb.h"
 
 namespace cobalt::local_aggregation {
@@ -55,6 +56,9 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(uint32_t customer_id,
                                                                  uint32_t project_id,
                                                                  uint32_t metric_id) override;
+
+  size_t AmountStored() override;
+  size_t AmountStored(lib::ProjectIdentifier project) override;
 
   void DeleteData() override;
 

@@ -236,6 +236,21 @@ DelayedLocalAggregateStorage::GetMetricAggregate(uint32_t customer_id, uint32_t 
                                                     ") not found in registry"));
 }
 
+size_t DelayedLocalAggregateStorage::AmountStored() {
+  return aggregates_.SerializeAsString().length();
+}
+
+size_t DelayedLocalAggregateStorage::AmountStored(lib::ProjectIdentifier project) {
+  if (aggregates_.by_customer_id().count(project.customer_id())) {
+    const CustomerAggregates &customer = aggregates_.by_customer_id().at(project.customer_id());
+    if (customer.by_project_id().count(project.project_id())) {
+      return customer.by_project_id().at(project.project_id()).SerializeAsString().length();
+    }
+  }
+
+  return 0;
+}
+
 Status DelayedLocalAggregateStorage::SaveMetricAggregate(uint32_t /* customer_id */,
                                                          uint32_t /* project_id */,
                                                          uint32_t /* metric_id */) {

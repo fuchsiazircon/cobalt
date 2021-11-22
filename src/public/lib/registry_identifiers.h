@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "src/lib/util/status_builder.h"
+#include "src/registry/metric_definition.pb.h"
 
 namespace cobalt::lib {
 
@@ -15,6 +16,10 @@ class ProjectIdentifier;
 class CustomerIdentifier {
  public:
   explicit CustomerIdentifier(uint32_t customer_id) : customer_id_(customer_id) {}
+
+  // Conversion constructors
+  explicit CustomerIdentifier(const MetricDefinition& metric)
+      : customer_id_(metric.customer_id()) {}
 
   // Builder-style ProjectIdentifier constructor.
   [[nodiscard]] ProjectIdentifier ForProject(uint32_t project_id) const&;
@@ -34,6 +39,10 @@ class ProjectIdentifier {
  public:
   ProjectIdentifier(CustomerIdentifier customer, uint32_t project_id)
       : customer_(customer), project_id_(project_id) {}
+
+  // Conversion constructors
+  explicit ProjectIdentifier(const MetricDefinition& metric)
+      : customer_(metric), project_id_(metric.project_id()) {}
 
   [[nodiscard]] uint32_t customer_id() const { return customer_.customer_id(); }
   [[nodiscard]] const CustomerIdentifier& customer() const { return customer_; }
