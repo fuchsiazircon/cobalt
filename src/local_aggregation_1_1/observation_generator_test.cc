@@ -112,7 +112,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
     project_context_factory_ = std::make_unique<logger::ProjectContextFactory>(std::move(registry));
     aggregate_storage_ =
         LocalAggregateStorage::New(LocalAggregateStorage::StorageStrategy::Immediate, test_folder(),
-                                   fs(), project_context_factory_.get());
+                                   fs(), project_context_factory_.get(), 0);
   }
 
   MetricAggregateRef GetMetricAggregate(uint32_t metric_id) {
@@ -403,7 +403,7 @@ class BasicLogger : public logger::testing::FakeLogger {
 TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
   aggregate_storage_ =
       LocalAggregateStorage::New(LocalAggregateStorage::StorageStrategy::Delayed, test_folder(),
-                                 fs(), project_context_factory_.get());
+                                 fs(), project_context_factory_.get(), 0);
   observation_store::FileObservationStore obs_store(10000, 10000, 10000, fs(), nullptr,
                                                     test_folder() + "/obs_store");
   BasicLogger logger(this);
