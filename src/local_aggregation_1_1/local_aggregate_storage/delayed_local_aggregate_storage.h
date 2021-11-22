@@ -50,6 +50,7 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   DelayedLocalAggregateStorage(
       std::string filename, util::FileSystem *fs,
       const logger::ProjectContextFactory *global_project_context_factory,
+      size_t per_project_reserved_bytes,
       std::chrono::milliseconds writeback_frequency = kDefaultWritebackFrequency);
 
   ~DelayedLocalAggregateStorage() override;

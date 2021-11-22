@@ -18,8 +18,10 @@ namespace cobalt::local_aggregation {
 
 ImmediateLocalAggregateStorage::ImmediateLocalAggregateStorage(
     std::string base_directory, util::FileSystem *fs,
-    const logger::ProjectContextFactory *global_project_context_factory)
-    : base_directory_(std::move(base_directory)),
+    const logger::ProjectContextFactory *global_project_context_factory,
+    size_t per_project_reserved_bytes)
+    : LocalAggregateStorage(per_project_reserved_bytes),
+      base_directory_(std::move(base_directory)),
       fs_(fs),
       proto_store_(fs_),
       global_project_context_factory_(global_project_context_factory) {
@@ -182,6 +184,7 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
         global_project_context_factory_->NewProjectContext(project);
     for (lib::MetricIdentifier metric_identifier : ctx->ListMetrics()) {
       std::string metric_file = absl::StrCat(project_dir, "/", metric_identifier.metric_id());
+      UpdateProjectSizeBy(metric_identifier.project(), fs_->FileSize(metric_file).ValueOr(0));
       if (!fs_->FileExists(metric_file)) {
         aggregates_[metric_identifier] = MetricAggregate();
       }
