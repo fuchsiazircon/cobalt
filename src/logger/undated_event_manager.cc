@@ -48,7 +48,12 @@ Status UndatedEventManager::Save(std::unique_ptr<EventRecord> event_record) {
   if (lock->flushed) {
     LOG(WARNING) << "Event saved after the queue has been flushed for metric: "
                  << saved_record->event_record->GetLogDetails();
-    return FlushSavedRecord(std::move(saved_record), lock->reference_system_time_,
+    const std::chrono::system_clock::time_point& reference_clock_time =
+        (saved_record->event_record->metric()->time_zone_policy() ==
+         MetricDefinition::IMPLEMENTATION_DEFINED)
+            ? lock->reference_impl_defined_time_
+            : lock->reference_system_time_;
+    return FlushSavedRecord(std::move(saved_record), reference_clock_time,
                             lock->reference_monotonic_time_);
   }
 
@@ -67,20 +72,27 @@ Status UndatedEventManager::Save(std::unique_ptr<EventRecord> event_record) {
 }
 
 Status UndatedEventManager::Flush(util::SystemClockInterface* system_clock,
+                                  util::SystemClockInterface* impl_defined_clock,
                                   InternalMetrics* internal_metrics) {
   // should no longer be incoming records to save as the clock is now accurate.
   auto lock = protected_saved_records_fields_.lock();
 
   // Get reference times that will be used to convert the saved event record's monotonic time to an
-  // accurate system time.
+  // accurate time according to a system or implementation-defined clock.
   lock->reference_system_time_ = system_clock->now();
+  lock->reference_impl_defined_time_ = impl_defined_clock->now();
   lock->reference_monotonic_time_ = steady_clock_->now();
 
   std::unique_ptr<SavedEventRecord> saved_record;
   while (!lock->saved_records_.empty()) {
     saved_record = std::move(lock->saved_records_.front());
     auto log_details = saved_record->event_record->GetLogDetails();
-    Status result = FlushSavedRecord(std::move(saved_record), lock->reference_system_time_,
+    const std::chrono::system_clock::time_point& reference_clock_time =
+        (saved_record->event_record->metric()->time_zone_policy() ==
+         MetricDefinition::IMPLEMENTATION_DEFINED)
+            ? lock->reference_impl_defined_time_
+            : lock->reference_system_time_;
+    Status result = FlushSavedRecord(std::move(saved_record), reference_clock_time,
                                      lock->reference_monotonic_time_);
     lock->saved_records_.pop_front();
     if (!result.ok()) {
@@ -115,12 +127,12 @@ Status UndatedEventManager::Flush(util::SystemClockInterface* system_clock,
 
 Status UndatedEventManager::FlushSavedRecord(
     std::unique_ptr<SavedEventRecord> saved_record,
-    const std::chrono::system_clock::time_point& reference_system_time,
+    const std::chrono::system_clock::time_point& reference_clock_time,
     const std::chrono::steady_clock::time_point& reference_monotonic_time) {
-  // Convert the recorded monotonic time to a system time.
+  // Convert the recorded monotonic time to a wall clock time.
   const std::chrono::seconds& time_shift = std::chrono::duration_cast<std::chrono::seconds>(
       reference_monotonic_time - saved_record->monotonic_time);
-  std::chrono::system_clock::time_point event_timestamp = reference_system_time - time_shift;
+  std::chrono::system_clock::time_point event_timestamp = reference_clock_time - time_shift;
 
   auto event_logger = internal::EventLogger::Create(
       saved_record->event_record->metric()->metric_type(), encoder_, event_aggregator_,

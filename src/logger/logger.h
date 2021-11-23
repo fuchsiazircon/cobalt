@@ -72,7 +72,8 @@ class Logger : public LoggerInterface {
          local_aggregation::EventAggregator* event_aggregator,
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
-         bool enable_replacement_metrics = false, InternalMetrics* internal_metrics = nullptr);
+         util::SystemClockInterface* impl_defined_clock, bool enable_replacement_metrics = false,
+         InternalMetrics* internal_metrics = nullptr);
 
   // Constructor for a Logger when the clock is not yet accurate.
   //
@@ -113,6 +114,7 @@ class Logger : public LoggerInterface {
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
          util::ValidatedClockInterface* validated_clock,
+         util::SystemClockInterface* impl_defined_clock,
          std::weak_ptr<UndatedEventManager> undated_event_manager,
          bool enable_replacement_metrics = false, InternalMetrics* internal_metrics = nullptr);
 
@@ -187,6 +189,7 @@ class Logger : public LoggerInterface {
   const ObservationWriter* observation_writer_;
   const system_data::SystemDataInterface* system_data_;
   util::ValidatedClockInterface* validated_clock_;
+  util::SystemClockInterface* impl_defined_clock_;
   std::unique_ptr<util::ValidatedClockInterface> local_validated_clock_;
   std::weak_ptr<UndatedEventManager> undated_event_manager_;
 
