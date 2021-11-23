@@ -155,7 +155,8 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   ASSERT_TRUE(aggregation->AddEvent(*record).ok());
   ASSERT_TRUE(aggregation->AddEvent(*record).ok());
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1));
+  aggregation->GenerateAggregatedObservations(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1),
+                                              TimeInfo::FromHourId(1));
 
   ASSERT_EQ(test_writer.num_observations_added(), 2);
   ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
@@ -213,7 +214,8 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
     ASSERT_TRUE(aggregation->AddEvent(*record).ok());
   }
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1),
+                                              TimeInfo::FromDayIndex(1));
 
   EXPECT_EQ(test_writer.num_observations_added(), 2);
   EXPECT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
@@ -264,7 +266,8 @@ TEST_F(LocalAggregationTest, DISABLED_ReportAllWorks) {
     }
   }
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1),
+                                              TimeInfo::FromDayIndex(1));
 
   ASSERT_EQ(test_writer.num_observations_added(), kNumPartitions);
   ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
