@@ -74,7 +74,10 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
     mock_clock_->set_time(kStartingTimePoint);
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(mock_clock_.get());
     validated_clock_->SetAccurate(true);
+    impl_defined_clock_ = std::make_unique<util::IncrementingSystemClock>();
+    impl_defined_clock_->set_time(kStartingTimePoint);
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     test_writer_ = std::make_unique<logger::testing::FakeObservationStore>();
@@ -99,6 +102,14 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
   std::shared_ptr<const logger::ProjectContext> GetProjectContext() {
     return global_project_context_factory_->NewProjectContext(
         lib::CustomerIdentifier(kCustomerId).ForProject(kProjectId));
+  }
+
+  ObservationGenerator::GenerationTimeInfo GetGenerationTimeInfo() {
+    return ObservationGenerator::GenerationTimeInfo{
+        .utc = util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
+        .local = util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL),
+        .impl_defined = util::TimeInfo::FromTimePointPrevious(
+            impl_defined_clock_->now(), MetricDefinition::IMPLEMENTATION_DEFINED)};
   }
 
   void VerifyStoredIntegerObservation(
@@ -143,6 +154,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
  private:
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
   std::unique_ptr<util::FakeValidatedClock> validated_clock_;
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
 };
 
@@ -200,9 +212,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
 
   // Before any events occur, aggregation run happens, no observations are generated.
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_EQ(test_writer_->num_observations_added(), 0);
 
   // 10 minutes later, 4 events occur.
@@ -222,9 +232,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
 
   // 50 minutes later (1 hour from the previous run) at 8:10PM, aggregation run happens.
   mock_clock_->increment_by(std::chrono::minutes(50));
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
 
   // 2 observations created, for fleetwide_occurrence_counts_report and hourly_device_histograms.
   ASSERT_EQ(test_writer_->num_observations_added(), 2);
@@ -236,9 +244,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
 
   // An hour later at 9:10PM, no more events, next aggregation run happens.
   mock_clock_->increment_by(std::chrono::minutes(60));
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
 
   // Still only the original 2 observations created.
   ASSERT_EQ(test_writer_->num_observations_added(), 2);
@@ -254,9 +260,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
 
   // 15 minutes later (1 hour from the previous run) at 10:10PM, aggregation run happens.
   mock_clock_->increment_by(std::chrono::minutes(15));
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
 
   // 2 new observations created, this time with an incremental count of 2.
   ASSERT_EQ(test_writer_->num_observations_added(), 4);
@@ -268,18 +272,14 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
 
   // An hour later at 11:10PM, no more events, next aggregation run happens.
   mock_clock_->increment_by(std::chrono::minutes(60));
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
 
   // Still only the expected 4 observations created.
   ASSERT_EQ(test_writer_->num_observations_added(), 4);
 
   // An hour later at 12:10AM (after midnight UTC), daily event aggregation run happens.
   mock_clock_->increment_by(std::chrono::minutes(60));
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
 
   // 6 new observations are created, one for each of the UNIQUE_DEVICE_COUNTS reports.
   ASSERT_EQ(test_writer_->num_observations_added(), 10);
@@ -306,17 +306,13 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   // The next day, no events occur so all 23 hourly aggregation runs create no new observations.
   for (int i = 1; i <= 23; i++) {
     mock_clock_->increment_by(std::chrono::minutes(60));
-    aggregation->GenerateAggregatedObservations(
-        util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-        util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+    aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
     ASSERT_EQ(test_writer_->num_observations_added(), 10);
   }
 
   // Finally, at 12:10AM (just after midnight UTC), daily event aggregation run happens.
   mock_clock_->increment_by(std::chrono::minutes(60));
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
 
   // 3 new observations are created for the next day, only for the 7-day window
   // UNIQUE_DEVICE_COUNTS reports.
@@ -347,9 +343,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWriterFailures) {
   std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
 
   // Before any events occur, aggregation run happens, no observations are generated.
-  Status status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  Status status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_EQ(status.error_code(), StatusCode::OK);
   ASSERT_EQ(test_writer_->num_observations_added(), 0);
 
@@ -372,9 +366,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWriterFailures) {
   // But errors occur in the writing to the ObservationStore.
   test_writer_->SetFailCalls(true);
   mock_clock_->increment_by(std::chrono::minutes(50));
-  status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_NE(status.error_code(), StatusCode::OK);
   ASSERT_EQ(test_writer_->num_observations_added(), 0);
 
@@ -382,9 +374,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWriterFailures) {
   // The previously aggregated events should be retried. This time the writing succeeds.
   test_writer_->SetFailCalls(false);
   mock_clock_->increment_by(std::chrono::minutes(60));
-  status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_EQ(status.error_code(), StatusCode::OK);
 
   // 2 observations created, for fleetwide_occurrence_counts_report and hourly_device_histograms.
@@ -408,9 +398,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWriterFailures) {
   // But errors occur again in the writing to the ObservationStore.
   test_writer_->SetFailCalls(true);
   mock_clock_->increment_by(std::chrono::minutes(15));
-  status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_NE(status.error_code(), StatusCode::OK);
   ASSERT_EQ(test_writer_->num_observations_added(), 2);
 
@@ -424,26 +412,20 @@ TEST_F(LocalAggregationTest, GenerateObservationsWriterFailures) {
 
   // 30 minutes later at 11:10PM, next aggregation run happens, but still fails.
   mock_clock_->increment_by(std::chrono::minutes(30));
-  status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_NE(status.error_code(), StatusCode::OK);
   ASSERT_EQ(test_writer_->num_observations_added(), 2);
 
   // An hour later at 12:10AM (after midnight UTC), daily event aggregation run happens and fails.
   mock_clock_->increment_by(std::chrono::minutes(60));
-  status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_NE(status.error_code(), StatusCode::OK);
   ASSERT_EQ(test_writer_->num_observations_added(), 2);
 
   // An hour later at 1:10AM (after midnight UTC), now aggregation succeeds, both daily and hourly.
   test_writer_->SetFailCalls(false);
   mock_clock_->increment_by(std::chrono::minutes(60));
-  status = aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(mock_clock_->now(), MetricDefinition::LOCAL));
+  status = aggregation->GenerateAggregatedObservations(GetGenerationTimeInfo());
   ASSERT_EQ(status.error_code(), StatusCode::OK);
 
   // 8 total new observations created.
@@ -500,9 +482,11 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
       std::chrono::system_clock::from_time_t(timegm(&tm));
 
   // Before any events occur, aggregation run happens, no observations are generated.
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
   ASSERT_EQ(test_writer_->num_observations_added(), 0);
 
   // 10 minutes later, 4 events occur with event code 45.
@@ -525,9 +509,11 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
 
   // 50 minutes later (1 hour from the previous run) at 8:10PM, aggregation run happens.
   system_time += std::chrono::minutes(50);
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
   // 4 observations created, for the expedited UNIQUE_DEVICE_COUNTS reports.
   ASSERT_EQ(test_writer_->num_observations_added(), 4);
@@ -546,9 +532,11 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
 
   // An hour later at 9:10PM, no more events, next aggregation run happens.
   system_time += std::chrono::minutes(60);
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
   // Still only the original observations created, expedited observations are not re-sent.
   ASSERT_EQ(test_writer_->num_observations_added(), 4);
@@ -568,9 +556,11 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
 
   // 15 minutes later (1 hour from the previous run) at 10:10PM, aggregation run happens.
   system_time += std::chrono::minutes(15);
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
   // 2 new observation for the AT_LEAST_ONCE reports, with the new event code of 46.
   // Note that the expedited SELECT_FIRST report was already sent, so doesn't get new observations.
@@ -585,18 +575,22 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
 
   // An hour later at 11:10PM, no more events, next aggregation run happens.
   system_time += std::chrono::minutes(60);
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
   // Still only the expected original observation created.
   ASSERT_EQ(test_writer_->num_observations_added(), 6);
 
   // An hour later at 12:10AM (after midnight UTC), daily event aggregation run happens.
   system_time += std::chrono::minutes(60);
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
   // Note that the daily expedited reports were already sent, so they don't get new observations.
   // But 2 more expedited observations are created for the next day's 7day reports: an AT_LEAST_ONCE
@@ -614,17 +608,21 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
   // The next day, no events occur so all 23 hourly aggregation runs create no new observations.
   for (int i = 1; i <= 23; i++) {
     system_time += std::chrono::minutes(60);
-    aggregation->GenerateAggregatedObservations(
-        util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-        util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+    aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+        .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+        .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+        .impl_defined = util::TimeInfo::FromTimePointPrevious(
+            system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
     ASSERT_EQ(test_writer_->num_observations_added(), 8);
   }
 
   // Finally, at 12:10AM (just after midnight UTC), daily event aggregation run happens.
   system_time += std::chrono::minutes(60);
-  aggregation->GenerateAggregatedObservations(
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+  aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+      .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+      .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+      .impl_defined = util::TimeInfo::FromTimePointPrevious(
+          system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
   // 2 new observations are created, again only for the 7-day window UNIQUE_DEVICE_COUNTS reports.
   ASSERT_EQ(test_writer_->num_observations_added(), 10);
@@ -643,17 +641,21 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
     // The 23 hourly aggregation runs.
     for (int i = 1; i <= 23; i++) {
       system_time += std::chrono::minutes(60);
-      aggregation->GenerateAggregatedObservations(
-          util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-          util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+      aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+          .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+          .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+          .impl_defined = util::TimeInfo::FromTimePointPrevious(
+              system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
       ASSERT_EQ(test_writer_->num_observations_added(), 10 + 2 * j);
     }
 
     // The 12:10AM (just after midnight UTC) daily event aggregation run.
     system_time += std::chrono::minutes(60);
-    aggregation->GenerateAggregatedObservations(
-        util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-        util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+    aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+        .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+        .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+        .impl_defined = util::TimeInfo::FromTimePointPrevious(
+            system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
 
     // 2 new observations are created for the 7-day window UNIQUE_DEVICE_COUNTS reports.
     ASSERT_EQ(test_writer_->num_observations_added(), 12 + 2 * j);
@@ -671,11 +673,56 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
   // Finally, on the 8th day, and all subsequent days, no observations are created at all.
   for (int i = 1; i <= 72; i++) {  // run 72 more hours to be sure
     system_time += std::chrono::minutes(60);
-    aggregation->GenerateAggregatedObservations(
-        util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
-        util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL));
+    aggregation->GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo{
+        .utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC),
+        .local = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL),
+        .impl_defined = util::TimeInfo::FromTimePointPrevious(
+            system_time, MetricDefinition::IMPLEMENTATION_DEFINED)});
     ASSERT_EQ(test_writer_->num_observations_added(), 18);
   }
+}
+
+// TODO: Set up MetadataBuilder first so that it doesn't log an error.
+TEST_F(LocalAggregationTest, GenerateObservationsWorksImplDefinedTimeZone) {
+  std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();
+  lib::MetricIdentifier metric_id =
+      project_context->Identifier().ForMetric(kOccurrenceMetricImplDefinedTimeMetricId);
+  const MetricDefinition* metric =
+      project_context->GetMetric(kOccurrenceMetricImplDefinedTimeMetricId);
+  // This test assumes that this metric has no reports with added privacy.
+  for (const ReportDefinition& report : metric->reports()) {
+    ASSERT_EQ(ReportDefinition::NO_ADDED_PRIVACY, report.privacy_level());
+  }
+
+  std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
+
+  auto record = logger::EventRecord::MakeEventRecord(project_context,
+                                                     kOccurrenceMetricImplDefinedTimeMetricId)
+                    .ValueOrDie();
+
+  // Log 2 occurrences for day index 0 and hour id 1.
+  auto* occurrence = record->event()->mutable_occurrence_event();
+  occurrence->add_event_code(OccurrenceMetricImplDefinedTimeMetricDimensionFirstDimension_Code0);
+  occurrence->set_count(1);
+  record->event()->set_day_index(0);
+  record->event()->set_hour_id(1);
+  ASSERT_TRUE(aggregation->AddEvent(*record).ok());
+  ASSERT_TRUE(aggregation->AddEvent(*record).ok());
+
+  // Generate an observation for hour id = 1 according to the IMPLEMENTATION_DEFINED clock
+  // while the other clocks are set to hour id = 0.
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(0),
+                                               .local = TimeInfo::FromHourId(0),
+                                               .impl_defined = TimeInfo::FromHourId(1)});
+
+  // Assumes that the test metric with the IMPLEMENTATION_DEFINED time zone policy has 1 hourly
+  // report.
+  ASSERT_EQ(test_writer_->num_observations_added(), 1);
+  VerifyStoredIntegerObservation(
+      0,
+      metric_id.ForReport(kOccurrenceMetricImplDefinedTimeFleetwideOccurrenceCountsReportReportId),
+      0, {2}, {{OccurrenceMetricImplDefinedTimeMetricDimensionFirstDimension_Code0}});
 }
 
 // TODO(fxbug.dev/87271): Re-enable once REPORT_ALL is re-implemented.
@@ -720,7 +767,10 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
     ASSERT_TRUE(aggregation->AddEvent(*record).ok());
   }
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(1),
+                                               .local = TimeInfo::FromHourId(1),
+                                               .impl_defined = TimeInfo::FromHourId(1)});
 
   EXPECT_EQ(test_writer_->num_observations_added(), 2);
   EXPECT_EQ(test_writer_->metadata_received[0]->customer_id(), kCustomerId);
@@ -769,7 +819,10 @@ TEST_F(LocalAggregationTest, DISABLED_ReportAllWorks) {
     }
   }
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(1),
+                                               .local = TimeInfo::FromHourId(1),
+                                               .impl_defined = TimeInfo::FromHourId(1)});
 
   ASSERT_EQ(test_writer_->num_observations_added(), kNumPartitions);
   ASSERT_EQ(test_writer_->metadata_received[0]->customer_id(), kCustomerId);

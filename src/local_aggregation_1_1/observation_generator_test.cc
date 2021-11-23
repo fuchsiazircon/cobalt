@@ -103,13 +103,14 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
  public:
   void SetUp() override {
     MakeTestFolder();
-
     system_clock_ = std::make_unique<util::IncrementingSystemClock>();
     system_clock_->increment_by(std::chrono::hours(24 * 100));
     starting_time_info_ = TimeInfo::FromTimePoint(system_clock_->now(), MetricDefinition::UTC);
     test_clock_ = std::make_unique<util::FakeValidatedClock>(system_clock_.get());
     test_clock_->SetAccurate(true);
+    impl_defined_clock_ = std::make_unique<util::IncrementingSystemClock>();
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, test_clock_.get(),
+                                                          impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     SetRegistry();
@@ -139,8 +140,8 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   void TearDown() override { observation_generator_->ShutDown(); }
 
-  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local) {
-    return observation_generator_->GenerateObservationsOnce(utc, local);
+  Status GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo time_info) {
+    return observation_generator_->GenerateObservationsOnce(time_info);
   }
 
   friend class BasicLogger;
@@ -151,6 +152,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
   std::unique_ptr<util::FakeValidatedClock> test_clock_;
   TimeInfo starting_time_info_;
 
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
@@ -216,7 +218,10 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
 
   for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
        i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(i),
+                                                 .local = TimeInfo::FromHourId(i),
+                                                 .impl_defined = TimeInfo::FromHourId(i)});
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
@@ -270,7 +275,10 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
 
   for (uint32_t i = starting_time_info_.day_index + 1;
        i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
-    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromDayIndex(i),
+                                                 .local = TimeInfo::FromDayIndex(i),
+                                                 .impl_defined = TimeInfo::FromDayIndex(i)});
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_TRUE(last_metadata);
@@ -330,9 +338,11 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   // This generation should fail because the aggregation procedure couldn't be created.
-  EXPECT_NE(
-      StatusCode::OK,
-      GenerateObservationsOnce(TimeInfo::FromDayIndex(0), TimeInfo::FromDayIndex(0)).error_code());
+  EXPECT_NE(StatusCode::OK, GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+                                                         .utc = TimeInfo::FromHourId(0),
+                                                         .local = TimeInfo::FromHourId(0),
+                                                         .impl_defined = TimeInfo::FromHourId(0)})
+                                .error_code());
 
   // Reset to default registry.
   SetRegistry();
@@ -342,7 +352,10 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   for (uint32_t i = starting_time_info_.day_index + 1;
        i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
     EXPECT_EQ(StatusCode::OK,
-              GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i))
+              GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+                                           .utc = TimeInfo::FromDayIndex(i),
+                                           .local = TimeInfo::FromDayIndex(i),
+                                           .impl_defined = TimeInfo::FromDayIndex(i)})
                   .error_code());
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
@@ -396,8 +409,11 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer,
                                 std::make_unique<FakePrivacyEncoder>(true, kNumPrivateObs));
-  GenerateObservationsOnce(TimeInfo::FromHourId(starting_time_info_.hour_id),
-                           TimeInfo::FromHourId(starting_time_info_.hour_id));
+  GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+      .utc = TimeInfo::FromHourId(starting_time_info_.hour_id),
+      .local = TimeInfo::FromHourId(starting_time_info_.hour_id),
+      // TODO fix this hour id
+      .impl_defined = TimeInfo::FromHourId(1)});
 
   EXPECT_EQ(observations.size(), kNumPrivateObs);
   EXPECT_EQ(contribution_count, 1);
@@ -454,7 +470,10 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
 
   for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
        i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(i),
+                                                 .local = TimeInfo::FromHourId(i),
+                                                 .impl_defined = TimeInfo::FromHourId(i)});
   }
 }
 

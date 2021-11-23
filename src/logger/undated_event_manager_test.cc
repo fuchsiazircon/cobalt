@@ -73,15 +73,19 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
     mock_steady_clock_ = new IncrementingSteadyClock();
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(mock_system_clock_.get());
     validated_clock_->SetAccurate(true);
+    mock_impl_defined_clock_ = std::make_unique<IncrementingSystemClock>();
 
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
+
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          mock_impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
+
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
@@ -124,6 +128,7 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
   std::unique_ptr<util::FakeValidatedClock> validated_clock_;
 
  private:
+  std::unique_ptr<IncrementingSystemClock> mock_impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
@@ -156,7 +161,8 @@ TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
 
   // Flush the saved events, this will generate immediate observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
@@ -189,7 +195,8 @@ TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
 
   // Flush the saved events, this will generate immediate observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
@@ -224,7 +231,8 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
   // observations.
   mock_steady_clock_->increment_by(std::chrono::hours(24));
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
@@ -287,7 +295,8 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
 
   // Flush the saved events, this will generate immediate observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
@@ -314,7 +323,8 @@ TEST_F(UndatedEventManagerTest, SaveAfterFlush) {
 
   // Flush the empty manager, this will not generate any observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, observation_store_->num_observations_added());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());

@@ -31,13 +31,14 @@ class MetadataBuilderTest : public util::testing::TestWithFiles {
     system_clock_->set_increment(std::chrono::hours(1));
     test_clock_ = std::make_unique<util::FakeValidatedClock>(system_clock_.get());
     test_clock_->SetAccurate(true);
-
+    impl_defined_clock_ = std::make_unique<util::IncrementingSystemClock>();
     SetupBuilder();
   }
 
   void SetupBuilder() {
     system_data_ = std::make_unique<system_data::FakeSystemData>();
     builder_ = std::make_unique<MetadataBuilder>(system_data_.get(), test_clock_.get(),
+                                                 impl_defined_clock_.get(),
                                                  system_data_cache_path(), fs());
   }
 
@@ -57,6 +58,7 @@ class MetadataBuilderTest : public util::testing::TestWithFiles {
   std::unique_ptr<system_data::FakeSystemData> system_data_;
   std::unique_ptr<util::IncrementingSystemClock> system_clock_;
   std::unique_ptr<util::FakeValidatedClock> test_clock_;
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
 
   std::unique_ptr<MetadataBuilder> builder_;
 };
@@ -70,7 +72,7 @@ TEST(MetadataBuilder, CanBeConstructedWithEmptySystemDataCachePath) {
   test_clock->SetAccurate(true);
   std::unique_ptr<system_data::FakeSystemData> system_data =
       std::make_unique<system_data::FakeSystemData>();
-  MetadataBuilder builder(system_data.get(), test_clock.get(), "", nullptr);
+  MetadataBuilder builder(system_data.get(), test_clock.get(), system_clock.get(), "", nullptr);
 }
 
 TEST_F(MetadataBuilderTest, FiltersAsExpected) {

@@ -65,11 +65,13 @@ class UndatedEventManager {
   // |event_record| The event that occurred.
   Status Save(std::unique_ptr<EventRecord> event_record);
 
-  // Flush all the saved events now that the system clock is accurate.
+  // Flush all the saved events now that all necessary clocks are accurate.
   //
   // |system_clock| The system clock that can now be used to log events.
+  // |system_clock| The implementation-defined clock that can now be used to log events.
   // |internal_metrics| A (possible nullptr) instance of InternalMetrics.
-  Status Flush(util::SystemClockInterface* system_clock, InternalMetrics* internal_metrics);
+  Status Flush(util::SystemClockInterface* system_clock,
+               util::SystemClockInterface* impl_defined_clock, InternalMetrics* internal_metrics);
 
   // Get the current number of events that are being saved.
   int NumSavedEvents() const;
@@ -82,7 +84,7 @@ class UndatedEventManager {
   }
 
   Status FlushSavedRecord(std::unique_ptr<SavedEventRecord> saved_record,
-                          const std::chrono::system_clock::time_point& reference_system_time,
+                          const std::chrono::system_clock::time_point& reference_clock_time,
                           const std::chrono::steady_clock::time_point& reference_monotonic_time);
 
   // Used only to construct EventLogger instances.
@@ -112,6 +114,7 @@ class UndatedEventManager {
     // If |flushed_| is true, these will contain the reference clock values at the time of the
     // flush.
     std::chrono::system_clock::time_point reference_system_time_;
+    std::chrono::system_clock::time_point reference_impl_defined_time_;
     std::chrono::steady_clock::time_point reference_monotonic_time_;
   };
   util::RWProtectedFields<SavedRecordsFields> protected_saved_records_fields_;
