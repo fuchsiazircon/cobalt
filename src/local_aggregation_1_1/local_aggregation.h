@@ -40,9 +40,14 @@ class LocalAggregation {
   // Start should be called when the system is ready to start the background process for generating
   // observations based on the aggregated events.
   //
-  // |clock|: An implementation of the SystemClockInterface. The caller should make sure that this
-  // clock is an accurate representation of the current system time before calling Start.
-  void Start(std::unique_ptr<util::SystemClockInterface> clock);
+  // |system_clock|: An implementation of the SystemClockInterface. The caller should make sure that
+  // this clock is an accurate representation of the current system time before calling Start.
+  //
+  // |impl_defined_clock|: Another implementation of the SystemClockInterface, used to aggregate
+  // metrics with the IMPLEMENTATION_DEFINED time zone policy. For example, this could be a clock
+  // which adds a custom offset to UTC time.
+  void Start(std::unique_ptr<util::SystemClockInterface> system_clock,
+             std::unique_ptr<util::SystemClockInterface> impl_defined_clock);
 
   // ShutDown stops all background process and waits until they end.
   void ShutDown();
@@ -50,12 +55,10 @@ class LocalAggregation {
   // GenerateAggregatedObservations forces the observation generator to run a single observation
   // generation pass. This should not be called if Start() has been called previously.
   //
-  // |utc| A TimeInfo for UTC based metrics. Can be created from a day_index using
-  //       `TimeInfo::FromDayIndex(day_index)`
-  // |local| A TimeInfo for LOCAL based metrics. Can be created from a day_index using
-  //         `TimeInfo::FromDayIndex(day_index)`. (This may be set to the same value as utc in
-  //         testing)
-  Status GenerateAggregatedObservations(util::TimeInfo utc, util::TimeInfo local);
+  // |time_info|: Contains a `util::TimeInfo` for each of the metric `TimeZonePolicy` options,
+  // specifying the time period for which observations should be generated for metrics with that
+  // policy.
+  Status GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo time_info);
 
   // AddEvent adds an EventRecord to local aggregation.
   Status AddEvent(const logger::EventRecord &event_record);
@@ -79,6 +82,7 @@ class LocalAggregation {
   MetadataBuilder *metadata_builder_;
   ObservationGenerator observation_generator_;
   std::unique_ptr<util::SystemClockInterface> system_clock_;
+  std::unique_ptr<util::SystemClockInterface> impl_defined_clock_;
   bool is_disabled_ = false;
 };
 

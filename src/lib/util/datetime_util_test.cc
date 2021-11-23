@@ -373,6 +373,14 @@ TEST(DatetimeUtilTest, TimeToHourIdTest) {
   EXPECT_EQ(kUtcSummerExactHourId, TimeToHourId(kSummerExactHourTimestamp, MetricDefinition::UTC));
   EXPECT_EQ(kUtcSummerOffHourId, TimeToHourId(kSummerOffHourTimestamp, MetricDefinition::UTC));
   EXPECT_EQ(kUtcWinterHourId, TimeToHourId(kWinterTimestamp, MetricDefinition::UTC));
+
+  EXPECT_EQ(kUtcSummerExactHourId,
+            TimeToHourId(kSummerExactHourTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+  EXPECT_EQ(kUtcSummerOffHourId,
+            TimeToHourId(kSummerOffHourTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+  EXPECT_EQ(kUtcWinterHourId,
+            TimeToHourId(kWinterTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+
   // Only perform the following check when running this test in the Pacific
   // timezone. Note that |timezone| is a global variable defined in <ctime>
   // that stores difference between UTC and the latest local standard time, in
@@ -408,6 +416,7 @@ TEST(DatetimeUtilTest, TimeToDayIndexTest) {
   static const uint32_t kPacificDayIndex = 17136;
 
   EXPECT_EQ(kUtcDayIndex, TimeToDayIndex(kSomeTimestamp, MetricDefinition::UTC));
+  EXPECT_EQ(kUtcDayIndex, TimeToDayIndex(kSomeTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
   // Only perform the following check when running this test in the Pacific
   // timezone. Note that |timezone| is a global variable defined in <ctime>
   // that stores difference between UTC and the latest local standard time, in
