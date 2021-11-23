@@ -29,15 +29,18 @@ class MetadataBuilderTest : public util::testing::TestWithFiles {
 
     system_clock_ = std::make_unique<util::IncrementingSystemClock>();
     system_clock_->set_increment(std::chrono::hours(1));
-    test_clock_ = std::make_unique<util::FakeValidatedClock>(system_clock_.get());
-    test_clock_->SetAccurate(true);
-
+    validated_clock_ = std::make_unique<util::FakeValidatedClock>(system_clock_.get());
+    validated_clock_->SetAccurate(true);
+    // Provide an implementation-defined clock that advances twice as fast as `system_clock_`.
+    impl_defined_clock_ = std::make_unique<util::IncrementingSystemClock>();
+    impl_defined_clock_->set_increment(std::chrono::hours(2));
     SetupBuilder();
   }
 
   void SetupBuilder() {
     system_data_ = std::make_unique<system_data::FakeSystemData>();
-    builder_ = std::make_unique<MetadataBuilder>(system_data_.get(), test_clock_.get(),
+    builder_ = std::make_unique<MetadataBuilder>(system_data_.get(), validated_clock_.get(),
+                                                 impl_defined_clock_.get(),
                                                  system_data_cache_path(), fs());
   }
 
@@ -56,7 +59,8 @@ class MetadataBuilderTest : public util::testing::TestWithFiles {
  protected:
   std::unique_ptr<system_data::FakeSystemData> system_data_;
   std::unique_ptr<util::IncrementingSystemClock> system_clock_;
-  std::unique_ptr<util::FakeValidatedClock> test_clock_;
+  std::unique_ptr<util::FakeValidatedClock> validated_clock_;
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
 
   std::unique_ptr<MetadataBuilder> builder_;
 };
@@ -65,12 +69,14 @@ TEST(MetadataBuilder, CanBeConstructedWithEmptySystemDataCachePath) {
   std::unique_ptr<util::IncrementingSystemClock> system_clock =
       std::make_unique<util::IncrementingSystemClock>();
   system_clock->set_increment(std::chrono::hours(1));
-  std::unique_ptr<util::FakeValidatedClock> test_clock =
+  std::unique_ptr<util::FakeValidatedClock> validated_clock =
       std::make_unique<util::FakeValidatedClock>(system_clock.get());
-  test_clock->SetAccurate(true);
+  validated_clock->SetAccurate(true);
+  util::IncrementingSystemClock *impl_defined_clock = system_clock.get();
   std::unique_ptr<system_data::FakeSystemData> system_data =
       std::make_unique<system_data::FakeSystemData>();
-  MetadataBuilder builder(system_data.get(), test_clock.get(), "", nullptr);
+  MetadataBuilder builder(system_data.get(), validated_clock.get(), impl_defined_clock, "",
+                          nullptr);
 }
 
 TEST_F(MetadataBuilderTest, FiltersAsExpected) {
@@ -164,6 +170,40 @@ TEST_F(MetadataBuilderTest, CollectsAsExpected) {
   EXPECT_EQ(metadata->system_profile().system_version(), "Version 47");
 }
 
+TEST_F(MetadataBuilderTest, CollectsAsExpectedImplDefinedTime) {
+  Project proj;
+  MetricDefinition metric;
+  metric.set_time_zone_policy(MetricDefinition::IMPLEMENTATION_DEFINED);
+  ReportDefinition report;
+  report.set_system_profile_selection(SystemProfileSelectionPolicy::SELECT_FIRST);
+  report.set_local_aggregation_period(WindowSize::WINDOW_1_DAY);
+  report.add_system_profile_field(SystemProfileField::SYSTEM_VERSION);
+  for (int i = 0; i < 24 * 7; i++) {
+    system_data_->SetVersion(absl::StrCat("Version ", i + 1));
+  }
+
+  logger::MetricRef metric_ref(&proj, &metric);
+  auto metadata = BuildForDay(metric_ref, report, 0);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 1");
+
+  metadata = BuildForDay(metric_ref, report, 1);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 12");
+
+  metadata = BuildForDay(metric_ref, report, 2);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 24");
+
+  report.set_local_aggregation_period(WindowSize::WINDOW_7_DAYS);
+  metadata = BuildForDay(metric_ref, report, 6);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 1");
+
+  report.set_system_profile_selection(SystemProfileSelectionPolicy::SELECT_LAST);
+  metadata = BuildForDay(metric_ref, report, 0);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 11");
+
+  metadata = BuildForDay(metric_ref, report, 1);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 23");
+}
+
 TEST_F(MetadataBuilderTest, CleanupWorks) {
   Project proj;
   MetricDefinition metric;
@@ -205,6 +245,49 @@ TEST_F(MetadataBuilderTest, CleanupWorks) {
   report.set_local_aggregation_period(WindowSize::WINDOW_1_DAY);
   metadata = BuildForDay(metric_ref, report, 6);
   EXPECT_EQ(metadata->system_profile().system_version(), "Version 144");
+}
+
+TEST_F(MetadataBuilderTest, CleanupWorksImplDefinedTime) {
+  Project proj;
+  MetricDefinition metric;
+  metric.set_time_zone_policy(MetricDefinition::IMPLEMENTATION_DEFINED);
+  ReportDefinition report;
+  report.set_system_profile_selection(SystemProfileSelectionPolicy::SELECT_FIRST);
+  report.set_local_aggregation_period(WindowSize::WINDOW_1_DAY);
+  report.add_system_profile_field(SystemProfileField::SYSTEM_VERSION);
+  for (int i = 0; i < 24 * 7; i++) {
+    system_data_->SetVersion(absl::StrCat("Version ", i + 1));
+  }
+
+  system_data_->SetVersion("Default Version");
+
+  logger::MetricRef metric_ref(&proj, &metric);
+  auto metadata = BuildForDay(metric_ref, report, 0);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 1");
+
+  metadata = BuildForDay(metric_ref, report, 1);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 12");
+
+  metadata = BuildForDay(metric_ref, report, 2);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 24");
+
+  report.set_local_aggregation_period(WindowSize::WINDOW_7_DAYS);
+  metadata = BuildForDay(metric_ref, report, 6);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 1");
+
+  builder_->CleanupBefore(std::chrono::hours(4 * 24));
+
+  report.set_local_aggregation_period(WindowSize::WINDOW_1_DAY);
+  metadata = BuildForDay(metric_ref, report, 2);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Default Version");
+
+  report.set_local_aggregation_period(WindowSize::WINDOW_7_DAYS);
+  metadata = BuildForDay(metric_ref, report, 6);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Default Version");
+
+  report.set_local_aggregation_period(WindowSize::WINDOW_1_DAY);
+  metadata = BuildForDay(metric_ref, report, 6);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 74");
 }
 
 TEST_F(MetadataBuilderTest, RestoresOnRestart) {

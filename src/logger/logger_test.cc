@@ -20,6 +20,7 @@
 #include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/local_aggregation/test_utils/test_event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
+#include "src/local_aggregation_1_1/observation_generator.h"
 #include "src/logger/encoder.h"
 #include "src/logger/fake_logger.h"
 #include "src/logger/logger_test_utils.h"
@@ -79,14 +80,19 @@ class LoggerTest : public util::testing::TestWithFiles {
                         const ExpectedAggregationParams& expected_aggregation_params) {
     MakeTestFolder();
 
-    // Create a mock clock which does not increment by default when called.
-    // Set the time to 1 year after the start of Unix time so that the start
-    // date of any aggregation window falls after the start of time.
+    // Create mock system and implementation-defined clocks which do not increment by default when
+    // called. Set the system time to 10 years after the start of Unix time so that the start date
+    // of any aggregation window falls after the start of time, and set the impl-define time to 1
+    // day earlier than the system time.
     mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(
         std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear + 6 * 3600)));
     validated_clock_ = std::make_unique<FakeValidatedClock>(mock_clock_.get());
     validated_clock_->SetAccurate(true);
+    mock_impl_defined_clock_ =
+        std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
+    mock_impl_defined_clock_->set_time(
+        std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear - kDay)));
 
     expected_aggregation_params_ = expected_aggregation_params;
     observation_store_ = std::make_unique<FakeObservationStore>();
@@ -95,6 +101,7 @@ class LoggerTest : public util::testing::TestWithFiles {
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          mock_impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     encoder_ =
@@ -122,11 +129,12 @@ class LoggerTest : public util::testing::TestWithFiles {
         observation_writer_.get(), &system_data_);
 
     std::vector<uint32_t> fake_experiment_ids = {123456789, 987654321};
-    logger_ = std::make_unique<Logger>(
-        GetTestProject(registry_base64), encoder_.get(),
-        event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
-        observation_writer_.get(), &system_data_, validated_clock_.get(), undated_event_manager_,
-        fake_experiment_ids, true, internal_metrics_.get());
+    logger_ = std::make_unique<Logger>(GetTestProject(registry_base64), encoder_.get(),
+                                       event_aggregator_mgr_->GetEventAggregator(),
+                                       local_aggregation_.get(), observation_writer_.get(),
+                                       &system_data_, validated_clock_.get(),
+                                       mock_impl_defined_clock_.get(), undated_event_manager_,
+                                       fake_experiment_ids, true, internal_metrics_.get());
   }
 
   void TearDown() override {
@@ -134,16 +142,24 @@ class LoggerTest : public util::testing::TestWithFiles {
     logger_.reset();
   }
 
-  // Returns the day index of the current day according to |mock_clock_|, in
-  // |time_zone|, without incrementing the clock.
+  // Returns the current day index of the current time according to |mock_clock_| or
+  // |mock impl_defined_clock_| depending on the time zone policy, in |time_zone|, without
+  // incrementing either clock.
   uint32_t CurrentDayIndex(MetricDefinition::TimeZonePolicy time_zone) {
-    return TimeToDayIndex(std::chrono::system_clock::to_time_t(mock_clock_->peek_now()), time_zone);
+    time_t now = (time_zone == MetricDefinition::IMPLEMENTATION_DEFINED)
+                     ? std::chrono::system_clock::to_time_t(mock_impl_defined_clock_->peek_now())
+                     : std::chrono::system_clock::to_time_t(mock_clock_->peek_now());
+    return TimeToDayIndex(now, time_zone);
   }
 
-  // Returns the hour ID of the current time according to |mock_clock_|, in
-  // |time_zone|, without incrementing the clock.
+  // Returns the hour ID of the current time according to |mock_clock_| or
+  // |mock_impl_defined_clock_| depending on the time zone policy, in |time_zone|, without
+  // incrementing either clock.
   uint32_t CurrentHourId(MetricDefinition::TimeZonePolicy time_zone) {
-    return TimeToHourId(std::chrono::system_clock::to_time_t(mock_clock_->peek_now()), time_zone);
+    time_t now = (time_zone == MetricDefinition::IMPLEMENTATION_DEFINED)
+                     ? std::chrono::system_clock::to_time_t(mock_impl_defined_clock_->peek_now())
+                     : std::chrono::system_clock::to_time_t(mock_clock_->peek_now());
+    return TimeToHourId(now, time_zone);
   }
 
   // Clears the FakeObservationStore and resets counts of Observations received
@@ -162,13 +178,23 @@ class LoggerTest : public util::testing::TestWithFiles {
     util::TimeInfo local =
         util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::LOCAL) + day_delta);
     local.hour_id += 12;
-    local_aggregation_->GenerateAggregatedObservations(utc, local);
+    util::TimeInfo impl_defined = util::TimeInfo::FromDayIndex(
+        CurrentDayIndex(MetricDefinition::IMPLEMENTATION_DEFINED) + day_delta);
+    impl_defined.hour_id += 12;
+
+    local_aggregation_->GenerateAggregatedObservations(
+        local_aggregation::ObservationGenerator::GenerationTimeInfo{
+            .utc = utc, .local = local, .impl_defined = impl_defined});
   }
 
   void GenerateHourlyAggregatedObservations(uint32_t hour_delta) {
     local_aggregation_->GenerateAggregatedObservations(
-        util::TimeInfo::FromHourId(CurrentHourId(MetricDefinition::UTC) + hour_delta),
-        util::TimeInfo::FromHourId(CurrentHourId(MetricDefinition::LOCAL) + hour_delta));
+        local_aggregation::ObservationGenerator::GenerationTimeInfo{
+            .utc = util::TimeInfo::FromHourId(CurrentHourId(MetricDefinition::UTC) + hour_delta),
+            .local =
+                util::TimeInfo::FromHourId(CurrentHourId(MetricDefinition::LOCAL) + hour_delta),
+            .impl_defined = util::TimeInfo::FromHourId(
+                CurrentHourId(MetricDefinition::IMPLEMENTATION_DEFINED) + hour_delta)});
   }
 
   std::unique_ptr<Logger> logger_;
@@ -181,6 +207,8 @@ class LoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   ExpectedAggregationParams expected_aggregation_params_;
 
+  std::unique_ptr<IncrementingSystemClock> mock_clock_;
+  std::unique_ptr<IncrementingSystemClock> mock_impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
@@ -188,17 +216,6 @@ class LoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<LocalAggregation> local_aggregation_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
-  std::unique_ptr<IncrementingSystemClock> mock_clock_;
-};
-
-// Creates a Logger for a ProjectContext where each of the metrics
-// has a report of type PER_DEVICE_NUMERIC_STATS.
-class PerDeviceNumericLoggerTest : public LoggerTest {
- protected:
-  void SetUp() override {
-    SetUpFromMetrics(testing::per_device_numeric_stats::kCobaltRegistryBase64,
-                     testing::per_device_numeric_stats::kExpectedAggregationParams);
-  }
 };
 
 // Tests the method LogEvent().
@@ -488,7 +505,7 @@ TEST_F(LoggerTest, LogOccurrence) {
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitStatsReportId};
   // TODO(fxbug.dev/87105): once local_aggregation_1_1 supports testing, enable this.
   // EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 0, "", 303,
-  //                                           observation_store_.get(), update_recipient_.get()));
+  //                                            observation_store_.get(), update_recipient_.get()));
   ResetObservationStore();
 
   // Use two event codes when the metric has one dimension. Expect StatusCode::INVALID_ARGUMENT.
@@ -570,7 +587,8 @@ TEST_F(LoggerTest, LogIntegerHistogram) {
   // Observation observation;
   // uint32_t expected_report_id =
   //     testing::all_report_types::kNewFileSystemWriteTimesNewFileSystemWriteTimesHistogramReportId;
-  // ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
+  // ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id,
+  // observation_store_.get(),
   //                                    update_recipient_.get()));
   // ASSERT_TRUE(observation.has_histogram());
   // auto histogram_observation = observation.histogram();
@@ -1063,7 +1081,8 @@ TEST_F(LoggerTest, AlreadyFlushedError) {
   validated_clock_->SetAccurate(false);
   IncrementingSystemClock system_clock(std::chrono::system_clock::duration(0));
   system_clock.set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
-  undated_event_manager_->Flush(&system_clock, internal_metrics_.get());
+  undated_event_manager_->Flush(&system_clock, mock_impl_defined_clock_.get(),
+                                internal_metrics_.get());
   ASSERT_EQ(StatusCode::OK,
             logger_->LogEvent(testing::all_report_types::kErrorOccurredMetricId, 42).error_code());
   // Check that one immediate Observation was generated, and no events are cached.
@@ -1078,11 +1097,69 @@ TEST_F(LoggerTest, ClockBecomesAccurateRaceCondition) {
   validated_clock_->SetAccurate({false, true});
   IncrementingSystemClock system_clock(std::chrono::system_clock::duration(0));
   system_clock.set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
-  undated_event_manager_->Flush(&system_clock, internal_metrics_.get());
+  undated_event_manager_->Flush(&system_clock, mock_impl_defined_clock_.get(),
+                                internal_metrics_.get());
   ASSERT_EQ(StatusCode::OK,
             logger_->LogEvent(testing::all_report_types::kErrorOccurredMetricId, 42).error_code());
   // Check that an immediate Observation is generated, and no events are cached after Flush.
   CHECK_EQ(1, observation_store_->num_observations_added());
+  CHECK_EQ(0, undated_event_manager_->NumSavedEvents());
+}
+
+// Tests that the Logger uses the implementation-defined clock to assign a day index to events for a
+// metric with an IMPLEMENTATION_DEFINED time zone policy.
+TEST_F(LoggerTest, LogWithImplDefinedTime) {
+  SetUpFromMetrics(testing::mixed_time_zone::kCobaltRegistryBase64,
+                   testing::mixed_time_zone::kExpectedAggregationParams);
+  EXPECT_EQ(
+      StatusCode::OK,
+      logger_
+          ->LogOccurrence(testing::mixed_time_zone::kErrorOccurredImplDefinedTimeMetricId, 1, {0})
+          .error_code());
+
+  // Generate Cobalt 1.1 aggregated observations for the day index of the logged event.
+  GenerateAggregatedObservations(0);
+
+  // Check that an Observation is generated.
+  ASSERT_EQ(1, observation_store_->num_observations_added());
+
+  std::vector<uint32_t> expected_report_ids = {
+      testing::mixed_time_zone::kErrorOccurredImplDefinedTimeFleetwideErrorCountReportId};
+  EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 0, "", 1, observation_store_.get(),
+                                            update_recipient_.get()));
+  // Verify that the correct day index was assigned, according to the impl-defined clock.
+  EXPECT_EQ(observation_store_->metadata_received[0]->day_index(),
+            CurrentDayIndex(MetricDefinition::IMPLEMENTATION_DEFINED));
+}
+
+// Tests the diversion of events to the UndatedEventManager for metrics with an
+// IMPLEMENTATION_DEFINED time zone policy while |validated_clock_| is not accurate, but not
+// otherwise.
+TEST_F(LoggerTest, ImplDefinedTimeEventsSaved) {
+  SetUpFromMetrics(testing::mixed_time_zone::kCobaltRegistryBase64,
+                   testing::mixed_time_zone::kExpectedAggregationParams);
+
+  // Log an event while the validated clock is inaccurate and check that it is cached.
+  validated_clock_->SetAccurate(false);
+  ASSERT_EQ(
+      StatusCode::OK,
+      logger_
+          ->LogOccurrence(testing::mixed_time_zone::kErrorOccurredImplDefinedTimeMetricId, 1, {0})
+          .error_code());
+  CHECK_EQ(1, undated_event_manager_->NumSavedEvents());
+
+  // Flush the undated event manager and check that no events are cached.
+  validated_clock_->SetAccurate(true);
+  undated_event_manager_->Flush(mock_clock_.get(), mock_impl_defined_clock_.get(),
+                                internal_metrics_.get());
+  CHECK_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  // Log an event while the validated clock is accurate and check that it is not cached.
+  ASSERT_EQ(
+      StatusCode::OK,
+      logger_
+          ->LogOccurrence(testing::mixed_time_zone::kErrorOccurredImplDefinedTimeMetricId, 1, {0})
+          .error_code());
   CHECK_EQ(0, undated_event_manager_->NumSavedEvents());
 }
 
@@ -1095,8 +1172,9 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ =
-        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
+    mock_impl_defined_clock_ = std::make_unique<IncrementingSystemClock>();
+    metadata_builder_ = std::make_unique<MetadataBuilder>(
+        &system_data_, mock_impl_defined_clock_.get(), system_data_cache_path(), fs());
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
@@ -1120,7 +1198,8 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
     logger_ = std::make_unique<Logger>(
         GetTestProject(testing::all_report_types::kCobaltRegistryBase64), encoder_.get(),
         event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
-        observation_writer_.get(), &system_data_, empty_experiment_ids, internal_logger_.get());
+        observation_writer_.get(), &system_data_, mock_impl_defined_clock_.get(),
+        empty_experiment_ids, internal_logger_.get());
   }
 
   void TearDown() override {
@@ -1135,6 +1214,7 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
 
  private:
+  std::unique_ptr<IncrementingSystemClock> mock_impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
