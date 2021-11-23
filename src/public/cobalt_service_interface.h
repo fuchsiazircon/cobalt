@@ -75,7 +75,7 @@ class CobaltServiceInterface {
   //
   // This method is intended for use in cobalt embeddings where running the local aggregation
   // background threads is undesirable. This should only be called if
-  // CobaltConfig::start_worker_threads is false.
+  // CobaltConfig::start_worker_threads is false, and if `impl_defined_clock_` is non-null.
   //
   // This method should be called before attempting to read observations from the ObservationStore
   // for uploading, to make sure that the most up-to-date aggregated observations have been created.
@@ -85,7 +85,7 @@ class CobaltServiceInterface {
   //
 
   // Triggers an out of schedule generation of aggregate observations for rolling windows ending on
-  // |final_day_index_utc|.
+  // |final_day_index_utc|, for metrics with any `TimeZonePolicy`.
   //
   // Returns the result of the generation.
   //

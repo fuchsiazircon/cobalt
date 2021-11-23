@@ -21,11 +21,14 @@ namespace cobalt {
 class MetadataBuilder {
  public:
   MetadataBuilder(system_data::SystemDataInterface *system_data,
+                  util::SystemClockInterface *impl_defined_clock,
                   std::string system_profile_cache_dir, util::FileSystem *fs)
-      : MetadataBuilder(system_data, nullptr, std::move(system_profile_cache_dir), fs) {}
+      : MetadataBuilder(system_data, nullptr, impl_defined_clock,
+                        std::move(system_profile_cache_dir), fs) {}
 
   MetadataBuilder(system_data::SystemDataInterface *system_data,
                   util::ValidatedClockInterface *validated_clock,
+                  util::SystemClockInterface *impl_defined_clock,
                   std::string system_profile_cache_dir, util::FileSystem *fs);
 
   // Build constructs an ObservationMetadata instance based on the time-based SystemProfile selected
@@ -68,6 +71,7 @@ class MetadataBuilder {
   system_data::SystemDataInterface *system_data_;
   std::unique_ptr<util::AlwaysAccurateClock> owned_clock_;
   util::ValidatedClockInterface *validated_clock_;
+  util::SystemClockInterface *impl_defined_clock_;
   std::unique_ptr<util::ConsistentProtoStore> history_store_;
 };
 
