@@ -44,16 +44,18 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
-               bool enable_replacement_metrics, InternalMetrics* internal_metrics)
+               util::SystemClockInterface* impl_defined_clock, bool enable_replacement_metrics,
+               InternalMetrics* internal_metrics)
     : Logger(std::move(project_context), encoder, event_aggregator, local_aggregation,
-             observation_writer, system_data, nullptr, std::weak_ptr<UndatedEventManager>(),
-             enable_replacement_metrics, internal_metrics) {}
+             observation_writer, system_data, nullptr, impl_defined_clock,
+             std::weak_ptr<UndatedEventManager>(), enable_replacement_metrics, internal_metrics) {}
 
 Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* encoder,
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
                util::ValidatedClockInterface* validated_clock,
+               util::SystemClockInterface* impl_defined_clock,
                std::weak_ptr<UndatedEventManager> undated_event_manager,
                bool enable_replacement_metrics, InternalMetrics* internal_metrics)
     : project_context_(std::move(project_context)),
@@ -63,6 +65,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
       observation_writer_(observation_writer),
       system_data_(system_data),
       validated_clock_(validated_clock),
+      impl_defined_clock_(impl_defined_clock),
       undated_event_manager_(std::move(undated_event_manager)),
       enable_replacement_metrics_(enable_replacement_metrics),
       internal_metrics_(internal_metrics) {
@@ -477,6 +480,12 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
           .LogError()
           .Build();
     }
+  }
+
+  // At this point, we can assume that the system clock is accurate and that `impl_defined_clock_`
+  // is non-null.
+  if (event_record->metric()->time_zone_policy() == MetricDefinition::IMPLEMENTATION_DEFINED) {
+    now = impl_defined_clock_->now();
   }
 
   Status result = event_logger->Log(std::move(event_record), *now);

@@ -15,9 +15,11 @@ message SystemProfileHistory {
 message SystemProfileSnapshot {
   uint32 day_index_utc = 1;
   uint32 day_index_local = 2;
+  uint32 day_index_impl_defined = 7;
 
   uint32 hour_id_utc = 3;
   uint32 hour_id_local = 4;
+  uint32 hour_id_impl_defined = 8;
 
   // The exact unix timestamp at which this snapshot was made. This is used to distinguish multiple
   // SystemProfile changes within the same day/hour.
