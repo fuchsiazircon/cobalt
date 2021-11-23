@@ -113,8 +113,9 @@ class EncoderTest : public util::testing::TestWithFiles {
     ASSERT_TRUE(project_context_factory.is_single_project());
     project_context_ = project_context_factory.TakeSingleProjectContext();
     system_data_ = std::make_unique<FakeSystemData>();
-    metadata_builder_ =
-        std::make_unique<MetadataBuilder>(system_data_.get(), system_data_cache_path(), fs());
+    impl_defined_clock_ = std::make_unique<util::IncrementingSystemClock>();
+    metadata_builder_ = std::make_unique<MetadataBuilder>(
+        system_data_.get(), impl_defined_clock_.get(), system_data_cache_path(), fs());
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
   }
@@ -140,6 +141,7 @@ class EncoderTest : public util::testing::TestWithFiles {
 
  private:
   std::unique_ptr<SystemDataInterface> system_data_;
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
 };
 
 TEST_F(EncoderTest, EncodeBasicRapporObservation) {

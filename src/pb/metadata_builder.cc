@@ -22,8 +22,11 @@ namespace cobalt {
 
 MetadataBuilder::MetadataBuilder(system_data::SystemDataInterface* system_data,
                                  util::ValidatedClockInterface* validated_clock,
+                                 util::SystemClockInterface* impl_defined_clock,
                                  std::string system_profile_cache_dir, util::FileSystem* fs)
-    : system_data_(system_data), validated_clock_(validated_clock) {
+    : system_data_(system_data),
+      validated_clock_(validated_clock),
+      impl_defined_clock_(impl_defined_clock) {
   CHECK(system_data_) << "SystemDataInterface must be non-null";
   system_data_->OnChange([this]() { SnapshotSystemData(); });
 
@@ -71,6 +74,8 @@ std::function<bool(const SystemProfileSnapshot&)> TZCompare(
         switch (time_zone) {
           case MetricDefinition::LOCAL:
             return hour_cmp(snapshot.hour_id_local());
+          case MetricDefinition::IMPLEMENTATION_DEFINED:
+            return hour_cmp(snapshot.hour_id_impl_defined());
           case MetricDefinition::UTC:
           default:
             return hour_cmp(snapshot.hour_id_utc());
@@ -79,6 +84,8 @@ std::function<bool(const SystemProfileSnapshot&)> TZCompare(
         switch (time_zone) {
           case MetricDefinition::LOCAL:
             return day_cmp(snapshot.day_index_local());
+          case MetricDefinition::IMPLEMENTATION_DEFINED:
+            return day_cmp(snapshot.day_index_impl_defined());
           case MetricDefinition::UTC:
           default:
             return day_cmp(snapshot.day_index_utc());
@@ -256,12 +263,13 @@ void MetadataBuilder::FilteredSystemProfile(const ReportDefinition& report,
 }
 
 void MetadataBuilder::SnapshotSystemData() {
-  std::optional<std::chrono::system_clock::time_point> now = validated_clock_->now();
-  if (!now) {
+  std::optional<std::chrono::system_clock::time_point> system_now = validated_clock_->now();
+  if (!system_now) {
     // The system clock is not accurate, we will wait for this method to be called again by
     // `CobaltService::SystemClockIsAccurate`
     return;
   }
+  std::chrono::system_clock::time_point impl_defined_now = impl_defined_clock_->now();
 
   auto history = system_profile_history_.lock();
   if (history->snapshots_size() > 0 && history->snapshots().rbegin()->SerializeAsString() ==
@@ -274,16 +282,20 @@ void MetadataBuilder::SnapshotSystemData() {
   SystemProfileSnapshot* snapshot = history->add_snapshots();
   snapshot->mutable_system_profile()->CopyFrom(system_data_->system_profile());
 
-  util::TimeInfo utc = util::TimeInfo::FromTimePoint(*now, MetricDefinition::UTC);
-  util::TimeInfo local = util::TimeInfo::FromTimePoint(*now, MetricDefinition::LOCAL);
+  util::TimeInfo utc = util::TimeInfo::FromTimePoint(*system_now, MetricDefinition::UTC);
+  util::TimeInfo local = util::TimeInfo::FromTimePoint(*system_now, MetricDefinition::LOCAL);
+  util::TimeInfo impl_defined =
+      util::TimeInfo::FromTimePoint(impl_defined_now, MetricDefinition::IMPLEMENTATION_DEFINED);
 
   snapshot->set_day_index_utc(utc.day_index);
   snapshot->set_day_index_local(local.day_index);
+  snapshot->set_day_index_impl_defined(impl_defined.day_index);
 
   snapshot->set_hour_id_utc(utc.hour_id);
   snapshot->set_hour_id_local(local.hour_id);
+  snapshot->set_hour_id_impl_defined(impl_defined.hour_id);
 
-  snapshot->set_timestamp(util::ToUnixSeconds(*now));
+  snapshot->set_timestamp(util::ToUnixSeconds(*system_now));
 
   WriteHistory(std::move(history));
 }
