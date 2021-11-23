@@ -193,6 +193,11 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
+    impl_defined_clock_ = std::make_unique<IncrementingSystemClock>();
+    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, impl_defined_clock_.get(),
+                                                          system_data_cache_path(), fs());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     ResetEventAggregator();
   }
 
@@ -206,7 +211,9 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     unowned_test_clock_ = test_clock_.get();
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(test_clock_.get());
     validated_clock_->SetAccurate(true);
+    impl_defined_clock_ = std::make_unique<IncrementingSystemClock>();
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     // Initialize it to 10 years after the beginning of time.
@@ -893,6 +900,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<ObservationWriter> observation_writer_;
+  std::unique_ptr<IncrementingSystemClock> impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
