@@ -86,7 +86,7 @@ class CobaltServiceInterface {
   //
 
   // Triggers an out of schedule generation of aggregate observations for rolling windows ending on
-  // |final_day_index_utc|.
+  // |final_day_index_utc|, for metrics with any `TimeZonePolicy`.
   //
   // Returns the result of the generation.
   //

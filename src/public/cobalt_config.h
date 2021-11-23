@@ -15,6 +15,7 @@
 #include "src/pb/common.pb.h"
 #include "src/public/activity_listener_interface.h"
 #include "src/public/diagnostics_interface.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/http_client.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/system_data/client_secret.h"
@@ -31,7 +32,7 @@ using StorageStrategy = local_aggregation::LocalAggregateStorage::StorageStrateg
 class TargetPipelineInterface {
  public:
   explicit TargetPipelineInterface(system_data::Environment environment)
-      : environment_(environment){}
+      : environment_(environment) {}
   virtual ~TargetPipelineInterface() = default;
 
   // The target environment for the pipeline. Used to determine where to send the data.
@@ -177,8 +178,8 @@ struct CobaltConfig {
   // Cobalt.
   std::unique_ptr<util::FileSystem> file_system;
 
-  // |use_memory_observation_store|: If true, the ObservaitonStore used will be memory backed intead
-  // of file backed.
+  // |use_memory_observation_store|: If true, the ObservationStore used will be memory backed
+  // instead of file backed.
   bool use_memory_observation_store = false;
 
   // These three values are provided to the ObservationStore.
@@ -186,14 +187,14 @@ struct CobaltConfig {
   //|max_bytes_per_event|: Attempting to log an event that is larger than this value will result in
   // an error code kObservationTooBig. (See observation_store.h)
   //
-  // |max_bytes_per_envelope|: When pooling together Observaitons into an Envelope, the
+  // |max_bytes_per_envelope|: When pooling together Observations into an Envelope, the
   // ObservationStore will try not to form envelopes larger than this size. This value is used to
   // avoid sending messages over HTTP that are too large. (see observation_store.h)
   //
   // |max_bytes_total|: This is the maximum size of the Observations in the ObservationStore. If the
   // size of the accumulated Observation data reaches this value, then ObservationStore will not
   // accept any more Observations, resulting in an error code of kStoreFull. (See
-  // observaiton_store.h)
+  // observation_store.h)
   //
   // REQUIRED:
   // 0 <= max_bytes_per_event <= max_bytes_per_envelope <= max_bytes_total
@@ -260,6 +261,11 @@ struct CobaltConfig {
   // has a clock that we can rely on.
   util::ValidatedClockInterface* validated_clock;
 
+  // |impl_defined_clock|: A reference to a SystemClockInterface, used in place of |validated_clock|
+  // for metrics whose |time_zone_policy| is {IMPLEMENTATION_DEFINED}. If null, Cobalt falls back
+  // to using UTC time from the system clock wrapped by |validated_clock| for these metrics.
+  util::SystemClockInterface* impl_defined_clock;
+
   // |activity_listener|: The interface to receive information on the current device state.
   std::unique_ptr<ActivityListenerInterface> activity_listener;
 
@@ -267,7 +273,7 @@ struct CobaltConfig {
   // Cobalt Core library.
   std::unique_ptr<DiagnosticsInterface> diagnostics;
 
-  // |enable_replacement_metrics|: Determines wether or not replacement_metric_id should be honored
+  // |enable_replacement_metrics|: Determines whether or not replacement_metric_id should be honored
   bool enable_replacement_metrics = false;
 
   // |start_worker_threads|: Determines whether or not to start the worker threads.
