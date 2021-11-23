@@ -399,6 +399,9 @@ message MetricDefinition {
 
     // Use the local date at logging time to compute the day_index.
     LOCAL = 1;
+
+    // Use a clock provided by the creator of the CobaltService.
+    IMPLEMENTATION_DEFINED = 2;
   }
 
   // The TimeZonePolicy for this Metric (Optional. Defaults to UTC)

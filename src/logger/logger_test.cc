@@ -20,6 +20,7 @@
 #include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/local_aggregation/test_utils/test_event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
+#include "src/local_aggregation_1_1/observation_generator.h"
 #include "src/logger/encoder.h"
 #include "src/logger/fake_logger.h"
 #include "src/logger/logger_test_utils.h"
@@ -146,8 +147,12 @@ class LoggerTest : public util::testing::TestWithFiles {
 
   void GenerateAggregatedObservations(uint32_t day_delta) {
     local_aggregation_->GenerateAggregatedObservations(
-        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::UTC) + day_delta),
-        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::LOCAL) + day_delta));
+        local_aggregation::ObservationGenerator::GenerationTimeInfo{
+            .utc = util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::UTC) + day_delta),
+            .local =
+                util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::LOCAL) + day_delta),
+            .impl_defined = util::TimeInfo::FromDayIndex(
+                CurrentDayIndex(MetricDefinition::IMPLEMENTATION_DEFINED) + day_delta)});
   }
 
   std::unique_ptr<Logger> logger_;
@@ -467,7 +472,8 @@ TEST_F(LoggerTest, LogOccurrence) {
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitStatsReportId};
   // TODO(fxbug.dev/87105): once local_aggregation_1_1 supports testing, enable this.
   // EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 0, "", 303,
-  //                                           observation_store_.get(), update_recipient_.get()));
+  //                                           observation_store_.get(),
+  //                                           update_recipient_.get()));
   ResetObservationStore();
 
   // Use two event codes when the metric has one dimension. Expect StatusCode::INVALID_ARGUMENT.
@@ -490,7 +496,8 @@ TEST_F(LoggerTest, LogOccurrence) {
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitStatsReportId};
   // TODO(fxbug.dev/87105): once local_aggregation_1_1 supports testing, enable this.
   // EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 43u, "", 303,
-  //                                           observation_store_.get(), update_recipient_.get()));
+  //                                           observation_store_.get(),
+  //                                           update_recipient_.get()));
 }
 
 TEST_F(LoggerTest, LogOccurrenceWithInvalidMetric) {
@@ -515,7 +522,8 @@ TEST_F(LoggerTest, LogInteger) {
                 .error_code());
   // TODO(fxbug.dev/87105): once local_aggregation_1_1 supports testing, enable this.
   // EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 0u, "", 5123,
-  //                                           observation_store_.get(), update_recipient_.get()));
+  //                                           observation_store_.get(),
+  //                                           update_recipient_.get()));
   ResetObservationStore();
 
   // Use two event codes when the metric has one dimension. Expect StatusCode::INVALID_ARGUMENT.
@@ -549,7 +557,8 @@ TEST_F(LoggerTest, LogIntegerHistogram) {
   // Observation observation;
   // uint32_t expected_report_id =
   //     testing::all_report_types::kNewFileSystemWriteTimesNewFileSystemWriteTimesHistogramReportId;
-  // ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
+  // ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id,
+  // observation_store_.get(),
   //                                    update_recipient_.get()));
   // ASSERT_TRUE(observation.has_histogram());
   // auto histogram_observation = observation.histogram();
@@ -592,7 +601,8 @@ TEST_F(LoggerTest, LogString) {
 
   // TODO(fxbug.dev/87105): once local_aggregation_1_1 supports testing, enable this.
   // EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 0u, "component4", 4004,
-  //                                           observation_store_.get(), update_recipient_.get()));
+  //                                           observation_store_.get(),
+  //                                           update_recipient_.get()));
 }
 
 // Tests the method LogCustomEvent().

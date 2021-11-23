@@ -32,6 +32,28 @@ namespace cobalt::local_aggregation {
 // observations on a regular schedule until ShutDown() is called.
 class ObservationGenerator {
  public:
+  // Contains several different representations of the current time point, all of which are needed
+  // by GenerateObservations().
+  struct GenerationTimePoint {
+    // A time point with respect to the system clock.
+    std::chrono::system_clock::time_point system;
+    // A time point with respect to the implementation-defined clock.
+    std::chrono::system_clock::time_point impl_defined;
+    // A time point with respect to the steady clock that is used for task scheduling.
+    std::chrono::steady_clock::time_point steady;
+  };
+
+  // Contains the day index and hour id for which observations should be generated, with respect to
+  // each of the metric time zone policy options.
+  struct GenerationTimeInfo {
+    // Time info with respect to UTC.
+    util::TimeInfo utc;
+    // Time info with respect to device-local time.
+    util::TimeInfo local;
+    // Time info with respect to the implementation-defined clock.
+    util::TimeInfo impl_defined;
+  };
+
   // Constructor for ObservationGenerator
   //
   // |aggregate_storage|: The file-backed storage for MetricAggregate objects.
@@ -47,7 +69,8 @@ class ObservationGenerator {
 
   // Start begins the background thread to generate observations on a fixed schedule. This method
   // should only be called once when the system clock has become accurate.
-  void Start(util::SystemClockInterface* clock);
+  void Start(util::SystemClockInterface* system_clock,
+             util::SystemClockInterface* impl_defined_clock);
 
   // ShutDown halts the background thread, allowing the ObservationGenerator to be destroyed.
   void ShutDown();
@@ -58,15 +81,15 @@ class ObservationGenerator {
   //
   // This method is called automatically in the background thread by 'GenerateObservations()', but
   // can be called manually while testing to avoid having to wait.
-  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local);
+  Status GenerateObservationsOnce(GenerationTimeInfo time_info);
 
  private:
-  void Run(util::SystemClockInterface* clock);
+  void Run(util::SystemClockInterface* system_clock,
+           util::SystemClockInterface* impl_defined_clock);
 
-  // GenerateObservations calculates TimeInfos for UTC and LOCAL timezones, and passes them in to
-  // InnerGenerateObservations().
-  Status GenerateObservations(std::chrono::system_clock::time_point system_time,
-                              std::chrono::steady_clock::time_point steady_time);
+  // GenerateObservations calculates a GenerationTimeInfo containing a TimeInfo
+  // for each time zone policy, and passes it in to GenerateObservationsOnce().
+  Status GenerateObservations(GenerationTimePoint time_point);
 
   // GenerateObservationsForReportAggregate generates all needed observations for a given
   // ReportAggregate, returning a Status::OK if all observations were generated.
