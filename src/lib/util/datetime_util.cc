@@ -64,6 +64,7 @@ inline uint32_t TimeToHourId(time_t time, typename T::TimeZonePolicy time_zone) 
       localtime_r(&time, &time_struct);
       break;
     case T::UTC:
+    case T::IMPLEMENTATION_DEFINED:
       gmtime_r(&time, &time_struct);
       break;
     default:
@@ -85,6 +86,7 @@ inline uint32_t TimeToDayIndex(time_t time, typename T::TimeZonePolicy time_zone
       localtime_r(&time, &time_struct);
       break;
     case T::UTC:
+    case T::IMPLEMENTATION_DEFINED:
       gmtime_r(&time, &time_struct);
       break;
     default:

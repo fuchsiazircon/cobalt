@@ -98,8 +98,10 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ =
-        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
+    impl_defined_clock_ =
+        std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
+    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, impl_defined_clock_.get(),
+                                                          system_data_cache_path(), fs());
     encoder_ = std::make_unique<Encoder>(system_data::ClientSecret::GenerateNewSecret(),
                                          metadata_builder_.get());
     ResetEventAggregator();
@@ -680,6 +682,7 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<ObservationWriter> observation_writer_;
+  std::unique_ptr<IncrementingSystemClock> impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;

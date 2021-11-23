@@ -89,11 +89,17 @@ struct CalendarDate {
 // (TimeToDayIndex(time, time_zone) * 48) + (tm_hour * 2) + (tm_dst ? 0 : 1)
 //
 // See: https://fuchsia.googlesource.com/cobalt/+/master/docs/hour_id.md
+//
+// For the IMPLEMENTATION_DEFINED time zone policy, TimeToHourId() assumes that |time| is a number
+// of seconds from the beginning of the epoch (in UTC) and does notapply any time zone shift.
 uint32_t TimeToHourId(time_t time, MetricDefinition::TimeZonePolicy time_zone);
 
 // Returns the day index corresponding to |time| in the given |time_zone|
 // or UINT32_MAX if |time_zone| is not valid. |time| must be a Unix timestamp,
 // that is a number of Unix seconds since the Unix epoch.
+//
+// For the IMPLEMENTATION_DEFINED time zone policy, TimeToDayIndex() assumes that |time| is a number
+// of seconds from the beginning of the epoch (in UTC) and does not apply any time zone shift.
 uint32_t TimeToDayIndex(time_t time, MetricDefinition::TimeZonePolicy time_zone);
 
 // Returns the Unix time for midnight of the day with the given |day_index|
