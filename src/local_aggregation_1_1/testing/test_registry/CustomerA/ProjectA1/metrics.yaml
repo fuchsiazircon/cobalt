@@ -267,3 +267,22 @@ metric_definitions:
         expedited_sending: true
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
+
+  - id: 6
+    metric_name: "occurrence_metric_impl_defined_time"
+    metric_type: OCCURRENCE
+    metric_semantics: [USAGE_COUNTING]
+    metric_dimensions:
+    - dimension: FirstDimension
+      event_codes:
+        1: Code1
+    meta_data:
+      expiration_date: "2023/01/24"
+      max_release_stage: GA
+    time_zone_policy: IMPLEMENTATION_DEFINED
+    reports:
+      - id: 1
+        report_name: "fleetwide_occurrence_counts_report"
+        report_type: FLEETWIDE_OCCURRENCE_COUNTS
+        privacy_level: NO_ADDED_PRIVACY
+        event_vector_buffer_max: 100

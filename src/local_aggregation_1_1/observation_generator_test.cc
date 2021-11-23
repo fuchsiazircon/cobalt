@@ -103,13 +103,20 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
  public:
   void SetUp() override {
     MakeTestFolder();
-
-    system_clock_ = std::make_unique<util::IncrementingSystemClock>();
+    system_clock_ =
+        std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     system_clock_->increment_by(std::chrono::hours(24 * 100));
-    starting_time_info_ = TimeInfo::FromTimePoint(system_clock_->now(), MetricDefinition::UTC);
-    test_clock_ = std::make_unique<util::FakeValidatedClock>(system_clock_.get());
-    test_clock_->SetAccurate(true);
-    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, test_clock_.get(),
+    starting_system_time_info_ =
+        TimeInfo::FromTimePoint(system_clock_->now(), MetricDefinition::UTC);
+    validated_clock_ = std::make_unique<util::FakeValidatedClock>(system_clock_.get());
+    validated_clock_->SetAccurate(true);
+    impl_defined_clock_ =
+        std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
+    impl_defined_clock_->increment_by(std::chrono::hours(24 * 99));
+    starting_impl_defined_time_info_ =
+        TimeInfo::FromTimePoint(impl_defined_clock_->now(), MetricDefinition::UTC);
+    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     SetRegistry();
@@ -139,8 +146,8 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   void TearDown() override { observation_generator_->ShutDown(); }
 
-  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local) {
-    return observation_generator_->GenerateObservationsOnce(utc, local);
+  Status GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo time_info) {
+    return observation_generator_->GenerateObservationsOnce(time_info);
   }
 
   friend class BasicLogger;
@@ -148,9 +155,10 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
  protected:
   system_data::FakeSystemData system_data_;
   std::unique_ptr<util::IncrementingSystemClock> system_clock_;
-  std::unique_ptr<util::FakeValidatedClock> test_clock_;
-  TimeInfo starting_time_info_;
-
+  std::unique_ptr<util::FakeValidatedClock> validated_clock_;
+  TimeInfo starting_system_time_info_;
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
+  TimeInfo starting_impl_defined_time_info_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
@@ -185,12 +193,12 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
     ReportAggregate* report =
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
-    for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
-         i += 2) {
+    for (uint32_t i = starting_system_time_info_.hour_id;
+         i < starting_system_time_info_.hour_id + kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
           ->mutable_data()
-          ->set_count((i - starting_time_info_.hour_id + 1) * 100);
+          ->set_count((i - starting_system_time_info_.hour_id + 1) * 100);
     }
     ASSERT_TRUE(aggregate.Save().ok());
   }
@@ -214,9 +222,12 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
-  for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
-       i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+  for (uint32_t i = starting_system_time_info_.hour_id;
+       i < starting_system_time_info_.hour_id + kMaxHourId; i += 4) {
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(i),
+                                                 .local = TimeInfo::FromHourId(i),
+                                                 .impl_defined = TimeInfo::FromHourId(i)});
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
@@ -226,7 +237,7 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
     ASSERT_TRUE(last_observation->has_integer());
     ASSERT_GT(last_observation->integer().values_size(), 0);
     EXPECT_EQ(last_observation->integer().values(0).value(),
-              (i - starting_time_info_.hour_id + 1) * 100);
+              (i - starting_system_time_info_.hour_id + 1) * 100);
   }
 }
 
@@ -238,8 +249,8 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
     ReportAggregate* report =
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricUniqueDeviceCountsReport1DayReportId];
-    for (uint32_t i = starting_time_info_.day_index + 1;
-         i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
+    for (uint32_t i = starting_system_time_info_.day_index + 1;
+         i <= starting_system_time_info_.day_index + kMaxDayIndex; i += 1) {
       (*report->mutable_daily()->mutable_by_day_index())[i]
           .add_by_event_code()
           ->mutable_data()
@@ -268,9 +279,12 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
-  for (uint32_t i = starting_time_info_.day_index + 1;
-       i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
-    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
+  for (uint32_t i = starting_system_time_info_.day_index + 1;
+       i <= starting_system_time_info_.day_index + kMaxDayIndex; i += 1) {
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromDayIndex(i),
+                                                 .local = TimeInfo::FromDayIndex(i),
+                                                 .impl_defined = TimeInfo::FromDayIndex(i)});
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_TRUE(last_metadata);
@@ -292,8 +306,8 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
     ReportAggregate* report =
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricUniqueDeviceCountsReport1DayReportId];
-    for (uint32_t i = starting_time_info_.day_index + 1;
-         i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
+    for (uint32_t i = starting_system_time_info_.day_index + 1;
+         i <= starting_system_time_info_.day_index + kMaxDayIndex; i += 1) {
       (*report->mutable_daily()->mutable_by_day_index())[i]
           .add_by_event_code()
           ->mutable_data()
@@ -330,19 +344,24 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   // This generation should fail because the aggregation procedure couldn't be created.
-  EXPECT_NE(
-      StatusCode::OK,
-      GenerateObservationsOnce(TimeInfo::FromDayIndex(0), TimeInfo::FromDayIndex(0)).error_code());
+  EXPECT_NE(StatusCode::OK, GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+                                                         .utc = TimeInfo::FromHourId(0),
+                                                         .local = TimeInfo::FromHourId(0),
+                                                         .impl_defined = TimeInfo::FromHourId(0)})
+                                .error_code());
 
   // Reset to default registry.
   SetRegistry();
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   // Data should still be collected as expected.
-  for (uint32_t i = starting_time_info_.day_index + 1;
-       i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
+  for (uint32_t i = starting_system_time_info_.day_index + 1;
+       i <= starting_system_time_info_.day_index + kMaxDayIndex; i += 1) {
     EXPECT_EQ(StatusCode::OK,
-              GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i))
+              GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+                                           .utc = TimeInfo::FromDayIndex(i),
+                                           .local = TimeInfo::FromDayIndex(i),
+                                           .impl_defined = TimeInfo::FromDayIndex(i)})
                   .error_code());
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
@@ -357,6 +376,66 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   }
 }
 
+TEST_F(ObservationGeneratorTest, GeneratesObservationsImplDefinedTime) {
+  const uint32_t kMaxHourOffset = 24;
+  const uint32_t kCountMultiple = 100;
+
+  {
+    MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricImplDefinedTimeMetricId);
+    ReportAggregate* report =
+        &(*aggregate.aggregate()->mutable_by_report_id())
+            [kOccurrenceMetricImplDefinedTimeFleetwideOccurrenceCountsReportReportId];
+    for (uint32_t i = starting_impl_defined_time_info_.hour_id;
+         i < starting_impl_defined_time_info_.hour_id + kMaxHourOffset; i += 2) {
+      (*report->mutable_hourly()->mutable_by_hour_id())[i]
+          .add_by_event_code()
+          ->mutable_data()
+          ->set_count((i - starting_impl_defined_time_info_.hour_id + 1) * kCountMultiple);
+    }
+    ASSERT_TRUE(aggregate.Save().ok());
+  }
+
+  std::unique_ptr<ObservationMetadata> last_metadata;
+  std::unique_ptr<Observation> last_observation;
+  std::string last_contribution_id;
+  TestObservationStoreWriter test_writer(
+      [&last_metadata, &last_observation, &last_contribution_id](
+          std::unique_ptr<observation_store::StoredObservation> observation,
+          std::unique_ptr<ObservationMetadata> metadata) {
+        if (metadata->report_id() ==
+            kOccurrenceMetricImplDefinedTimeFleetwideOccurrenceCountsReportReportId) {
+          last_metadata = std::move(metadata);
+          if (observation->has_unencrypted()) {
+            last_observation = std::unique_ptr<Observation>(observation->release_unencrypted());
+            last_contribution_id = observation->contribution_id();
+          }
+        }
+      });
+
+  logger::ObservationWriter observation_writer(&test_writer, nullptr);
+  ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
+
+  for (uint32_t i = starting_impl_defined_time_info_.hour_id;
+       i < starting_impl_defined_time_info_.hour_id + kMaxHourOffset; i += 4) {
+    // No need to set the UTC and local time info to a meaningful value since only the
+    // implementation-defined time is relevant to this metric.
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(0),
+                                                 .local = TimeInfo::FromHourId(0),
+                                                 .impl_defined = TimeInfo::FromHourId(i)});
+
+    EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
+    EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
+    EXPECT_EQ(last_metadata->day_index(), util::HourIdToDayIndex(i)) << "Error for i: " << i;
+    ASSERT_TRUE(last_observation);
+    EXPECT_EQ(last_observation->random_id().size(), kRandomIdSize);
+    ASSERT_TRUE(last_observation->has_integer());
+    ASSERT_GT(last_observation->integer().values_size(), 0);
+    EXPECT_EQ(last_observation->integer().values(0).value(),
+              (i - starting_impl_defined_time_info_.hour_id + 1) * kCountMultiple);
+  }
+}
+
 TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   uint32_t kMaxHourId = 101;
   int kNumPrivateObs = 2;
@@ -365,13 +444,13 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
     auto* report =
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
-    report->mutable_hourly()->set_last_hour_id(starting_time_info_.hour_id - 2);
-    for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
-         i += 2) {
+    report->mutable_hourly()->set_last_hour_id(starting_system_time_info_.hour_id - 2);
+    for (uint32_t i = starting_system_time_info_.hour_id;
+         i < starting_system_time_info_.hour_id + kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
           ->mutable_data()
-          ->set_count((i - starting_time_info_.hour_id + 1) * 100);
+          ->set_count((i - starting_system_time_info_.hour_id + 1) * 100);
     }
     ASSERT_TRUE(aggregate.Save().ok());
   }
@@ -396,8 +475,10 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer,
                                 std::make_unique<FakePrivacyEncoder>(true, kNumPrivateObs));
-  GenerateObservationsOnce(TimeInfo::FromHourId(starting_time_info_.hour_id),
-                           TimeInfo::FromHourId(starting_time_info_.hour_id));
+  GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+      .utc = TimeInfo::FromHourId(starting_system_time_info_.hour_id),
+      .local = TimeInfo::FromHourId(starting_system_time_info_.hour_id),
+      .impl_defined = TimeInfo::FromHourId(starting_impl_defined_time_info_.hour_id)});
 
   EXPECT_EQ(observations.size(), kNumPrivateObs);
   EXPECT_EQ(contribution_count, 1);
@@ -439,12 +520,12 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
     ReportAggregate* report =
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
-    for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
-         i += 2) {
+    for (uint32_t i = starting_system_time_info_.hour_id;
+         i < starting_system_time_info_.hour_id + kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
           ->mutable_data()
-          ->set_count((i - starting_time_info_.hour_id + 1) * 100);
+          ->set_count((i - starting_system_time_info_.hour_id + 1) * 100);
     }
     ASSERT_TRUE(aggregate.Save().ok());
   }
@@ -452,9 +533,12 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
   logger::ObservationWriter observation_writer(&obs_store, nullptr);
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
-  for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
-       i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+  for (uint32_t i = starting_system_time_info_.hour_id;
+       i < starting_system_time_info_.hour_id + kMaxHourId; i += 4) {
+    GenerateObservationsOnce(
+        ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(i),
+                                                 .local = TimeInfo::FromHourId(i),
+                                                 .impl_defined = TimeInfo::FromHourId(i)});
   }
 }
 
