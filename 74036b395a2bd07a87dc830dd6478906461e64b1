@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e32114_82c65f56",
+        "filename": "src/public/lib/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-23T00:02:29Z",
+      "side": 1,
+      "message": "You\u0027ll have to explain to me sometime how this fixes the build dependency issue I found while trying to add the tests. I was very confused by it.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "74036b395a2bd07a87dc830dd6478906461e64b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
