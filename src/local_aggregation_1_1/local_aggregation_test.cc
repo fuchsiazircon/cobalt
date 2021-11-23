@@ -155,9 +155,55 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   ASSERT_TRUE(aggregation->AddEvent(*record).ok());
   ASSERT_TRUE(aggregation->AddEvent(*record).ok());
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1));
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(1),
+                                               .local = TimeInfo::FromHourId(1),
+                                               .impl_defined = TimeInfo::FromHourId(1)});
 
   ASSERT_EQ(test_writer.num_observations_added(), 2);
+  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
+  std::unique_ptr<observation_store::StoredObservation> last_stored_observation =
+      std::move(test_writer.messages_received[0]);
+  ASSERT_TRUE(last_stored_observation->has_unencrypted());
+
+  Observation last_observation = last_stored_observation->unencrypted();
+  ASSERT_TRUE(last_observation.has_integer());
+  ASSERT_GT(last_observation.integer().values_size(), 0);
+  ASSERT_EQ(last_observation.integer().values(0).value(), 4);
+}
+
+TEST_F(LocalAggregationTest, GenerateObservationsWorksImplDefinedTimeZone) {
+  std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();
+  const MetricDefinition* metric =
+      project_context->GetMetric(kOccurrenceMetricImplDefinedTimeMetricId);
+  // This test assumes that this metric has no reports with added privacy.
+  for (const ReportDefinition& report : metric->reports()) {
+    ASSERT_EQ(ReportDefinition::NO_ADDED_PRIVACY, report.privacy_level());
+  }
+
+  logger::testing::FakeObservationStore test_writer;
+  logger::ObservationWriter observation_writer(&test_writer, nullptr);
+  std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation(&observation_writer);
+
+  auto record = logger::EventRecord::MakeEventRecord(project_context,
+                                                     kOccurrenceMetricImplDefinedTimeMetricId)
+                    .ValueOrDie();
+  record->event()->mutable_occurrence_event()->set_count(1);
+  record->event()->set_day_index(1);
+  record->event()->set_hour_id(1);
+  ASSERT_TRUE(aggregation->AddEvent(*record).ok());
+  ASSERT_TRUE(aggregation->AddEvent(*record).ok());
+  ASSERT_TRUE(aggregation->AddEvent(*record).ok());
+  ASSERT_TRUE(aggregation->AddEvent(*record).ok());
+
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(1),
+                                               .local = TimeInfo::FromHourId(0),
+                                               .impl_defined = TimeInfo::FromHourId(0)});
+
+  // Assumes that the test metric has 1 hourly report with the IMPLEMENTATION_DEFINED time zone
+  // policy.
+  ASSERT_EQ(test_writer.num_observations_added(), 1);
   ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
   std::unique_ptr<observation_store::StoredObservation> last_stored_observation =
       std::move(test_writer.messages_received[0]);
@@ -213,7 +259,10 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
     ASSERT_TRUE(aggregation->AddEvent(*record).ok());
   }
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(1),
+                                               .local = TimeInfo::FromHourId(1),
+                                               .impl_defined = TimeInfo::FromHourId(1)});
 
   EXPECT_EQ(test_writer.num_observations_added(), 2);
   EXPECT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
@@ -264,7 +313,10 @@ TEST_F(LocalAggregationTest, DISABLED_ReportAllWorks) {
     }
   }
 
-  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+  aggregation->GenerateAggregatedObservations(
+      ObservationGenerator::GenerationTimeInfo{.utc = TimeInfo::FromHourId(1),
+                                               .local = TimeInfo::FromHourId(1),
+                                               .impl_defined = TimeInfo::FromHourId(1)});
 
   ASSERT_EQ(test_writer.num_observations_added(), kNumPartitions);
   ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
