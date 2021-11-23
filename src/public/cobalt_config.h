@@ -15,6 +15,7 @@
 #include "src/pb/common.pb.h"
 #include "src/public/activity_listener_interface.h"
 #include "src/public/diagnostics_interface.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/http_client.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/system_data/client_secret.h"
@@ -31,7 +32,7 @@ using StorageStrategy = local_aggregation::LocalAggregateStorage::StorageStrateg
 class TargetPipelineInterface {
  public:
   explicit TargetPipelineInterface(system_data::Environment environment)
-      : environment_(environment){}
+      : environment_(environment) {}
   virtual ~TargetPipelineInterface() = default;
 
   // The target environment for the pipeline. Used to determine where to send the data.
@@ -259,6 +260,11 @@ struct CobaltConfig {
   // |validated_clock|: A reference to a ValidatedClockInterface, used to determine when the system
   // has a clock that we can rely on.
   util::ValidatedClockInterface* validated_clock;
+
+  // |impl_defined_clock|: A reference to a SystemClockInterface, used in place of |validated_clock|
+  // for metrics whose |time_zone_policy| is {IMPLEMENTATION_DEFINED}. If null, Cobalt falls back
+  // to using UTC time from the system clock wrapped by |validated_clock| for these metrics.
+  util::SystemClockInterface* impl_defined_clock;
 
   // |activity_listener|: The interface to receive information on the current device state.
   std::unique_ptr<ActivityListenerInterface> activity_listener;

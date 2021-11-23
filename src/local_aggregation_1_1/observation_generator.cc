@@ -44,11 +44,14 @@ ObservationGenerator::ObservationGenerator(
   CHECK(aggregate_storage_);
 }
 
-void ObservationGenerator::Start(util::SystemClockInterface* clock) {
+void ObservationGenerator::Start(util::SystemClockInterface* system_clock,
+                                 util::SystemClockInterface* impl_defined_clock) {
   auto locked = protected_fields_.lock();
   locked->shut_down = false;
   LOG(INFO) << "Starting ObservationGenerator Worker Thread";
-  worker_thread_ = std::thread([this, clock]() mutable { this->Run(clock); });
+  worker_thread_ = std::thread([this, system_clock, impl_defined_clock]() mutable {
+    this->Run(system_clock, impl_defined_clock);
+  });
 }
 
 void ObservationGenerator::ShutDown() {
@@ -64,7 +67,8 @@ void ObservationGenerator::ShutDown() {
   }
 }
 
-void ObservationGenerator::Run(util::SystemClockInterface* clock) {
+void ObservationGenerator::Run(util::SystemClockInterface* system_clock,
+                               util::SystemClockInterface* impl_defined_clock) {
   LOG(INFO) << "ObservationGenerator Worker Thread running";
   auto start_time = steady_clock_->now();
   // Schedule Observation generation to happen now.
@@ -80,31 +84,37 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
     locked->wakeup_notifier.wait_until(locked, next_generate_obs_,
                                        [&locked]() { return locked->shut_down; });
 
-    const Status status = GenerateObservations(clock->now(), steady_clock_->now());
+    const Status status = GenerateObservations(
+        ObservationGenerator::GenerationTimePoint{.system = system_clock->now(),
+                                                  .impl_defined = impl_defined_clock->now(),
+                                                  .steady = steady_clock_->now()});
     if (!status.ok()) {
       LOG(ERROR) << "Error occurred while generating observations: " << status;
     }
   }
 }
 
-Status ObservationGenerator::GenerateObservations(
-    std::chrono::system_clock::time_point system_time,
-    std::chrono::steady_clock::time_point steady_time) {
+Status ObservationGenerator::GenerateObservations(GenerationTimePoint time_point) {
   VLOG(5) << "ObservationGenerator::GenerateObservations";
-  util::TimeInfo utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC);
+  util::TimeInfo utc =
+      util::TimeInfo::FromTimePointPrevious(time_point.system, MetricDefinition::UTC);
   util::TimeInfo local =
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL);
+      util::TimeInfo::FromTimePointPrevious(time_point.system, MetricDefinition::LOCAL);
+  util::TimeInfo impl_defined = util::TimeInfo::FromTimePointPrevious(
+      time_point.impl_defined, MetricDefinition::IMPLEMENTATION_DEFINED);
 
-  if (steady_time >= next_generate_obs_) {
+  if (time_point.steady >= next_generate_obs_) {
     next_generate_obs_ += generate_obs_interval_;
-    return GenerateObservationsOnce(utc, local);
+    return GenerateObservationsOnce(ObservationGenerator::GenerationTimeInfo{
+        .utc = utc, .local = local, .impl_defined = impl_defined});
   }
 
   return Status::OkStatus();
 }
 
-Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local) {
-  LOG(INFO) << "Generating aggregated observations for time, utc:" << utc << " local:" << local;
+Status ObservationGenerator::GenerateObservationsOnce(GenerationTimeInfo time_info) {
+  LOG(INFO) << "Generating aggregated observations for time, utc:" << time_info.utc
+            << " local:" << time_info.local << " impl_defined:" << time_info.impl_defined;
   std::vector<Status> generation_errors;
   for (lib::ProjectIdentifier project_identifier :
        global_project_context_factory_->ListProjects()) {
@@ -122,9 +132,16 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
       LocalAggregateStorage::MetricAggregateRef aggregate = std::move(aggregate_or.ValueOrDie());
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
-      util::TimeInfo end_time_info = utc;
-      if (metric->time_zone_policy() == MetricDefinition::LOCAL) {
-        end_time_info = local;
+      util::TimeInfo end_time_info = time_info.utc;
+      switch (metric->time_zone_policy()) {
+        case MetricDefinition::LOCAL:
+          end_time_info = time_info.local;
+          break;
+        case MetricDefinition::IMPLEMENTATION_DEFINED:
+          end_time_info = time_info.impl_defined;
+          break;
+        default: {
+        }
       }
 
       for (const ReportDefinition& report : metric->reports()) {
