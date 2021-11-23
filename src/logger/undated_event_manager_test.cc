@@ -18,6 +18,7 @@
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
+#include "src/local_aggregation_1_1/observation_generator.h"
 #include "src/logger/encoder.h"
 #include "src/logger/fake_logger.h"
 #include "src/logger/internal_metrics.h"
@@ -54,8 +55,19 @@ std::tm kSystemTime = {
     .tm_mon = 7,     // August
     .tm_year = 119,  // 2019
 };
+std::tm kImplDefinedTime = {
+    .tm_sec = 30,
+    .tm_min = 20,
+    .tm_hour = 11,
+    .tm_mday = 1,    // 1st
+    .tm_mon = 7,     // August
+    .tm_year = 119,  // 2019
+};
 const auto kSystemTimePoint = std::chrono::system_clock::from_time_t(std::mktime(&kSystemTime));
-constexpr int kDayIndex = 18110;  // 2019-08-02
+const auto kImplDefinedTimePoint =
+    std::chrono::system_clock::from_time_t(std::mktime(&kImplDefinedTime));
+constexpr int kSystemDayIndex = 18110;       // 2019-08-02
+constexpr int kImplDefinedDayIndex = 18109;  // 2019-08-01
 
 // Use a smaller max saved size for testing.
 constexpr size_t kMaxSavedEvents = 10;
@@ -73,6 +85,8 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
     mock_steady_clock_ = new IncrementingSteadyClock();
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(mock_system_clock_.get());
     validated_clock_->SetAccurate(true);
+    mock_impl_defined_clock_ = std::make_unique<IncrementingSystemClock>();
+    mock_impl_defined_clock_->set_time(kImplDefinedTimePoint);
 
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
@@ -80,18 +94,24 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          mock_impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
+
+    SetUpFromRegistry(testing::all_report_types::kCobaltRegistryBase64);
+    undated_event_manager_->SetSteadyClock(mock_steady_clock_);
+  }
+
+  void SetUpFromRegistry(const std::string& cobalt_registry) {
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
     cfg.local_aggregate_proto_store_path = aggregate_store_path();
     cfg.obs_history_proto_store_path = obs_history_path();
 
-    project_context_factory_ =
-        GetTestProjectContextFactory(testing::all_report_types::kCobaltRegistryBase64);
+    project_context_factory_ = GetTestProjectContextFactory(cobalt_registry);
 
     event_aggregator_mgr_ = std::make_unique<EventAggregatorManager>(cfg, fs(), encoder_.get(),
                                                                      observation_writer_.get());
@@ -105,11 +125,11 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
     undated_event_manager_ = std::make_unique<UndatedEventManager>(
         encoder_.get(), event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
         observation_writer_.get(), &system_data_, kMaxSavedEvents);
-    undated_event_manager_->SetSteadyClock(mock_steady_clock_);
   }
 
   void TearDown() override {
     event_aggregator_mgr_.reset();
+    local_aggregation_.reset();
     undated_event_manager_.reset();
   }
 
@@ -122,13 +142,14 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
   std::unique_ptr<IncrementingSystemClock> mock_system_clock_;
   IncrementingSteadyClock* mock_steady_clock_;
   std::unique_ptr<util::FakeValidatedClock> validated_clock_;
+  std::unique_ptr<IncrementingSystemClock> mock_impl_defined_clock_;
+  std::unique_ptr<LocalAggregation> local_aggregation_;
 
  private:
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
-  std::unique_ptr<LocalAggregation> local_aggregation_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
 };
@@ -156,14 +177,15 @@ TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
 
   // Flush the saved events, this will generate immediate observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be an observation.
   EXPECT_EQ(1, observation_store_->num_observations_added());
   // Monotonic clock was not advanced, so the day index is the current one.
-  EXPECT_EQ(kDayIndex, observation_store_->metadata_received[0]->day_index());
+  EXPECT_EQ(kSystemDayIndex, observation_store_->metadata_received[0]->day_index());
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
@@ -189,19 +211,57 @@ TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
 
   // Flush the saved events, this will generate immediate observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be an observation.
   EXPECT_EQ(1, observation_store_->num_observations_added());
   // Monotonic clock was not advanced, so the day index is the current one.
-  EXPECT_EQ(kDayIndex, observation_store_->metadata_received[0]->day_index());
+  EXPECT_EQ(kSystemDayIndex, observation_store_->metadata_received[0]->day_index());
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
   EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
             internal_logger_->last_event_logged().metric_id());
+}
+
+TEST_F(UndatedEventManagerTest, FlushWithImplDefinedTime) {
+  SetUpFromRegistry(testing::mixed_time_zone::kCobaltRegistryBase64);
+  std::shared_ptr<ProjectContext> project_context =
+      GetTestProject(testing::mixed_time_zone::kCobaltRegistryBase64);
+
+  // Create an event and save it.
+  auto event_record =
+      EventRecord::MakeEventRecord(project_context,
+                                   testing::mixed_time_zone::kErrorOccurredImplDefinedTimeMetricId)
+          .ValueOrDie();
+  event_record->event()->mutable_occurrence_event()->add_event_code(0);
+  ASSERT_NE(nullptr, event_record->metric());
+  ASSERT_EQ(StatusCode::OK, undated_event_manager_->Save(std::move(event_record)).error_code());
+  EXPECT_EQ(1, undated_event_manager_->NumSavedEvents());
+
+  // Flush the saved event and generate Cobalt 1.1 aggregated observations for the saved day index.
+  ASSERT_EQ(StatusCode::OK, undated_event_manager_
+                                ->Flush(mock_system_clock_.get(), mock_impl_defined_clock_.get(),
+                                        internal_metrics_.get())
+                                .error_code());
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  local_aggregation_->GenerateAggregatedObservations(
+      local_aggregation::ObservationGenerator::GenerationTimeInfo{
+          .utc = util::TimeInfo::FromTimePoint(mock_system_clock_->now(), MetricDefinition::UTC),
+          .local =
+              util::TimeInfo::FromTimePoint(mock_system_clock_->now(), MetricDefinition::LOCAL),
+          .impl_defined = util::TimeInfo::FromTimePoint(mock_impl_defined_clock_->now(),
+                                                        MetricDefinition::IMPLEMENTATION_DEFINED)});
+
+  // Now there should be an observation in the store..
+  ASSERT_EQ(1, observation_store_->num_observations_added());
+  // Monotonic clock was not advanced, so the day index is the current one according to the
+  // impl-defined clock.
+  EXPECT_EQ(kImplDefinedDayIndex, observation_store_->metadata_received[0]->day_index());
 }
 
 TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
@@ -224,14 +284,15 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
   // observations.
   mock_steady_clock_->increment_by(std::chrono::hours(24));
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be an observation.
   EXPECT_EQ(1, observation_store_->num_observations_added());
   // Day index is from the previous day, due to the monotonic time advancing one day.
-  EXPECT_EQ(kDayIndex - 1, observation_store_->metadata_received[0]->day_index());
+  EXPECT_EQ(kSystemDayIndex - 1, observation_store_->metadata_received[0]->day_index());
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
@@ -287,7 +348,8 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
 
   // Flush the saved events, this will generate immediate observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
@@ -298,7 +360,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
     EXPECT_EQ(testing::all_report_types::kErrorOccurredMetricId,
               observation_store_->metadata_received[i]->metric_id());
     // Day index starts from 9 days ago and ends at today.
-    EXPECT_EQ(kDayIndex - (kMaxSavedEvents - 1) + i,
+    EXPECT_EQ(kSystemDayIndex - (kMaxSavedEvents - 1) + i,
               observation_store_->metadata_received[i]->day_index());
   }
   internal_metrics_->Flush();
@@ -314,7 +376,8 @@ TEST_F(UndatedEventManagerTest, SaveAfterFlush) {
 
   // Flush the empty manager, this will not generate any observations.
   ASSERT_EQ(StatusCode::OK,
-            undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get())
+            undated_event_manager_
+                ->Flush(mock_system_clock_.get(), mock_system_clock_.get(), internal_metrics_.get())
                 .error_code());
   EXPECT_EQ(0, observation_store_->num_observations_added());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
@@ -336,7 +399,7 @@ TEST_F(UndatedEventManagerTest, SaveAfterFlush) {
   // Now there should be an observation.
   EXPECT_EQ(1, observation_store_->num_observations_added());
   // Day index is from the previous day, due to the monotonic time advancing one day.
-  EXPECT_EQ(kDayIndex + 1, observation_store_->metadata_received[0]->day_index());
+  EXPECT_EQ(kSystemDayIndex + 1, observation_store_->metadata_received[0]->day_index());
   internal_metrics_->Flush();
   // No internal metric calls for the number of cached events.
   EXPECT_EQ(0, internal_logger_->call_count());

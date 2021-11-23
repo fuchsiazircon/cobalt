@@ -97,6 +97,8 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(mock_clock_.get());
     validated_clock_->SetAccurate(true);
+    impl_defined_clock_ =
+        std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
 
     expected_aggregation_params_ = expected_aggregation_params;
     observation_store_ = std::make_unique<FakeObservationStore>();
@@ -105,6 +107,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
+                                                          impl_defined_clock_.get(),
                                                           system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     encoder_ =
@@ -290,12 +293,13 @@ class EventLoggersTest : public util::testing::TestWithFiles {
   ExpectedAggregationParams expected_aggregation_params_;
 
  private:
+  std::unique_ptr<IncrementingSystemClock> mock_clock_;
+  std::unique_ptr<util::FakeValidatedClock> validated_clock_;
+  std::unique_ptr<IncrementingSystemClock> impl_defined_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
-  std::unique_ptr<IncrementingSystemClock> mock_clock_;
-  std::unique_ptr<util::FakeValidatedClock> validated_clock_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::shared_ptr<ProjectContext> project_context_;
 };
@@ -1486,18 +1490,18 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ =
-        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
-    encoder_ =
-        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
-    project_context_factory_ =
-        GetTestProjectContextFactory(testing::per_device_histogram::kCobaltRegistryBase64);
-    project_context_ = GetTestProject(testing::per_device_histogram::kCobaltRegistryBase64);
     // Create a mock clock which does not increment by default when called.
     // Set the time to 1 year after the start of Unix time so that the start
     // date of any aggregation window falls after the start of time.
     mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
+    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, mock_clock_.get(),
+                                                          system_data_cache_path(), fs());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
+    project_context_factory_ =
+        GetTestProjectContextFactory(testing::per_device_histogram::kCobaltRegistryBase64);
+    project_context_ = GetTestProject(testing::per_device_histogram::kCobaltRegistryBase64);
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -1582,11 +1586,11 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
+  std::unique_ptr<IncrementingSystemClock> mock_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
-  std::unique_ptr<IncrementingSystemClock> mock_clock_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::shared_ptr<ProjectContext> project_context_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
@@ -1722,18 +1726,18 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ =
-        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
-    encoder_ =
-        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
-    project_context_factory_ =
-        GetTestProjectContextFactory(testing::cobalt_new::kCobaltRegistryBase64);
-    project_context_ = GetTestProject(testing::cobalt_new::kCobaltRegistryBase64);
     // Create a mock clock which does not increment by default when called.
     // Set the time to 1 year after the start of Unix time so that the start
     // date of any aggregation window falls after the start of time.
     mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
+    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, mock_clock_.get(),
+                                                          system_data_cache_path(), fs());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
+    project_context_factory_ =
+        GetTestProjectContextFactory(testing::cobalt_new::kCobaltRegistryBase64);
+    project_context_ = GetTestProject(testing::cobalt_new::kCobaltRegistryBase64);
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -1823,11 +1827,11 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
+  std::unique_ptr<IncrementingSystemClock> mock_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
-  std::unique_ptr<IncrementingSystemClock> mock_clock_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::shared_ptr<ProjectContext> project_context_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
