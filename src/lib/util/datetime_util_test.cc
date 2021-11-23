@@ -373,6 +373,14 @@ TEST(DatetimeUtilTest, TimeToHourIdTest) {
   EXPECT_EQ(kUtcSummerExactHourId, TimeToHourId(kSummerExactHourTimestamp, MetricDefinition::UTC));
   EXPECT_EQ(kUtcSummerOffHourId, TimeToHourId(kSummerOffHourTimestamp, MetricDefinition::UTC));
   EXPECT_EQ(kUtcWinterHourId, TimeToHourId(kWinterTimestamp, MetricDefinition::UTC));
+
+  EXPECT_EQ(kUtcSummerExactHourId,
+            TimeToHourId(kSummerExactHourTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+  EXPECT_EQ(kUtcSummerOffHourId,
+            TimeToHourId(kSummerOffHourTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+  EXPECT_EQ(kUtcWinterHourId,
+            TimeToHourId(kWinterTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+
   // Only perform the following check when running this test in the Pacific
   // timezone. Note that |timezone| is a global variable defined in <ctime>
   // that stores difference between UTC and the latest local standard time, in
@@ -386,6 +394,50 @@ TEST(DatetimeUtilTest, TimeToHourIdTest) {
               TimeToHourId(kSummerOffHourTimestamp, MetricDefinition::LOCAL));
     EXPECT_EQ(kPacificWinterHourId, TimeToHourId(kWinterTimestamp, MetricDefinition::LOCAL));
   }
+}
+
+TEST(DatetimeUtilTest, TimeToHourIdImplDefinedTimeTest) {
+  // This unix timestamp corresponds to:
+  // UTC:  00:00:00 on August 6, 2019
+  // PDT:  17:00:00 on August 5, 2019
+  static const time_t kSummerSystemTimestamp = 1565049600;
+  // This is the timestamp returned by an impl-defined clock representing SF local time
+  // in the summer (PDT).
+  static const time_t kSummerImplDefinedTimestamp = kSummerSystemTimestamp - 7 * 3600;
+  static const uint32_t kPacificSummerHourId =
+      (18113 /* Days */ * kHourIdsPerDay) + (17 * 2) /* DST */;
+
+  // This unix timestamp corresponds to:
+  // UTC:  00:00:00 on January 6, 2019
+  // PST:  16:00:00 on January 5, 2019
+  static const time_t kWinterSystemTimestamp = 1546732800;
+  // This is the timestamp returned by an impl-defined clock representing SF local time
+  // in the winter (PST).
+  static const time_t kWinterImplDefinedTimestamp = kWinterSystemTimestamp - 8 * 3600;
+  static const uint32_t kPacificWinterHourId =
+      (17901 /* Days */ * kHourIdsPerDay) + (16 * 2) + 1 /* Not DST*/;
+
+  // Check that kPacificSummerHourId and kPacificWinterHourId are accurate for LOCAL time.
+  //
+  // Only perform the following check when running this test in the Pacific
+  // timezone. Note that |timezone| is a global variable defined in <ctime>
+  // that stores difference between UTC and the latest local standard time, in
+  // seconds west of UTC. This value is not adjusted for daylight saving.
+  // See https://www.gnu.org/software/libc/manual/html_node/ \
+  //                              Time-Zone-Functions.html#Time-Zone-Functions
+  if (timezone / 3600 == 8) {
+    EXPECT_EQ(kPacificSummerHourId, TimeToHourId(kSummerSystemTimestamp, MetricDefinition::LOCAL));
+    EXPECT_EQ(kPacificWinterHourId, TimeToHourId(kWinterSystemTimestamp, MetricDefinition::LOCAL));
+  }
+
+  // Check that the hour ID for IMPLEMENTATION_DEFINED time agrees with the hour ID for LOCAL time.
+  //
+  // Fails for the summer time, since TimeToHourId doesn't know to shift by 1 hour for DST:
+  // kPacificSummerHourId is 869458, computed hour ID is 869459
+  EXPECT_EQ(kPacificSummerHourId,
+            TimeToHourId(kSummerImplDefinedTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
+  EXPECT_EQ(kPacificWinterHourId,
+            TimeToHourId(kWinterImplDefinedTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
 }
 
 TEST(DatetimeUtilTest, HourIdToDayIndexTest) {
@@ -408,6 +460,7 @@ TEST(DatetimeUtilTest, TimeToDayIndexTest) {
   static const uint32_t kPacificDayIndex = 17136;
 
   EXPECT_EQ(kUtcDayIndex, TimeToDayIndex(kSomeTimestamp, MetricDefinition::UTC));
+  EXPECT_EQ(kUtcDayIndex, TimeToDayIndex(kSomeTimestamp, MetricDefinition::IMPLEMENTATION_DEFINED));
   // Only perform the following check when running this test in the Pacific
   // timezone. Note that |timezone| is a global variable defined in <ctime>
   // that stores difference between UTC and the latest local standard time, in
