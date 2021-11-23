@@ -92,6 +92,7 @@ class CobaltService : public CobaltServiceInterface {
   void SetDataCollectionPolicy(DataCollectionPolicy policy) override;
 
   Status GenerateAggregatedObservations2() override;
+  // TODO(pesk): how is this used? can we make it test-only?
   Status GenerateAggregatedObservations2(uint32_t final_day_index_utc) override;
 
   [[nodiscard]] uint64_t num_aggregator_runs() const override {
@@ -156,6 +157,7 @@ class CobaltService : public CobaltServiceInterface {
   local_aggregation::LocalAggregation local_aggregation_;
   std::shared_ptr<logger::UndatedEventManager> undated_event_manager_;
   util::ValidatedClockInterface *validated_clock_;
+  util::SystemClockInterface *impl_defined_clock_;
   std::unique_ptr<logger::LoggerInterface> internal_logger_;
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
   std::unique_ptr<util::SystemClockInterface> system_clock_;
