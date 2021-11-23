@@ -148,7 +148,9 @@ class LoggerTest : public util::testing::TestWithFiles {
   void GenerateAggregatedObservations(uint32_t day_delta) {
     local_aggregation_->GenerateAggregatedObservations(
         util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::UTC) + day_delta),
-        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::LOCAL) + day_delta));
+        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::LOCAL) + day_delta),
+        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::IMPLEMENTATION_DEFINED) +
+                                     day_delta));
   }
 
   std::unique_ptr<Logger> logger_;

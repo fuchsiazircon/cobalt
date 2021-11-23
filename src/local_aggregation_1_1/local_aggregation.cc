@@ -62,9 +62,11 @@ Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   return aggregate.Save();
 }
 
-void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> clock) {
-  system_clock_ = std::move(clock);
-  observation_generator_.Start(system_clock_.get());
+void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> system_clock,
+                             std::unique_ptr<util::SystemClockInterface> impl_defined_clock) {
+  system_clock_ = std::move(system_clock);
+  impl_defined_clock_ = std::move(impl_defined_clock);
+  observation_generator_.Start(system_clock_.get(), impl_defined_clock_.get());
 }
 
 void LocalAggregation::ShutDown() {
@@ -72,8 +74,9 @@ void LocalAggregation::ShutDown() {
   aggregate_storage_->ShutDown();
 }
 
-Status LocalAggregation::GenerateAggregatedObservations(util::TimeInfo utc, util::TimeInfo local) {
-  return observation_generator_.GenerateObservationsOnce(utc, local);
+Status LocalAggregation::GenerateAggregatedObservations(util::TimeInfo utc, util::TimeInfo local,
+                                                        util::TimeInfo impl_defined) {
+  return observation_generator_.GenerateObservationsOnce(utc, local, impl_defined);
 }
 
 void LocalAggregation::Disable(bool is_disabled) {

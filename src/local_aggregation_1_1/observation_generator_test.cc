@@ -128,8 +128,9 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   void TearDown() override { observation_generator_->ShutDown(); }
 
-  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local) {
-    return observation_generator_->GenerateObservationsOnce(utc, local);
+  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local,
+                                  util::TimeInfo impl_defined) {
+    return observation_generator_->GenerateObservationsOnce(utc, local, impl_defined);
   }
 
   friend class BasicLogger;
@@ -200,7 +201,8 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   for (uint32_t i = 1; i <= kMaxHourId; i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i),
+                             TimeInfo::FromHourId(i));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
@@ -250,7 +252,8 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   for (uint32_t i = 1; i <= kMaxDayIndex; i += 1) {
-    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
+    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i),
+                             TimeInfo::FromDayIndex(i));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_TRUE(last_metadata);
@@ -308,9 +311,10 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   // This generation should fail because the aggregation procedure couldn't be created.
-  EXPECT_NE(
-      StatusCode::OK,
-      GenerateObservationsOnce(TimeInfo::FromDayIndex(0), TimeInfo::FromDayIndex(0)).error_code());
+  EXPECT_NE(StatusCode::OK,
+            GenerateObservationsOnce(TimeInfo::FromDayIndex(0), TimeInfo::FromDayIndex(0),
+                                     TimeInfo::FromDayIndex(0))
+                .error_code());
 
   // Reset to default registry.
   SetRegistry();
@@ -319,7 +323,8 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   // Data should still be collected as expected.
   for (uint32_t i = 1; i <= kMaxDayIndex; i += 1) {
     EXPECT_EQ(StatusCode::OK,
-              GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i))
+              GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i),
+                                       TimeInfo::FromDayIndex(i))
                   .error_code());
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
@@ -371,7 +376,8 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer,
                                 std::make_unique<FakePrivacyEncoder>(true, kNumPrivateObs));
-  GenerateObservationsOnce(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1));
+  GenerateObservationsOnce(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1),
+                           TimeInfo::FromHourId(1));
 
   EXPECT_EQ(observations.size(), kNumPrivateObs);
   EXPECT_EQ(contribution_count, 1);
@@ -425,7 +431,8 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
 
   for (uint32_t i = 1; i <= kMaxHourId; i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i),
+                             TimeInfo::FromHourId(i));
   }
 }
 

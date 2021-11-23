@@ -47,7 +47,8 @@ class ObservationGenerator {
 
   // Start begins the background thread to generate observations on a fixed schedule. This method
   // should only be called once when the system clock has become accurate.
-  void Start(util::SystemClockInterface* clock);
+  void Start(util::SystemClockInterface* system_clock,
+             util::SystemClockInterface* impl_defined_clock);
 
   // ShutDown halts the background thread, allowing the ObservationGenerator to be destroyed.
   void ShutDown();
@@ -58,14 +59,17 @@ class ObservationGenerator {
   //
   // This method is called automatically in the background thread by 'GenerateObservations()', but
   // can be called manually while testing to avoid having to wait.
-  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local);
+  Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local,
+                                  util::TimeInfo impl_defined);
 
  private:
-  void Run(util::SystemClockInterface* clock);
+  void Run(util::SystemClockInterface* system_clock,
+           util::SystemClockInterface* impl_defined_clock);
 
   // GenerateObservations calculates TimeInfos for UTC and LOCAL timezones, and passes them in to
   // InnerGenerateObservations().
   Status GenerateObservations(std::chrono::system_clock::time_point system_time,
+                              std::chrono::system_clock::time_point impl_defined_time,
                               std::chrono::steady_clock::time_point steady_time);
 
   // GenerateObservationsForReportAggregate generates all needed observations for a given
