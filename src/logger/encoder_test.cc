@@ -113,6 +113,8 @@ class EncoderTest : public util::testing::TestWithFiles {
         std::chrono::system_clock::time_point(std::chrono::hours(24 * kDayIndex)));
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(mock_clock_.get());
     validated_clock_->SetAccurate(true);
+    impl_defined_clock_ =
+        std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
 
     auto cobalt_registry = std::make_unique<CobaltRegistry>();
     ASSERT_TRUE(PopulateCobaltRegistry(cobalt_registry.get()));
@@ -121,7 +123,8 @@ class EncoderTest : public util::testing::TestWithFiles {
     project_context_ = project_context_factory.TakeSingleProjectContext();
     system_data_ = std::make_unique<FakeSystemData>();
     metadata_builder_ = std::make_unique<MetadataBuilder>(
-        system_data_.get(), validated_clock_.get(), system_data_cache_path(), fs());
+        system_data_.get(), validated_clock_.get(), impl_defined_clock_.get(),
+        system_data_cache_path(), fs());
     metadata_builder_->SnapshotSystemData();
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
@@ -150,6 +153,7 @@ class EncoderTest : public util::testing::TestWithFiles {
   std::unique_ptr<SystemDataInterface> system_data_;
   std::unique_ptr<util::IncrementingSystemClock> mock_clock_;
   std::unique_ptr<util::FakeValidatedClock> validated_clock_;
+  std::unique_ptr<util::IncrementingSystemClock> impl_defined_clock_;
 };
 
 TEST_F(EncoderTest, EncodeBasicRapporObservation) {
