@@ -65,9 +65,12 @@ class Logger : public LoggerInterface {
   //
   // |system_data| A pointer to a SystemDataInterface.
   //
+  // |impl_defined_clock| A clock provided by the creator of the CobaltService associated with
+  // this logger, for metrics with an IMPLEMENTATION_DEFINED time zone policy. If null, the Logger
+  // uses UTC time from the system clock for those metrics.
+  //
   // |experiment_ids| The set of all active experiments to be associated with
   // this logger.
-  //
   //
   // |internal_metrics| An instance of InternalMetrics, used internally by the
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such internal
@@ -76,8 +79,8 @@ class Logger : public LoggerInterface {
          local_aggregation::EventAggregator* event_aggregator,
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
-         std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics = false,
-         InternalMetrics* internal_metrics = nullptr);
+         util::SystemClockInterface* impl_defined_clock, std::vector<uint32_t> experiment_ids,
+         bool enable_replacement_metrics = false, InternalMetrics* internal_metrics = nullptr);
 
   // Constructor for a Logger when the clock is not yet accurate.
   //
@@ -107,6 +110,10 @@ class Logger : public LoggerInterface {
   // |validated_clock| An instance of a clock that refuses to provide the time if a quality
   // condition is not satisfied.
   //
+  // |impl_defined_clock| A clock provided by the creator of the CobaltService associated with this
+  // logger, for metrics with an IMPLEMENTATION_DEFINED time zone policy. If null, the Logger uses
+  // |validated_clock| for those metrics.
+  //
   // |experiment_ids| The set of all active experiments to be associated with
   // this logger.
   //
@@ -121,6 +128,7 @@ class Logger : public LoggerInterface {
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
          util::ValidatedClockInterface* validated_clock,
+         util::SystemClockInterface* impl_defined_clock,
          std::weak_ptr<UndatedEventManager> undated_event_manager,
          std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics = false,
          InternalMetrics* internal_metrics = nullptr);
@@ -197,6 +205,7 @@ class Logger : public LoggerInterface {
   const ObservationWriter* observation_writer_;
   const system_data::SystemDataInterface* system_data_;
   util::ValidatedClockInterface* validated_clock_;
+  util::SystemClockInterface* impl_defined_clock_;
   std::unique_ptr<util::ValidatedClockInterface> local_validated_clock_;
   std::weak_ptr<UndatedEventManager> undated_event_manager_;
   std::vector<uint32_t> experiment_ids_;

@@ -44,17 +44,19 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
-               std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics,
-               InternalMetrics* internal_metrics)
+               util::SystemClockInterface* impl_defined_clock, std::vector<uint32_t> experiment_ids,
+               bool enable_replacement_metrics, InternalMetrics* internal_metrics)
     : Logger(std::move(project_context), encoder, event_aggregator, local_aggregation,
-             observation_writer, system_data, nullptr, std::weak_ptr<UndatedEventManager>(),
-             std::move(experiment_ids), enable_replacement_metrics, internal_metrics) {}
+             observation_writer, system_data, nullptr, impl_defined_clock,
+             std::weak_ptr<UndatedEventManager>(), std::move(experiment_ids),
+             enable_replacement_metrics, internal_metrics) {}
 
 Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* encoder,
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
                util::ValidatedClockInterface* validated_clock,
+               util::SystemClockInterface* impl_defined_clock,
                std::weak_ptr<UndatedEventManager> undated_event_manager,
                std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics,
                InternalMetrics* internal_metrics)
@@ -65,6 +67,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
       observation_writer_(observation_writer),
       system_data_(system_data),
       validated_clock_(validated_clock),
+      impl_defined_clock_(impl_defined_clock),
       undated_event_manager_(std::move(undated_event_manager)),
       experiment_ids_(std::move(experiment_ids)),
       enable_replacement_metrics_(enable_replacement_metrics),
@@ -482,6 +485,13 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
           .AppendMsg(metric_id)
           .LogError()
           .Build();
+    }
+  }
+
+  if (event_record->metric()->time_zone_policy() == MetricDefinition::IMPLEMENTATION_DEFINED) {
+    // Default to using `validated_clock_` if no implementation-defined clock was provided.
+    if (impl_defined_clock_) {
+      now = impl_defined_clock_->now();
     }
   }
 
