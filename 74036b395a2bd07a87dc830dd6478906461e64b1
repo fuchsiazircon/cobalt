@@ -22,6 +22,29 @@
       },
       "revId": "74036b395a2bd07a87dc830dd6478906461e64b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828a1772_72164982",
+        "filename": "src/public/lib/registry_identifiers_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-23T00:10:58Z",
+      "side": 1,
+      "message": "Can you add comments to these tests about why they are required (and thus why they shouldn\u0027t be removed).",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "74036b395a2bd07a87dc830dd6478906461e64b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
