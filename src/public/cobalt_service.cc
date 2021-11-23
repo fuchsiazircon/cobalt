@@ -10,6 +10,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
+#include "src/local_aggregation_1_1/observation_generator.h"
 #include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/project_context.h"
 #include "src/observation_store/file_observation_store.h"
@@ -118,6 +119,7 @@ CobaltService::CobaltService(CobaltConfig cfg)
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &local_aggregation_,
           &observation_writer_, &system_data_)),
       validated_clock_(cfg.validated_clock),
+      impl_defined_clock_(cfg.impl_defined_clock),
       internal_logger_(
           (global_project_context_factory_)
               ? NewLogger(cobalt::logger::kCustomerId, cobalt::logger::kProjectId, false)
@@ -189,7 +191,12 @@ void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInter
   }
 
   if (start_event_aggregator_worker && start_worker_threads_) {
-    local_aggregation_.Start(std::make_unique<util::SystemClockRef>(system_clock.get()));
+    if (!impl_defined_clock_) {
+      impl_defined_clock_ = system_clock.get();
+    }
+    local_aggregation_.Start(std::make_unique<util::SystemClockRef>(system_clock.get()),
+                             std::make_unique<util::SystemClockRef>(impl_defined_clock_));
+
     event_aggregator_manager_.Start(std::make_unique<util::SystemClockRef>(system_clock.get()));
   }
 
@@ -230,9 +237,12 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
 }
 
 Status CobaltService::GenerateAggregatedObservations2() {
-  std::chrono::system_clock::time_point now = system_clock_->now();
-  util::TimeInfo utc = util::TimeInfo::FromTimePointPrevious(now, MetricDefinition::UTC);
-  util::TimeInfo local = util::TimeInfo::FromTimePointPrevious(now, MetricDefinition::LOCAL);
+  std::chrono::system_clock::time_point system_now = system_clock_->now();
+  std::chrono::system_clock::time_point impl_defined_now = impl_defined_clock_->now();
+  util::TimeInfo utc = util::TimeInfo::FromTimePointPrevious(system_now, MetricDefinition::UTC);
+  util::TimeInfo local = util::TimeInfo::FromTimePointPrevious(system_now, MetricDefinition::LOCAL);
+  util::TimeInfo impl_defined = util::TimeInfo::FromTimePointPrevious(
+      impl_defined_now, MetricDefinition::IMPLEMENTATION_DEFINED);
 
   Status status =
       event_aggregator_manager_.GenerateObservationsNoWorker(utc.day_index, local.day_index);
@@ -240,7 +250,9 @@ Status CobaltService::GenerateAggregatedObservations2() {
     return status;
   }
 
-  status = local_aggregation_.GenerateAggregatedObservations(utc, local);
+  status = local_aggregation_.GenerateAggregatedObservations(
+      local_aggregation::ObservationGenerator::GenerationTimeInfo{
+          .utc = utc, .local = local, .impl_defined = impl_defined});
   if (!status.ok()) {
     LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: "
                << status.error_message();
@@ -261,7 +273,9 @@ Status CobaltService::GenerateAggregatedObservations2(uint32_t final_day_index_u
   // For hourly aggregations, use the latest hour in the requested day to generate aggregations for.
   // This will cover all the hours of the day index's day due to backfill.
   time_info.hour_id = util::DayIndexToHourId(final_day_index_utc + 1) - 1;
-  status = local_aggregation_.GenerateAggregatedObservations(time_info, time_info);
+  status = local_aggregation_.GenerateAggregatedObservations(
+      local_aggregation::ObservationGenerator::GenerationTimeInfo{
+          .utc = time_info, .local = time_info, .impl_defined = time_info});
 
   if (!status.ok()) {
     LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: " << status;

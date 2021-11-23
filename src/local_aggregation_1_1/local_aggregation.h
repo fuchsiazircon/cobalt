@@ -42,7 +42,8 @@ class LocalAggregation {
   //
   // |clock|: An implementation of the SystemClockInterface. The caller should make sure that this
   // clock is an accurate representation of the current system time before calling Start.
-  void Start(std::unique_ptr<util::SystemClockInterface> clock);
+  void Start(std::unique_ptr<util::SystemClockInterface> system_clock,
+             std::unique_ptr<util::SystemClockInterface> impl_defined_clock);
 
   // ShutDown stops all background process and waits until they end.
   void ShutDown();
@@ -53,9 +54,12 @@ class LocalAggregation {
   // |utc| A TimeInfo for UTC based metrics. Can be created from a day_index using
   //       `TimeInfo::FromDayIndex(day_index)`
   // |local| A TimeInfo for LOCAL based metrics. Can be created from a day_index using
-  //         `TimeInfo::FromDayIndex(day_index)`. (This may be set to the same value as utc in
+  //         `TimeInfo::FromDayIndex(day_index)`. (This may be set to the same value as `utc` in
   //         testing)
-  Status GenerateAggregatedObservations(util::TimeInfo utc, util::TimeInfo local);
+  // |impl_defined| A TimeInfo for IMPLEMENTATION_DEFINED based metrics. Can be created from
+  //                a day_index using `TimeInfo::FromDayIndex(day_index)`. May be set to the
+  //                same value as `utc` in tests.
+  Status GenerateAggregatedObservations(ObservationGenerator::GenerationTimeInfo time_info);
 
   // AddEvent adds an EventRecord to local aggregation.
   Status AddEvent(const logger::EventRecord &event_record);
@@ -79,6 +83,7 @@ class LocalAggregation {
   MetadataBuilder *metadata_builder_;
   ObservationGenerator observation_generator_;
   std::unique_ptr<util::SystemClockInterface> system_clock_;
+  std::unique_ptr<util::SystemClockInterface> impl_defined_clock_;
   bool is_disabled_ = false;
 };
 
