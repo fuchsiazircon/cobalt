@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcd898d_05588e7c",
+        "filename": "src/bin/config_parser/src/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-11-29T17:25:54Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand what\u0027s happening here.",
+      "revId": "aeec6bc3e599f2e3366187070b11eb6230b995f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df92306_6d4aa266",
+        "filename": "src/bin/config_parser/src/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-11-29T17:25:54Z",
+      "side": 1,
+      "message": "Can\u0027t list these as e.g. source_generator/source_generator_test_files/Golden.java etc?",
+      "revId": "aeec6bc3e599f2e3366187070b11eb6230b995f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
