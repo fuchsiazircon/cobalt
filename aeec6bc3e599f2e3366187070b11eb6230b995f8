@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e4fa3ab_d739a10d",
+        "filename": "src/bin/config_parser/src/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-29T19:59:54Z",
+      "side": 1,
+      "message": "I\u0027d like to understand as well.",
+      "parentUuid": "0fcd898d_05588e7c",
+      "revId": "aeec6bc3e599f2e3366187070b11eb6230b995f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1df92306_6d4aa266",
         "filename": "src/bin/config_parser/src/BUILD.gn",
         "patchSetId": 3
