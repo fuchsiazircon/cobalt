@@ -11,16 +11,18 @@ package source_generator
 import (
 	"config"
 	"config_parser"
+	"flag"
 	"fmt"
 	"io/ioutil"
 	"path"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/proto"
 )
+
+var testFilesDir = flag.String("test_files_dir", "", "Path to directory containt test data")
 
 type memConfigReader struct {
 	customers string
@@ -145,9 +147,7 @@ metric_definitions:
 `
 
 func readGoldenFile(filename string) (string, error) {
-	_, thisFname, _, _ := runtime.Caller(0)
-	goldenFname := path.Join(path.Dir(thisFname), "source_generator_test_files", filename)
-	contents, err := ioutil.ReadFile(goldenFname)
+	contents, err := ioutil.ReadFile(filename)
 	if err != nil {
 		return "", err
 	}
@@ -212,7 +212,7 @@ func TestPrintConfig(t *testing.T) {
 		if err != nil {
 			t.Errorf("Error generating file: %v", err)
 		}
-		goldenFile, err := readGoldenFile(tt.goldenFile)
+		goldenFile, err := readGoldenFile(path.Join(*testFilesDir, tt.goldenFile))
 		if err != nil {
 			t.Errorf("Error reading golden file: %v", err)
 		}
