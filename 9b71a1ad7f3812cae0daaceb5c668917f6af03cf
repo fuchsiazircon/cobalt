@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d8456b_84a82313",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-29T20:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50423595_2bad304e",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "9b71a1ad7f3812cae0daaceb5c668917f6af03cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c192cbe_8d475456",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-23T00:38:31Z",
       "side": 1,
       "message": "These variables don\u0027t seem to be needed any more, you can inline the one call.",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "9b71a1ad7f3812cae0daaceb5c668917f6af03cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a923b34a_e471b468",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-29T20:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c192cbe_8d475456",
       "range": {
         "startLine": 94,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8daa3435_d77c22ea",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-29T20:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad11e79_211a41f8",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "9b71a1ad7f3812cae0daaceb5c668917f6af03cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94dba9c_116eb1a6",
@@ -93,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "633fdec4_4049bcde",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-29T20:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94dba9c_116eb1a6",
+      "range": {
+        "startLine": 114,
+        "startChar": 39,
+        "endLine": 114,
+        "endChar": 50
+      },
+      "revId": "9b71a1ad7f3812cae0daaceb5c668917f6af03cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57081892_a2089ec3",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-11-23T00:38:31Z",
       "side": 1,
       "message": "Perhaps ProjectContext.ProjectIdentifier() would be redundant, but here I think \"Identifier\" is not clear from the class. I suggest renaming this to MetricIdentifier().",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "9b71a1ad7f3812cae0daaceb5c668917f6af03cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965e4349_3b192921",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-29T20:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57081892_a2089ec3",
       "range": {
         "startLine": 58,
         "startChar": 38,
