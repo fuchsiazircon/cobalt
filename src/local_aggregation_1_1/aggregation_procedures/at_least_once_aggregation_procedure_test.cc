@@ -49,8 +49,13 @@ TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
     ASSERT_EQ(aggregate.daily().by_day_index().count(kDayIndex), 1u);
     ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).by_event_code(i).event_codes(0),
               i + 1);
-    ASSERT_TRUE(
-        aggregate.daily().by_day_index().at(kDayIndex).by_event_code(i).data().at_least_once());
+    ASSERT_TRUE(aggregate.daily()
+                    .by_day_index()
+                    .at(kDayIndex)
+                    .by_event_code(i)
+                    .data()
+                    .at_least_once()
+                    .at_least_once());
   }
 }
 

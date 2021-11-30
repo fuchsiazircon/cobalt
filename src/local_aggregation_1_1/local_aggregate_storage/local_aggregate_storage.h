@@ -66,6 +66,10 @@ class LocalAggregateStorage {
       StorageStrategy strategy, std::string base_directory, util::FileSystem *fs,
       const logger::ProjectContextFactory *global_project_context_factory);
 
+  // UpgradeDeprecatedStorage updates any existing data in the metric that is using deprecated
+  // fields, and upgrades the data to use the new fields. Returns true if the data was changed.
+  static bool UpgradeDeprecatedStorage(MetricAggregate &metric);
+
   // GetMetricAggregate returns a pointer to the live, mutable MetricAggregate that was requested.
   // If no such aggregate exists, nullptr will be returned.
   //

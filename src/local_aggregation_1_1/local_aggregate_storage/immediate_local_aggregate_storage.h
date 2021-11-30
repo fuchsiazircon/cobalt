@@ -70,6 +70,10 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   // too.
   void DeleteOutdatedMetrics();
 
+  // UpgradeDeprecatedStorage updates any existing stored data that is using deprecated fields, and
+  // upgrades the data to use the new fields.
+  void UpgradeDeprecatedStorage();
+
   // InitializePersistentStore iterates through the registry and creates the customer/project
   // directories for all of the metrics in the registry (if they don't already exist). Additionally,
   // it adds empty MetricAggregate objects to the |aggregates_| object. It does not create metric
