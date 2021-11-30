@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5547b0_3671137c",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-30T00:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e671bdac_e82d555b",
+      "range": {
+        "startLine": 148,
+        "startChar": 27,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "27bb8adfd49cb144c7be5dc85c9114c428470527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afecb3a_74ecac1d",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c3bc1b_d04a808e",
+        "filename": "src/logger/project_context.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-30T00:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afecb3a_74ecac1d",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "27bb8adfd49cb144c7be5dc85c9114c428470527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8d46280_1791462f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-29T21:56:22Z",
       "side": 1,
       "message": "metric identifiers",
+      "range": {
+        "startLine": 132,
+        "startChar": 35,
+        "endLine": 132,
+        "endChar": 45
+      },
+      "revId": "27bb8adfd49cb144c7be5dc85c9114c428470527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba874bf2_3be4fb2f",
+        "filename": "src/logger/project_context.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-30T00:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d46280_1791462f",
       "range": {
         "startLine": 132,
         "startChar": 35,
