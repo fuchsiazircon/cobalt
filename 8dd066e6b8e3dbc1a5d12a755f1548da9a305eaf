@@ -22,6 +22,30 @@
       },
       "revId": "8dd066e6b8e3dbc1a5d12a755f1548da9a305eaf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9969df_3cff98cf",
+        "filename": "src/lib/util/hybrid_tink_encrypted_message_maker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 61834
+      },
+      "writtenOn": "2021-11-30T12:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "487b85ac_9896b2c3",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "8dd066e6b8e3dbc1a5d12a755f1548da9a305eaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
