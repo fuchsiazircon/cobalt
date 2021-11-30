@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c232acf_efdc00ad",
+        "filename": "src/logger/project_context.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-11-30T17:32:35Z",
+      "side": 1,
+      "message": "From the same link: \"Don\u0027t use an underscore (\"_\") for this purpose; prefer unused as the binding name or as a prefix of it.\"",
+      "parentUuid": "85c3bc1b_d04a808e",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "27bb8adfd49cb144c7be5dc85c9114c428470527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8d46280_1791462f",
         "filename": "src/logger/project_context.h",
         "patchSetId": 23
