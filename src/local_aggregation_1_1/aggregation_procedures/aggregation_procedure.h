@@ -74,6 +74,10 @@ class AggregationProcedure {
   // IsDaily returns true if this particular report should be treated as daily data.
   [[nodiscard]] virtual bool IsDaily() const = 0;
 
+  // IsExpedited returns true if this particular report can generate expedited observations during
+  // the current day.
+  [[nodiscard]] virtual bool IsExpedited() const { return false; }
+
   // IsValidEventType returns true if the given event type can be handled by the
   // AggregationProcedure.
   bool IsValidEventType(Event::TypeCase type) const;
@@ -88,7 +92,7 @@ class AggregationProcedure {
   // Record that the observations generated from a previous call to GeneratedObservation, have been
   // stored. This will clean up any aggregate data that is no longer needed, and update the last
   // time info data so that future aggregation runs don't try to regenerate it.
-  void ObservationsCommitted(ReportAggregate *aggregate, util::TimeInfo time_info) const;
+  virtual void ObservationsCommitted(ReportAggregate *aggregate, util::TimeInfo time_info) const;
 
  protected:
   // UpdateAggregateData takes an |event_record| and adds it to the given |aggregate_data|
@@ -121,7 +125,7 @@ class AggregationProcedure {
   // deleted.
   virtual lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
       const std::vector<EventCodeAggregate *> &aggregates,
-      const std::set<std::vector<uint32_t>> &event_vectors) = 0;
+      const std::set<std::vector<uint32_t>> &event_vectors, const util::TimeInfo &time_info) = 0;
 
   ReportDefinition::ReportType report_type() const { return report_type_; }
   MetricDefinition::MetricType metric_type() const { return metric_type_; }
@@ -130,6 +134,14 @@ class AggregationProcedure {
   // depending on the report for which |event_record| was logged).
   EventCodeAggregate *GetEventCodeAggregate(const logger::EventRecord &event_record,
                                             ReportAggregate *aggregate) const;
+
+  std::vector<EventCodeAggregate *> GetEventCodeAggregatesToGenerate(
+      const util::TimeInfo &time_info, ReportAggregate *aggregate) const;
+
+  // Returns a set containing the first |event_vector_buffer_max_| event vectors which were logged
+  // for |aggregates|. The |aggregates| should be ordered from earliest to latest.
+  std::set<std::vector<uint32_t>> SelectEventVectorsForObservation(
+      const std::vector<EventCodeAggregate *> &aggregates) const;
 
   void SetEventVectorBufferMax(uint64_t event_vector_buffer_max) {
     event_vector_buffer_max_ = event_vector_buffer_max;
@@ -149,11 +161,6 @@ class AggregationProcedure {
   // capacity.
   AggregateData *GetAggregateData(const logger::EventRecord &event_record,
                                   EventCodeAggregate *aggregate) const;
-
-  // Returns a set containing the first |event_vector_buffer_max_| event vectors which were logged
-  // for |aggregates|. The |aggregates| should be ordered from earliest to latest.
-  std::set<std::vector<uint32_t>> SelectEventVectorsForObservation(
-      const std::vector<EventCodeAggregate *> &aggregates) const;
 
   // Returns the starting TimeInfo to use aggregate data from for this report, when processing the
   // current_time_info.
@@ -179,7 +186,8 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
       const std::vector<EventCodeAggregate *> & /* aggregates */,
-      const std::set<std::vector<uint32_t>> & /*event_vectors*/) override {
+      const std::set<std::vector<uint32_t>> & /*event_vectors*/,
+      const util::TimeInfo & /*time_info*/) override {
     return util::StatusBuilder(StatusCode::CANCELLED,
                                "GeneratingSingleObservation is UNIMPLEMENTED for ")
         .AppendMsg(DebugString())

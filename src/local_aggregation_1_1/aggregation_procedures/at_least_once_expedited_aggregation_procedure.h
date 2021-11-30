@@ -1,0 +1,44 @@
+// Copyright 2020 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AT_LEAST_ONCE_EXPEDITED_AGGREGATION_PROCEDURE_H_
+#define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AT_LEAST_ONCE_EXPEDITED_AGGREGATION_PROCEDURE_H_
+
+#include <set>
+#include <vector>
+
+#include "src/lib/statusor/statusor.h"
+#include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
+
+namespace cobalt::local_aggregation {
+
+// An implementation of the AT_LEAST_ONCE local aggregation procedure that will send device counts
+// as soon as possible. In the case of a UNIQUE_DEVICE_COUNTS report, that uses AT_LEAST_ONCE
+// aggregation with a system_profile_selection of SELECT_FIRST or REPORT_ALL (and no additional
+// privacy), the observation can be generated and sent as seen as the event is received.
+class AtLeastOnceExpeditedAggregationProcedure : public AggregationProcedure {
+ public:
+  static bool SupportsExpeditedGeneration(const ReportDefinition &report);
+
+  explicit AtLeastOnceExpeditedAggregationProcedure(const MetricDefinition &metric,
+                                                    const ReportDefinition &report);
+
+  void UpdateAggregateData(const logger::EventRecord & /*event_record*/,
+                           AggregateData *aggregate_data,
+                           EventCodeAggregate * /*aggregate*/) override;
+  [[nodiscard]] std::string DebugString() const override;
+  [[nodiscard]] bool IsDaily() const override { return true; }
+  // Call observation generation more frequently so that data can be sent as soon as possible.
+  [[nodiscard]] bool IsExpedited() const override { return true; }
+  void ObservationsCommitted(ReportAggregate *aggregate, util::TimeInfo info) const override;
+
+  lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
+      const std::vector<EventCodeAggregate *> &aggregates,
+      const std::set<std::vector<uint32_t>> &event_vectors,
+      const util::TimeInfo &time_info) override;
+};
+
+}  // namespace cobalt::local_aggregation
+
+#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AT_LEAST_ONCE_EXPEDITED_AGGREGATION_PROCEDURE_H_

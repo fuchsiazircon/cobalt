@@ -1,0 +1,141 @@
+// Copyright 2020 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+#include "src/local_aggregation_1_1/aggregation_procedures/select_first_expedited_aggregation_procedure.h"
+
+#include <memory>
+
+#include <gtest/gtest.h>
+
+#include "src/lib/util/datetime_util.h"
+#include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
+#include "src/local_aggregation_1_1/aggregation_procedures/testing/test_aggregation_procedure.h"
+#include "src/local_aggregation_1_1/testing/test_registry.cb.h"
+#include "src/logger/project_context.h"
+#include "src/logger/project_context_factory.h"
+#include "src/registry/report_definition.pb.h"
+
+namespace cobalt::local_aggregation {
+
+class SelectFirstExpeditedAggregationProcedureTest : public testing::TestAggregationProcedure {
+ protected:
+  std::unique_ptr<logger::EventRecord> GetEventRecord(uint32_t metric_id) {
+    return logger::EventRecord::MakeEventRecord(GetProjectContext(), metric_id).ValueOrDie();
+  }
+
+  std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, int report_index) {
+    return std::make_unique<SelectFirstExpeditedAggregationProcedure>(
+        GetMetricDef(metric_id), GetReportDef(metric_id, report_index));
+  }
+};
+
+TEST_F(SelectFirstExpeditedAggregationProcedureTest, UpdateAggregate1DayReport) {
+  uint32_t metric_id = kExpeditedOccurrenceMetricMetricId;
+  int report_index = kExpeditedOccurrenceMetricSelectFirst1DayReportIndex;
+
+  std::unique_ptr<AggregationProcedure> procedure = GetProcedure(metric_id, report_index);
+
+  const uint32_t kDayIndex = 10000;
+  std::unique_ptr<logger::EventRecord> record = GetEventRecord(metric_id);
+  record->event()->set_day_index(kDayIndex);
+
+  uint32_t kNumEventCodes = 2;
+
+  ReportAggregate aggregate;
+  // Add events for 2 different event vectors: {1} and {2}.
+  AddOccurrenceEventsForDay(kNumEventCodes, kDayIndex, procedure.get(), &aggregate);
+
+  // Check that |aggregate| was updated for the first event vector but not the second.
+  ASSERT_EQ(aggregate.daily().by_day_index().count(kDayIndex), 1u);
+  ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).by_event_code(0).event_codes(0), 1);
+  ASSERT_TRUE(aggregate.daily()
+                  .by_day_index()
+                  .at(kDayIndex)
+                  .by_event_code(0)
+                  .data()
+                  .at_least_once_expedited()
+                  .at_least_once());
+}
+
+TEST_F(SelectFirstExpeditedAggregationProcedureTest, GenerateObservation1DayReport) {
+  uint32_t metric_id = kExpeditedOccurrenceMetricMetricId;
+  int report_index = kExpeditedOccurrenceMetricSelectFirst1DayReportIndex;
+  std::unique_ptr<AggregationProcedure> procedure = GetProcedure(metric_id, report_index);
+
+  const uint32_t kDayIndex = 10000;
+  util::TimeInfo time_info;
+  time_info.day_index = kDayIndex;
+
+  const uint32_t kNumEventCodes = 2;
+
+  ReportAggregate report_aggregate;
+  // Add events for 2 different event vectors: {1} and {2}.
+  AddOccurrenceEventsForDay(kNumEventCodes, kDayIndex, procedure.get(), &report_aggregate);
+
+  lib::statusor::StatusOr<std::unique_ptr<Observation>> status_or_observation =
+      procedure->GenerateObservation(time_info, &report_aggregate);
+  ASSERT_TRUE(status_or_observation.ok());
+  std::unique_ptr<Observation> observation = std::move(status_or_observation.ValueOrDie());
+
+  // Check that |observation| includes the first event vector but not the second.
+  ASSERT_TRUE(observation->has_integer());
+  const IntegerObservation &integer_obs = observation->integer();
+  ASSERT_EQ(integer_obs.values_size(), 1u);
+  ASSERT_EQ(integer_obs.values(0).event_codes(0), 1u);
+
+  // Check that aggregates get marked as sent and don't get cleaned up while they are still needed
+  // that day.
+  procedure->ObservationsCommitted(&report_aggregate, time_info);
+  EXPECT_EQ(report_aggregate.daily().by_day_index().count(kDayIndex), 1u);
+  EXPECT_EQ(report_aggregate.daily()
+                .by_day_index()
+                .at(kDayIndex)
+                .by_event_code(0)
+                .data()
+                .at_least_once_expedited()
+                .last_day_index(),
+            kDayIndex);
+  // Check that obsolete aggregates get cleaned up the next day.
+  time_info.day_index++;
+  procedure->ObservationsCommitted(&report_aggregate, time_info);
+  EXPECT_EQ(report_aggregate.daily().by_day_index().count(kDayIndex), 0u);
+}
+
+TEST_F(SelectFirstExpeditedAggregationProcedureTest, GenerateObservation7DaysReport) {
+  uint32_t metric_id = kExpeditedOccurrenceMetricMetricId;
+  int report_index = kExpeditedOccurrenceMetricSelectFirst7DayReportIndex;
+  std::unique_ptr<AggregationProcedure> procedure = GetProcedure(metric_id, report_index);
+
+  const uint32_t kDayIndex = 10000;
+  util::TimeInfo time_info;
+  time_info.day_index = kDayIndex;
+
+  const uint32_t kNumEventCodes = 2;
+
+  ReportAggregate report_aggregate;
+  // Add events for 2 different event vectors: {1} and {2}, for each of the 7 days in the window
+  // ending on |kDayIndex|.
+  for (uint32_t day = kDayIndex; day > kDayIndex - 7; --day) {
+    AddOccurrenceEventsForDay(kNumEventCodes, day, procedure.get(), &report_aggregate);
+  }
+
+  lib::statusor::StatusOr<std::unique_ptr<Observation>> status_or_observation =
+      procedure->GenerateObservation(time_info, &report_aggregate);
+  ASSERT_TRUE(status_or_observation.ok());
+  std::unique_ptr<Observation> observation = std::move(status_or_observation.ValueOrDie());
+
+  // Check that |observation| includes the first event vector but not the second.
+  ASSERT_TRUE(observation->has_integer());
+  const IntegerObservation &integer_obs = observation->integer();
+  ASSERT_EQ(integer_obs.values_size(), 1u);
+  ASSERT_EQ(integer_obs.values(0).event_codes(0), 1u);
+
+  // Check that obsolete aggregates get cleaned up.
+  procedure->ObservationsCommitted(&report_aggregate, time_info);
+  EXPECT_EQ(report_aggregate.daily().by_day_index().count(kDayIndex - 7), 0u);
+  for (uint32_t day = kDayIndex; day > kDayIndex - 7; --day) {
+    EXPECT_EQ(report_aggregate.daily().by_day_index().count(day), 1u);
+  }
+}
+
+}  // namespace cobalt::local_aggregation

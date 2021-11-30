@@ -9,10 +9,12 @@
 #include "src/lib/statusor/status_macros.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.h"
+#include "src/local_aggregation_1_1/aggregation_procedures/at_least_once_expedited_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/integer_histogram_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/numeric_stat_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/select_first_aggregation_procedure.h"
+#include "src/local_aggregation_1_1/aggregation_procedures/select_first_expedited_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/select_most_common_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/string_histogram_aggregation_procedure.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/sum_and_count_aggregation_procedure.h"
@@ -33,8 +35,14 @@ lib::statusor::StatusOr<std::unique_ptr<AggregationProcedure>> AggregationProced
     case ReportDefinition::UNIQUE_DEVICE_COUNTS:
       switch (report.local_aggregation_procedure()) {
         case ReportDefinition::AT_LEAST_ONCE:
+          if (AtLeastOnceExpeditedAggregationProcedure::SupportsExpeditedGeneration(report)) {
+            return {std::make_unique<AtLeastOnceExpeditedAggregationProcedure>(metric, report)};
+          }
           return {std::make_unique<AtLeastOnceAggregationProcedure>(metric, report)};
         case ReportDefinition::SELECT_FIRST:
+          if (SelectFirstExpeditedAggregationProcedure::SupportsExpeditedGeneration(report)) {
+            return {std::make_unique<SelectFirstExpeditedAggregationProcedure>(metric, report)};
+          }
           return {std::make_unique<SelectFirstAggregationProcedure>(metric, report)};
         case ReportDefinition::SELECT_MOST_COMMON:
           return {std::make_unique<SelectMostCommonAggregationProcedure>(metric, report)};
@@ -201,8 +209,8 @@ util::TimeInfo AggregationProcedure::GetStartTimeInfo(
   return current_time_info;
 }
 
-lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::GenerateObservation(
-    const util::TimeInfo &time_info, ReportAggregate *aggregate) {
+std::vector<EventCodeAggregate *> AggregationProcedure::GetEventCodeAggregatesToGenerate(
+    const util::TimeInfo &time_info, ReportAggregate *aggregate) const {
   std::vector<EventCodeAggregate *> aggregates;
 
   util::TimeInfo start_time_info = GetStartTimeInfo(time_info);
@@ -213,10 +221,17 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::Gene
   } else {
     aggregates.push_back(GetEventCodeAggregate(start_time_info.hour_id, aggregate));
   }
+  return aggregates;
+}
 
-  CB_ASSIGN_OR_RETURN(
-      auto observation,
-      GenerateSingleObservation(aggregates, SelectEventVectorsForObservation(aggregates)));
+lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::GenerateObservation(
+    const util::TimeInfo &time_info, ReportAggregate *aggregate) {
+  std::vector<EventCodeAggregate *> aggregates =
+      GetEventCodeAggregatesToGenerate(time_info, aggregate);
+
+  CB_ASSIGN_OR_RETURN(auto observation,
+                      GenerateSingleObservation(
+                          aggregates, SelectEventVectorsForObservation(aggregates), time_info));
 
   return observation;
 }

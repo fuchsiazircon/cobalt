@@ -26,7 +26,7 @@ std::string AtLeastOnceAggregationProcedure::DebugString() const { return "AT_LE
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
 AtLeastOnceAggregationProcedure::GenerateSingleObservation(
     const std::vector<EventCodeAggregate *> & /*aggregates*/,
-    const std::set<std::vector<uint32_t>> &event_vectors) {
+    const std::set<std::vector<uint32_t>> &event_vectors, const util::TimeInfo & /*time_info*/) {
   std::vector<std::tuple<std::vector<uint32_t>, int64_t>> data;
   data.reserve(event_vectors.size());
 
