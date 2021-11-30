@@ -119,6 +119,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "870f989a_a8c1e89f",
+        "filename": "src/logger/project_context.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-11-30T20:32:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c232acf_efdc00ad",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "27bb8adfd49cb144c7be5dc85c9114c428470527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8d46280_1791462f",
