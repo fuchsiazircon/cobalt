@@ -16,6 +16,24 @@
       "message": "Please test that this rolls internally. I think it will break in two places: https://source.corp.google.com/search?q\u003dcobalt.*src%2Flogger%2Fstatus%20-file:third_party%20-file:experimental\u0026sq\u003d",
       "revId": "23a189fc8bfdd21a954af63ea315821cc4de1fca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b649ba_fca51fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-01T23:26:02Z",
+      "side": 1,
+      "message": "cl/413514438 has been created to fix those errors. Once merged, this CL should be safe.",
+      "parentUuid": "03f972ae_366da983",
+      "revId": "23a189fc8bfdd21a954af63ea315821cc4de1fca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
