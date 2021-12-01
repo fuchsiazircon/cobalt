@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5dd71a_54bc951e",
+        "filename": "src/uploader/upload_scheduler_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-01T22:33:10Z",
+      "side": 1,
+      "message": "The actual type returned by Interval is std::chrono::seconds. Maybe we should use that here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "cef4d33979409f62b324b2a8968a45046992893f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
