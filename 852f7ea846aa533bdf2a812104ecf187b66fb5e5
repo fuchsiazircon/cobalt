@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c982ba42_3e50b6a9",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-12-03T00:55:12Z",
+      "side": 1,
+      "message": "This might be fine since I don\u0027t think this flag is used anywhere else, but this will invalidate the flag variable, right? Is it worth making a copy to avoid that (or possibly changing the NamedType constructor back to take a reference to avoid having to worry about this kind of subtlety elsewhere)?",
+      "range": {
+        "startLine": 383,
+        "startChar": 46,
+        "endLine": 383,
+        "endChar": 89
+      },
+      "revId": "852f7ea846aa533bdf2a812104ecf187b66fb5e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
