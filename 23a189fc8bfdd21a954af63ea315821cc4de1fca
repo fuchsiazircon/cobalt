@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1bad798_c05e8712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-06T19:35:07Z",
+      "side": 1,
+      "message": "The CL above has been merged. This should be ready to review new. PTAL.",
+      "parentUuid": "03b649ba_fca51fc2",
+      "revId": "23a189fc8bfdd21a954af63ea315821cc4de1fca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99ac014_5f8cb189",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-12-06T17:58:10Z",
       "side": 1,
       "message": "Shouldn\u0027t anything that used to depend on the logger status, now have a dependency on \"$cobalt_root/src/public/lib:status\"?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "23a189fc8bfdd21a954af63ea315821cc4de1fca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7db732_72285392",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 23
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-06T19:35:07Z",
+      "side": 1,
+      "message": "In most of these cases, these files were already using Status, and so already have that dependency.",
+      "parentUuid": "d99ac014_5f8cb189",
       "range": {
         "startLine": 55,
         "startChar": 2,
