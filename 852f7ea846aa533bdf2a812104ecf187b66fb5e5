@@ -22,6 +22,30 @@
       },
       "revId": "852f7ea846aa533bdf2a812104ecf187b66fb5e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e0f09d_cd14aab9",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-06T19:37:04Z",
+      "side": 1,
+      "message": "Since the flag isn\u0027t `std::move`ed into the `util::Path`, it will not be invalidated.",
+      "parentUuid": "c982ba42_3e50b6a9",
+      "range": {
+        "startLine": 383,
+        "startChar": 46,
+        "endLine": 383,
+        "endChar": 89
+      },
+      "revId": "852f7ea846aa533bdf2a812104ecf187b66fb5e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
