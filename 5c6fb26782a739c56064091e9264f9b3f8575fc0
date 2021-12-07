@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6fc834_7f7ddca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-12-07T19:31:45Z",
+      "side": 1,
+      "message": "Should status_builder also be removed as a dependency here? https://fuchsia.googlesource.com/cobalt/+/refs/heads/main/src/lib/statusor/BUILD.gn#22",
+      "revId": "5c6fb26782a739c56064091e9264f9b3f8575fc0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
