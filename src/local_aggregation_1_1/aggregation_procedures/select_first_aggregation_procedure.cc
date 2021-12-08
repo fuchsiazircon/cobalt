@@ -15,10 +15,7 @@ SelectFirstAggregationProcedure::SelectFirstAggregationProcedure(const MetricDef
     : AggregationProcedure(metric, report) {
   // Record only the first event vector that is logged for each aggregation period.
   SetEventVectorBufferMax(1);
-  is_expedited_ =
-      (report.system_profile_selection() == SystemProfileSelectionPolicy::REPORT_ALL ||
-       report.system_profile_selection() == SystemProfileSelectionPolicy::SELECT_FIRST) &&
-      report.privacy_level() == ReportDefinition::NO_ADDED_PRIVACY;
+  is_expedited_ = report.expedited_sending();
 }
 
 void SelectFirstAggregationProcedure::UpdateAggregateData(

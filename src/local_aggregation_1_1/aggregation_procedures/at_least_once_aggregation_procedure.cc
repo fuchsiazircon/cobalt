@@ -13,10 +13,7 @@ namespace cobalt::local_aggregation {
 AtLeastOnceAggregationProcedure::AtLeastOnceAggregationProcedure(const MetricDefinition &metric,
                                                                  const ReportDefinition &report)
     : AggregationProcedure(metric, report) {
-  is_expedited_ =
-      (report.system_profile_selection() == SystemProfileSelectionPolicy::REPORT_ALL ||
-       report.system_profile_selection() == SystemProfileSelectionPolicy::SELECT_FIRST) &&
-      report.privacy_level() == ReportDefinition::NO_ADDED_PRIVACY;
+  is_expedited_ = report.expedited_sending();
 }
 
 void AtLeastOnceAggregationProcedure::UpdateAggregateData(
