@@ -11,8 +11,8 @@ import (
 
 var reportstests = []struct {
 	name    string
-	o       *config.ReportDefinition
-	n       *config.ReportDefinition
+	old     *config.ReportDefinition
+	new     *config.ReportDefinition
 	isValid bool
 }{
 	{
@@ -33,12 +33,38 @@ var reportstests = []struct {
 			SystemProfileSelection: config.SystemProfileSelectionPolicy_SELECT_LAST,
 		}, false,
 	},
+	{
+		"CannotChangeSystemProfileSelectionToExpeditedUniqueDeviceCounts",
+		&config.ReportDefinition{
+			ReportType:                config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+			LocalAggregationProcedure: config.ReportDefinition_AT_LEAST_ONCE,
+			SystemProfileSelection:    config.SystemProfileSelectionPolicy_SELECT_LAST,
+		},
+		&config.ReportDefinition{
+			ReportType:                config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+			LocalAggregationProcedure: config.ReportDefinition_AT_LEAST_ONCE,
+			SystemProfileSelection:    config.SystemProfileSelectionPolicy_SELECT_FIRST,
+		}, false,
+	},
+	{
+		"CannotChangeSystemProfileSelectionFromExpeditedUniqueDeviceCounts",
+		&config.ReportDefinition{
+			ReportType:                config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+			LocalAggregationProcedure: config.ReportDefinition_AT_LEAST_ONCE,
+			SystemProfileSelection:    config.SystemProfileSelectionPolicy_SELECT_FIRST,
+		},
+		&config.ReportDefinition{
+			ReportType:                config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+			LocalAggregationProcedure: config.ReportDefinition_AT_LEAST_ONCE,
+			SystemProfileSelection:    config.SystemProfileSelectionPolicy_SELECT_LAST,
+		}, false,
+	},
 }
 
 func TestCompareReports(t *testing.T) {
 	for _, tt := range reportstests {
 		t.Run(tt.name, func(t *testing.T) {
-			err := CompareReports(tt.o, tt.n, false)
+			err := CompareReports(tt.old, tt.new, false)
 			if err != nil && tt.isValid {
 				t.Errorf("expected valid change, got %v", err)
 			}
@@ -46,7 +72,7 @@ func TestCompareReports(t *testing.T) {
 				t.Errorf("expected invalid change, but was accepted")
 			}
 
-			if err = CompareReports(tt.o, tt.n, true); err != nil {
+			if err = CompareReports(tt.old, tt.new, true); err != nil {
 				t.Errorf("rejected change when ignoreCompatChecks=true, got %v", err)
 			}
 		})

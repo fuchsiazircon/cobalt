@@ -270,6 +270,13 @@ message ReportDefinition {
     // with system profile SP on which most of the widgets used during the
     // seven-day period ending yesterday were medium-red.
     //
+    // NOTE: Using a local aggregation procedure of AT_LEAST_ONCE or
+    // SELECT_FIRST, in combination with a system_profile_selection of
+    // REPORT_ALL or SELECT_FIRST, means that the count can be sent by the
+    // device when the event occurs (instead of at the end of the day). This can
+    // be desirable for having data for the current day appear faster in the
+    // reports output by Cobalt.
+    //
     // Input metric types: OCCURRENCE
     //
     // Local aggregation: AT_LEAST_ONCE, SELECT_FIRST, or SELECT_MOST_COMMON
