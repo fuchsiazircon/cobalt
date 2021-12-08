@@ -58,7 +58,7 @@ message ReportDefinition {
   enum ReportType {
     reserved 5, 6, 7, 19;
     reserved "HIGH_FREQUENCY_STRING_COUNTS", "NUMERIC_PERF_RAW_DUMP",
-        "STRING_COUNTS_WITH_THRESHOLD", "STRING_HISTOGRAMS";
+      "STRING_COUNTS_WITH_THRESHOLD", "STRING_HISTOGRAMS";
 
     REPORT_TYPE_UNSET = 0;
 
@@ -269,6 +269,13 @@ message ReportDefinition {
     // type using SELECT_MOST_COMMON might give the total number of devices
     // with system profile SP on which most of the widgets used during the
     // seven-day period ending yesterday were medium-red.
+    //
+    // NOTE: Using a local aggregation procedure of AT_LEAST_ONCE or
+    // SELECT_FIRST, in combination with a system_profile_selection of
+    // REPORT_ALL or SELECT_FIRST, means that the count can be sent by the
+    // device when the event occurs (instead of at the end of the day). This can
+    // be desirable for having data for the current day appear faster in the
+    // reports output by Cobalt.
     //
     // Input metric types: OCCURRENCE
     //
