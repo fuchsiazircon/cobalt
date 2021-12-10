@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159836af_49e88239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-10T00:37:17Z",
+      "side": 1,
+      "message": "I wanted to see if it would be possible to use the same aggregation procedure for both expedited and not metrics. This would require switching all existing stored data to use the new aggregate data message for at least once, which is a little tricky. The benefit is that I think customers can switch their existing reports to SELECT_FIRST, without losing any data. I tried to implement this alternative in fxr/616864 (it still needs more tests). Let me know which you prefer.",
+      "revId": "455011e42aebd4f9aa39cbb7468d969e257e8369",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
