@@ -16,6 +16,24 @@
       "message": "I wanted to see if it would be possible to use the same aggregation procedure for both expedited and not metrics. This would require switching all existing stored data to use the new aggregate data message for at least once, which is a little tricky. The benefit is that I think customers can switch their existing reports to SELECT_FIRST, without losing any data. I tried to implement this alternative in fxr/616864 (it still needs more tests). Let me know which you prefer.",
       "revId": "455011e42aebd4f9aa39cbb7468d969e257e8369",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92103ff_01069202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-13T19:39:20Z",
+      "side": 1,
+      "message": "I discussed this with Zach, and we decided that fxr/616864 will be preferable to this solution. I\u0027ll update the design doc and send out the new CL when it is complete.",
+      "parentUuid": "159836af_49e88239",
+      "revId": "455011e42aebd4f9aa39cbb7468d969e257e8369",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
