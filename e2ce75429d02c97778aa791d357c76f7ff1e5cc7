@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afdc449_28a03720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-13T19:45:42Z",
+      "side": 1,
+      "message": "LGTM for the registry proto comment.",
+      "revId": "e2ce75429d02c97778aa791d357c76f7ff1e5cc7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f581e9_07e913ff",
+        "filename": "src/bin/config_change_validator/src/validator/reports.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-12-13T19:45:42Z",
+      "side": 1,
+      "message": "This will not be true with the change we discussed, correct?",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 117
+      },
+      "revId": "e2ce75429d02c97778aa791d357c76f7ff1e5cc7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
