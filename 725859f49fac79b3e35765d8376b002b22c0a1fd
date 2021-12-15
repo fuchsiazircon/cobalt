@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25babd6e_0c3a3718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-15T23:30:51Z",
+      "side": 1,
+      "message": "There\u0027s one pending question about how to enable expedited sending, which I sent an email about. But that decision won\u0027t affect the majority of this CL.",
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
