@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a3dd17_86e6f571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-12-20T02:20:23Z",
+      "side": 1,
+      "message": "This message is getting logged on CQ bots thousands of times per test shard.",
+      "revId": "e7cb4e1b20db1563ee68beffe551354b4bb641d2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
