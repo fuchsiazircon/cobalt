@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b39a9b8_76846730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-12-22T17:26:38Z",
+      "side": 1,
+      "message": "Maria identified an issue with the copybara import, so don\u0027t worry about reviewing this right now. I\u0027ll upload a new version today and re-start the review once we confirm that the import is OK.",
+      "revId": "0c5ef5d458ff6343314d41f5088ac91950ec91df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
