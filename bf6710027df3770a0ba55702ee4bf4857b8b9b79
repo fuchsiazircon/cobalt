@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fe89e1_459f3acf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-22T18:08:02Z",
+      "side": 1,
+      "message": "tq_cobalt doesn\u0027t make sense here, and is redundant since the repo is only for cobalt.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "bf6710027df3770a0ba55702ee4bf4857b8b9b79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c99366_aa5968d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-22T18:08:02Z",
+      "side": 1,
+      "message": "I think this should be just the bug number, no fxb prefix. It should appear linkified in the CL description.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "bf6710027df3770a0ba55702ee4bf4857b8b9b79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163900d7_acab52a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-22T18:08:02Z",
+      "side": 1,
+      "message": "Seems fine, but needs to wait for fxr/621760 to go in first and roll.",
+      "revId": "bf6710027df3770a0ba55702ee4bf4857b8b9b79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
