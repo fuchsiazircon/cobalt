@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e38a302_1aff1898",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-12-22T21:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88fe89e1_459f3acf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "bf6710027df3770a0ba55702ee4bf4857b8b9b79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c99366_aa5968d3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-22T18:08:02Z",
       "side": 1,
       "message": "I think this should be just the bug number, no fxb prefix. It should appear linkified in the CL description.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "bf6710027df3770a0ba55702ee4bf4857b8b9b79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35c982a_df89950c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-12-22T21:31:16Z",
+      "side": 1,
+      "message": "Also requires \"Bug\" not \"BUG\" apparently",
+      "parentUuid": "f6c99366_aa5968d3",
       "range": {
         "startLine": 12,
         "startChar": 9,
