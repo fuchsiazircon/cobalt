@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1dfa91_bbd72499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-23T19:54:51Z",
+      "side": 1,
+      "message": "Is the plan to submit this other change first? If so, when? I think this CL will break the build until that happens.",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "5b6f03b26b5e532b0e9d70800df14bbd48cdc162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5e2228_6bb65fa3",
+        "filename": "src/algorithms/privacy/hash.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-23T19:54:51Z",
+      "side": 1,
+      "message": "This will break our roll into google3. To fix it, we need to update the mapping of the farmhash includes. I created cl/418042938 for that purpose. (The resulting change to the files in this CL during the roll can be seen at cl/418040831.) But I don\u0027t want to submit it until this change is ready to go in.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "5b6f03b26b5e532b0e9d70800df14bbd48cdc162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
