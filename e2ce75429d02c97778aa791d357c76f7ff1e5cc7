@@ -39,6 +39,30 @@
       },
       "revId": "e2ce75429d02c97778aa791d357c76f7ff1e5cc7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90482bf4_f069722d",
+        "filename": "src/bin/config_change_validator/src/validator/reports.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-23T23:31:17Z",
+      "side": 1,
+      "message": "That\u0027s correct. Also, I repurposed this CL to implement the option that Laura liked for how to enable expedited sending in the registry. So there\u0027s a bit more in it now. PTAL",
+      "parentUuid": "19f581e9_07e913ff",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 117
+      },
+      "revId": "e2ce75429d02c97778aa791d357c76f7ff1e5cc7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
