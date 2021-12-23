@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "129cc483_38594a93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2021-12-23T23:37:10Z",
+      "side": 1,
+      "message": "Thanks for checking, I thought I can get both in first and then update integration in one shot. I\u0027ll get the other change merged and update integration first then.",
+      "parentUuid": "ed1dfa91_bbd72499",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "5b6f03b26b5e532b0e9d70800df14bbd48cdc162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a5e2228_6bb65fa3",
         "filename": "src/algorithms/privacy/hash.cc",
         "patchSetId": 1
