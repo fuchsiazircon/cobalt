@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81e5715d_0dfbcf89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2021-12-24T02:23:16Z",
+      "side": 1,
+      "message": "hey Cameron, cobalt-x64-linux is still failing, and the command is missing the `-I` I\u0027m expecting, how do I debug this?",
+      "parentUuid": "129cc483_38594a93",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "5b6f03b26b5e532b0e9d70800df14bbd48cdc162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a5e2228_6bb65fa3",
         "filename": "src/algorithms/privacy/hash.cc",
         "patchSetId": 1
