@@ -96,6 +96,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d1dd6e_e8c06356",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-30T18:37:57Z",
+      "side": 1,
+      "message": "I think that fixed the problem.",
+      "parentUuid": "f59e2ee4_582a1a59",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "5b6f03b26b5e532b0e9d70800df14bbd48cdc162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a5e2228_6bb65fa3",
@@ -109,6 +133,30 @@
       "writtenOn": "2021-12-23T19:54:51Z",
       "side": 1,
       "message": "This will break our roll into google3. To fix it, we need to update the mapping of the farmhash includes. I created cl/418042938 for that purpose. (The resulting change to the files in this CL during the roll can be seen at cl/418040831.) But I don\u0027t want to submit it until this change is ready to go in.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "5b6f03b26b5e532b0e9d70800df14bbd48cdc162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56ea912_e6ce4e68",
+        "filename": "src/algorithms/privacy/hash.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-12-30T18:37:57Z",
+      "side": 1,
+      "message": "I\u0027m going to mark this as auto-submit, and as soon as cr/418042938 is submitted I will +2 this and get it submitted.",
+      "parentUuid": "4a5e2228_6bb65fa3",
       "range": {
         "startLine": 7,
         "startChar": 10,
