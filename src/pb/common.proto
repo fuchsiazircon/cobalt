@@ -119,11 +119,6 @@ message SystemProfile {
   // match any of the enumerated values.
   BuildType build_type = 11;
 
-  // Contains all the experiments the device has a notion of and the experiment
-  // state the device belongs to.
-  // DEPRECATED
-  repeated Experiment experiments = 7 [deprecated = true];
-
   // Contains the experiment tokens which the shuffler can convert to experiment
   // ids.
   repeated ExperimentToken experiment_tokens = 12;
@@ -134,7 +129,6 @@ message SystemProfile {
   // definition associated with this system profile.
   repeated int64 experiment_ids = 13;
 
-  // We used to have a field called |build_level|.
-  reserved 6;
-  reserved "build_level";
+  reserved 6, 7;
+  reserved "build_level", "experiments";
 }
