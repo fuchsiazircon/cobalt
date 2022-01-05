@@ -503,6 +503,37 @@ message ReportDefinition {
     // ReportDefinition fields particular to this type:
     //    candidate_file
     STRING_COUNTS = 20;
+    
+    // For each system_profile SP, each event_vector EV, and each string value
+    // produces the count of the number of unique devices with system profile
+    // SP on which the string value was logged in connection with the EV during
+    // the aggregation period, which must be DAYS_1, DAYS_7 or DAYS_30.
+    //
+    // This is similar to the AT_LEAST_ONCE local aggregation procedure for
+    // UNIQUE_DEVICE_COUNTS. For example, a report of this type might
+    // give the total number of devices with system profile SP on which a
+    // medium, red widget was used in conjunction with the component name
+    // "widget-consumer" at least once in the seven-day period ending
+    // yesterday.
+    //
+    // TODO: Report type currently not supported until it has been added to the
+    // cobalt registry.
+    //
+    // Input metric types: STRING
+    //
+    // Local aggregation period: DAYS_1, DAYS_7 or DAYS_30.
+    // Global aggregation: STRING_HISTOGRAMS
+    //
+    // Output report row type: StringCountReportRow
+    // (See report_row.proto)
+    //
+    // ReportDefinition fields particular to this type:
+    //   - candidate_file
+    //   - local_aggregation_period
+    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
+    //     uniqueness, REPORT_ALL may be useful in some cases)
+    UNIQUE_DEVICE_STRING_COUNTS = 21;
+
 
     /////////////////////// Custom Raw Dump Report /////////////////////////////
 
