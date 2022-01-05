@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09738153_8f1123a6",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-05T23:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1190160a_3440cad1",
+      "range": {
+        "startLine": 57,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de27314_d5427ba2",
@@ -65,6 +89,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde28c39_d3187211",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-05T23:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de27314_d5427ba2",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 3
+      },
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73381682_e849581e",
@@ -78,6 +126,30 @@
       "writtenOn": "2022-01-05T22:45:00Z",
       "side": 1,
       "message": "Could reference your tracking bug here: `TODO(fxbug.dev/\u003cbug number\u003e): support in progress`",
+      "range": {
+        "startLine": 519,
+        "startChar": 7,
+        "endLine": 519,
+        "endChar": 48
+      },
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9670ab_35b880a9",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-05T23:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73381682_e849581e",
       "range": {
         "startLine": 519,
         "startChar": 7,
