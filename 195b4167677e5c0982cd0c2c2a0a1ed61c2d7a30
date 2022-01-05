@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b465e6_10a92412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-05T22:45:00Z",
+      "side": 1,
+      "message": "Looks good, just a few nits",
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1190160a_3440cad1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-05T22:45:00Z",
+      "side": 1,
+      "message": "Please also increment this to 22",
+      "range": {
+        "startLine": 57,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de27314_d5427ba2",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-05T22:45:00Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease fix.",
+      "parentUuid": "bf16b93e_d5d25a26",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 3
+      },
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73381682_e849581e",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-05T22:45:00Z",
+      "side": 1,
+      "message": "Could reference your tracking bug here: `TODO(fxbug.dev/\u003cbug number\u003e): support in progress`",
+      "range": {
+        "startLine": 519,
+        "startChar": 7,
+        "endLine": 519,
+        "endChar": 48
+      },
+      "revId": "195b4167677e5c0982cd0c2c2a0a1ed61c2d7a30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
