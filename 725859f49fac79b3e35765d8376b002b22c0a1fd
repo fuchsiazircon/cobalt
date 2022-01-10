@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22b1d4e_1bc88ac0",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-10T23:22:24Z",
+      "side": 1,
+      "message": "That\u0027s true, but I think the initialization of this variable is too complex to be readable in an initializer list. I should create a method to encapsulate the logic instead, which seems to be the recommended solution in this case. However, since the logic is being simplified in fxr/616606, I\u0027ll just use the initializer list for now.",
+      "parentUuid": "ba11d71e_45e7e9ac",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aee72a1f_c6cf62bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-10T22:13:48Z",
       "side": 1,
       "message": "I don\u0027t think we want to initialize this value, since it should always be initialized in the constructor. (and will give a compiler error otherwise)",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb09025_1ed562df",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-10T23:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee72a1f_c6cf62bf",
       "range": {
         "startLine": 36,
         "startChar": 21,
@@ -87,6 +135,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fbc8b1_245fe217",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-10T23:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f1670f_e0f1db21",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a299f3f_19128a5d",
@@ -110,6 +182,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a008ef_36a24d0b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/select_first_aggregation_procedure.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-10T23:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a299f3f_19128a5d",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a8e346_8062647b",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-01-10T22:13:48Z",
       "side": 1,
       "message": "I think maybe something more like `MigrateStoredData` feels like a better name to me. I don\u0027t like that this name ties data migration to only data that is using deprecated fields.",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1254fa9_e85fe822",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-10T23:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a8e346_8062647b",
       "range": {
         "startLine": 89,
         "startChar": 7,
