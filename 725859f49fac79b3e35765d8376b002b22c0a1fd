@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba11d71e_45e7e9ac",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-10T22:18:15Z",
+      "side": 1,
+      "message": "I think in the cobalt codebase, we generally use initializers, instead of assignment in the body of the constructor.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aee72a1f_c6cf62bf",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.h",
         "patchSetId": 3
