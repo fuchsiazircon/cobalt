@@ -16,6 +16,98 @@
       "message": "There\u0027s one pending question about how to enable expedited sending, which I sent an email about. But that decision won\u0027t affect the majority of this CL.",
       "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee72a1f_c6cf62bf",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-10T22:13:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to initialize this value, since it should always be initialized in the constructor. (and will give a compiler error otherwise)",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f1670f_e0f1db21",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-10T22:13:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be ASSERT_TRUE since we\u0027re using a boolean type method \u0027contains\u0027",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a299f3f_19128a5d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/select_first_aggregation_procedure.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-10T22:13:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to initialize this value, since it should always be initialized in the constructor. (and will give a compiler error otherwise)",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a8e346_8062647b",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-10T22:13:48Z",
+      "side": 1,
+      "message": "I think maybe something more like `MigrateStoredData` feels like a better name to me. I don\u0027t like that this name ties data migration to only data that is using deprecated fields.",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "725859f49fac79b3e35765d8376b002b22c0a1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
