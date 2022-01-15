@@ -24,8 +24,10 @@ namespace cobalt::logger {
 class EventRecord {
  public:
   static lib::statusor::StatusOr<std::unique_ptr<EventRecord>> MakeEventRecord(
-      std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id) {
-    std::unique_ptr<EventRecord> record(new EventRecord(std::move(project_context), metric_id));
+      std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id,
+      std::vector<uint32_t> experiment_ids) {
+    std::unique_ptr<EventRecord> record(
+        new EventRecord(std::move(project_context), metric_id, std::move(experiment_ids)));
 
     if (record->metric_) {
       return record;
@@ -59,14 +61,20 @@ class EventRecord {
   }
 
  private:
-  EventRecord(std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id)
-      : project_context_(std::move(project_context)), event_(std::make_unique<Event>()) {
+  EventRecord(std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id,
+              std::vector<uint32_t> experiment_ids)
+      : project_context_(std::move(project_context)),
+        event_(std::make_unique<Event>()),
+        experiment_ids_(std::move(experiment_ids)) {
     metric_ = project_context_->GetMetric(metric_id);
   }
 
   const std::shared_ptr<const ProjectContext> project_context_;
   const MetricDefinition* metric_;
   std::unique_ptr<Event> event_;
+
+  // TODO(fxbug.dev/90740): Use this field to populate observation.
+  std::vector<uint32_t> experiment_ids_;
 };
 
 }  // namespace cobalt::logger

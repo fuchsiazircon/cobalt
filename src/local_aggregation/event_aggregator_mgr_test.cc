@@ -141,7 +141,7 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
                                       const MetricReportId& metric_report_id, uint32_t day_index,
                                       uint32_t event_code) {
     auto event_record =
-        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first)
+        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first, {})
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
