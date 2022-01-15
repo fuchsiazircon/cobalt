@@ -396,7 +396,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                const MetricReportId& metric_report_id, uint32_t day_index,
                                uint32_t event_code, LoggedActivity* logged_activity = nullptr) {
     auto event_record =
-        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first)
+        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first, {})
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
@@ -425,7 +425,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                      const std::string& component, uint32_t event_code,
                                      int64_t count, LoggedValues* logged_values = nullptr) {
     auto event_record =
-        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first)
+        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first, {})
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     EventCountEvent* event_count_event = event_record->event()->mutable_event_count_event();
@@ -457,7 +457,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                       const std::string& component, uint32_t event_code,
                                       int64_t micros, LoggedValues* logged_values = nullptr) {
     auto event_record =
-        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first)
+        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first, {})
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     ElapsedTimeEvent* elapsed_time_event = event_record->event()->mutable_elapsed_time_event();
@@ -489,7 +489,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                     const std::string& component, uint32_t event_code, float fps,
                                     LoggedValues* logged_values = nullptr) {
     auto event_record =
-        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first)
+        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first, {})
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     FrameRateEvent* frame_rate_event = event_record->event()->mutable_frame_rate_event();
@@ -523,7 +523,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                       const std::vector<uint32_t>& event_codes, int64_t bytes,
                                       LoggedValues* logged_values = nullptr) {
     auto event_record =
-        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first)
+        EventRecord::MakeEventRecord(std::move(project_context), metric_report_id.first, {})
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     MemoryUsageEvent* memory_usage_event = event_record->event()->mutable_memory_usage_event();
