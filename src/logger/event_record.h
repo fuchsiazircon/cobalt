@@ -25,7 +25,7 @@ class EventRecord {
  public:
   static lib::statusor::StatusOr<std::unique_ptr<EventRecord>> MakeEventRecord(
       std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id,
-      const std::vector<uint32_t> experiment_ids = {}) {
+      const std::vector<uint32_t> experiment_ids) {
     std::unique_ptr<EventRecord> record(
         new EventRecord(std::move(project_context), metric_id, experiment_ids));
 

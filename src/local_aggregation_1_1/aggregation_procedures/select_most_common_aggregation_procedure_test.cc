@@ -20,7 +20,7 @@ namespace cobalt::local_aggregation {
 class SelectMostCommonAggregationProcedureTest : public testing::TestAggregationProcedure {
  protected:
   std::unique_ptr<logger::EventRecord> GetEventRecord(uint32_t metric_id) {
-    return logger::EventRecord::MakeEventRecord(GetProjectContext(), metric_id).ValueOrDie();
+    return logger::EventRecord::MakeEventRecord(GetProjectContext(), metric_id, {}).ValueOrDie();
   }
 
   std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, int report_index) {
