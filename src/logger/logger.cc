@@ -44,10 +44,11 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
-               bool enable_replacement_metrics, InternalMetrics* internal_metrics)
+               const std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics,
+               InternalMetrics* internal_metrics)
     : Logger(std::move(project_context), encoder, event_aggregator, local_aggregation,
              observation_writer, system_data, nullptr, std::weak_ptr<UndatedEventManager>(),
-             enable_replacement_metrics, internal_metrics) {}
+             experiment_ids, enable_replacement_metrics, internal_metrics) {}
 
 Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* encoder,
                EventAggregator* event_aggregator,
@@ -55,7 +56,8 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
                util::ValidatedClockInterface* validated_clock,
                std::weak_ptr<UndatedEventManager> undated_event_manager,
-               bool enable_replacement_metrics, InternalMetrics* internal_metrics)
+               const std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics,
+               InternalMetrics* internal_metrics)
     : project_context_(std::move(project_context)),
       encoder_(encoder),
       event_aggregator_(event_aggregator),
@@ -64,6 +66,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
       system_data_(system_data),
       validated_clock_(validated_clock),
       undated_event_manager_(std::move(undated_event_manager)),
+      experiment_ids_(experiment_ids),
       enable_replacement_metrics_(enable_replacement_metrics),
       internal_metrics_(internal_metrics) {
   CHECK(project_context_);
