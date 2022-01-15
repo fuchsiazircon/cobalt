@@ -61,7 +61,7 @@ class TestAggregationProcedure : public util::testing::TestWithFiles {
     auto record = logger::EventRecord::MakeEventRecord(
                       global_project_context_factory_->NewProjectContext(
                           lib::CustomerIdentifier(kCustomerId).ForProject(kProjectId)),
-                      current_metric_id_)
+                      current_metric_id_, {})
                       .ValueOrDie();
 
     record->event()->set_day_index(time_info.day_index);
