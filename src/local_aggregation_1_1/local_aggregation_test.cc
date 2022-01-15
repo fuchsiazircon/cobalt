@@ -154,8 +154,9 @@ TEST_F(LocalAggregationTest, AddEventWorks) {
                   .ConsumeValueOrDie(),
               Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
 
-  auto record = logger::EventRecord::MakeEventRecord(GetProjectContext(), kOccurrenceMetricMetricId)
-                    .ValueOrDie();
+  auto record =
+      logger::EventRecord::MakeEventRecord(GetProjectContext(), kOccurrenceMetricMetricId, {})
+          .ValueOrDie();
   record->event()->mutable_occurrence_event();
   aggregation->AddEvent(*record);
 
@@ -175,8 +176,9 @@ TEST_F(LocalAggregationTest, DisableWorks) {
                   .ConsumeValueOrDie(),
               Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
 
-  auto record = logger::EventRecord::MakeEventRecord(GetProjectContext(), kOccurrenceMetricMetricId)
-                    .ValueOrDie();
+  auto record =
+      logger::EventRecord::MakeEventRecord(GetProjectContext(), kOccurrenceMetricMetricId, {})
+          .ValueOrDie();
   record->event()->mutable_occurrence_event();
   aggregation->AddEvent(*record);
 
@@ -208,7 +210,8 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   // 10 minutes later, 4 events occur.
   mock_clock_->increment_by(std::chrono::minutes(10));
   std::unique_ptr<logger::EventRecord> record =
-      logger::EventRecord::MakeEventRecord(project_context, kOccurrenceMetricMetricId).ValueOrDie();
+      logger::EventRecord::MakeEventRecord(project_context, kOccurrenceMetricMetricId, {})
+          .ValueOrDie();
   record->event()->mutable_occurrence_event()->set_count(1);
   time_t now = std::chrono::system_clock::to_time_t(mock_clock_->now());
   uint32_t day_index = cobalt::util::TimeToDayIndex(now, record->metric()->time_zone_policy());
@@ -356,7 +359,8 @@ TEST_F(LocalAggregationTest, GenerateObservationsWriterFailures) {
   // 10 minutes later, 4 events occur.
   mock_clock_->increment_by(std::chrono::minutes(10));
   std::unique_ptr<logger::EventRecord> record =
-      logger::EventRecord::MakeEventRecord(project_context, kOccurrenceMetricMetricId).ValueOrDie();
+      logger::EventRecord::MakeEventRecord(project_context, kOccurrenceMetricMetricId, {})
+          .ValueOrDie();
   record->event()->mutable_occurrence_event()->set_count(1);
   time_t now = std::chrono::system_clock::to_time_t(mock_clock_->now());
   uint32_t day_index = cobalt::util::TimeToDayIndex(now, record->metric()->time_zone_policy());
@@ -508,7 +512,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsExpedited) {
   // 10 minutes later, 4 events occur with event code 45.
   system_time += std::chrono::minutes(10);
   std::unique_ptr<logger::EventRecord> record =
-      logger::EventRecord::MakeEventRecord(project_context, kExpeditedOccurrenceMetricMetricId)
+      logger::EventRecord::MakeEventRecord(project_context, kExpeditedOccurrenceMetricMetricId, {})
           .ValueOrDie();
   record->event()->mutable_occurrence_event()->set_count(1);
   record->event()->mutable_occurrence_event()->add_event_code(
@@ -690,7 +694,8 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
     auto record =
         logger::EventRecord::MakeEventRecord(
             project_context,
-            report_all_test::default_system_profile_selection::kOccurrenceMetricReportAllMetricId)
+            report_all_test::default_system_profile_selection::kOccurrenceMetricReportAllMetricId,
+            {})
             .ValueOrDie();
     record->event()->mutable_occurrence_event()->set_count(1);
     record->event()->set_day_index(1);
@@ -708,7 +713,7 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
   {
     auto record = logger::EventRecord::MakeEventRecord(
                       project_context,
-                      report_all_test::with_report_all_set::kOccurrenceMetricReportAllMetricId)
+                      report_all_test::with_report_all_set::kOccurrenceMetricReportAllMetricId, {})
                       .ValueOrDie();
     record->event()->mutable_occurrence_event()->set_count(1);
     record->event()->set_day_index(1);
@@ -755,10 +760,10 @@ TEST_F(LocalAggregationTest, DISABLED_ReportAllWorks) {
 
   std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
 
-  auto record =
-      logger::EventRecord::MakeEventRecord(
-          project_context, report_all_test::with_report_all_set::kOccurrenceMetricReportAllMetricId)
-          .ValueOrDie();
+  auto record = logger::EventRecord::MakeEventRecord(
+                    project_context,
+                    report_all_test::with_report_all_set::kOccurrenceMetricReportAllMetricId, {})
+                    .ValueOrDie();
   record->event()->mutable_occurrence_event()->set_count(1);
   record->event()->set_day_index(1);
   record->event()->set_hour_id(1);
