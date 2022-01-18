@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1505dd2d_950bf208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-18T19:53:17Z",
+      "side": 1,
+      "message": "Looks good with 1 naming nit. ",
+      "revId": "43450d679b03efc6d9ba5a101249093bdd6f6ca7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7937767d_4989519a",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-18T19:53:17Z",
+      "side": 1,
+      "message": "I think garbage collection implies that it is run periodically. I\u0027d rather this be named just GarbageCollection, but if you have a strong feeling about this name feel free to leave it.",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "43450d679b03efc6d9ba5a101249093bdd6f6ca7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
