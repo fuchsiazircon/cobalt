@@ -53,6 +53,15 @@ void IntegerHistogramAggregationProcedure::UpdateAggregateData(
   }
 }
 
+void IntegerHistogramAggregationProcedure::MergeAggregateData(AggregateData *merged_aggregate_data,
+                                                              const AggregateData &aggregate_data) {
+  ::google::protobuf::Map<uint32_t, int64_t> *histogram =
+      merged_aggregate_data->mutable_integer_histogram()->mutable_histogram();
+  for (const auto &[index, count] : aggregate_data.integer_histogram().histogram()) {
+    (*histogram)[index] += count;
+  }
+}
+
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
 IntegerHistogramAggregationProcedure::GenerateHourlyObservation(
     const AggregateDataToGenerate &bucket) {

@@ -207,6 +207,10 @@ class LocalAggregateStorage {
   util::ProtectedFields<ByteTracking> byte_tracking_;
 
   friend class LocalAggregateStorageTest_HandlesBookkeepingAsExpected_Test;
+
+  bool MigrateReportAllData(AggregationPeriodBucket &bucket,
+                            const MetricDefinition &metric_definition,
+                            const ReportDefinition &report_def);
 };
 
 }  // namespace cobalt::local_aggregation
