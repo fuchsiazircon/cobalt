@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.h"
+
 #include <gtest/gtest.h>
 
 #include "src/lib/util/datetime_util.h"
@@ -12,7 +14,13 @@
 
 namespace cobalt::local_aggregation {
 
-class CountAggregationProcedureTest : public testing::TestAggregationProcedure {};
+class CountAggregationProcedureTest : public testing::TestAggregationProcedure {
+ protected:
+  std::unique_ptr<CountAggregationProcedure> GetProcedure(uint32_t metric_id, int report_index) {
+    return std::make_unique<CountAggregationProcedure>(GetMetricDef(metric_id),
+                                                       GetReportDef(metric_id, report_index));
+  }
+};
 
 TEST_F(CountAggregationProcedureTest, UpdateAggregateWorks) {
   uint32_t metric_id = kOccurrenceMetricMetricId;
@@ -60,6 +68,54 @@ TEST_F(CountAggregationProcedureTest, UpdateAggregateWorksCountAsInt) {
     EXPECT_EQ(system_profile_agg.by_event_code(i).event_codes(0), i + 1);
     EXPECT_EQ(system_profile_agg.by_event_code(i).data().count(), (i + 1) * 5);
   }
+}
+
+TEST_F(CountAggregationProcedureTest, MergeAggregateDataBothSet) {
+  AggregateData data;
+  data.set_count(10);
+  AggregateData merged_data;
+  merged_data.set_count(20);
+
+  std::unique_ptr<CountAggregationProcedure> procedure =
+      GetProcedure(kOccurrenceMetricMetricId, kOccurrenceMetricHourlyDeviceHistogramsReportIndex);
+  procedure->MergeAggregateData(&merged_data, data);
+
+  EXPECT_EQ(merged_data.count(), 30);
+}
+
+TEST_F(CountAggregationProcedureTest, MergeAggregateDataNeitherSet) {
+  AggregateData data;
+  AggregateData merged_data;
+
+  std::unique_ptr<CountAggregationProcedure> procedure =
+      GetProcedure(kOccurrenceMetricMetricId, kOccurrenceMetricHourlyDeviceHistogramsReportIndex);
+  procedure->MergeAggregateData(&merged_data, data);
+
+  EXPECT_EQ(merged_data.count(), 0);
+}
+
+TEST_F(CountAggregationProcedureTest, MergeAggregateDataFromSet) {
+  AggregateData data;
+  data.set_count(10);
+  AggregateData merged_data;
+
+  std::unique_ptr<CountAggregationProcedure> procedure =
+      GetProcedure(kOccurrenceMetricMetricId, kOccurrenceMetricHourlyDeviceHistogramsReportIndex);
+  procedure->MergeAggregateData(&merged_data, data);
+
+  EXPECT_EQ(merged_data.count(), 10);
+}
+
+TEST_F(CountAggregationProcedureTest, MergeAggregateDataToSet) {
+  AggregateData data;
+  AggregateData merged_data;
+  merged_data.set_count(20);
+
+  std::unique_ptr<CountAggregationProcedure> procedure =
+      GetProcedure(kOccurrenceMetricMetricId, kOccurrenceMetricHourlyDeviceHistogramsReportIndex);
+  procedure->MergeAggregateData(&merged_data, data);
+
+  EXPECT_EQ(merged_data.count(), 20);
 }
 
 TEST_F(CountAggregationProcedureTest, GenerateObservationWorks) {
