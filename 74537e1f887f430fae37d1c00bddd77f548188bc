@@ -39,6 +39,75 @@
       },
       "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9305cf_547934b0",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-19T22:41:16Z",
+      "side": 1,
+      "message": "I think you\u0027ll need a getter for the private experiment_ids_",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efed4522_f7c674fd",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-19T22:41:16Z",
+      "side": 1,
+      "message": "Observations aren\u0027t populated from the EventRecord. The EventRecord is used to add events to the local aggregates.",
+      "range": {
+        "startLine": 76,
+        "startChar": 55,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6429ee_2d87e565",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-19T22:41:16Z",
+      "side": 1,
+      "message": "I think this will break the Fuchsia build. Try running the CQ to see. You can probably make the new parameter optional.",
+      "range": {
+        "startLine": 30,
+        "startChar": 71,
+        "endLine": 30,
+        "endChar": 85
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
