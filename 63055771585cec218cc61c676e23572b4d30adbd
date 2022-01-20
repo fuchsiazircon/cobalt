@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33ddbe4_08fadbf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-20T21:12:30Z",
+      "side": 1,
+      "message": "I assume the implementation for Immediate storage is coming? If so, this LGTM with the one comment about locking data_mutex_ before dumping store.",
+      "revId": "63055771585cec218cc61c676e23572b4d30adbd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939eb8a8_0c4ab6bb",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-20T21:12:30Z",
+      "side": 1,
+      "message": "That\u0027s probably a good idea. Just make sure that data_mutex_ is locked *before* locking state_",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "63055771585cec218cc61c676e23572b4d30adbd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
