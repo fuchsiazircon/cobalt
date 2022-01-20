@@ -56,6 +56,17 @@ class FakeCobaltService : public CobaltServiceInterface {
     return std::move(logger);
   }
 
+  std::unique_ptr<logger::LoggerInterface> NewLogger(
+      uint32_t customer_id, uint32_t project_id, std::vector<uint32_t> experiment_ids) override {
+    if (fail_next_new_logger_) {
+      fail_next_new_logger_ = false;
+      return nullptr;
+    }
+    auto logger = std::make_unique<cobalt::logger::testing::FakeLogger>();
+    last_logger_created_ = logger.get();
+    return std::move(logger);
+  }
+
   // Records the accuracy of the system clock for testing.
   void SystemClockIsAccurate(std::unique_ptr<util::SystemClockInterface> system_clock,
                              bool start_event_aggregator_worker) override {
