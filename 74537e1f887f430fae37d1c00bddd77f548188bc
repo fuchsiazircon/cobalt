@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3807f7_715a654d",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-20T16:38:07Z",
+      "side": 1,
+      "message": "I thought about this some more, and I think there\u0027s a more general implementation that can be used.\n\nInstead of including a vector of experiment IDs in the EventRecord, let\u0027s include a SystemProfile proto message. We can treat it the same as the Event proto is treated: create it empty in the constructor, and have a getter that returns a pointer to the mutable proto.\n\n    SystemProfile* override_system_profile()\n\nThen the Logger can create an EventRecord the same as it does today (no changes to the constructor call), and add experiment IDs later by calling event_record.override_system_profile()-\u003eadd_experiment_ids(id).\n\nAnd the local aggregation can merge the SystemProfile in the EventRecord with the current global SystemProfile, to get the final SystemProfile to store with the event\u0027s data.\n\nIn the future, if we have other SystemProfile fields to set in the Logger, then no changes to the EventRecord or downstream local aggregation is needed. For example, if we have a per-event app_version that comes in on a Log* call, the Log* method can set that app_version in the SystemProfile of the EventRecord.\n\nThoughts?",
+      "parentUuid": "8d540769_fe4bd00e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d9305cf_547934b0",
         "filename": "src/logger/event_record.h",
         "patchSetId": 3
