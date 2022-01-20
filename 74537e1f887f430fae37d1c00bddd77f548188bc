@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "663dc9a4_600a35ac",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-20T22:27:20Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something, I don\u0027t think a race condition is a concern. The EventRecord is a single use object. It is created by the Logger, which will initialize the necessary fields in the SystemProfile (which will be an instance of system profile that is specific to the EventRecord instance). The EventRecord is then consumed by the local aggregation, which includes reading the system profile from it. I\u0027m not aware of any storage of EventRecords, or multi-threaded access to them, that happens while any of these processes are occurring. So I don\u0027t think there\u0027s a race condition issue.\n\nFor merging, we could use the proto\u0027s MergeFrom method to start with:\nhttps://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.message?csw\u003d1#Message.MergeFrom.details\nIf we end up needing specialized handling of some of the fields, we could write our own merge method. I don\u0027t think it would be too onerous, as there aren\u0027t too many fields and they aren\u0027t nested deeply.",
+      "parentUuid": "cd9f2c63_b516af49",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d9305cf_547934b0",
         "filename": "src/logger/event_record.h",
         "patchSetId": 3
