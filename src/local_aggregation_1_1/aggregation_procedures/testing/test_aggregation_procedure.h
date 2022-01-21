@@ -132,6 +132,11 @@ class TestAggregationProcedure : public util::testing::TestWithFiles {
     return procedure->GenerateObservation(info, aggregate);
   }
 
+  static void ObservationsCommitted(util::TimeInfo info, AggregationProcedure* procedure,
+                                    ReportAggregate* aggregate) {
+    procedure->ObservationsCommitted(aggregate, info);
+  }
+
   [[nodiscard]] uint64_t GetEventVectorBufferMax() const {
     return current_event_vector_buffer_max_;
   }
