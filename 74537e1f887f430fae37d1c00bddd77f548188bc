@@ -113,6 +113,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be127666_95e7df90",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2022-01-21T02:38:08Z",
+      "side": 1,
+      "message": "Got it, I\u0027ve made the switch!",
+      "parentUuid": "663dc9a4_600a35ac",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9305cf_547934b0",
@@ -126,6 +150,30 @@
       "writtenOn": "2022-01-19T22:41:16Z",
       "side": 1,
       "message": "I think you\u0027ll need a getter for the private experiment_ids_",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30a1390_4f122e12",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2022-01-21T02:38:08Z",
+      "side": 1,
+      "message": "This has been replaced by a getter for the mutable system_profile_overrides",
+      "parentUuid": "3d9305cf_547934b0",
       "range": {
         "startLine": 49,
         "startChar": 23,
@@ -159,6 +207,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683dab33_bb8ccfab",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2022-01-21T02:38:08Z",
+      "side": 1,
+      "message": "Removed this comment entirely",
+      "parentUuid": "efed4522_f7c674fd",
+      "range": {
+        "startLine": 76,
+        "startChar": 55,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a6429ee_2d87e565",
@@ -172,6 +244,30 @@
       "writtenOn": "2022-01-19T22:41:16Z",
       "side": 1,
       "message": "I think this will break the Fuchsia build. Try running the CQ to see. You can probably make the new parameter optional.",
+      "range": {
+        "startLine": 30,
+        "startChar": 71,
+        "endLine": 30,
+        "endChar": 85
+      },
+      "revId": "74537e1f887f430fae37d1c00bddd77f548188bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3940433_860c2a73",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2022-01-21T02:38:08Z",
+      "side": 1,
+      "message": "Virtual methods can\u0027t have a default parameter. I\u0027ve created an additional NewLogger overload.",
+      "parentUuid": "3a6429ee_2d87e565",
       "range": {
         "startLine": 30,
         "startChar": 71,
