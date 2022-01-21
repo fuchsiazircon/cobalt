@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59db1355_3c781685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-21T21:28:22Z",
+      "side": 1,
+      "message": "Hi Andrew, the main change suggested here so far is in the comment on line 19 of the cc file. Let me know if you have any questions about it!\n\nIn addition, there are a few more things you\u0027ll need to build and test this change:\n- Add the files to the list of sources under the \"aggregation_procedures\" source set in //src/local_aggregation_1_1/aggregation_procedures/BUILD.gn\n\n- Add a file //src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc to this CL with some unit tests. See the other _aggregation_procedure_test.cc files for similar examples.\n\n- Add the test file to the list of sources under the \"aggregation_procedure_test\" source set in the same BUILD.gn file as above.\n\nThen you\u0027ll be able to run `cobaltb.py build` and `cobaltb.py test` to build/test the new code.\n\nOnce that\u0027s done, either in this CL or a follow-up, you can add a case to the switch statement in AggregationProcedure::Get() in //src/local_aggregation_1_1/aggregation_procedure.cc, and add a unit test to the associated test file to check that everything is wired up correctly.",
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617aa9dd_c4d6c646",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-21T21:28:22Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t point this out when we talked on Wednesday! I realized you\u0027re going to need to define a new `AggregateData` subtype for this aggregation procedure, different from the `StringHistogram` subtype. Cameron added a description of the new subtype to his design doc under the `Local Aggregation Procedure` heading.\n\nYou\u0027ll define `UniqueStrings` in //src/local_aggregation_1_1/local_aggregation.proto and add a `unique_strings` variant to the `aggregate_data` oneof. Then in this file, you can access the string data with `aggregate_data-\u003eunique_strings()` and `aggregate_data-\u003emutable_unique_strings()` (depending on whether you need to mutate the string data or just read it).",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60935519_133c1fbe",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-21T21:28:22Z",
+      "side": 1,
+      "message": "After you add the `UniqueStrings` variant for `AggregateData`, you\u0027ll call `aggregate_data.data().unique_strings()` to get a map of string indices to `UniqueString` messages, and then extract the last day index from each `UniqueString`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b554b581_a0477268",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-21T21:28:22Z",
+      "side": 1,
+      "message": "--\u003e `AtLeastOnceStringAggregationProcedure`",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8d5ca3_126f69f2",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-21T21:28:22Z",
+      "side": 1,
+      "message": "Let\u0027s uncomment the `event_record` and `bucket` argument names here, since they\u0027re used in the method definition. (They\u0027re commented out in AtLeastOnceAggregationProcedure::UpdateAggregateData() since they\u0027re not used in the definition there.)",
+      "range": {
+        "startLine": 21,
+        "startChar": 54,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
