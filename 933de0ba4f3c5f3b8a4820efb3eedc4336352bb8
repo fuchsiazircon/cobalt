@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cd20dca_d1f2e32a",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-22T01:01:59Z",
+      "side": 1,
+      "message": "How is the last_day_index updated? I don\u0027t see it being updated for the `AtLeastOnceAggregationProcedure.UpdateAggregateData()`.",
+      "parentUuid": "617aa9dd_c4d6c646",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60935519_133c1fbe",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
         "patchSetId": 2
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c068e1c8_e36a146c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-22T01:01:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b554b581_a0477268",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f8d5ca3_126f69f2",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.h",
         "patchSetId": 2
@@ -100,6 +148,30 @@
       "writtenOn": "2022-01-21T21:28:22Z",
       "side": 1,
       "message": "Let\u0027s uncomment the `event_record` and `bucket` argument names here, since they\u0027re used in the method definition. (They\u0027re commented out in AtLeastOnceAggregationProcedure::UpdateAggregateData() since they\u0027re not used in the definition there.)",
+      "range": {
+        "startLine": 21,
+        "startChar": 54,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cdb70b_78b9b85b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-22T01:01:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f8d5ca3_126f69f2",
       "range": {
         "startLine": 21,
         "startChar": 54,
