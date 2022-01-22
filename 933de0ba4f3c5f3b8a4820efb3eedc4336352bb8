@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd163076_be28d981",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-22T03:05:10Z",
+      "side": 1,
+      "message": "The `last_day_index` field holds the last day index for which an observation was generated (which might be the current day if it\u0027s for an expedited report), so you won\u0027t need to modify it in this method. For `AtLeastOnceAggregationProcedure`, it\u0027s set in `ObservationsCommitted()` here:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/main/src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.cc#77\nand you can do something similar for this procedure.",
+      "parentUuid": "9cd20dca_d1f2e32a",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60935519_133c1fbe",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
         "patchSetId": 2
