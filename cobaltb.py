@@ -103,7 +103,7 @@ def _update_config(args):
 
 def _sync_with_fuchsia(args):
   sync_with_fuchsia.sync(args.integration_repo, args.fuchsia_repo,
-                         args.manifest, args.files_to_copy, args.prebuilts_file,
+                         args.manifest, args.files_to_copy, args.prebuilts_files,
                          args.desired_prebuilts, args.make_commit)
 
   # Run setup.sh to ensure that any CIPD changes propagate.
@@ -601,9 +601,9 @@ def main():
       action='append',
       default=sync_with_fuchsia.DEFAULT_MANIFEST_FILES)
   sub_parser.add_argument(
-      '--prebuilts_file',
+      '--prebuilts_files',
       help='Which file in the fuchsia repo to fetch prebuilts from.',
-      default=sync_with_fuchsia.DEFAULT_PREBUILTS_FILE)
+      default=sync_with_fuchsia.DEFAULT_PREBUILTS_FILES)
   sub_parser.add_argument(
       '--desired_prebuilts',
       help='Which prebuilts to fetch from the prebuilts file.',

@@ -129,11 +129,15 @@ def update_from_manifest(manifest_path, commit_message):
   return update_report
 
 
-def sync_prebuilts(prebuilts_path, desired_prebuilts):
-  print(f'Parsing {prebuilts_path}')
+def sync_prebuilts(integration_dir, prebuilts_paths, desired_prebuilts):
+  print(f'Parsing {", ".join(prebuilts_paths)}')
   with open(os.path.join(ROOT_DIR, 'cobalt.ensure'), 'w') as ensure:
-    prebuilts_tree = ElementTree.parse(prebuilts_path)
-    root = prebuilts_tree.getroot()
+    prebuilts_trees = {}
+    roots = {}
+    for path in prebuilts_paths:
+      tree = ElementTree.parse(os.path.join(integration_dir, path))
+      prebuilts_trees[path] = tree
+      roots[path] = tree.getroot()
     ensure.write("""
 # Copyright 2017 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
@@ -149,11 +153,12 @@ def sync_prebuilts(prebuilts_path, desired_prebuilts):
         current_subdir = subdir
         ensure.write(f'\n@Subdir {subdir}\n')
       found = False
-      for package in root.findall('./packages/package'):
-        if package.attrib['name'] in package_name:
-          ensure.write(
-              f'{package.attrib["name"]} {package.attrib["version"]}\n')
-          found = True
+      for root in roots.values():
+        for package in root.findall('./packages/package'):
+          if package.attrib['name'] in package_name:
+            ensure.write(
+                f'{package.attrib["name"]} {package.attrib["version"]}\n')
+            found = True
 
       if not found:
         sys.exit(f'Could not find {package_name} in the fuchsia prebuilts file')
@@ -167,7 +172,7 @@ def sync_prebuilts(prebuilts_path, desired_prebuilts):
       ensure.write(ensure_others.read())
 
 
-def sync_from_integration(integration_repo, manifest_files, prebuilts_file,
+def sync_from_integration(integration_repo, manifest_files, prebuilts_files,
                           desired_prebuilts, make_commit):
   """Checks out an integration repository and calls update_from_manifest on each manifest_file.
 
@@ -180,8 +185,7 @@ def sync_from_integration(integration_repo, manifest_files, prebuilts_file,
     subprocess.check_call(['git', 'clone', integration_repo, integration_dir])
     print()
 
-    sync_prebuilts(
-        os.path.join(integration_dir, prebuilts_file), desired_prebuilts)
+    sync_prebuilts(integration_dir, prebuilts_files, desired_prebuilts)
 
     update_report = []
     commit_message = []
@@ -221,19 +225,32 @@ def sync_files_from_fuchsia(fuchsia_repo, files_to_copy):
     print()
 
     for filename in files_to_copy:
+      filename, ignores = filename.split(':', 1)
       print(f'Copying {filename}')
-      shutil.copy2(
-          os.path.join(fuchsia_dir, filename), os.path.join(ROOT_DIR, filename))
+      f = os.path.join(fuchsia_dir, filename)
+      t = os.path.join(ROOT_DIR, filename)
+      if os.path.isdir(f):
+        ignores = ignores.split(',')
+        for path in os.listdir(t):
+          if path not in ignores:
+            fname = os.path.join(t, path)
+            if os.path.isdir(fname):
+              shutil.rmtree(fname)
+            else:
+              os.remove(fname)
+        shutil.copytree(f, t, dirs_exist_ok=True)
+      else:
+        shutil.copy2(f, t)
 
 
 DEFAULT_FUCHSIA_REPO = 'http://fuchsia.googlesource.com/fuchsia'
 DEFAULT_INTEGRATION_REPO = 'http://fuchsia.googlesource.com/integration'
-DEFAULT_PREBUILTS_FILE = 'prebuilts'
+DEFAULT_PREBUILTS_FILES = ['prebuilts', 'toolchain']
 
-DEFAULT_FUCHSIA_FILES_TO_COPY = ['third_party/googletest/BUILD.gn']
-DEFAULT_MANIFEST_FILES = [
-    'third_party/flower', 'third_party/boringssl/boringssl'
+DEFAULT_FUCHSIA_FILES_TO_COPY = [
+    'third_party/googletest/BUILD.gn:', 'third_party/boringssl:src'
 ]
+DEFAULT_MANIFEST_FILES = ['third_party/flower']
 DEFAULT_DESIRED_PREBUILTS = [
     r':fuchsia/dart-sdk/${platform}',
     r':fuchsia/third_party/clang/${platform}',
@@ -251,11 +268,11 @@ def sync(integration_repo=DEFAULT_INTEGRATION_REPO,
          fuchsia_repo=DEFAULT_FUCHSIA_REPO,
          manifest_files=DEFAULT_MANIFEST_FILES,
          fuchsia_files_to_copy=DEFAULT_FUCHSIA_FILES_TO_COPY,
-         prebuilts_file=DEFAULT_PREBUILTS_FILE,
+         prebuilts_files=DEFAULT_PREBUILTS_FILES,
          desired_prebuilts=DEFAULT_DESIRED_PREBUILTS,
          make_commit=False):
   sync_files_from_fuchsia(fuchsia_repo, fuchsia_files_to_copy)
-  sync_from_integration(integration_repo, manifest_files, prebuilts_file,
+  sync_from_integration(integration_repo, manifest_files, prebuilts_files,
                         desired_prebuilts, make_commit)
 
 
