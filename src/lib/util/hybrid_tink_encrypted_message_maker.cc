@@ -11,11 +11,11 @@
 namespace cobalt::util {
 
 Status StatusFromTinkStatus(const ::crypto::tink::util::Status& tink_status) {
-  #ifndef TINK_USE_ABSL_STATUS
-  return Status(StatusCode(tink_status.error_code()), tink_status.error_message());
-  #else
+#ifndef TINK_USE_ABSL_STATUS
+  return Status(static_cast<StatusCode>(tink_status.error_code()), tink_status.error_message());
+#else
   return Status(static_cast<StatusCode>(tink_status.code()), std::string(tink_status.message()));
-  #endif
+#endif
 }
 
 // Make a HybridTinkEncryptedMessageMaker from a serialized encoded keyset.
