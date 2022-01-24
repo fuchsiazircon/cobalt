@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b7dbc0_e31c8ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:53:06Z",
+      "side": 1,
+      "message": "Adding the new files to the BUILD.gn files is particularly important, so that the files are actually built. Right now I think there are many problems with the files that would be obvious if you were to run the build and see where it fails.",
+      "parentUuid": "59db1355_3c781685",
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "617aa9dd_c4d6c646",
@@ -84,6 +102,29 @@
         "startChar": 45,
         "endLine": 19,
         "endChar": 74
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e0dd72_1a248334",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:53:06Z",
+      "side": 1,
+      "message": "I don\u0027t see string_buffer_max_ being created anywhere.",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 55
       },
       "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
