@@ -46,6 +46,7 @@ class ObservationGenerator {
                        MetadataBuilder* metadata_builder,
                        const logger::ObservationWriter* observation_writer,
                        std::unique_ptr<logger::PrivacyEncoder> privacy_encoder,
+                       bool /*generate_observations_with_current_system_profile*/,
                        uint32_t backfill_manager_days = kDefaultBackfillManagerDays);
 
   // Start begins the background thread to generate observations on a fixed schedule. This method
