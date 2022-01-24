@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9917055_7d8ab8a5",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T18:29:20Z",
+      "side": 1,
+      "message": "Don\u0027t use auto just to save a few characters.\n\nhttps://google.github.io/styleguide/cppguide.html#Type_deduction",
+      "range": {
+        "startLine": 448,
+        "startChar": 13,
+        "endLine": 448,
+        "endChar": 17
+      },
+      "revId": "d46847383b0ab8c94880f097a40cd22f80201e3e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
