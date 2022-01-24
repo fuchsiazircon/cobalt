@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4427d0_0fcda456",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:22:25Z",
+      "side": 1,
+      "message": "Just a note on the name. I think it will need to change to just \"system_profiles\". As the current SystemProfile will need to be captured at Log time, not at local aggregation time (they can be different times if the clock is not yet accurate). But I think it\u0027s fine to submit like this for now. I\u0027ll have to make some changes to the Logger to set the full SystemProfile, so I can change the name at that time.",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e32b513_94eae7ff",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:22:25Z",
+      "side": 1,
+      "message": "It looks like this replacement_event_record is not actually used. So there should be no need to set the experiment IDs on it. Maybe @zmbush can shed some light on this?",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738ee027_ed35bf9c",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:22:25Z",
+      "side": 1,
+      "message": "Why not just add the experiment IDs in one place, in this method? All the methods above call this method to do the common stuff related to logging.",
+      "range": {
+        "startLine": 464,
+        "startChar": 15,
+        "endLine": 464,
+        "endChar": 18
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ca4fdb_4af98425",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:22:25Z",
+      "side": 1,
+      "message": "std::move(experiment_ids) (same in other methods) or make the method take a const ref vector.",
+      "range": {
+        "startLine": 156,
+        "startChar": 50,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e8d483_f4d4a64b",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-24T17:22:25Z",
+      "side": 1,
+      "message": "Contents of this method seem the same as the one above. Perhaps just call it instead?",
+      "range": {
+        "startLine": 59,
+        "startChar": 43,
+        "endLine": 59,
+        "endChar": 52
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
