@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c392073_1f5978b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-24T21:46:07Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "62d774c7841b04dbc4c890e052c9b8f7faeffe72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a01a0e_428434b8",
+        "filename": "src/local_aggregation_1_1/observation_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-24T21:46:07Z",
+      "side": 1,
+      "message": "I don\u0027t think the parameter name should be commented out in a header. Also, we should probably add a line to the constructor documentation that explains what this argument does.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 82
+      },
+      "revId": "62d774c7841b04dbc4c890e052c9b8f7faeffe72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
