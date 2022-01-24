@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29773e41_b9aba834",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-24T18:09:13Z",
+      "side": 1,
+      "message": "If I recall correctly, the reason for the replacement_event_record was to make sure that the replacement metric actually existed before trying to call the replacement \"Log\" method.",
+      "parentUuid": "3e32b513_94eae7ff",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "738ee027_ed35bf9c",
         "filename": "src/logger/logger.cc",
         "patchSetId": 6
@@ -83,6 +107,30 @@
       "writtenOn": "2022-01-24T17:22:25Z",
       "side": 1,
       "message": "std::move(experiment_ids) (same in other methods) or make the method take a const ref vector.",
+      "range": {
+        "startLine": 156,
+        "startChar": 50,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "ba48958b8a13bd0f84b94f81d5a3096a972e550b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0b1239_165a49b4",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-24T18:09:13Z",
+      "side": 1,
+      "message": "These should all be by move, since logger::Logger takes the experiment_ids vector by move.",
+      "parentUuid": "33ca4fdb_4af98425",
       "range": {
         "startLine": 156,
         "startChar": 50,
