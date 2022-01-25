@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26904c57_ce8acf7a",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-25T23:57:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ac4bd9_87e6b0ae",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "5a13cc2a232105fc6861a038446751e8acf24bc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7e0916_b813fd17",
@@ -64,6 +88,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffb52be_631d7f1f",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-25T23:57:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7e0916_b813fd17",
+      "range": {
+        "startLine": 102,
+        "startChar": 34,
+        "endLine": 102,
+        "endChar": 59
+      },
+      "revId": "5a13cc2a232105fc6861a038446751e8acf24bc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36102d07_17151c59",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-25T17:30:49Z",
       "side": 1,
       "message": "I wonder if it may be a nice idea to add a string field like \u0027implementation_defined_explanation\u0027 similar to metric_units_other that will force users to document the expected behavior of each use of the IMPLEMENTATION_DEFINED TimeZonePolicy.",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 16
+      },
+      "revId": "5a13cc2a232105fc6861a038446751e8acf24bc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b349dc_88a7a2fc",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-01-25T23:57:12Z",
+      "side": 1,
+      "message": "Sounds good, I added the field. Would it be OK with you if I add the validation (checking that the description is set when this time zone policy is selected) in a follow-up? If I add it now it\u0027ll break a CL that Maria has already prepared and had reviewed, and it would be nice to minimize the back-and-forth there.",
+      "parentUuid": "36102d07_17151c59",
       "range": {
         "startLine": 408,
         "startChar": 2,
