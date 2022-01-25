@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "706f40b3_92f24e54",
+        "filename": "src/lib/util/hybrid_tink_encrypted_message_maker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T18:36:00Z",
+      "side": 1,
+      "message": "clang updated, which updates clang-tidy, which I guess updated the lint. I can move them into a separate CL if you\u0027d prefer.",
+      "parentUuid": "b4f6cd0a_d15e6b5a",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1dac561_a61c6630",
         "filename": "third_party/googletest/BUILD.gn",
         "patchSetId": 4
@@ -83,6 +107,30 @@
       "writtenOn": "2022-01-25T18:30:27Z",
       "side": 1,
       "message": "This is not in the file from Fuchsia. Won\u0027t it get overwritten the next time someone runs sync_with_fuchsia?",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b27050_08a33f49",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T18:36:00Z",
+      "side": 1,
+      "message": "We\u0027ll need to fix this in upstream, yes, but I\u0027m not yet sure what the correct solution is.",
+      "parentUuid": "f1dac561_a61c6630",
       "range": {
         "startLine": 104,
         "startChar": 6,
@@ -118,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63ac40fd_6906805c",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T18:36:00Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s not clear. the target for fuchsia/third_party/clang/${platform} was moved into the \u0027toolchain\u0027 prebuilt file.",
+      "parentUuid": "761a533f_69c23e42",
+      "range": {
+        "startLine": 248,
+        "startChar": 41,
+        "endLine": 248,
+        "endChar": 50
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5b57ccd_ab6bfafd",
         "filename": "tools/sync_with_fuchsia.py",
         "patchSetId": 4
@@ -129,6 +201,30 @@
       "writtenOn": "2022-01-25T18:30:27Z",
       "side": 1,
       "message": "I think the \":\" has some significance here. It needs to be documented. But I\u0027m also not sure it\u0027s the right solution. Perhaps a tuple rather than a delimited string?\n\nAlso, these don\u0027t seem to be files any more, they can also be directories?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4992b8_9c2d0122",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T18:36:00Z",
+      "side": 1,
+      "message": "The only problem with using something other than a string is it breaks the ability for it to be supplied as a commandline argument. Though maybe that\u0027s fine. WDYT?",
+      "parentUuid": "f5b57ccd_ab6bfafd",
       "range": {
         "startLine": 250,
         "startChar": 0,
