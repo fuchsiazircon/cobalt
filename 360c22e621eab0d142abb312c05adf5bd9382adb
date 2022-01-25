@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4c7632_81684e3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T19:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77dec7e_0d8cff89",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9d6c33_ceae2e18",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-25T18:30:27Z",
       "side": 1,
       "message": "files",
+      "range": {
+        "startLine": 605,
+        "startChar": 18,
+        "endLine": 605,
+        "endChar": 22
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494e8717_2837cdba",
+        "filename": "cobaltb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T19:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9d6c33_ceae2e18",
       "range": {
         "startLine": 605,
         "startChar": 18,
@@ -141,6 +189,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ae926d_e74c1dc9",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T19:04:09Z",
+      "side": 1,
+      "message": "I added a comment for this line to not be removed, but I\u0027ll look into upstreaming the fix.",
+      "parentUuid": "38b27050_08a33f49",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761a533f_69c23e42",
@@ -188,6 +260,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209c0ec7_4034953d",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T19:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ac40fd_6906805c",
+      "range": {
+        "startLine": 248,
+        "startChar": 41,
+        "endLine": 248,
+        "endChar": 50
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b57ccd_ab6bfafd",
@@ -225,6 +321,30 @@
       "side": 1,
       "message": "The only problem with using something other than a string is it breaks the ability for it to be supplied as a commandline argument. Though maybe that\u0027s fine. WDYT?",
       "parentUuid": "f5b57ccd_ab6bfafd",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a04dfa_f3a9b1c9",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T19:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4992b8_9c2d0122",
       "range": {
         "startLine": 250,
         "startChar": 0,
