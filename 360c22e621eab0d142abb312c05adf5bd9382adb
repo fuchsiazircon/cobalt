@@ -142,6 +142,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ba8595_9adf1300",
+        "filename": "src/lib/util/hybrid_tink_encrypted_message_maker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-25T19:26:03Z",
+      "side": 1,
+      "message": "I\u0027ve moved it into a separate CL.",
+      "parentUuid": "706f40b3_92f24e54",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1dac561_a61c6630",
