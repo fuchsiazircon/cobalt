@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4d5105a_2fcdcacd",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T22:23:46Z",
+      "side": 1,
+      "message": "File a bug and add a TODO comment here to make sure it is tracked.",
+      "parentUuid": "26ae926d_e74c1dc9",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761a533f_69c23e42",
         "filename": "tools/sync_with_fuchsia.py",
         "patchSetId": 4
@@ -369,6 +393,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "db4992b8_9c2d0122",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2a976f_40205490",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T22:23:46Z",
+      "side": 1,
+      "message": "I don\u0027t understand the use case for wanting to change any of these on the command line.",
+      "parentUuid": "74a04dfa_f3a9b1c9",
       "range": {
         "startLine": 250,
         "startChar": 0,

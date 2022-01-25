@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747601eb_93534c3c",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T22:23:46Z",
+      "side": 1,
+      "message": "not just files.",
+      "range": {
+        "startLine": 600,
+        "startChar": 18,
+        "endLine": 600,
+        "endChar": 23
+      },
+      "revId": "61ecb9ec9aa7d801fe8d8912c7e563d640c9d659",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
