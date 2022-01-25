@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710d19c7_c5e5016f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2022-01-25T17:52:47Z",
+      "side": 1,
+      "message": "Bug: 90740",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "8e417caacdda0fb84b7589b9ba7dc90f4336113d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b12a51_3a33eabf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2022-01-25T17:52:47Z",
+      "side": 1,
+      "message": "Thanks for adding this!",
+      "revId": "8e417caacdda0fb84b7589b9ba7dc90f4336113d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
