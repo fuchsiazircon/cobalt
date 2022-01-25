@@ -242,7 +242,7 @@ void ImmediateLocalAggregateStorage::StoreFilteredSystemProfile(
 
 lib::statusor::StatusOr<SystemProfile>
 ImmediateLocalAggregateStorage::RetrieveFilteredSystemProfile(uint64_t system_profile_hash) const {
-  const google::protobuf::Map<::google::protobuf::uint64, SystemProfile> &by_system_profile_hash =
+  const google::protobuf::Map<uint64_t, SystemProfile> &by_system_profile_hash =
       filtered_system_profiles_.by_system_profile_hash();
   const auto &system_profile_it = by_system_profile_hash.find(system_profile_hash);
   if (system_profile_it != by_system_profile_hash.end()) {
