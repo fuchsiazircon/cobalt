@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77dec7e_0d8cff89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T18:30:27Z",
+      "side": 1,
+      "message": "There\u0027s a lot more going on here. Some of the answers to my comments should be in here too.",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9d6c33_ceae2e18",
+        "filename": "cobaltb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T18:30:27Z",
+      "side": 1,
+      "message": "files",
+      "range": {
+        "startLine": 605,
+        "startChar": 18,
+        "endLine": 605,
+        "endChar": 22
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f6cd0a_d15e6b5a",
+        "filename": "src/lib/util/hybrid_tink_encrypted_message_maker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T18:30:27Z",
+      "side": 1,
+      "message": "What triggers the need for all these static_cast changes?",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1dac561_a61c6630",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T18:30:27Z",
+      "side": 1,
+      "message": "This is not in the file from Fuchsia. Won\u0027t it get overwritten the next time someone runs sync_with_fuchsia?",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761a533f_69c23e42",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T18:30:27Z",
+      "side": 1,
+      "message": "Why is this needed? I don\u0027t see the effect of it in this CL.",
+      "range": {
+        "startLine": 248,
+        "startChar": 41,
+        "endLine": 248,
+        "endChar": 50
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b57ccd_ab6bfafd",
+        "filename": "tools/sync_with_fuchsia.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-25T18:30:27Z",
+      "side": 1,
+      "message": "I think the \":\" has some significance here. It needs to be documented. But I\u0027m also not sure it\u0027s the right solution. Perhaps a tuple rather than a delimited string?\n\nAlso, these don\u0027t seem to be files any more, they can also be directories?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "360c22e621eab0d142abb312c05adf5bd9382adb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
