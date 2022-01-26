@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6930ad02_30c4b926",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "I believe, for IMPLEMENTATION_DEFINED, the time_t passed in is a time gotten from a different clock that is offset by some time zone from the UTC clock. But here you are treating it as if it is a time since the epoch. Is that correct? Does that result in the right values in all cases (around DST and zone changes)?",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b010f4_1b55efa6",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure this comment is correct. From my reading of the code, I think the calls to this method, when made for the implementation defined timezone, are made with the implementation defined time in the \"time\" parameter instead of the UTC time.\n\nIf my understanding is correct, I find the use of this method confusing for the different time zone policies. Perhaps a different method should be used?",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65c4c9d_f22e8445",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "Don\u0027t use auto, here and below. https://google.github.io/styleguide/cppguide.html#Type_deduction",
+      "range": {
+        "startLine": 705,
+        "startChar": 2,
+        "endLine": 705,
+        "endChar": 6
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d874eb_ba3cbc13",
+        "filename": "src/local_aggregation_1_1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 23
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "Don\u0027t use event code 0 as it can hide a problem where the event code doesn\u0027t get set (since the default is zero).",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 16
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfac0c1_3a8b5740",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "I think you need to handle the case where the snapshot doesn\u0027t have any stored impl_defined values, because that field didn\u0027t exist when the snapshot was stored.\n\nThere should be a test for this case too.",
+      "range": {
+        "startLine": 81,
+        "startChar": 37,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68feb57e_e709f289",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "The TODO on SystemClockRef leads me to believe it is intended to be a temporary class, only needed until we only have one local aggregation implementation which would own the clock. Using two of them here for the same clock (if impl_defined_clock_ was not set) means we have to live with SystemClockRef forever?",
+      "range": {
+        "startLine": 207,
+        "startChar": 68,
+        "endLine": 207,
+        "endChar": 87
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e9beee_9f7ee7f4",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:08:46Z",
+      "side": 1,
+      "message": "I thought the impl_defined_clock is optional?",
+      "range": {
+        "startLine": 250,
+        "startChar": 30,
+        "endLine": 250,
+        "endChar": 49
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
