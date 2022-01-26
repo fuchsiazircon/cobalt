@@ -22,6 +22,30 @@
       },
       "revId": "61ecb9ec9aa7d801fe8d8912c7e563d640c9d659",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a3ef49_940c469d",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-26T01:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "747601eb_93534c3c",
+      "range": {
+        "startLine": 600,
+        "startChar": 18,
+        "endLine": 600,
+        "endChar": 23
+      },
+      "revId": "61ecb9ec9aa7d801fe8d8912c7e563d640c9d659",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
