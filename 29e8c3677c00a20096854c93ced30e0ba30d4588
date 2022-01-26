@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8893b4_2f8ed9eb",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-26T18:47:31Z",
+      "side": 1,
+      "message": "Is validated_clock_ guaranteed to return a time at this point?",
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed39bc2_ca2752ce",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-26T18:47:31Z",
+      "side": 1,
+      "message": "Perhaps this should be the first thing this function does?",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 42
+      },
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
