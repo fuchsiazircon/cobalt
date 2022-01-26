@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f023c0a9_f1676b22",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-26T19:25:37Z",
+      "side": 1,
+      "message": "That\u0027s fair. I\u0027d maybe add a comment here that validated_clock_ is assumed to be valid at this point. But I guess it\u0027s not really a big deal either way.",
+      "parentUuid": "2c9bf6e2_23b8aed3",
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ed39bc2_ca2752ce",
         "filename": "src/public/cobalt_service.cc",
         "patchSetId": 2
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I\u0027m not sure why. Only issue I could see is if there is a method on the CobaltService that is called by one of the classes that are started/flushed above, and that method needed to use this system_clock_. Seems unlikely. Is there another scenario where you think this matters?",
       "parentUuid": "6ed39bc2_ca2752ce",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 42
+      },
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906f97aa_1c9ba0b7",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-26T19:25:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f167081c_daf22385",
       "range": {
         "startLine": 207,
         "startChar": 2,
