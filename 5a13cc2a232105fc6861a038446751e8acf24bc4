@@ -157,6 +157,30 @@
       },
       "revId": "5a13cc2a232105fc6861a038446751e8acf24bc4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8f8708_dcc53a8d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-01-26T02:12:07Z",
+      "side": 1,
+      "message": "That\u0027s fine, but please add a TODO with a bug reference so it doesn\u0027t get forgotten.",
+      "parentUuid": "d8b349dc_88a7a2fc",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 16
+      },
+      "revId": "5a13cc2a232105fc6861a038446751e8acf24bc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
