@@ -93,7 +93,7 @@ TEST_F(AtLeastOnceStringAggregationProcedureTest, UpdateAggregate1DayReport) {
   for (uint32_t i = 0; i < kNumEventCodes; i++) {
     ASSERT_TRUE(aggregate.daily().by_day_index().contains(kDayIndex));
     ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).by_event_code(i).event_codes(0),
-              i + 1);
+              i);
     // ASSERT_TRUE(aggregate.daily().by_day_index().at(kDayIndex).by_event_code(i).data())
   }
 }
