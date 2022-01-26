@@ -66,6 +66,7 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 	},
 	config.MetricDefinition_STRING: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_STRING_COUNTS: true,
+		config.ReportDefinition_UNIQUE_DEVICE_STRING_COUNTS: true,
 	},
 	config.MetricDefinition_CUSTOM: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_CUSTOM_RAW_DUMP: true,
