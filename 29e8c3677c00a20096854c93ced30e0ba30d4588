@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c9bf6e2_23b8aed3",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:21:28Z",
+      "side": 1,
+      "message": "Yes: https://cs.opensource.google/fuchsia/fuchsia/+/main:src/cobalt/bin/app/cobalt_app.cc;drc\u003d85270fcfcd407cfc242e914703e53844c9715bcc;l\u003d188\n\nEven if it wasn\u0027t, calling SnapshotSystemData won\u0027t fail, it will just be a no-op. Or is there something else you\u0027re concerned about?",
+      "parentUuid": "ff8893b4_2f8ed9eb",
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ed39bc2_ca2752ce",
         "filename": "src/public/cobalt_service.cc",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-26T18:47:31Z",
       "side": 1,
       "message": "Perhaps this should be the first thing this function does?",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 42
+      },
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f167081c_daf22385",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-26T19:21:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure why. Only issue I could see is if there is a method on the CobaltService that is called by one of the classes that are started/flushed above, and that method needed to use this system_clock_. Seems unlikely. Is there another scenario where you think this matters?",
+      "parentUuid": "6ed39bc2_ca2752ce",
       "range": {
         "startLine": 207,
         "startChar": 2,
