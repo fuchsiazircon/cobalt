@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48914bdf_756a5ed9",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-27T23:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60057aad_dc67829b",
+      "range": {
+        "startLine": 270,
+        "startChar": 13,
+        "endLine": 270,
+        "endChar": 50
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e9a76a_c3d5f0b3",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-27T19:11:00Z",
       "side": 1,
       "message": "The new type should support expedited sending.",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 8
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ef83b9_f1fb3d8d",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-27T23:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e9a76a_c3d5f0b3",
       "range": {
         "startLine": 348,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c52b69_397b2fb8",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-27T23:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf644e5_1630d24f",
+      "range": {
+        "startLine": 408,
+        "startChar": 5,
+        "endLine": 408,
+        "endChar": 34
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be159681_3608db9f",
@@ -110,6 +182,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb5ca31_5b6e1b68",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-27T23:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be159681_3608db9f",
+      "range": {
+        "startLine": 492,
+        "startChar": 10,
+        "endLine": 492,
+        "endChar": 40
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5b50175_6bb2717b",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-01-27T19:11:00Z",
       "side": 1,
       "message": "Make sure max_count is not set.",
+      "range": {
+        "startLine": 532,
+        "startChar": 8,
+        "endLine": 532,
+        "endChar": 16
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fe6163_ee14f662",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-27T23:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b50175_6bb2717b",
       "range": {
         "startLine": 532,
         "startChar": 8,
