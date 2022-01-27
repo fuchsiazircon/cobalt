@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcce08a9_629648f8",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T18:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f023c0a9_f1676b22",
+      "revId": "29e8c3677c00a20096854c93ced30e0ba30d4588",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed39bc2_ca2752ce",
