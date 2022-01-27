@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e653f01_a645a493",
+        "filename": "src/pb/metadata_builder_test.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T18:01:41Z",
+      "side": 1,
+      "message": "don\u0027t use auto",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 6
+      },
+      "revId": "bd490c904a3f77593024dc649f3b48d1efc4bb5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d4cdfb_71bf2fa9",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T18:01:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this new comment makes sense, because a caller doesn\u0027t know if impl_defined_clock_ is set since it is private. You should add a comment about what needs to happen from a caller\u0027s perspective, before they can call this method.",
+      "range": {
+        "startLine": 78,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 77
+      },
+      "revId": "bd490c904a3f77593024dc649f3b48d1efc4bb5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

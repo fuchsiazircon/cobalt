@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb3abec7_d107aff2",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T18:01:41Z",
+      "side": 1,
+      "message": "I agree that a time_t should represent the number of seconds since the epoch, which is a UTC time. I think the value being passed in the case of IMPLEMENTATION_TIMED is not the number of seconds since the epoch, as you have offset it by some timezone depending on the implementation. I don\u0027t think that will work.\n\nFor example, the HourId calculation relies on the isdst of the time_struct to be set correctly. But in this case, isdst will never be set, as gmtime doesn\u0027t set it. So how will the correct HourId be calculated to represent the implementation defined timezone, when that timezone experiences a DST shift?",
+      "parentUuid": "f7f51a6f_38bbcb90",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99b010f4_1b55efa6",
         "filename": "src/lib/util/datetime_util.h",
         "patchSetId": 23
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I deleted the \"(in UTC)\" from the comment, since it\u0027s a bit of a type error, and I\u0027m actually not sure if the \"For the IMPLEMENTATION_DEFINED...\" line is useful vs confusing. Let me know what you think about the rest of the comment after reading my reply to your comment on the cc file?\n\nI\u0027m not sure what you mean by \"a different method\", could you say more about that?",
       "parentUuid": "99b010f4_1b55efa6",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0d4a05_cd085efb",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T18:01:41Z",
+      "side": 1,
+      "message": "I meant maybe there should be a method specifically for this use case, that doesn\u0027t take the timezone policy (which isn\u0027t useful) and instead takes the correct values to use for converting a time in an implementation defined timezone to an hour id.\n\nAnd removing \"(in UTC)\" doesn\u0027t help. The epoch is defined as being in UTC time, so there\u0027s no concept of an epoch in other time zones.",
+      "parentUuid": "0c07cc12_076b1425",
       "range": {
         "startLine": 94,
         "startChar": 40,
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "It\u0027s optional in the CobaltService constructor, but it\u0027s not optional here, since the step that replaces a nullptr with a pointer to the default system clock happens elsewhere. I added a comment above this method in CobaltServiceInterface.\n\nAnother option would be to default to system_clock_ here as well, but we really want impl_defined_clock_ to be defined in the currently-planned use of this method, so returning an error is useful.",
       "parentUuid": "89e9beee_9f7ee7f4",
+      "range": {
+        "startLine": 250,
+        "startChar": 30,
+        "endLine": 250,
+        "endChar": 49
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b6007a_9303ee2d",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T18:01:41Z",
+      "side": 1,
+      "message": "The Status message is incorrect then. It should say something about why there is an error that is useful to the caller. In this case, I think SystemClockIsAccurate needs to be called before this method?",
+      "parentUuid": "e8df0509_af63e5d3",
       "range": {
         "startLine": 250,
         "startChar": 30,
