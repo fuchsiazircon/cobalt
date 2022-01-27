@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc0616a_154ad4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T19:11:00Z",
+      "side": 1,
+      "message": "In addition to the other comments, I think there might be some more changes needed to the parser, for the new type. Here are some places STRING_COUNTS appears:\n\n* https://fuchsia.googlesource.com/cobalt/+/main/src/bin/config_parser/src/privacy/privacy_encoding_params.go#291\n* https://fuchsia.googlesource.com/cobalt/+/main/src/bin/config_parser/src/config_parser/populate_privacy_params.go#63\n\npesk@ probably knows better than me if they are needed and how involved they are.",
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60057aad_dc67829b",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T19:11:00Z",
+      "side": 1,
+      "message": "The new type should have a local aggregation period set.",
+      "range": {
+        "startLine": 270,
+        "startChar": 13,
+        "endLine": 270,
+        "endChar": 50
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e9a76a_c3d5f0b3",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T19:11:00Z",
+      "side": 1,
+      "message": "The new type should support expedited sending.",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 8
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf644e5_1630d24f",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T19:11:00Z",
+      "side": 1,
+      "message": "Similar to this method, int_buckets should not be set for the new type.",
+      "range": {
+        "startLine": 408,
+        "startChar": 5,
+        "endLine": 408,
+        "endChar": 34
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be159681_3608db9f",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T19:11:00Z",
+      "side": 1,
+      "message": "Make sure the min/max values are not set for the new type.",
+      "range": {
+        "startLine": 492,
+        "startChar": 10,
+        "endLine": 492,
+        "endChar": 40
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b50175_6bb2717b",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-01-27T19:11:00Z",
+      "side": 1,
+      "message": "Make sure max_count is not set.",
+      "range": {
+        "startLine": 532,
+        "startChar": 8,
+        "endLine": 532,
+        "endChar": 16
+      },
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
