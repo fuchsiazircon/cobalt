@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "987b1ff4_c1181b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-01-28T20:14:33Z",
+      "side": 1,
+      "message": "Spoke with pesk@, and she has a CL (https://fuchsia-review.googlesource.com/c/cobalt/+/595523) with the changes. I will be cherry-picking the changes and rebasing this current CL ontop of the cherry-picked changes.",
+      "parentUuid": "acc0616a_154ad4b2",
+      "revId": "4789038320c411cd6c8f5c94c430fdc39c45364c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60057aad_dc67829b",
         "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
         "patchSetId": 5
