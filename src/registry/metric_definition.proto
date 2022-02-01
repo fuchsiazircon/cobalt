@@ -30,7 +30,7 @@ option go_package = "src/registry;config";
 //
 // A MetricDefinition is used to define a Metric.
 //
-// Next ID: 25
+// Next ID: 26
 message MetricDefinition {
   reserved 6, 7, 9, 17;
   reserved "event_codes", "max_event_code", "parts", "event_code_buffer_max";
@@ -397,12 +397,16 @@ message MetricDefinition {
     // Use the date in UTC at logging time to compute the day_index.
     UTC = 0;
 
-    // Use the local date at logging time to compute the day_index.
+    // Use the device-local date at logging time to compute the day_index.
     LOCAL = 1;
+
+    OTHER_TIME_ZONE = 2;
   }
 
   // The TimeZonePolicy for this Metric (Optional. Defaults to UTC)
   TimeZonePolicy time_zone_policy = 10;
+
+  string other_time_zone = 25;
 
   message Metadata {
     // The date after which this metric is no longer valid. If this field is not

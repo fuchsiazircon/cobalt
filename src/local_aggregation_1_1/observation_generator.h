@@ -16,6 +16,7 @@
 #include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/status.h"
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
@@ -48,6 +49,7 @@ class ObservationGenerator {
                        system_data::SystemDataInterface* system_data,
                        const logger::ObservationWriter* observation_writer,
                        std::unique_ptr<logger::PrivacyEncoder> privacy_encoder,
+                       util::LocalTimeConverterInterface* local_time_converter,
                        bool generate_observations_with_current_system_profile,
                        uint32_t backfill_manager_days = kDefaultBackfillManagerDays);
 
@@ -65,6 +67,8 @@ class ObservationGenerator {
   // This method is called automatically in the background thread by 'GenerateObservations()', but
   // can be called manually while testing to avoid having to wait.
   Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local);
+
+  Status GenerateObservationsOnce(std::chrono::system_clock::time_point system_time);
 
  private:
   void Run(util::SystemClockInterface* clock);
@@ -104,6 +108,7 @@ class ObservationGenerator {
   std::chrono::seconds generate_obs_interval_;
   BackfillManager backfill_manager_;
   std::unique_ptr<logger::PrivacyEncoder> privacy_encoder_;
+  util::LocalTimeConverterInterface* local_time_converter_;
   bool generate_observations_with_current_system_profile_;
 
   std::thread worker_thread_;

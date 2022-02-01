@@ -33,6 +33,7 @@ ObservationGenerator::ObservationGenerator(
     system_data::SystemDataInterface* system_data,
     const logger::ObservationWriter* observation_writer,
     std::unique_ptr<logger::PrivacyEncoder> privacy_encoder,
+    util::LocalTimeConverterInterface* local_time_converter,
     bool generate_observations_with_current_system_profile, uint32_t backfill_manager_days)
     : aggregate_storage_(aggregate_storage),
       global_project_context_factory_(global_project_context_factory),
@@ -42,6 +43,7 @@ ObservationGenerator::ObservationGenerator(
       generate_obs_interval_(kDefaultGenerateObsInterval),
       backfill_manager_(backfill_manager_days),
       privacy_encoder_(std::move(privacy_encoder)),
+      local_time_converter_(local_time_converter),
       generate_observations_with_current_system_profile_(
           generate_observations_with_current_system_profile) {
   CHECK(aggregate_storage_);
@@ -94,13 +96,10 @@ Status ObservationGenerator::GenerateObservations(
     std::chrono::system_clock::time_point system_time,
     std::chrono::steady_clock::time_point steady_time) {
   VLOG(5) << "ObservationGenerator::GenerateObservations";
-  util::TimeInfo utc = util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::UTC);
-  util::TimeInfo local =
-      util::TimeInfo::FromTimePointPrevious(system_time, MetricDefinition::LOCAL);
 
   if (steady_time >= next_generate_obs_) {
     next_generate_obs_ += generate_obs_interval_;
-    return GenerateObservationsOnce(utc, local);
+    return GenerateObservationsOnce(system_time);
   }
 
   return Status::OkStatus();
@@ -170,6 +169,68 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
   return Status::OkStatus();
 }
 
+Status ObservationGenerator::GenerateObservationsOnce(
+    std::chrono::system_clock::time_point system_time) {
+  std::vector<Status> generation_errors;
+  for (lib::ProjectIdentifier project_identifier :
+       global_project_context_factory_->ListProjects()) {
+    std::unique_ptr<logger::ProjectContext> project =
+        global_project_context_factory_->NewProjectContext(project_identifier);
+
+    for (lib::MetricIdentifier metric_identifier : project->ListMetrics()) {
+      const MetricDefinition* metric = project->GetMetric(metric_identifier);
+      lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> aggregate_or =
+          aggregate_storage_->GetMetricAggregate(metric_identifier);
+      if (!aggregate_or.ok()) {
+        generation_errors.push_back(aggregate_or.status());
+        continue;
+      }
+      LocalAggregateStorage::MetricAggregateRef aggregate = std::move(aggregate_or.ValueOrDie());
+      logger::MetricRef metric_ref = project->RefMetric(metric);
+
+      util::TimeInfo end_time_info =
+          util::TimeInfo::FromTimePointPrevious(system_time, local_time_converter_, *metric);
+
+      for (const ReportDefinition& report : metric->reports()) {
+        CB_ASSIGN_OR_RETURN(std::unique_ptr<AggregationProcedure> procedure,
+                            AggregationProcedure::Get(*metric, report));
+
+        if (procedure) {
+          if (aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
+            ReportAggregate* report_aggregate =
+                &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
+
+            Status status =
+                GenerateObservationsForReportAggregate(aggregate, report_aggregate, procedure.get(),
+                                                       end_time_info, metric, metric_ref, report);
+            if (!status.ok()) {
+              generation_errors.push_back(status);
+            }
+          }
+        }
+      }
+
+      aggregate.Save();
+    }
+  }
+
+  Status status = aggregate_storage_->GarbageCollection();
+  if (!status.ok()) {
+    generation_errors.push_back(status);
+  }
+
+  if (!generation_errors.empty()) {
+    util::StatusBuilder sb(StatusCode::INTERNAL, "Encountered ");
+    sb.AppendMsg(generation_errors.size()).AppendMsg(" errors while generating observations");
+    for (const Status& error : generation_errors) {
+      sb.WithContext("error", error);
+    }
+    return sb.Build();
+  }
+
+  return Status::OkStatus();
+}
+
 Status ObservationGenerator::GenerateObservationsForReportAggregate(
     const LocalAggregateStorage::MetricAggregateRef& aggregate, ReportAggregate* report_aggregate,
     AggregationProcedure* procedure, util::TimeInfo end_time_info, const MetricDefinition* metric,
@@ -183,8 +244,8 @@ Status ObservationGenerator::GenerateObservationsForReportAggregate(
                                          &current_filtered_system_profile);
   std::map<uint64_t, SystemProfile> system_profile_cache;
   for (util::TimeInfo time_info : backfill_manager_.CalculateBackfill(
-           procedure->GetLastTimeInfo(*report_aggregate), end_time_info, metric->time_zone_policy(),
-           procedure->IsDaily())) {
+           procedure->GetLastTimeInfo(*report_aggregate), end_time_info, local_time_converter_,
+           *metric, procedure->IsDaily())) {
     CB_ASSIGN_OR_RETURN(std::vector<ObservationAndSystemProfile> observations,
                         procedure->GenerateObservations(time_info, report_aggregate));
 
