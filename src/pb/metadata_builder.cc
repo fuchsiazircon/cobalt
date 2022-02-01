@@ -282,8 +282,8 @@ void MetadataBuilder::SnapshotSystemData() {
   SystemProfileSnapshot* snapshot = history->add_snapshots();
   snapshot->mutable_system_profile()->CopyFrom(system_data_->system_profile());
 
-  util::TimeInfo utc = util::TimeInfo::FromTimePoint(*now, MetricDefinition::UTC);
-  util::TimeInfo local = util::TimeInfo::FromTimePoint(*now, MetricDefinition::LOCAL);
+  util::TimeInfo utc = util::TimeInfo::FromTimePointDeprecated(*now, MetricDefinition::UTC);
+  util::TimeInfo local = util::TimeInfo::FromTimePointDeprecated(*now, MetricDefinition::LOCAL);
 
   snapshot->set_day_index_utc(utc.day_index);
   snapshot->set_day_index_local(local.day_index);
