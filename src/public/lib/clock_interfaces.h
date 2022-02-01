@@ -12,6 +12,8 @@
 #include <sstream>
 #include <string>
 
+#include "src/public/lib/statusor/statusor.h"
+
 namespace cobalt::util {
 
 // Allows us to mock out a clock for tests.
@@ -38,6 +40,14 @@ class ValidatedClockInterface {
 
   // Returns the current time if an accurate clock is avaliable or nullopt otherwise.
   virtual std::optional<std::chrono::system_clock::time_point> now() = 0;
+};
+
+class LocalTimeConverterInterface {
+ public:
+  virtual ~LocalTimeConverterInterface() = default;
+
+  virtual lib::statusor::StatusOr<std::tm> local_time(std::chrono::system_clock::time_point time,
+                                                      const std::string& time_zone) = 0;
 };
 
 }  // namespace cobalt::util

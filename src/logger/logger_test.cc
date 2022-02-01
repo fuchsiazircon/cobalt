@@ -87,6 +87,7 @@ class LoggerTest : public util::testing::TestWithFiles {
         std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear + 6 * 3600)));
     validated_clock_ = std::make_unique<FakeValidatedClock>(mock_clock_.get());
     validated_clock_->SetAccurate(true);
+    local_time_converter_ = std::make_unique<util::UtcTimeConverter>();
 
     expected_aggregation_params_ = expected_aggregation_params;
     observation_store_ = std::make_unique<FakeObservationStore>();
@@ -111,22 +112,23 @@ class LoggerTest : public util::testing::TestWithFiles {
 
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
         cfg, fs(), encoder_.get(), observation_writer_.get(), metadata_builder_.get());
-    local_aggregation_ = std::make_unique<LocalAggregation>(cfg, project_context_factory_.get(),
-                                                            &system_data_, metadata_builder_.get(),
-                                                            fs(), observation_writer_.get());
+    local_aggregation_ = std::make_unique<LocalAggregation>(
+        cfg, project_context_factory_.get(), &system_data_, metadata_builder_.get(), fs(),
+        observation_writer_.get(), local_time_converter_.get());
     internal_logger_ = std::make_unique<testing::FakeLogger>();
     internal_metrics_ = InternalMetrics::NewWithLogger(internal_logger_.get(), nullptr);
 
     undated_event_manager_ = std::make_shared<UndatedEventManager>(
         encoder_.get(), event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
-        observation_writer_.get(), &system_data_);
+        observation_writer_.get(), &system_data_, local_time_converter_.get());
 
     std::vector<uint32_t> fake_experiment_ids = {123456789, 987654321};
-    logger_ = std::make_unique<Logger>(
-        GetTestProject(registry_base64), encoder_.get(),
-        event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
-        observation_writer_.get(), &system_data_, validated_clock_.get(), undated_event_manager_,
-        fake_experiment_ids, true, internal_metrics_.get());
+    logger_ = std::make_unique<Logger>(GetTestProject(registry_base64), encoder_.get(),
+                                       event_aggregator_mgr_->GetEventAggregator(),
+                                       local_aggregation_.get(), observation_writer_.get(),
+                                       &system_data_, local_time_converter_.get(),
+                                       validated_clock_.get(), undated_event_manager_,
+                                       fake_experiment_ids, true, internal_metrics_.get());
   }
 
   void TearDown() override {
@@ -155,20 +157,16 @@ class LoggerTest : public util::testing::TestWithFiles {
     update_recipient_->invocation_count = 0;
   }
 
-  void GenerateAggregatedObservations(uint32_t day_delta) {
-    util::TimeInfo utc =
-        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::UTC) + day_delta);
-    utc.hour_id += 12;
-    util::TimeInfo local =
-        util::TimeInfo::FromDayIndex(CurrentDayIndex(MetricDefinition::LOCAL) + day_delta);
-    local.hour_id += 12;
-    local_aggregation_->GenerateAggregatedObservations(utc, local);
+  void GenerateAggregatedObservations(int day_delta) {
+    std::chrono::system_clock::time_point time =
+        mock_clock_->peek_now() + std::chrono::hours(util::kNumHoursPerDay * day_delta + 12);
+    local_aggregation_->GenerateAggregatedObservations(time);
   }
 
-  void GenerateHourlyAggregatedObservations(uint32_t hour_delta) {
-    local_aggregation_->GenerateAggregatedObservations(
-        util::TimeInfo::FromHourId(CurrentHourId(MetricDefinition::UTC) + hour_delta),
-        util::TimeInfo::FromHourId(CurrentHourId(MetricDefinition::LOCAL) + hour_delta));
+  void GenerateHourlyAggregatedObservations(int hour_delta) {
+    std::chrono::system_clock::time_point time =
+        mock_clock_->peek_now() + std::chrono::hours(hour_delta);
+    local_aggregation_->GenerateAggregatedObservations(time);
   }
 
   std::unique_ptr<Logger> logger_;
@@ -177,6 +175,7 @@ class LoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<FakeValidatedClock> validated_clock_;
+  std::unique_ptr<util::UtcTimeConverter> local_time_converter_;
   std::shared_ptr<UndatedEventManager> undated_event_manager_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   ExpectedAggregationParams expected_aggregation_params_;
@@ -483,10 +482,10 @@ TEST_F(LoggerTest, LogOccurrence) {
                 .error_code());
 
   // Generate up until last hour
-  GenerateHourlyAggregatedObservations(-2);
+  GenerateHourlyAggregatedObservations(-1);
   ResetObservationStore();
   // Generate just for this hour
-  GenerateHourlyAggregatedObservations(0);
+  GenerateHourlyAggregatedObservations(1);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitCountsReportId,
@@ -514,7 +513,7 @@ TEST_F(LoggerTest, LogOccurrence) {
                 .error_code());
 
   // Generate just for the current (next) hour
-  GenerateHourlyAggregatedObservations(0);
+  GenerateHourlyAggregatedObservations(1);
 
   EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 43u, "", 303,
                                             observation_store_.get(), update_recipient_.get()));
@@ -681,12 +680,12 @@ TEST_F(LoggerTest, ReplaceEventOccurredWithOccurrence) {
           .error_code());
 
   // Generate up until today
-  GenerateAggregatedObservations(0);
+  GenerateAggregatedObservations(1);
 
   ResetObservationStore();
 
   // Generate just for tomorrow
-  GenerateAggregatedObservations(1);
+  GenerateAggregatedObservations(2);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kEventOccuredNewEventOccurredNew7DayActivesReportId,
@@ -712,10 +711,10 @@ TEST_F(LoggerTest, ReplaceEventCountWithOccurrence) {
                 .error_code());
 
   // Generate up until last hour
-  GenerateHourlyAggregatedObservations(-2);
+  GenerateHourlyAggregatedObservations(-1);
   ResetObservationStore();
   // Generate just for this hour
-  GenerateHourlyAggregatedObservations(0);
+  GenerateHourlyAggregatedObservations(1);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kEventCountNewEventCountNewNumericStatsReportId,
@@ -742,10 +741,10 @@ TEST_F(LoggerTest, ReplaceEventCountWithInteger) {
                 .error_code());
 
   // Generate up until last hour
-  GenerateHourlyAggregatedObservations(-2);
+  GenerateHourlyAggregatedObservations(-1);
   ResetObservationStore();
   // Generate just for this hour
-  GenerateHourlyAggregatedObservations(0);
+  GenerateHourlyAggregatedObservations(1);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kBytesUploadedNewNumericStatsReportId,
@@ -772,10 +771,10 @@ TEST_F(LoggerTest, ReplaceEventCountWithString) {
                 .error_code());
 
   // Generate up until last hour
-  GenerateHourlyAggregatedObservations(-2);
+  GenerateHourlyAggregatedObservations(-1);
   ResetObservationStore();
   // Generate just for this hour
-  GenerateHourlyAggregatedObservations(0);
+  GenerateHourlyAggregatedObservations(1);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kEventComponentCountNewStringCounstReportId};
@@ -815,10 +814,10 @@ TEST_F(LoggerTest, ReplaceElapsedTimeWithInteger) {
                 .error_code());
 
   // Generate up until today
-  GenerateAggregatedObservations(0);
+  GenerateAggregatedObservations(1);
   ResetObservationStore();
   // Generate just for tomorrow
-  GenerateAggregatedObservations(1);
+  GenerateAggregatedObservations(2);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kNewElapsedTimeNumericStatsReportId,
@@ -844,10 +843,10 @@ TEST_F(LoggerTest, ReplaceFrameRateWithInteger) {
                 .error_code());
 
   // Generate up until today
-  GenerateAggregatedObservations(0);
+  GenerateAggregatedObservations(1);
   ResetObservationStore();
   // Generate just for tomorrow
-  GenerateAggregatedObservations(1);
+  GenerateAggregatedObservations(2);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kNewFrameRateNumericStatsReportId,
@@ -873,10 +872,10 @@ TEST_F(LoggerTest, ReplaceMemoryUsageWithInteger) {
                 .error_code());
 
   // Generate up until today
-  GenerateAggregatedObservations(0);
+  GenerateAggregatedObservations(1);
   ResetObservationStore();
   // Generate just for tomorrow
-  GenerateAggregatedObservations(1);
+  GenerateAggregatedObservations(2);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kNewMemoryUsageNumericStatsReportId,
@@ -905,10 +904,10 @@ TEST_F(LoggerTest, ReplaceIntHistogramWithIntegerHistogram) {
                 .error_code());
 
   // Generate up until last hour
-  GenerateHourlyAggregatedObservations(-2);
+  GenerateHourlyAggregatedObservations(-1);
   ResetObservationStore();
   // Generate just for this hour
-  GenerateHourlyAggregatedObservations(0);
+  GenerateHourlyAggregatedObservations(1);
 
   std::vector<uint32_t> expected_report_ids = {
       testing::cobalt_1_1_migration::kIntegerHistogramFleetwideReportId,
@@ -1106,6 +1105,7 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
+    local_time_converter_ = std::make_unique<util::UtcTimeConverter>();
 
     cfg.local_aggregation_backfill_days = 0;
     cfg.local_aggregate_proto_store_path = aggregate_store_path();
@@ -1116,9 +1116,9 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
 
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
         cfg, fs(), encoder_.get(), observation_writer_.get(), metadata_builder_.get());
-    local_aggregation_ = std::make_unique<LocalAggregation>(cfg, project_context_factory_.get(),
-                                                            &system_data_, metadata_builder_.get(),
-                                                            fs(), observation_writer_.get());
+    local_aggregation_ = std::make_unique<LocalAggregation>(
+        cfg, project_context_factory_.get(), &system_data_, metadata_builder_.get(), fs(),
+        observation_writer_.get(), local_time_converter_.get());
 
     internal_logger_ = std::make_unique<testing::FakeLogger>();
 
@@ -1126,7 +1126,8 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
     logger_ = std::make_unique<Logger>(
         GetTestProject(testing::all_report_types::kCobaltRegistryBase64), encoder_.get(),
         event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
-        observation_writer_.get(), &system_data_, empty_experiment_ids, internal_logger_.get());
+        observation_writer_.get(), &system_data_, local_time_converter_.get(), empty_experiment_ids,
+        internal_logger_.get());
   }
 
   void TearDown() override {
@@ -1141,6 +1142,7 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
 
  private:
+  std::unique_ptr<util::UtcTimeConverter> local_time_converter_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
