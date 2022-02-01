@@ -26,6 +26,7 @@
 #include "src/public/cobalt_config.h"
 #include "src/public/cobalt_service_interface.h"
 #include "src/public/diagnostics_interface.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/http_client.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/report_spec.h"
@@ -154,6 +155,7 @@ class CobaltService : public CobaltServiceInterface {
   std::unique_ptr<util::EncryptedMessageMaker> encrypt_to_analyzer_;
   std::unique_ptr<util::EncryptedMessageMaker> encrypt_to_shuffler_;
   std::unique_ptr<uploader::ShippingManager> shipping_manager_;
+  std::unique_ptr<util::LocalTimeConverterInterface> local_time_converter_;
   MetadataBuilder metadata_builder_;
   logger::Encoder logger_encoder_;
   logger::ObservationWriter observation_writer_;

@@ -54,7 +54,41 @@ CalendarDate TimeStructToCalendarDate(const TimeStruct& time_struct) {
   return calendar_date;
 }
 
+std::tm TimePointToTimeStruct(std::chrono::system_clock::time_point time_point,
+                              util::LocalTimeConverterInterface* local_time_converter,
+                              const MetricDefinition& metric) {
+  if (metric.time_zone_policy() == MetricDefinition::OTHER_TIME_ZONE) {
+    return local_time_converter->local_time(time_point, metric.other_time_zone());
+  }
+  std::tm time_struct;
+  std::time_t time = std::chrono::system_clock::to_time_t(time_point);
+  switch (metric.time_zone_policy()) {
+    case MetricDefinition::LOCAL:
+      localtime_r(&time, &time_struct);
+      break;
+    case MetricDefinition::UTC:
+    default:
+      gmtime_r(&time, &time_struct);
+  }
+  return time_struct;
+}
+
 }  // namespace
+
+uint32_t TimePointToHourId(std::chrono::system_clock::time_point time_point,
+                           util::LocalTimeConverterInterface* local_time_converter,
+                           const MetricDefinition& metric) {
+  std::tm time_struct = TimePointToTimeStruct(time_point, local_time_converter, metric);
+  return (kHourIdsPerDay * CalendarDateToDayIndex(TimeStructToCalendarDate(time_struct))) +
+         static_cast<uint32_t>(time_struct.tm_hour * 2) + (time_struct.tm_isdst ? 0 : 1);
+}
+
+uint32_t TimePointToDayIndex(std::chrono::system_clock::time_point time_point,
+                             util::LocalTimeConverterInterface* local_time_converter,
+                             const MetricDefinition& metric) {
+  std::tm time_struct = TimePointToTimeStruct(time_point, local_time_converter, metric);
+  return CalendarDateToDayIndex(TimeStructToCalendarDate(time_struct));
+}
 
 template <typename T>
 inline uint32_t TimeToHourId(time_t time, typename T::TimeZonePolicy time_zone) {
@@ -240,6 +274,15 @@ TimeInfo TimeInfo::FromTimePoint(std::chrono::system_clock::time_point time,
   return data;
 }
 
+TimeInfo TimeInfo::FromTimePoint(std::chrono::system_clock::time_point time,
+                                 util::LocalTimeConverterInterface* local_time_converter,
+                                 const MetricDefinition& metric) {
+  TimeInfo data;
+  data.day_index = TimePointToDayIndex(time, local_time_converter, metric);
+  data.hour_id = TimePointToHourId(time, local_time_converter, metric);
+  return data;
+}
+
 TimeInfo TimeInfo::FromTimePointPrevious(std::chrono::system_clock::time_point time,
                                          MetricDefinition::TimeZonePolicy time_zone) {
   time_t current_time_t = std::chrono::system_clock::to_time_t(time);
@@ -248,6 +291,16 @@ TimeInfo TimeInfo::FromTimePointPrevious(std::chrono::system_clock::time_point t
 
   time_t last_hour_time_t = std::chrono::system_clock::to_time_t(time - std::chrono::hours(1));
   data.hour_id = util::TimeToHourId(last_hour_time_t, time_zone);
+
+  return data;
+}
+
+TimeInfo TimeInfo::FromTimePointPrevious(std::chrono::system_clock::time_point time,
+                                         util::LocalTimeConverterInterface* local_time_converter,
+                                         const MetricDefinition& metric) {
+  TimeInfo data;
+  data.day_index = TimePointToDayIndex(time, local_time_converter, metric) - 1;
+  data.hour_id = TimePointToHourId(time - std::chrono::hours(1), local_time_converter, metric);
 
   return data;
 }

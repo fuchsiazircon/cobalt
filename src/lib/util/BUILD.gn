@@ -92,7 +92,10 @@ static_library("datetime_util") {
     "datetime_util.h",
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
-  public_deps = [ "$cobalt_root/src/registry:cobalt_registry_proto" ]
+  public_deps = [
+    "$cobalt_root/src/public/lib:clock_interfaces",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
   visibility += [ "//src/cobalt/bin/testapp:cobalt_testapp" ]
 }
 
@@ -101,6 +104,7 @@ source_set("datetime_util_test") {
   sources = [ "datetime_util_test.cc" ]
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
+    ":clock",
     ":datetime_util",
     "//third_party/googletest:gtest",
   ]

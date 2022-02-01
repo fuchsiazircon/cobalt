@@ -201,6 +201,40 @@ class FakeValidatedClock : public util::ValidatedClockInterface {
   std::deque<bool> accurate_sequence_{false};
 };
 
+// A LocalTimeConverterInterface which converts a time point to a time struct with respect to UTC.
+class UtcTimeConverter : public util::LocalTimeConverterInterface {
+ public:
+  std::tm local_time(std::chrono::system_clock::time_point time,
+                     const std::string& /*time_zone*/) override {
+    std::time_t time_t = std::chrono::system_clock::to_time_t(time);
+    std::tm time_struct;
+    gmtime_r(&time_t, &time_struct);
+    return time_struct;
+  }
+};
+
+// A LocalTimeConverterInterface which applies a specific UTC offset and DST flag. This should only
+// be used in tests as it does not capture all of the subtleties of local time (e.g. it will not
+// handle DST transitions correctly).
+class TestLocalTimeConverter : public util::LocalTimeConverterInterface {
+ public:
+  TestLocalTimeConverter(int utc_offset, bool is_dst) : utc_offset_(utc_offset), is_dst_(is_dst) {}
+
+  std::tm local_time(std::chrono::system_clock::time_point time,
+                     const std::string& /*time_zone*/) override {
+    std::time_t time_t =
+        std::chrono::system_clock::to_time_t(time + std::chrono::hours(utc_offset_));
+    std::tm time_struct;
+    gmtime_r(&time_t, &time_struct);
+    time_struct.tm_isdst = is_dst_;
+    return time_struct;
+  }
+
+ private:
+  int utc_offset_;
+  bool is_dst_;
+};
+
 }  // namespace cobalt::util
 
 #endif  // COBALT_SRC_LIB_UTIL_CLOCK_H_
