@@ -115,6 +115,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
     // The current SystemProfile has a system version of 101 and 1 experiment token.
     system_data_.SetVersion("101");
     metadata_builder_->SnapshotSystemData();
+    utc_time_converter_ = std::make_unique<util::UtcTimeConverter>();
     SetRegistry();
   }
 
@@ -136,16 +137,25 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
   void ConstructObservationGenerator(
       const logger::ObservationWriter* observation_writer,
       std::unique_ptr<FakePrivacyEncoder> privacy_encoder,
+      util::LocalTimeConverterInterface* local_time_converter = nullptr,
       bool generate_observations_with_current_system_profile = false) {
+    if (!local_time_converter) {
+      local_time_converter = utc_time_converter_.get();
+    }
     observation_generator_ = std::make_unique<ObservationGenerator>(
         aggregate_storage_.get(), project_context_factory_.get(), &system_data_, observation_writer,
-        std::move(privacy_encoder), generate_observations_with_current_system_profile);
+        std::move(privacy_encoder), local_time_converter,
+        generate_observations_with_current_system_profile);
   }
 
   void TearDown() override { observation_generator_->ShutDown(); }
 
   Status GenerateObservationsOnce(util::TimeInfo utc, util::TimeInfo local) {
     return observation_generator_->GenerateObservationsOnce(utc, local);
+  }
+
+  Status GenerateObservationsOnce(std::chrono::system_clock::time_point system_time) {
+    return observation_generator_->GenerateObservationsOnce(system_time);
   }
 
   friend class BasicLogger;
@@ -157,6 +167,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
   TimeInfo starting_time_info_;
 
   std::unique_ptr<MetadataBuilder> metadata_builder_;
+  std::unique_ptr<util::UtcTimeConverter> utc_time_converter_;
   std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
   std::unique_ptr<ObservationGenerator> observation_generator_;
@@ -227,7 +238,7 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
 
   for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
        i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+    GenerateObservationsOnce(util::FromUnixSeconds(util::HourIdToUnixSeconds(i + 1)));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
@@ -290,7 +301,7 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
 
   for (uint32_t i = starting_time_info_.day_index + 1;
        i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
-    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
+    GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(i + 1)));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     ASSERT_TRUE(last_metadata);
@@ -328,7 +339,7 @@ TEST_F(ObservationGeneratorTest, GeneratesNoObservationsForNoAggregate) {
 
   for (uint32_t i = starting_time_info_.day_index + 1;
        i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
-    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
+    GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(i + 1)));
 
     EXPECT_FALSE(last_metadata);
     EXPECT_FALSE(last_observation);
@@ -365,7 +376,7 @@ TEST_F(ObservationGeneratorTest, GeneratesNoObservationsForNoAggregateData) {
 
   for (uint32_t i = starting_time_info_.day_index + 1;
        i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
-    GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i));
+    GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(i + 1)));
 
     EXPECT_FALSE(last_metadata);
     EXPECT_FALSE(last_observation);
@@ -427,7 +438,7 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   // This generation should fail because the aggregation procedure couldn't be created.
   EXPECT_NE(
       StatusCode::OK,
-      GenerateObservationsOnce(TimeInfo::FromDayIndex(0), TimeInfo::FromDayIndex(0)).error_code());
+      GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(1))).error_code());
 
   // Reset to default registry.
   SetRegistry();
@@ -437,7 +448,7 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpectedDespiteFail
   for (uint32_t i = starting_time_info_.day_index + 1;
        i <= starting_time_info_.day_index + kMaxDayIndex; i += 1) {
     EXPECT_EQ(StatusCode::OK,
-              GenerateObservationsOnce(TimeInfo::FromDayIndex(i), TimeInfo::FromDayIndex(i))
+              GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(i + 1)))
                   .error_code());
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
@@ -502,8 +513,8 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer,
                                 std::make_unique<FakePrivacyEncoder>(true, kNumPrivateObs));
-  GenerateObservationsOnce(TimeInfo::FromHourId(starting_time_info_.hour_id),
-                           TimeInfo::FromHourId(starting_time_info_.hour_id));
+  GenerateObservationsOnce(
+      util::FromUnixSeconds(util::HourIdToUnixSeconds(starting_time_info_.hour_id + 1)));
 
   EXPECT_EQ(observations.size(), kNumPrivateObs);
   EXPECT_EQ(contribution_count, 1);
@@ -554,8 +565,8 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservationsForNoObservation) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer,
                                 std::make_unique<FakePrivacyEncoder>(true, kNumPrivateObs));
-  GenerateObservationsOnce(TimeInfo::FromHourId(starting_time_info_.hour_id),
-                           TimeInfo::FromHourId(starting_time_info_.hour_id));
+  GenerateObservationsOnce(
+      util::FromUnixSeconds(util::HourIdToUnixSeconds(starting_time_info_.hour_id + 1)));
 
   EXPECT_EQ(observations.size(), kNumPrivateObs);
   EXPECT_EQ(contribution_count, 1);
@@ -617,9 +628,9 @@ TEST_F(ObservationGeneratorTest, GenerateObservationsWithCurrentSystemProfile) {
 
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false),
+                                /*local_time_converter=*/nullptr,
                                 /*generate_observations_with_current_system_profile=*/true);
-
-  GenerateObservationsOnce(TimeInfo::FromDayIndex(kDayIndex), TimeInfo::FromDayIndex(kDayIndex));
+  GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(kDayIndex + 1)));
 
   EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
   ASSERT_TRUE(last_metadata);
@@ -690,9 +701,10 @@ TEST_F(ObservationGeneratorTest, GenerateObservationsWithCurrentSystemProfileDoe
 
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false),
+                                /*local_time_converter=*/nullptr,
                                 /*generate_observations_with_current_system_profile=*/true);
 
-  GenerateObservationsOnce(TimeInfo::FromDayIndex(kDayIndex), TimeInfo::FromDayIndex(kDayIndex));
+  GenerateObservationsOnce(util::FromUnixSeconds(util::DayIndexToUnixSeconds(kDayIndex + 1)));
 
   EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
   ASSERT_TRUE(last_metadata);
@@ -768,7 +780,7 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
 
   for (uint32_t i = starting_time_info_.hour_id; i < starting_time_info_.hour_id + kMaxHourId;
        i += 4) {
-    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
+    GenerateObservationsOnce(util::FromUnixSeconds(util::HourIdToUnixSeconds(i + 1)));
   }
 }
 

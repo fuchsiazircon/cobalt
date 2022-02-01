@@ -73,6 +73,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
     mock_clock_->set_time(kStartingTimePoint);
     validated_clock_ = std::make_unique<util::FakeValidatedClock>(mock_clock_.get());
     validated_clock_->SetAccurate(true);
+    local_time_converter_ = std::make_unique<util::UtcTimeConverter>();
     metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_, validated_clock_.get(),
                                                           system_data_cache_path(), fs());
     system_data_.SetVersion("never used");
@@ -86,9 +87,9 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
     CobaltConfig cfg = {.local_aggregate_store_dir = local_aggregation_store_path(),
                         .client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
-    return std::make_unique<LocalAggregation>(cfg, global_project_context_factory_.get(),
-                                              &system_data_, metadata_builder_.get(), fs(),
-                                              observation_writer_.get());
+    return std::make_unique<LocalAggregation>(
+        cfg, global_project_context_factory_.get(), &system_data_, metadata_builder_.get(), fs(),
+        observation_writer_.get(), local_time_converter_.get());
   }
 
   void OverrideRegistry(const std::string& registryBase64) {
@@ -145,6 +146,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
   std::unique_ptr<util::IncrementingSystemClock> mock_clock_;
 
  private:
+  std::unique_ptr<util::UtcTimeConverter> local_time_converter_;
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
   std::unique_ptr<util::FakeValidatedClock> validated_clock_;
   std::unique_ptr<MetadataBuilder> metadata_builder_;

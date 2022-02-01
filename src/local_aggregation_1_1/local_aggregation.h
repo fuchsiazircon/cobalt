@@ -36,7 +36,8 @@ class LocalAggregation {
   LocalAggregation(const CobaltConfig &cfg,
                    const logger::ProjectContextFactory *global_project_context_factory,
                    system_data::SystemDataInterface *system_data, MetadataBuilder *metadata_builder,
-                   util::FileSystem *fs, const logger::ObservationWriter *observation_writer);
+                   util::FileSystem *fs, const logger::ObservationWriter *observation_writer,
+                   util::LocalTimeConverterInterface *local_time_converter = nullptr);
 
   // Start should be called when the system is ready to start the background process for generating
   // observations based on the aggregated events.
@@ -57,6 +58,8 @@ class LocalAggregation {
   //         `TimeInfo::FromDayIndex(day_index)`. (This may be set to the same value as utc in
   //         testing)
   Status GenerateAggregatedObservations(util::TimeInfo utc, util::TimeInfo local);
+
+  Status GenerateAggregatedObservations(std::chrono::system_clock::time_point system_time);
 
   // AddEvent adds an EventRecord to local aggregation. The |event_timestamp| is used as the
   // time the event occurred at.

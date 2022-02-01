@@ -76,6 +76,7 @@ class Logger : public LoggerInterface {
          local_aggregation::EventAggregator* event_aggregator,
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
+         util::LocalTimeConverterInterface* local_time_converter,
          std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics = false,
          InternalMetrics* internal_metrics = nullptr);
 
@@ -120,6 +121,7 @@ class Logger : public LoggerInterface {
          local_aggregation::EventAggregator* event_aggregator,
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
+         util::LocalTimeConverterInterface* local_time_converter,
          util::ValidatedClockInterface* validated_clock,
          std::weak_ptr<UndatedEventManager> undated_event_manager,
          std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics = false,
@@ -196,6 +198,7 @@ class Logger : public LoggerInterface {
   local_aggregation::LocalAggregation* local_aggregation_;
   const ObservationWriter* observation_writer_;
   const system_data::SystemDataInterface* system_data_;
+  util::LocalTimeConverterInterface* local_time_converter_;
   util::ValidatedClockInterface* validated_clock_;
   std::unique_ptr<util::ValidatedClockInterface> local_validated_clock_;
   std::weak_ptr<UndatedEventManager> undated_event_manager_;

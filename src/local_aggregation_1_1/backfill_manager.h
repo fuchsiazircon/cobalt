@@ -7,6 +7,7 @@
 
 #include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/registry/metric_definition.pb.h"
 
 namespace cobalt::local_aggregation {
@@ -29,7 +30,8 @@ class BackfillManager {
   // |is_daily|   If true, we should generate daily TimeInfos, otherwise generate hourly.
   [[nodiscard]] std::vector<util::TimeInfo> CalculateBackfill(
       util::TimeInfo start_time, util::TimeInfo end_time,
-      MetricDefinition::TimeZonePolicy time_zone, bool is_daily) const;
+      util::LocalTimeConverterInterface* local_time_converter, const MetricDefinition& metric,
+      bool is_daily) const;
 
  private:
   // The number of days in the past for which we should generate observations.

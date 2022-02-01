@@ -40,6 +40,14 @@ class ValidatedClockInterface {
   virtual std::optional<std::chrono::system_clock::time_point> now() = 0;
 };
 
+class LocalTimeConverterInterface {
+ public:
+  virtual ~LocalTimeConverterInterface() = default;
+
+  virtual std::tm local_time(std::chrono::system_clock::time_point time,
+                             const std::string& time_zone) = 0;
+};
+
 }  // namespace cobalt::util
 
 #endif  // COBALT_SRC_PUBLIC_LIB_CLOCK_INTERFACES_H_
