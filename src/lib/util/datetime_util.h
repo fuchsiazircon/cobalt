@@ -49,6 +49,7 @@
 #include <chrono>
 #include <cstdint>
 
+#include "src/public/lib/clock_interfaces.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 
@@ -83,6 +84,18 @@ struct CalendarDate {
     return (other.day_of_month == day_of_month && other.month == month && other.year == year);
   }
 };
+
+std::tm TimePointToTimeStruct(std::chrono::system_clock::time_point time_point,
+                              util::LocalTimeConverterInterface* local_time_converter_,
+                              const MetricDefinition& metric);
+
+uint32_t TimePointToHourId(std::chrono::system_clock::time_point time_point,
+                           util::LocalTimeConverterInterface* local_time_converter_,
+                           const MetricDefinition& metric);
+
+uint32_t TimePointToDayIndex(std::chrono::system_clock::time_point time_point,
+                             util::LocalTimeConverterInterface* local_time_converter_,
+                             const MetricDefinition& metric);
 
 // Returns the hour identifier. The hour identifier is calculated as follows:
 //
@@ -176,10 +189,18 @@ struct TimeInfo {
   static TimeInfo FromTimePoint(std::chrono::system_clock::time_point time,
                                 MetricDefinition::TimeZonePolicy time_zone);
 
+  static TimeInfo FromTimePoint(std::chrono::system_clock::time_point time,
+                                util::LocalTimeConverterInterface* local_time_converter,
+                                const MetricDefinition& metric);
+
   // Create a TimeInfo corresponding to the given time. The day_index is set to yesterday's
   // day_index, and the hour_id is set to last hour's hour_id.
   static TimeInfo FromTimePointPrevious(std::chrono::system_clock::time_point time,
                                         MetricDefinition::TimeZonePolicy time_zone);
+
+  static TimeInfo FromTimePointPrevious(std::chrono::system_clock::time_point time,
+                                        util::LocalTimeConverterInterface* local_time_converter,
+                                        const MetricDefinition& metric);
 };
 
 // Stream operator useful for logging TimeInfo objects.

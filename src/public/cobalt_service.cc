@@ -16,6 +16,7 @@
 #include "src/observation_store/memory_observation_store.h"
 #include "src/observation_store/observation_store.h"
 #include "src/pb/metadata_builder.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/system_data/configuration_data.h"
 #include "src/uploader/shipping_manager.h"
@@ -107,6 +108,8 @@ CobaltService::CobaltService(CobaltConfig cfg)
       shipping_manager_(NewShippingManager(&cfg, fs_.get(), observation_store_.get(),
                                            diagnostics_.get(), encrypt_to_analyzer_.get(),
                                            encrypt_to_shuffler_)),
+      local_time_converter_(cfg.local_time_converter ? std::move(cfg.local_time_converter)
+                                                     : std::make_unique<util::UtcTimeConverter>()),
       metadata_builder_(&system_data_, cfg.validated_clock, cfg.system_data_cache_path, fs_.get()),
       logger_encoder_(cfg.client_secret, &metadata_builder_),
       observation_writer_(observation_store_.get(), shipping_manager_.get(),
