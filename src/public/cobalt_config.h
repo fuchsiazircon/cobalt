@@ -278,6 +278,8 @@ struct CobaltConfig {
   // has a clock that we can rely on.
   util::ValidatedClockInterface* validated_clock;
 
+  std::unique_ptr<util::LocalTimeConverterInterface> local_time_converter;
+
   // |activity_listener|: The interface to receive information on the current device state.
   std::unique_ptr<ActivityListenerInterface> activity_listener;
 

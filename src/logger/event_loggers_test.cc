@@ -90,6 +90,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
                         const ExpectedAggregationParams& expected_aggregation_params) {
     MakeTestFolder();
 
+    local_time_converter_ = std::make_unique<util::UtcTimeConverter>();
     // Create a mock clock which does not increment by default when called.
     // Set the time to 1 year after the start of Unix time so that the start
     // date of any aggregation window falls after the start of time.
@@ -119,14 +120,14 @@ class EventLoggersTest : public util::testing::TestWithFiles {
 
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
         cfg, fs(), encoder_.get(), observation_writer_.get(), metadata_builder_.get());
-    local_aggregation_ = std::make_unique<LocalAggregation>(cfg, project_context_factory_.get(),
-                                                            &system_data_, metadata_builder_.get(),
-                                                            fs(), observation_writer_.get());
+    local_aggregation_ = std::make_unique<LocalAggregation>(
+        cfg, project_context_factory_.get(), &system_data_, metadata_builder_.get(), fs(),
+        observation_writer_.get(), local_time_converter_.get());
     project_context_ = GetTestProject(registry_base64);
     event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
     logger_ = std::make_unique<EventLoggerClass>(
         encoder_.get(), event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
-        observation_writer_.get(), &system_data_);
+        observation_writer_.get(), &system_data_, local_time_converter_.get());
   }
 
   void TearDown() override {
@@ -294,6 +295,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
+  std::unique_ptr<util::UtcTimeConverter> local_time_converter_;
   std::unique_ptr<IncrementingSystemClock> mock_clock_;
   std::unique_ptr<util::FakeValidatedClock> validated_clock_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
@@ -1498,6 +1500,7 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
     // date of any aggregation window falls after the start of time.
     mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
+    local_time_converter_ = std::make_unique<util::UtcTimeConverter>();
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -1507,16 +1510,16 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
         cfg, fs(), encoder_.get(), observation_writer_.get(), metadata_builder_.get());
     event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
-    local_aggregation_ = std::make_unique<LocalAggregation>(cfg, project_context_factory_.get(),
-                                                            &system_data_, metadata_builder_.get(),
-                                                            fs(), observation_writer_.get());
+    local_aggregation_ = std::make_unique<LocalAggregation>(
+        cfg, project_context_factory_.get(), &system_data_, metadata_builder_.get(), fs(),
+        observation_writer_.get(), local_time_converter_.get());
   }
 
   std::unique_ptr<EventLogger> GetEventLoggerForMetricType(
       MetricDefinition::MetricType metric_type) {
-    auto logger =
-        EventLogger::Create(metric_type, nullptr, event_aggregator_mgr_->GetEventAggregator(),
-                            local_aggregation_.get(), nullptr, nullptr);
+    auto logger = EventLogger::Create(
+        metric_type, nullptr, event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
+        nullptr, nullptr, local_time_converter_.get());
     return logger;
   }
 
@@ -1587,6 +1590,7 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
   std::unique_ptr<IncrementingSystemClock> mock_clock_;
+  std::unique_ptr<util::UtcTimeConverter> local_time_converter_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::shared_ptr<ProjectContext> project_context_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
@@ -1734,6 +1738,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     // date of any aggregation window falls after the start of time.
     mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
+    local_time_converter_ = std::make_unique<util::UtcTimeConverter>();
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -1744,9 +1749,9 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
         cfg, fs(), encoder_.get(), observation_writer_.get(), metadata_builder_.get());
     event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
-    local_aggregation_ = std::make_unique<LocalAggregation>(cfg, project_context_factory_.get(),
-                                                            &system_data_, metadata_builder_.get(),
-                                                            fs(), observation_writer_.get());
+    local_aggregation_ = std::make_unique<LocalAggregation>(
+        cfg, project_context_factory_.get(), &system_data_, metadata_builder_.get(), fs(),
+        observation_writer_.get(), local_time_converter_.get());
   }
 
   local_aggregation::ImmediateLocalAggregateStorage GetLocalAggregateStorage() {
@@ -1767,9 +1772,9 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<EventLogger> GetEventLoggerForMetricType(
       MetricDefinition::MetricType metric_type) {
-    auto logger =
-        EventLogger::Create(metric_type, nullptr, event_aggregator_mgr_->GetEventAggregator(),
-                            local_aggregation_.get(), nullptr, nullptr);
+    auto logger = EventLogger::Create(
+        metric_type, nullptr, event_aggregator_mgr_->GetEventAggregator(), local_aggregation_.get(),
+        nullptr, nullptr, local_time_converter_.get());
     return logger;
   }
 
@@ -1829,6 +1834,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
   std::unique_ptr<IncrementingSystemClock> mock_clock_;
+  std::unique_ptr<util::UtcTimeConverter> local_time_converter_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::shared_ptr<ProjectContext> project_context_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
