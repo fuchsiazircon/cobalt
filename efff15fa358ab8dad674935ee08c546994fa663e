@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3922a40d_bb895d64",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T20:04:35Z",
+      "side": 1,
+      "message": "This will wipe out any UniqueString that was already present here, losing any info about the last-sent day index that we had. I think you want to check whether `unique_strings.unique_strings()` has `i` as a key already, and only add it if it\u0027s not present.\n\n(This would be a good test to write: log a string, send an expedited observation, log the same string on the same day, make sure we don\u0027t send another observation for it.)",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 88
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c26a53c_2648260e",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
         "patchSetId": 6
@@ -36,6 +59,122 @@
         "startChar": 8,
         "endLine": 42,
         "endChar": 40
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4db24a0_dd078e5b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T20:04:35Z",
+      "side": 1,
+      "message": "You can invoke the default constructor with `UniqueString()`. I think that\u0027s what you want here, since the default constructor returns a UniqueString itself rather than a const ref to a UniqueString.",
+      "parentUuid": "1c26a53c_2648260e",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f034e82_c7390ba5",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T20:04:35Z",
+      "side": 1,
+      "message": "To improve readability, you can destructure the pair like this: `for (const auto\u0026 [index, unique_string] : ...`) and then use `index` and `unique_string` in place of `unique_string_pair.{first, second}` within the loop. Same for the other loops over maps in this file.",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 41
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d97c0a_a99f86c2",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T20:04:35Z",
+      "side": 1,
+      "message": "How about using a smaller number here (and maybe also a smaller number of strings), so that we don\u0027t get lots of expectation failures with the same root cause? I think 2 event codes and 2 strings would be enough coverage for a basic test. \n\nIt would also make sense to check that the `string_buffer_max` is respected, but that test doesn\u0027t need more than one event code, so you could make it a separate test with 1 event code and 6 strings.",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe270c86_5e112708",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T20:04:35Z",
+      "side": 1,
+      "message": "The difference between ASSERT_EQ and EXPECT_EQ is that assertions will kill the test if they fail. In general it\u0027s useful to keep checking expectations as long as the underlying assumptions are valid, so just use ASSERT_EQ when you\u0027re checking a precondition for a later expectation. I think this and line 64 can be EXPECT_EQ.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070af9ba_e1cace50",
+        "filename": "src/local_aggregation_1_1/local_aggregation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T20:04:35Z",
+      "side": 1,
+      "message": "--\u003e AT_LEAST_ONCE_STRING",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 29
       },
       "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
