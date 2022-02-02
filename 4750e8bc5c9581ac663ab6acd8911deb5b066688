@@ -16,6 +16,24 @@
       "message": "Still working on Tests. Requires CL to add UNIQUE_DEVICE_STRING_COUNTS to Registry Parser.",
       "revId": "4750e8bc5c9581ac663ab6acd8911deb5b066688",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d3f7b9_9094c3e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-02T17:17:54Z",
+      "side": 1,
+      "message": "Report type has been added to Registry Parser in CL 638061.\n\nImplemented a couple of tests, but still need more to have full coverage.",
+      "parentUuid": "bd918e81_6c3292f7",
+      "revId": "4750e8bc5c9581ac663ab6acd8911deb5b066688",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

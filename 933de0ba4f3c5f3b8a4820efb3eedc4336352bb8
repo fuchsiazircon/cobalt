@@ -107,6 +107,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acedfca_6eb4bc9f",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-02T17:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd163076_be28d981",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40e0dd72_1a248334",
@@ -167,6 +191,30 @@
       "writtenOn": "2022-01-21T21:28:22Z",
       "side": 1,
       "message": "After you add the `UniqueStrings` variant for `AggregateData`, you\u0027ll call `aggregate_data.data().unique_strings()` to get a map of string indices to `UniqueString` messages, and then extract the last day index from each `UniqueString`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "933de0ba4f3c5f3b8a4820efb3eedc4336352bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4c5924_49b79a54",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-02T17:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60935519_133c1fbe",
       "range": {
         "startLine": 54,
         "startChar": 31,
