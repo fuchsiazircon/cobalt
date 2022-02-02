@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71d31e9_1c951445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T21:08:51Z",
+      "side": 1,
+      "message": "Updated populate_privacy_params.go (+ tests) so that the parameters are applied for the new report type when the registry is parsed. Ready for review.",
+      "revId": "31655e0b408c89b012edd7293668b625abbbab58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
