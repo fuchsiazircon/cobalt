@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402e7790_11965516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-02T18:27:53Z",
+      "side": 1,
+      "message": "Not sure what the best practice for initializing a proto message.",
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c26a53c_2648260e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-02T18:27:53Z",
+      "side": 1,
+      "message": "I wasn\u0027t entirely sure how to initialize a proto message type, so I dug through some of the generated code and found default_instance(). Not sure if this is best practice.\n\nPlease let me know if there is a better way to initialize the UniqueString message?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
