@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0155e257_05f3bd24",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T21:14:27Z",
+      "side": 1,
+      "message": "We do want to support expedited sending for this report type, so I think we should separate this from the default case and just check that the privacy level is NO_ADDED_PRIVACY.",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 58
+      },
+      "revId": "771872e6673dbb332ba10884e9c0d0a4b1ffe257",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243781d9_32bd5421",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-02T21:14:27Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 424,
+        "startChar": 44,
+        "endLine": 424,
+        "endChar": 56
+      },
+      "revId": "771872e6673dbb332ba10884e9c0d0a4b1ffe257",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
