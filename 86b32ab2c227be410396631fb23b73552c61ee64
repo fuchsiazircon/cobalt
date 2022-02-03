@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6af3c2f_0a8571b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "for now I\u0027ve added a CHECK fail to the LocalAggregation constructor that should crash cobalt if this ever happens.",
+      "parentUuid": "6d40aad9_0df80976",
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c33ba8d2_60282768",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-03T19:10:26Z",
       "side": 1,
       "message": "Can this be moved to a separate InitializePersistentStore method, like is in the immediate storage?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f6fe19_468cd28e",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33ba8d2_60282768",
       "range": {
         "startLine": 40,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31511906_598a4a08",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a74090_3faa0662",
+      "range": {
+        "startLine": 187,
+        "startChar": 82,
+        "endLine": 187,
+        "endChar": 89
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63916331_8838f9b5",
@@ -87,6 +153,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "093e632d_0a7c094f",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Right, good point. I\u0027ll switch to a signed type. If we\u0027re overflowing a signed int, we\u0027re already in trouble so it should be fine.",
+      "parentUuid": "63916331_8838f9b5",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 85
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f55ee7ef_d8b323f4",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-02-03T19:10:26Z",
       "side": 1,
       "message": "Needs a comment describing it.",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27867d63_c30ce9a6",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f55ee7ef_d8b323f4",
       "range": {
         "startLine": 136,
         "startChar": 23,
@@ -156,6 +270,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e678e5c_8d1c6a9e",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Fair point. It did grow to be a bit large.",
+      "parentUuid": "148b0249_eb75bb45",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e05e79_afe7e7ab",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "I\u0027ve switched it to be int64_t, and added a test.",
+      "parentUuid": "e99833c5_cf5c2ca9",
+      "range": {
+        "startLine": 179,
+        "startChar": 63,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8290eb88_3c70d0c6",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-02-03T19:10:26Z",
       "side": 1,
       "message": "I think you need to be careful about this value going negative. There should be code to clamp it to zero, in that case. I think it could occur if the reading of a MetricAggregate file failed during initialization so zero was used instead.",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ab07af_e0449151",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8290eb88_3c70d0c6",
       "range": {
         "startLine": 192,
         "startChar": 12,
@@ -202,6 +388,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea43fa4_dce3a4b6",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d12e21e_e18a7017",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19aaa6f4_7df6fc42",
@@ -225,6 +435,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e6f3f5_49352625",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Non OK statuses are logged in event_loggers.cc (currently line 281)",
+      "parentUuid": "19aaa6f4_7df6fc42",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0ff870_72081552",
@@ -238,6 +472,30 @@
       "writtenOn": "2022-02-03T19:10:26Z",
       "side": 1,
       "message": "These methods need comments describing their use.",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 18
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8feba4d_e9199862",
+        "filename": "src/local_aggregation_1_1/local_aggregation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-03T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0ff870_72081552",
       "range": {
         "startLine": 87,
         "startChar": 9,
