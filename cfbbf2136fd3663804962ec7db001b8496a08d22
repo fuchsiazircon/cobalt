@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58258bff_7ce46763",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-03T21:34:29Z",
+      "side": 1,
+      "message": "This looks OK to me for now, and I don\u0027t have an alternative solution that I think is worth implementing yet. If I file a bug for this issue, though, could you add a TODO here?\n\n(Context from design discussion: it would be better, if possible, to use a system profile from some point within the aggregation period for these observations -- otherwise, if the system profile changes at the boundary of the aggregation period, then fabricated observations will be easy to identify and discard (since they\u0027ll be the only observations with anachronistic system profiles). But using just any system profile from the aggregation period doesn\u0027t necessarily solve the problem; it depends on the distribution of true events wrt system profiles.)",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 87
+      },
+      "revId": "cfbbf2136fd3663804962ec7db001b8496a08d22",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
