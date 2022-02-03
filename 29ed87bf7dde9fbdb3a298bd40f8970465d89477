@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cf5c6b_1b036d6f",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T17:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d4ae7c_634bd968",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 55
+      },
+      "revId": "29ed87bf7dde9fbdb3a298bd40f8970465d89477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1dafb5d_793f8558",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-02T23:56:49Z",
       "side": 1,
       "message": "I think in general in Cobalt we use an \u003d when doing initializers like this.",
+      "range": {
+        "startLine": 251,
+        "startChar": 44,
+        "endLine": 251,
+        "endChar": 46
+      },
+      "revId": "29ed87bf7dde9fbdb3a298bd40f8970465d89477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c7eb72_9ec5c772",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T17:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1dafb5d_793f8558",
       "range": {
         "startLine": 251,
         "startChar": 44,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3711d55_ed8e769f",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T17:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4d32105_c0a3511f",
+      "range": {
+        "startLine": 83,
+        "startChar": 61,
+        "endLine": 83,
+        "endChar": 72
+      },
+      "revId": "29ed87bf7dde9fbdb3a298bd40f8970465d89477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31e063f6_1efdbda2",
@@ -87,6 +159,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5d28c6_5627bcb7",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T17:46:58Z",
+      "side": 1,
+      "message": "Thanks for noticing, I added a continue statement.",
+      "parentUuid": "31e063f6_1efdbda2",
+      "revId": "29ed87bf7dde9fbdb3a298bd40f8970465d89477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f091560_7a09599e",
@@ -100,6 +190,24 @@
       "writtenOn": "2022-02-02T23:56:49Z",
       "side": 1,
       "message": "I might add a few blank lines to this method to make it a bit easier to read.",
+      "revId": "29ed87bf7dde9fbdb3a298bd40f8970465d89477",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8be7b9e_9c2d8e93",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T17:46:58Z",
+      "side": 1,
+      "message": "Good idea. I added comments too.",
+      "parentUuid": "6f091560_7a09599e",
       "revId": "29ed87bf7dde9fbdb3a298bd40f8970465d89477",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
