@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33ba8d2_60282768",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "Can this be moved to a separate InitializePersistentStore method, like is in the immediate storage?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a74090_3faa0662",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "I assume the ValueOr is to handle missing files. Perhaps move this inside the FileExists below? Is there any reason for the FileSize to return another error? Perhaps log any other errors.",
+      "range": {
+        "startLine": 187,
+        "startChar": 82,
+        "endLine": 187,
+        "endChar": 89
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63916331_8838f9b5",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "Need to be careful with signs here and use a signed int for the result.",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 85
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55ee7ef_d8b323f4",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "Needs a comment describing it.",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99833c5_cf5c2ca9",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "size_t is unsigned, but the change in size can be negative. Perhaps there should be a test for this case?",
+      "range": {
+        "startLine": 179,
+        "startChar": 63,
+        "endLine": 179,
+        "endChar": 76
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148b0249_eb75bb45",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "This method seems large enough to belong in the .cc file. Also needs comments describing its use.",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8290eb88_3c70d0c6",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "I think you need to be careful about this value going negative. There should be code to clamp it to zero, in that case. I think it could occur if the reading of a MetricAggregate file failed during initialization so zero was used instead.",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d12e21e_e18a7017",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "Are these the right values to use on non-Fuchsia platforms too? Perhaps these values should be CobaltConfig parameters instead of hardcoded.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19aaa6f4_7df6fc42",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "Where will this be logged? Before this change, I don\u0027t think it\u0027s common for this method to return an error. So we should make sure that when this error occurs it is logged properly.",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0ff870_72081552",
+        "filename": "src/local_aggregation_1_1/local_aggregation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T19:10:26Z",
+      "side": 1,
+      "message": "These methods need comments describing their use.",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 18
+      },
+      "revId": "86b32ab2c227be410396631fb23b73552c61ee64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
