@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd289cd7_6d3c10c3",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-03T00:13:53Z",
+      "side": 1,
+      "message": "Oops, sorry, I forgot that go switches don\u0027t have fallthrough, this looks fine.",
+      "parentUuid": "0155e257_05f3bd24",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 58
+      },
+      "revId": "771872e6673dbb332ba10884e9c0d0a4b1ffe257",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243781d9_32bd5421",
