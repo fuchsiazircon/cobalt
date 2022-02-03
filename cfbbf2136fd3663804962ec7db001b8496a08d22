@@ -22,6 +22,30 @@
       },
       "revId": "cfbbf2136fd3663804962ec7db001b8496a08d22",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df137c37_8f8cddd6",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-03T22:16:31Z",
+      "side": 1,
+      "message": "Yep, I implemented only what was described in the design doc/review, which is fine as a short term solution.\n\nI can add a TODO with the bug, just let me know when you file it.",
+      "parentUuid": "58258bff_7ce46763",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 87
+      },
+      "revId": "cfbbf2136fd3663804962ec7db001b8496a08d22",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
