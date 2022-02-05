@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd8ee2c_2028ade5",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-05T01:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3922a40d_bb895d64",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 88
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c26a53c_2648260e",
@@ -88,6 +112,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1278e3_a8c1b4c9",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-05T01:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4db24a0_dd078e5b",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f034e82_c7390ba5",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-02-02T20:04:35Z",
       "side": 1,
       "message": "To improve readability, you can destructure the pair like this: `for (const auto\u0026 [index, unique_string] : ...`) and then use `index` and `unique_string` in place of `unique_string_pair.{first, second}` within the loop. Same for the other loops over maps in this file.",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 41
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d622aa37_4290a5f6",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-05T01:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f034e82_c7390ba5",
       "range": {
         "startLine": 66,
         "startChar": 23,
@@ -134,6 +206,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a953d482_32f633f3",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-05T01:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d97c0a_a99f86c2",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe270c86_5e112708",
@@ -157,6 +253,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce9bb1b_e1d07c9c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-05T01:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe270c86_5e112708",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "070af9ba_e1cace50",
@@ -170,6 +290,30 @@
       "writtenOn": "2022-02-02T20:04:35Z",
       "side": 1,
       "message": "--\u003e AT_LEAST_ONCE_STRING",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "efff15fa358ab8dad674935ee08c546994fa663e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6bf76c_0a6abac5",
+        "filename": "src/local_aggregation_1_1/local_aggregation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-05T01:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "070af9ba_e1cace50",
       "range": {
         "startLine": 165,
         "startChar": 15,
