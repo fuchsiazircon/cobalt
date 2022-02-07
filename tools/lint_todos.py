@@ -18,8 +18,8 @@ cobalt_root = os.path.abspath(
 
 VALID_FORMATS = 'TODO(fxbug.dev/12345): With a colon if a message is present'
 SKIP_VALIDATION = [
-  'src/lib/statusor/statusor.h', # Copied from external source
-  'src/pb/report_row.proto', # Copied from external source
+    'src/public/lib/statusor/statusor.h',  # Copied from external source
+    'src/pb/report_row.proto',  # Copied from external source
 ]
 
 todo = re.compile(r'TODO\((.*)\)')
