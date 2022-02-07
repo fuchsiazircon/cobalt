@@ -55,7 +55,7 @@ def main():
       seen_sources.add(source)
 
   for needed_file in present_files:
-    if f'//{needed_file}' not in seen_sources:
+    if f'//{needed_file}' not in seen_sources and not needed_file.startswith('src/lib/statusor'):
       print(
           f"Saw source file {needed_file} that wasn't present in any gn targets"
       )
