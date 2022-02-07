@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LIB_STATUSOR_STATUS_MACROS_H_
-#define COBALT_SRC_LIB_STATUSOR_STATUS_MACROS_H_
+#ifndef COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUS_MACROS_H_
+#define COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUS_MACROS_H_
 
 #include <memory>
 #include <ostream>  // NOLINT
@@ -12,7 +12,7 @@
 #include <utility>
 #include <vector>
 
-#include "src/lib/statusor/statusor.h"
+#include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::lib::statusor::status_macros {
 
@@ -201,4 +201,4 @@ class StatusAdaptorForMacros {
   }                                                    \
   lhs = std::move(statusor.ValueOrDie()) /* NOLINT */
 
-#endif  // COBALT_SRC_LIB_STATUSOR_STATUS_MACROS_H_
+#endif  // COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUS_MACROS_H_
