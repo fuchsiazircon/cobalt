@@ -6,7 +6,6 @@
 
 #include <memory>
 
-#include "src/lib/statusor/status_macros.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
@@ -15,6 +14,7 @@
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation_batch.pb.h"
+#include "src/public/lib/statusor/status_macros.h"
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
 
