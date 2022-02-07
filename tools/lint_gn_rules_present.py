@@ -17,6 +17,11 @@ from tools import get_files
 cobalt_root = os.path.abspath(
     os.path.join(os.path.join(os.path.dirname(__file__), '..')))
 
+ALLOW_ABSENCE = [
+    'src/lib/statusor/statusor.h',  # Symlink to file in src/public/lib/statusor/
+    'src/lib/statusor/status_macros.h',  # Symlink to file in src/public/lib/statusor/
+    'src/lib/statusor/statusor_internals.h',  # Symlink to file in src/public/lib/statusor/
+]
 
 def main():
   out_path = os.path.join(cobalt_root, 'out')
@@ -55,7 +60,7 @@ def main():
       seen_sources.add(source)
 
   for needed_file in present_files:
-    if f'//{needed_file}' not in seen_sources:
+    if f'//{needed_file}' not in seen_sources and needed_file not in ALLOW_ABSENCE:
       print(
           f"Saw source file {needed_file} that wasn't present in any gn targets"
       )
