@@ -7,7 +7,6 @@
 
 #include <mutex>
 
-#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/file_system.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/logger/internal_metrics.h"
@@ -16,6 +15,7 @@
 #include "src/pb/common.pb.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/status.h"
+#include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::local_aggregation {
 // LocalAggregateStorage is the generic interface for storing MetricAggregates.
