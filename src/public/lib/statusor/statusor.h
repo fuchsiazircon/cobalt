@@ -57,13 +57,13 @@
 // stored value cannot invalidate the argument; in other words, the argument
 // cannot be an alias for the current value, or anything owned by the current
 // value.
-#ifndef COBALT_SRC_LIB_STATUSOR_STATUSOR_H_
-#define COBALT_SRC_LIB_STATUSOR_STATUSOR_H_
+#ifndef COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUSOR_H_
+#define COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUSOR_H_
 
 #include <utility>
 
-#include "src/lib/statusor/statusor_internals.h"
 #include "src/public/lib/status.h"
+#include "src/public/lib/statusor/statusor_internals.h"
 
 namespace cobalt::lib::statusor {
 
@@ -301,4 +301,4 @@ void StatusOr<T>::IgnoreError() const {
 
 }  // namespace cobalt::lib::statusor
 
-#endif  // COBALT_SRC_LIB_STATUSOR_STATUSOR_H_
+#endif  // COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUSOR_H_

@@ -1,0 +1,14 @@
+# TODO(pesk) Delete once uses are removed.
+group("statusor") {
+  public_deps = [ "$cobalt_root/src/public/lib/statusor" ]
+
+  # TODO(zmbush): Make buckets_config accessible through //src/public
+  #
+  # This is the list of targets that currently use this library out-of-tree.
+  #
+  # DO NOT ADD TO THIS LIST.
+  visibility += [
+    "//src/cobalt/bin/system-metrics/*",
+    "//src/ui/scenic/*",
+  ]
+}
