@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LIB_STATUSOR_STATUSOR_INTERNALS_H_
-#define COBALT_SRC_LIB_STATUSOR_STATUSOR_INTERNALS_H_
+#ifndef COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUSOR_INTERNALS_H_
+#define COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUSOR_INTERNALS_H_
 
 #include <utility>
 
@@ -242,4 +242,4 @@ struct TraitsBase<false, false> {
 
 }  // namespace cobalt::lib::statusor::internal_statusor
 
-#endif  // COBALT_SRC_LIB_STATUSOR_STATUSOR_INTERNALS_H_
+#endif  // COBALT_SRC_PUBLIC_LIB_STATUSOR_STATUSOR_INTERNALS_H_
