@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bfcc9f_0d547103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-07T22:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e496f7f_ac33ee47",
+      "revId": "917a44399a8156fb7e777c8bc78cb2edb35f18d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cddfc24_3a5df7c3",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-07T20:18:43Z",
       "side": 1,
       "message": "Nit (to appease the linter): make `i` an int, like in the other tests, since that\u0027s the type of an index into the list of EventCodeAggregates.",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "917a44399a8156fb7e777c8bc78cb2edb35f18d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5508549_828989c2",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-07T22:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cddfc24_3a5df7c3",
       "range": {
         "startLine": 182,
         "startChar": 7,
