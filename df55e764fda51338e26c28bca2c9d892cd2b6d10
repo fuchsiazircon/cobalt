@@ -39,6 +39,30 @@
       },
       "revId": "df55e764fda51338e26c28bca2c9d892cd2b6d10",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00aa7fb_485aa5ad",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-08T23:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc962b9_0d9be40f",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "df55e764fda51338e26c28bca2c9d892cd2b6d10",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
