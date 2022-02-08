@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d89a55_5df5dda0",
+        "filename": "src/lib/statusor/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-08T00:45:26Z",
+      "side": 1,
+      "message": "This target should *only* be visible to //src/cobalt/bin/utils:fuchsia_http_client\n\nAlso, add a TODO to delete this file.",
+      "revId": "133146a3cf71abbb7a5e479f07a0a623bc6bd2c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
