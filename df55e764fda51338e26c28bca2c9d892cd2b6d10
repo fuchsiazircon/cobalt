@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf63667_5d6f10e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-08T02:28:49Z",
+      "side": 1,
+      "message": "I think this is ready for review, but the copybara import will fail until internal symlinks are created. I can be available to patch up the breakage quickly if that\u0027s the best option, but I\u0027m not sure if there\u0027s a better alternative.",
+      "revId": "df55e764fda51338e26c28bca2c9d892cd2b6d10",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
