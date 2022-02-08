@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba9b7fb_53438583",
+        "filename": "src/public/lib/statusor/COBALT_README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-02-08T00:16:29Z",
+      "side": 1,
+      "message": "Abseil does have StatusOr: https://fuchsia.googlesource.com/third_party/abseil-cpp/+/HEAD/absl/status/statusor.h.  So maybe we should look to upgrade our usages to using abseil?  That also would potentially help with using cobalt core internally, as I recently did find it odd when I was modifying an internal test that I couldn\u0027t use abseil statusor testing macros with cobalt core\u0027s statusor return values.\n\nBy moving Cobalt\u0027s StatusOr to public, though, are you expecting client callers to be using the StatusOr?  If so, then likely we can\u0027t rely on abseil, as IIRC Fuchsia didn\u0027t want to use abseil.",
+      "revId": "57e1a19d626430be0fa79631795e6f22eb06591a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
