@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d1e3ee_4a2d7792",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "Don\u0027t use auto to avoid typing the explicit type if it makes the code harder to understand: https://google.github.io/styleguide/cppguide.html#Type_deduction\nSame in the methods below.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bf2929_abbb6fd6",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "Add a comment about what this loop is for.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27ed970_6aac5663",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "Add an include for \u003cset\u003e",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d201f90_fec7d87d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "I think this is a set of (event_codes[], event_vector_histogram) pairs. And you\u0027re building this set by looking over multiple days of buckets of data.\n\nThe problem is that if you have the same event_codes[] on different days, with a different histogram of string occurrences, you will end up sending those strings multiple times in the same observation.\n\nHere\u0027s an example. On day 1, string A occurs with event codes [1,2]. On day 2, string A and string B both occur, again with event codes [1,2]. In data_to_send, you will end up with:\n\n```\n{([1,2], [(Ai,1)]),\n ([1,2], [(Ai,1), (Bi,1)])}\n```\n\nThis results in an observation being sent that includes two histograms, both for the same event codes, and both including a count for string A having occurred. So A gets double counted, when it should only be counted once.\n\nI think you want to use a map with key the event_codes[] vector and value the event_vector_histogram for those event_codes. The event_vector_histogram also should be just a set of string indexes. Then you can build up the histogram as you iterate over the different day\u0027s buckets.\n\nThere should be a test for this case too.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318948bd_af102ccb",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "I don\u0027t think the value is ever used from this map, so it can just be a set.",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31a58e0_826d8484",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "Add an include for \u003cmap\u003e",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97550f34_b98d390d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason to build the unique_strings_to_send first, then use it to build the event_vector_histogram. I think you can just build the event_vector_histogram in the for loop above.",
+      "range": {
+        "startLine": 76,
+        "startChar": 49,
+        "endLine": 76,
+        "endChar": 71
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17917e17_0b9b3f0b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "emplace only makes sense if the values can be moved (to save memory). In this case I think push_back makes more sense.",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e3b896_9d6c82ec",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "To have emplace work without copying the inputs, you should std::move them into the method call.",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6c49f3_ad9189ac",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "I don\u0027t see any enforcement of the string_buffer_max_ for multi-day reports. See this comment on the bug for what is needed: https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d91044#c1",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8daccde9_2129bea4",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "The indexes you added to the data/data_to_send variables uses indexes from different AggregateDataToGenerate buckets. Those indexes only make sense in the context of the bucket, and the string_hashes vector that is in the bucket. Here you\u0027re just concatenating all the string_hashes from the buckets together, which ruins the mapping of the indexes in data/data_to_send.\n\nI think you will need to convert the indexes to hashes when processing the EventCodesAggregateData objects in the for loop above. Then I think you can build the new single vector of hashes while iterating that loop, and use new indexes into that vector in the data_to_send histograms.\n\nI think there should be a test for this. It should be for the 7-day aggregated reports. Log string A on day 1, and string B on day 2. Then make sure that the generated observation has both string hashes, and the histogram has values for both strings (with the current code, I think you end up with string B not appearing in the histogram).",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc05676d_a136a6a2",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "Take a look at how this method changed in the AtLeastOnceAggregationProcedure: https://fuchsia-review.googlesource.com/c/cobalt/+/640826/6/src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.cc#77\n\nYou\u0027ll need to make the same changes here.",
+      "range": {
+        "startLine": 111,
+        "startChar": 44,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f21fc1_f31ddc0d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "As I noted in the other file, there needs to be more testing of the combination of 7-day reports\u0027 data. There should be tests that log different strings on multiple days.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eaf855_14f654dd",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "This assertion is backwards. The value from the code is always the first argument to *_THAT().",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b2f9e3_d543e344",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/testing/test_aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-08T20:47:14Z",
+      "side": 1,
+      "message": "I removed the GenerateObservation method in fxr/640826, as there is no reason it needs to exist. I suggest you remove this one too, and just make the call to the procedure in the test.",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
