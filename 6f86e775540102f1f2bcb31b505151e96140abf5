@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06023d2_d72f9494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-08T23:14:13Z",
+      "side": 1,
+      "message": "I think this looks reasonable to me. Just make sure the build works properly in copybara, or pre-prepare the roll CL with the needed fixes.",
+      "revId": "6f86e775540102f1f2bcb31b505151e96140abf5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf50030_69e2de0d",
+        "filename": "src/lib/statusor/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-08T23:14:13Z",
+      "side": 1,
+      "message": "I know it\u0027s a temporary file, but let\u0027s add a license header anyway.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 10
+      },
+      "revId": "6f86e775540102f1f2bcb31b505151e96140abf5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c087b1cc_4aab4c2c",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-08T23:14:13Z",
+      "side": 1,
+      "message": "Remove statusor symlink files",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "6f86e775540102f1f2bcb31b505151e96140abf5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
