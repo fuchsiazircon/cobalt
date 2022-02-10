@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6118d9f_b1c8317b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "This patchset is to rebase over the system profile changes with some additional changes to get the cobaltb.py build to pass.",
+      "revId": "23b8b2669c90e3f661e8edc0a586891d5e199d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b9cc5a_d7e9fa11",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d1e3ee_4a2d7792",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65bf2929_abbb6fd6",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92944741_d9597c0b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65bf2929_abbb6fd6",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b27ed970_6aac5663",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-08T20:47:14Z",
       "side": 1,
       "message": "Add an include for \u003cset\u003e",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b451ee9_055999d7",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "The include exists in the header file.",
+      "parentUuid": "b27ed970_6aac5663",
       "range": {
         "startLine": 54,
         "startChar": 7,
@@ -139,6 +211,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6fce78_259eb4e6",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318948bd_af102ccb",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e8454c_b43c1747",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31a58e0_826d8484",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97550f34_b98d390d",
@@ -198,6 +318,30 @@
       "writtenOn": "2022-02-08T20:47:14Z",
       "side": 1,
       "message": "To have emplace work without copying the inputs, you should std::move them into the method call.",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91be765_ad87735c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e3b896_9d6c82ec",
       "range": {
         "startLine": 82,
         "startChar": 19,
@@ -277,6 +421,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e905e3_413c9278",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc05676d_a136a6a2",
+      "range": {
+        "startLine": 111,
+        "startChar": 44,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f21fc1_f31ddc0d",
@@ -336,6 +504,30 @@
       "writtenOn": "2022-02-08T20:47:14Z",
       "side": 1,
       "message": "I removed the GenerateObservation method in fxr/640826, as there is no reason it needs to exist. I suggest you remove this one too, and just make the call to the procedure in the test.",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4819777f_5379325d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/testing/test_aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-10T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b2f9e3_d543e344",
       "range": {
         "startLine": 135,
         "startChar": 14,
