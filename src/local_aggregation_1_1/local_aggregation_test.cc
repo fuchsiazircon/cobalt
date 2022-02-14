@@ -14,6 +14,7 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1_1/testing/report_all_test_registry_default_system_profile_selection.cb.h"
+#include "src/local_aggregation_1_1/testing/report_all_test_registry_with_report_all_set.cb.h"
 #include "src/local_aggregation_1_1/testing/test_registry.cb.h"
 #include "src/logger/event_record.h"
 #include "src/logger/logger_test_utils.h"
@@ -825,6 +826,114 @@ TEST_F(LocalAggregationTest, CrashesIfTooManyBytes) {
                    .total_capacity_bytes = 100,
                }),
                "There is no space in slush");
+}
+
+TEST_F(LocalAggregationTest, MigrateToReportAll) {
+  OverrideRegistry(report_all_test::default_system_profile_selection::kRegistryBase64);
+  std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();
+
+  std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
+
+  {
+    auto record =
+        logger::EventRecord::MakeEventRecord(
+            project_context,
+            report_all_test::default_system_profile_selection::kOccurrenceMetricReportAllMetricId)
+            .ValueOrDie();
+    record->event()->mutable_occurrence_event()->set_count(1);
+    record->event()->set_day_index(1);
+    record->event()->set_hour_id(1);
+
+    record->system_profile()->set_channel("Channel 1");
+    ASSERT_EQ(aggregation->AddEvent(*record, mock_clock_->now()).error_code(), StatusCode::OK);
+    record->system_profile()->set_channel("Channel 2");
+    ASSERT_EQ(aggregation->AddEvent(*record, mock_clock_->now()).error_code(), StatusCode::OK);
+  }
+
+  OverrideRegistry(report_all_test::with_report_all_set::kRegistryBase64);
+  project_context = GetProjectContext();
+  aggregation = MakeLocalAggregation();
+  {
+    auto record = logger::EventRecord::MakeEventRecord(
+                      project_context,
+                      report_all_test::with_report_all_set::kOccurrenceMetricReportAllMetricId)
+                      .ValueOrDie();
+    record->event()->mutable_occurrence_event()->set_count(1);
+    record->event()->set_day_index(1);
+    record->event()->set_hour_id(1);
+
+    record->system_profile()->set_channel("Channel 1");
+    ASSERT_EQ(aggregation->AddEvent(*record, mock_clock_->now()).error_code(), StatusCode::OK);
+    record->system_profile()->set_channel("Channel 2");
+    ASSERT_EQ(aggregation->AddEvent(*record, mock_clock_->now()).error_code(), StatusCode::OK);
+  }
+
+  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+
+  EXPECT_EQ(test_writer_->num_observations_added(), 2);
+  EXPECT_EQ(test_writer_->metadata_received[0]->customer_id(), kCustomerId);
+  size_t i = 0;
+  for (const std::unique_ptr<observation_store::StoredObservation>& obs :
+       test_writer_->messages_received) {
+    ASSERT_TRUE(obs->has_unencrypted());
+
+    Observation observation = obs->unencrypted();
+    ASSERT_TRUE(observation.has_integer());
+    ASSERT_GT(observation.integer().values_size(), 0);
+    std::string chan = test_writer_->metadata_received[i]->system_profile().channel();
+    if (chan == "Channel 2") {
+      // The first two metrics will be logged to the non partitioned data portion. When the
+      // migration happens, those two will be moved to whatever value the SystemProfile currently
+      // holds. Thus 2 ungrouped + 1 grouped = 3
+      EXPECT_EQ(observation.integer().values(0).value(), 3);
+    } else if (chan == "Channel 1") {
+      EXPECT_EQ(observation.integer().values(0).value(), 1);
+    } else {
+      FAIL() << "Saw unexpected channel name: " << chan;
+    }
+    ++i;
+  }
+}
+
+TEST_F(LocalAggregationTest, ReportAllWorks) {
+  const int32_t kNumPartitions = 15;
+  OverrideRegistry(report_all_test::with_report_all_set::kRegistryBase64);
+  std::shared_ptr<const logger::ProjectContext> project_context = GetProjectContext();
+
+  std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
+
+  auto record =
+      logger::EventRecord::MakeEventRecord(
+          project_context, report_all_test::with_report_all_set::kOccurrenceMetricReportAllMetricId)
+          .ValueOrDie();
+  record->event()->mutable_occurrence_event()->set_count(1);
+  record->event()->set_day_index(1);
+  record->event()->set_hour_id(1);
+  for (int32_t i = 1; i <= kNumPartitions; i++) {
+    for (int32_t j = i; j <= kNumPartitions; j++) {
+      record->system_profile()->set_channel(absl::StrCat("Channel ", j));
+      ASSERT_EQ(aggregation->AddEvent(*record, mock_clock_->now()).error_code(), StatusCode::OK);
+    }
+  }
+
+  aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
+
+  ASSERT_EQ(test_writer_->num_observations_added(), kNumPartitions);
+  ASSERT_EQ(test_writer_->metadata_received[0]->customer_id(), kCustomerId);
+  size_t i = 0;
+  for (const std::unique_ptr<observation_store::StoredObservation>& obs :
+       test_writer_->messages_received) {
+    ASSERT_TRUE(obs->has_unencrypted());
+
+    Observation observation = obs->unencrypted();
+    ASSERT_TRUE(observation.has_integer());
+    ASSERT_GT(observation.integer().values_size(), 0);
+
+    std::string channel = test_writer_->metadata_received[i]->system_profile().channel();
+    int channel_number = std::stoi(channel.substr(channel.find(' ')));
+    ASSERT_EQ(observation.integer().values(0).value(), channel_number);
+    ++i;
+  }
 }
 
 }  // namespace cobalt::local_aggregation

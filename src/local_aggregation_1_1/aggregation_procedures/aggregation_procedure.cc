@@ -149,11 +149,11 @@ AggregateData *AggregationProcedure::GetAggregateData(
   }
 
   int64_t system_timestamp = util::ToUnixSeconds(system_time);
+  SystemProfileAggregate *system_profile_aggregate = nullptr;
 
   if (system_profile_selection_policy_ == SELECT_FIRST ||
       system_profile_selection_policy_ == SELECT_LAST ||
       system_profile_selection_policy_ == SELECT_DEFAULT) {
-    SystemProfileAggregate *system_profile_aggregate;
     if (bucket->system_profile_aggregates_size() >= 1) {
       if (bucket->system_profile_aggregates_size() > 1) {
         LOG(ERROR) << "There are " << bucket->system_profile_aggregates_size()
@@ -175,6 +175,21 @@ AggregateData *AggregationProcedure::GetAggregateData(
       system_profile_aggregate->set_last_seen_timestamp(system_timestamp);
     }
 
+  } else if (system_profile_selection_policy_ == REPORT_ALL) {
+    for (SystemProfileAggregate &aggregate : *(bucket->mutable_system_profile_aggregates())) {
+      if (aggregate.system_profile_hash() == system_profile_hash) {
+        system_profile_aggregate = &aggregate;
+      }
+    }
+    if (system_profile_aggregate == nullptr) {
+      system_profile_aggregate = bucket->add_system_profile_aggregates();
+      system_profile_aggregate->set_system_profile_hash(system_profile_hash);
+      system_profile_aggregate->set_first_seen_timestamp(system_timestamp);
+    }
+    system_profile_aggregate->set_last_seen_timestamp(system_timestamp);
+  }
+
+  if (system_profile_aggregate != nullptr) {
     for (EventCodesAggregateData &aggregate_data :
          *system_profile_aggregate->mutable_by_event_code()) {
       // Find the event codes that match the event's.
@@ -190,7 +205,6 @@ AggregateData *AggregationProcedure::GetAggregateData(
       return aggregate_data->mutable_data();
     }
   }
-  // TODO(fxbug.dev/85440): add support for finding or adding the system profile for REPORT_ALL.
 
   return nullptr;
 }
@@ -238,7 +252,6 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
 
   util::TimeInfo start_time_info = GetStartTimeInfo(time_info);
   if (IsDaily()) {
-    // TODO(fxbug.dev/85440): add multiple system profiles to data_to_generate for REPORT_ALL.
     uint64_t system_profile_hash;
     uint32_t last_seen_timestamp = 0;
     uint32_t first_seen_timestamp = UINT32_MAX;
@@ -267,12 +280,19 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
         for (EventCodesAggregateData &data : *system_profile_aggregate.mutable_by_event_code()) {
           agg_to_generate.aggregate_data.push_back(&data);
         }
+        if (system_profile_selection_policy_ == REPORT_ALL) {
+          data_to_generate[system_profile_aggregate.system_profile_hash()].push_back(
+              agg_to_generate);
+          agg_to_generate.aggregate_data.clear();
+        }
       }
-      if (!agg_to_generate.aggregate_data.empty()) {
+      if (!agg_to_generate.aggregate_data.empty() &&
+          system_profile_selection_policy_ != REPORT_ALL) {
         data_to_generate_for_system_profile.emplace_back(std::move(agg_to_generate));
       }
     }
-    if (!data_to_generate_for_system_profile.empty()) {
+    if (!data_to_generate_for_system_profile.empty() &&
+        system_profile_selection_policy_ != REPORT_ALL) {
       data_to_generate[system_profile_hash] = std::move(data_to_generate_for_system_profile);
     }
   } else {
