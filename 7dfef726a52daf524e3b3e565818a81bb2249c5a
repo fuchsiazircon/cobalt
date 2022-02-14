@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe01df85_82c4303e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-14T18:48:14Z",
+      "side": 1,
+      "message": "This looks good to me with one nit.\n",
+      "revId": "7dfef726a52daf524e3b3e565818a81bb2249c5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4148b5e8_216295fc",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-14T18:48:14Z",
+      "side": 1,
+      "message": "I generally prefer uint64_t{1234} instead of 1234ULL, especially since long long isn\u0027t guaranteed to be 64 bits (even if it is always that in practice)",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "7dfef726a52daf524e3b3e565818a81bb2249c5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
