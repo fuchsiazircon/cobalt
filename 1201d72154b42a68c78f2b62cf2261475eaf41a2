@@ -16,6 +16,167 @@
       "message": "I believe this is ready for review now. PTAL.",
       "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c831ce_3d88f56c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "There\u0027s a test file for this, which has test cases for Select First and Select Last. It needs more test cases for Report All.",
+      "range": {
+        "startLine": 178,
+        "startChar": 49,
+        "endLine": 178,
+        "endChar": 59
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecda128_384ee0d6",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s possible to be a nullptr here.",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ad86fb_11df34e8",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "I find this very hard to follow, due to the introduction of a new way for the data to be aggregated now, which skips the data_to_generate_for_system_profile usage. If you think it\u0027s possible to do this for all system_profile_selection_policies, then you can make this behavior more consistent across the policies. Otherwise, if they need to be treated differently, I think REPORT_ALL should be treated separately from the others. Also more comments are needed to explain what is happening.",
+      "range": {
+        "startLine": 284,
+        "startChar": 27,
+        "endLine": 284,
+        "endChar": 51
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ede31e_ba3f01b9",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "I think there should be a test like this one for REPORT_ALL. This test already uses multiple system profiles, and so should be easy to adapt to the new policy.",
+      "range": {
+        "startLine": 201,
+        "startChar": 29,
+        "endLine": 201,
+        "endChar": 54
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6db6dc_b7886ee1",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "I think there should be some testing of expedited sending with REPORT_ALL. It relies on the ObservationsCommitted being passed a system_profile_hash, which I wasn\u0027t able to test in my change due to the lack of REPORT_ALL.",
+      "range": {
+        "startLine": 572,
+        "startChar": 29,
+        "endLine": 572,
+        "endChar": 58
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760b19d7_7e094f80",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "I don\u0027t think any tests should use TimeInfo values that are as unrealistic as these. I\u0027ve seen the code behave differently around the epoch than it does around typical TimeInfo values that are expected in real code. Either use a real TimeInfo value, or use much larger values.",
+      "range": {
+        "startLine": 844,
+        "startChar": 21,
+        "endLine": 844,
+        "endChar": 34
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bb35d9_37c7aef3",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-15T19:32:14Z",
+      "side": 1,
+      "message": "I believe the code is deterministic in the order that it generates observations. The test could be made much simpler by relying on that, which I think is also a good property to preserve.",
+      "range": {
+        "startLine": 877,
+        "startChar": 21,
+        "endLine": 877,
+        "endChar": 38
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
