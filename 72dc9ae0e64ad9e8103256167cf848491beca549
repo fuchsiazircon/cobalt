@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff5a73f2_90182f25",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "Even if it\u0027s in the header file, if you use it in this file, it should be in the includes of this file: https://google.github.io/styleguide/cppguide.html#Include_What_You_Use",
+      "parentUuid": "0b451ee9_055999d7",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d201f90_fec7d87d",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
         "patchSetId": 10
@@ -649,6 +673,30 @@
       "side": 1,
       "message": "I\u0027m not sure if I understand. The expected hash is a vector of string hashes and this assertion should check that the specific string hash at bucket index i exists within the expected hashes. \n\nShould it be where the specific string hash at bucket index i contains the expected hashes?",
       "parentUuid": "48eaf855_14f654dd",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cca28be_f240b10a",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "I think it should be (outside the for loop):\n\nEXPECT_THAT(histogram.string_hashes, UnorderedElementsAreArray(expected_hashes))\n\nOr, if you don\u0027t expect all of them in the current histogram:\n\nEXPECT_THAT(histogram.string_hashes, IsSubsetOf(expected_hashes))",
+      "parentUuid": "84175ee8_f03a19dc",
       "range": {
         "startLine": 116,
         "startChar": 18,

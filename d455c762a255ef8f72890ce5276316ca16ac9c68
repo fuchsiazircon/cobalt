@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce7187d_45189fc0",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "You don\u0027t need this (and it may cause problems when the change rolls internally). You can use the standard uin32_t in its place.",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045fce14_730ded32",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "Add a comment describing what the key/value are for this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 40
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670fba2f_c8210042",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "I don\u0027t think this variable is needed. You can just use bucket.string_hashes wherever you use this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ab5831_2948c7a8",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "I think this is making a copy of the set, which you then copy back into the map on line 106. The map accessor functions return references to the value, which you can use to modify the set in place in the map. So I think you can drop the unique_strings_indices variable and just use data_to_send[event_vector] in its place.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a706d5_e6033107",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "The nesting in this function is getting pretty deep. I think you could remove one level by changing this check to \n\n  if (unique_string.last_day_index() \u003e\u003d time_info.day_index) {\n    continue;\n  }\n  \nAnd then the rest of the loop below could be unnested.",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 10
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ab4a2b_86e42ae8",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "Use an explicit check \"seen_hashes.count(hash) \u003e 0\" instead of relying on an implicit conversion to boolean: go/totw/141\nAlso elsewhere.",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfc93db_295e4fbe",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "Move the comment inside the \"else if\" branch. Currently it looks like there is no else/else-if at the end of the if statement.",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1476d34a_397683e1",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "emplace only makes sense if the values can be moved (to save memory). In this case I think push_back makes more sense.",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 28
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88269fc1_0d8f481e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "Instead of creating data_pt and then moving it into the data, I think you can use the initializer list for the tuple to help here. It can be a little tricky to find the right way to write it, but perhaps this will work:\n\n  data.emplace_back({event_vector, std::move(histogram)});\n\nNote also how I move the histogram vector to save memory, as you don\u0027t need it any more.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5739ea6e_8fcc0447",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "Based on a code review comment, I\u0027ve switched all of these to: uint64_t{2222}",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef343fa_f9028343",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-17T23:57:28Z",
+      "side": 1,
+      "message": "In all these test cases, I think these loops are not verifying all the contents of the histogram. I think the problem is that the test is creating a lot of event code possibilities, making it difficult to verify the results. Here\u0027s an alternative suggestion:\n- AddStringEventsForDay takes a vector of event codes to use\n- calling AddStringEventsForDay, you pass a small number of codes (1 or 2) using an initializer list\n- instead of looping to verify, verify each expected entry in the string_histograms individually (I think the order should be deterministic)",
+      "range": {
+        "startLine": 564,
+        "startChar": 22,
+        "endLine": 564,
+        "endChar": 35
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
