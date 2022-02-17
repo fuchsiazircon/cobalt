@@ -64,6 +64,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344cbe24_e28fd136",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c831ce_3d88f56c",
+      "range": {
+        "startLine": 178,
+        "startChar": 49,
+        "endLine": 178,
+        "endChar": 59
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ecda128_384ee0d6",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-02-15T19:32:14Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s possible to be a nullptr here.",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45261c9_05c81a7e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "This is no longer present after merging in your changes.",
+      "parentUuid": "2ecda128_384ee0d6",
       "range": {
         "startLine": 192,
         "startChar": 6,
@@ -110,6 +158,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee124bf_8b97034c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ad86fb_11df34e8",
+      "range": {
+        "startLine": 284,
+        "startChar": 27,
+        "endLine": 284,
+        "endChar": 51
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9ede31e_ba3f01b9",
@@ -123,6 +195,30 @@
       "writtenOn": "2022-02-15T19:32:14Z",
       "side": 1,
       "message": "I think there should be a test like this one for REPORT_ALL. This test already uses multiple system profiles, and so should be easy to adapt to the new policy.",
+      "range": {
+        "startLine": 201,
+        "startChar": 29,
+        "endLine": 201,
+        "endChar": 54
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65af0389_546a1bfe",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ede31e_ba3f01b9",
       "range": {
         "startLine": 201,
         "startChar": 29,
@@ -156,6 +252,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80db1e2_ceb752fd",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6db6dc_b7886ee1",
+      "range": {
+        "startLine": 572,
+        "startChar": 29,
+        "endLine": 572,
+        "endChar": 58
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760b19d7_7e094f80",
@@ -179,6 +299,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb145353_5f11c0da",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760b19d7_7e094f80",
+      "range": {
+        "startLine": 844,
+        "startChar": 21,
+        "endLine": 844,
+        "endChar": 34
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78bb35d9_37c7aef3",
@@ -192,6 +336,30 @@
       "writtenOn": "2022-02-15T19:32:14Z",
       "side": 1,
       "message": "I believe the code is deterministic in the order that it generates observations. The test could be made much simpler by relying on that, which I think is also a good property to preserve.",
+      "range": {
+        "startLine": 877,
+        "startChar": 21,
+        "endLine": 877,
+        "endChar": 38
+      },
+      "revId": "1201d72154b42a68c78f2b62cf2261475eaf41a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41b73f3_8c06be47",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-17T23:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78bb35d9_37c7aef3",
       "range": {
         "startLine": 877,
         "startChar": 21,
