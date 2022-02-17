@@ -33,6 +33,24 @@
       "message": "typo: indices",
       "revId": "23b8b2669c90e3f661e8edc0a586891d5e199d49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201128c4_c337e662",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b30113_80421ec5",
+      "revId": "23b8b2669c90e3f661e8edc0a586891d5e199d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

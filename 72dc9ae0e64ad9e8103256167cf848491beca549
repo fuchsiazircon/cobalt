@@ -165,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74785829_a5b2fdf4",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d201f90_fec7d87d",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318948bd_af102ccb",
@@ -282,6 +306,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36dc8c4_73242542",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97550f34_b98d390d",
+      "range": {
+        "startLine": 76,
+        "startChar": 49,
+        "endLine": 76,
+        "endChar": 71
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17917e17_0b9b3f0b",
@@ -295,6 +343,30 @@
       "writtenOn": "2022-02-08T20:47:14Z",
       "side": 1,
       "message": "emplace only makes sense if the values can be moved (to save memory). In this case I think push_back makes more sense.",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6476927d_b54780ae",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17917e17_0b9b3f0b",
       "range": {
         "startLine": 79,
         "startChar": 31,
@@ -375,6 +447,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2766d075_3d43adaa",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e6c49f3_ad9189ac",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8daccde9_2129bea4",
@@ -388,6 +484,30 @@
       "writtenOn": "2022-02-08T20:47:14Z",
       "side": 1,
       "message": "The indexes you added to the data/data_to_send variables uses indexes from different AggregateDataToGenerate buckets. Those indexes only make sense in the context of the bucket, and the string_hashes vector that is in the bucket. Here you\u0027re just concatenating all the string_hashes from the buckets together, which ruins the mapping of the indexes in data/data_to_send.\n\nI think you will need to convert the indexes to hashes when processing the EventCodesAggregateData objects in the for loop above. Then I think you can build the new single vector of hashes while iterating that loop, and use new indexes into that vector in the data_to_send histograms.\n\nI think there should be a test for this. It should be for the 7-day aggregated reports. Log string A on day 1, and string B on day 2. Then make sure that the generated observation has both string hashes, and the histogram has values for both strings (with the current code, I think you end up with string B not appearing in the histogram).",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7053105_65a4b0bc",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8daccde9_2129bea4",
       "range": {
         "startLine": 103,
         "startChar": 8,
@@ -468,6 +588,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6ac6b1_95ac9980",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f21fc1_f31ddc0d",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48eaf855_14f654dd",
@@ -481,6 +625,30 @@
       "writtenOn": "2022-02-08T20:47:14Z",
       "side": 1,
       "message": "This assertion is backwards. The value from the code is always the first argument to *_THAT().",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84175ee8_f03a19dc",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-17T22:56:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand. The expected hash is a vector of string hashes and this assertion should check that the specific string hash at bucket index i exists within the expected hashes. \n\nShould it be where the specific string hash at bucket index i contains the expected hashes?",
+      "parentUuid": "48eaf855_14f654dd",
       "range": {
         "startLine": 116,
         "startChar": 18,
