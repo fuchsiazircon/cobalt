@@ -53,6 +53,12 @@ class CobaltServiceTest : public ::testing::Test {
   static ObservationStore* GetObservationStore(CobaltService* cobalt_service) {
     return cobalt_service->observation_store();
   }
+
+  // Gives access to the private getter method local_time_converter() for the
+  // given |cobalt_service|.
+  static util::LocalTimeConverterInterface* GetLocalTimeConverter(CobaltService* cobalt_service) {
+    return cobalt_service->local_time_converter();
+  }
 };
 
 TEST_F(CobaltServiceTest, CrashesWhenConstructingWithNoGlobalRegistry) {
@@ -104,6 +110,14 @@ TEST_F(CobaltServiceTest, CreatesClearcutV1ShippingManager) {
   EXPECT_TRUE(clearcut_shipping->clearcut_uploader()->internal_metrics()->IsRealImpl());
   ObservationStore* observation_store = GetObservationStore(&service);
   EXPECT_TRUE(observation_store->internal_metrics()->IsRealImpl());
+}
+
+TEST_F(CobaltServiceTest, CreatesDefaultLocalTimeConverter) {
+  auto cfg = MinConfigForTesting();
+  ASSERT_FALSE(cfg.local_time_converter);
+  cfg.global_registry = std::make_unique<CobaltRegistry>();
+  CobaltService service(std::move(cfg));
+  EXPECT_TRUE(GetLocalTimeConverter(&service));
 }
 
 }  // namespace cobalt

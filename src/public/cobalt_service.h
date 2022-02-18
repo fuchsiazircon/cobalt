@@ -26,6 +26,7 @@
 #include "src/public/cobalt_config.h"
 #include "src/public/cobalt_service_interface.h"
 #include "src/public/diagnostics_interface.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/http_client.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/report_spec.h"
@@ -144,6 +145,8 @@ class CobaltService : public CobaltServiceInterface {
 
   uploader::ShippingManager *shipping_manager() { return shipping_manager_.get(); }
 
+  util::LocalTimeConverterInterface *local_time_converter() { return local_time_converter_.get(); }
+
   const bool enable_replacement_metrics_;
 
   std::unique_ptr<util::FileSystem> fs_;
@@ -157,6 +160,7 @@ class CobaltService : public CobaltServiceInterface {
   MetadataBuilder metadata_builder_;
   logger::Encoder logger_encoder_;
   logger::ObservationWriter observation_writer_;
+  std::unique_ptr<util::LocalTimeConverterInterface> local_time_converter_;
   local_aggregation::EventAggregatorManager event_aggregator_manager_;
   local_aggregation::LocalAggregation local_aggregation_;
   std::shared_ptr<logger::UndatedEventManager> undated_event_manager_;
