@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62a0466_4f27b910",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-18T00:29:14Z",
+      "side": 1,
+      "message": "I think you can use emplace_back and move the agg_to_generate here.",
+      "range": {
+        "startLine": 342,
+        "startChar": 75,
+        "endLine": 342,
+        "endChar": 84
+      },
+      "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ca82e2_c4d76ee2",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-18T00:29:14Z",
+      "side": 1,
+      "message": "I found this hard to understand. Perhaps instead: \"one for each of the non-REPORT_ALL UNIQUE_DEVICE_COUNTS reports, two for each of the REPORT_ALL UNIQUE_DEVICE_COUNTS reports.\"",
+      "range": {
+        "startLine": 307,
+        "startChar": 38,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca81bfeb_50023a36",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-18T00:29:14Z",
+      "side": 1,
+      "message": "If you want to test the expedited sending of REPORT_ALL, I think you need to change the system profile at some point in this test.",
+      "range": {
+        "startLine": 751,
+        "startChar": 91,
+        "endLine": 751,
+        "endChar": 94
+      },
+      "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
