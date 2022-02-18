@@ -44,16 +44,19 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
+               util::LocalTimeConverterInterface* local_time_converter,
                std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics,
                InternalMetrics* internal_metrics)
     : Logger(std::move(project_context), encoder, event_aggregator, local_aggregation,
-             observation_writer, system_data, nullptr, std::weak_ptr<UndatedEventManager>(),
-             std::move(experiment_ids), enable_replacement_metrics, internal_metrics) {}
+             observation_writer, system_data, local_time_converter, nullptr,
+             std::weak_ptr<UndatedEventManager>(), std::move(experiment_ids),
+             enable_replacement_metrics, internal_metrics) {}
 
 Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* encoder,
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
+               util::LocalTimeConverterInterface* local_time_converter,
                util::ValidatedClockInterface* validated_clock,
                std::weak_ptr<UndatedEventManager> undated_event_manager,
                std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics,
@@ -64,6 +67,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
       local_aggregation_(local_aggregation),
       observation_writer_(observation_writer),
       system_data_(system_data),
+      local_time_converter_(local_time_converter),
       validated_clock_(validated_clock),
       undated_event_manager_(std::move(undated_event_manager)),
       experiment_ids_(std::move(experiment_ids)),
@@ -74,6 +78,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   CHECK(event_aggregator_);
   CHECK(local_aggregation_);
   CHECK(observation_writer_);
+  CHECK(local_time_converter_);
   if (!validated_clock_) {
     local_validated_clock_ =
         std::make_unique<util::AlwaysAccurateClock>(std::make_unique<util::SystemClock>());
@@ -462,7 +467,7 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
   VLOG(kVerboseLoggingLevel) << "Received logged event for " << event_record->FullMetricName();
   auto event_logger =
       internal::EventLogger::Create(metric_type, encoder_, event_aggregator_, local_aggregation_,
-                                    observation_writer_, system_data_);
+                                    observation_writer_, system_data_, local_time_converter_);
   Status validation_result =
       event_logger->PrepareAndValidateEvent(metric_id, metric_type, event_record.get());
   if (!validation_result.ok()) {

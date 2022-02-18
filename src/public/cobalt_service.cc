@@ -16,6 +16,7 @@
 #include "src/observation_store/memory_observation_store.h"
 #include "src/observation_store/observation_store.h"
 #include "src/pb/metadata_builder.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/system_data/configuration_data.h"
 #include "src/uploader/shipping_manager.h"
@@ -107,6 +108,8 @@ CobaltService::CobaltService(CobaltConfig cfg)
       shipping_manager_(NewShippingManager(&cfg, fs_.get(), observation_store_.get(),
                                            diagnostics_.get(), encrypt_to_analyzer_.get(),
                                            encrypt_to_shuffler_)),
+      local_time_converter_(cfg.local_time_converter ? std::move(cfg.local_time_converter)
+                                                     : std::make_unique<util::UtcTimeConverter>()),
       metadata_builder_(&system_data_, cfg.validated_clock, cfg.system_data_cache_path, fs_.get()),
       logger_encoder_(cfg.client_secret, &metadata_builder_),
       observation_writer_(observation_store_.get(), shipping_manager_.get(),
@@ -114,10 +117,11 @@ CobaltService::CobaltService(CobaltConfig cfg)
       event_aggregator_manager_(cfg, fs_.get(), &logger_encoder_, &observation_writer_,
                                 &metadata_builder_),
       local_aggregation_(cfg, global_project_context_factory_.get(), &system_data_,
-                         &metadata_builder_, fs_.get(), &observation_writer_),
+                         &metadata_builder_, fs_.get(), &observation_writer_,
+                         local_time_converter_.get()),
       undated_event_manager_(new logger::UndatedEventManager(
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &local_aggregation_,
-          &observation_writer_, &system_data_)),
+          &observation_writer_, &system_data_, local_time_converter_.get())),
       validated_clock_(cfg.validated_clock),
       internal_logger_(
           (global_project_context_factory_)
@@ -180,13 +184,13 @@ std::unique_ptr<logger::Logger> CobaltService::NewLogger(
     return std::make_unique<logger::Logger>(
         std::move(project_context), &logger_encoder_,
         event_aggregator_manager_.GetEventAggregator(), &local_aggregation_, &observation_writer_,
-        &system_data_, validated_clock_, undated_event_manager_, std::move(experiment_ids),
-        enable_replacement_metrics_, metrics);
+        &system_data_, local_time_converter_.get(), validated_clock_, undated_event_manager_,
+        std::move(experiment_ids), enable_replacement_metrics_, metrics);
   }
   return std::make_unique<logger::Logger>(
       std::move(project_context), &logger_encoder_, event_aggregator_manager_.GetEventAggregator(),
-      &local_aggregation_, &observation_writer_, &system_data_, std::move(experiment_ids),
-      enable_replacement_metrics_, metrics);
+      &local_aggregation_, &observation_writer_, &system_data_, local_time_converter_.get(),
+      std::move(experiment_ids), enable_replacement_metrics_, metrics);
 }
 
 void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInterface> system_clock,
@@ -252,7 +256,7 @@ Status CobaltService::GenerateAggregatedObservations() {
     return status;
   }
 
-  status = local_aggregation_.GenerateAggregatedObservations(utc, local);
+  status = local_aggregation_.GenerateAggregatedObservations(now);
   if (!status.ok()) {
     LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: "
                << status.error_message();
@@ -273,7 +277,8 @@ Status CobaltService::GenerateAggregatedObservations(uint32_t final_day_index_ut
   // For hourly aggregations, use the latest hour in the requested day to generate aggregations for.
   // This will cover all the hours of the day index's day due to backfill.
   time_info.hour_id = util::DayIndexToHourId(final_day_index_utc + 1) - 1;
-  status = local_aggregation_.GenerateAggregatedObservations(time_info, time_info);
+  status = local_aggregation_.GenerateAggregatedObservations(
+      util::FromUnixSeconds(util::HourIdToUnixSeconds(time_info.hour_id)));
 
   if (!status.ok()) {
     LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: " << status;
