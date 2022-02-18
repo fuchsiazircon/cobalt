@@ -657,8 +657,10 @@ TEST(DatetimeUtilTest, TimeInfoFromTimePointUtcConverter) {
       std::chrono::system_clock::time_point(std::chrono::hours(kNumHoursPerDay * 100));
   TimeInfo time_info_now = TimeInfo::FromTimePoint(time, converter, metric);
 
-  ASSERT_EQ(time_info_now.day_index, 100u);
-  ASSERT_EQ(time_info_now.hour_id, kNumHoursPerDay * kHourIdsPerHour * 100u + 1);
+  EXPECT_EQ(time_info_now.day_index, 100u);
+  EXPECT_EQ(time_info_now.hour_id, kNumHoursPerDay * kHourIdsPerHour * 100u + 1);
+  EXPECT_EQ(TimePointToDayIndexUtc(time), 100u);
+  EXPECT_EQ(TimePointToHourIdUtc(time), kNumHoursPerDay * kHourIdsPerHour * 100u + 1);
 }
 
 TEST(DatetimeUtilTest, TimeInfoFromTimePointFakeCivilTimeConverter) {
