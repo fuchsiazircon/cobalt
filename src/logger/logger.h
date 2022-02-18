@@ -65,9 +65,12 @@ class Logger : public LoggerInterface {
   //
   // |system_data| A pointer to a SystemDataInterface.
   //
+  // |local_time_converter| The system's singleton instance of LocalTimeConverterInterface.
+  // Must remain valid as long as the logger is used. The Logger uses this to convert
+  // absolute times to local times for metrics with the OTHER_TIME_ZONE TimeZonePolicy.
+  //
   // |experiment_ids| The set of all active experiments to be associated with
   // this logger.
-  //
   //
   // |internal_metrics| An instance of InternalMetrics, used internally by the
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such internal
@@ -76,6 +79,7 @@ class Logger : public LoggerInterface {
          local_aggregation::EventAggregator* event_aggregator,
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
+         util::LocalTimeConverterInterface* local_time_converter,
          std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics = false,
          InternalMetrics* internal_metrics = nullptr);
 
@@ -107,6 +111,10 @@ class Logger : public LoggerInterface {
   // |validated_clock| An instance of a clock that refuses to provide the time if a quality
   // condition is not satisfied.
   //
+  // |local_time_converter| The system's singleton instance of LocalTimeConverterInterface.
+  // Must remain valid as long as the logger is used. The Logger uses this to convert
+  // absolute times to local times for metrics with the OTHER_TIME_ZONE TimeZonePolicy.
+  //
   // |experiment_ids| The set of all active experiments to be associated with
   // this logger.
   //
@@ -121,6 +129,7 @@ class Logger : public LoggerInterface {
          local_aggregation::LocalAggregation* local_aggregation,
          ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
          util::ValidatedClockInterface* validated_clock,
+         util::LocalTimeConverterInterface* local_time_converter,
          std::weak_ptr<UndatedEventManager> undated_event_manager,
          std::vector<uint32_t> experiment_ids, bool enable_replacement_metrics = false,
          InternalMetrics* internal_metrics = nullptr);
@@ -198,6 +207,7 @@ class Logger : public LoggerInterface {
   const system_data::SystemDataInterface* system_data_;
   util::ValidatedClockInterface* validated_clock_;
   std::unique_ptr<util::ValidatedClockInterface> local_validated_clock_;
+  util::LocalTimeConverterInterface* local_time_converter_;
   std::weak_ptr<UndatedEventManager> undated_event_manager_;
   std::vector<uint32_t> experiment_ids_;
 
