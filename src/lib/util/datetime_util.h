@@ -49,6 +49,7 @@
 #include <chrono>
 #include <cstdint>
 
+#include "src/public/lib/clock_interfaces.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 
@@ -56,15 +57,23 @@ namespace cobalt::util {
 
 static const uint32_t kNumUnixSecondsPerHour = 60L * 60L;
 
+static const uint32_t kNumHoursPerDay = 24L;
+
 // Unix seconds differ from physical seconds on a day in which there is
 // a leap second.
 static const uint32_t kNumUnixSecondsPerDay = kNumUnixSecondsPerHour * 24L;
 
-static const uint32_t kHourIdsPerDay = 48L;
+// The interval between hour IDs for consecutive hours, assuming no change in time zone.
+static const uint32_t kHourIdsPerHour = 2L;
+
+static const uint32_t kHourIdsPerDay = kHourIdsPerHour * kNumHoursPerDay;
 
 static const uint32_t kInvalidIndex = UINT32_MAX;
 
 static const uint32_t kDefaultCalendarYear = 1970;
+
+static const std::chrono::system_clock::duration kOneHour = std::chrono::hours(1);
+static const std::chrono::system_clock::duration kOneDay = std::chrono::hours(kNumHoursPerDay);
 
 // A CalendarDate represents a day on the calendar using normal human-readable
 // indexing. Just as with day-index there is no well-defined mapping from an
@@ -83,6 +92,20 @@ struct CalendarDate {
     return (other.day_of_month == day_of_month && other.month == month && other.year == year);
   }
 };
+
+uint32_t TimePointToHourId(std::chrono::system_clock::time_point time_point,
+                           util::LocalTimeConverterInterface* local_time_converter,
+                           const MetricDefinition& metric);
+
+uint32_t TimePointToDayIndex(std::chrono::system_clock::time_point time_point,
+                             util::LocalTimeConverterInterface* local_time_converter,
+                             const MetricDefinition& metric);
+
+// Returns the day index for a time point with respect to UTC.
+uint32_t TimePointToDayIndexUtc(std::chrono::system_clock::time_point time_point);
+
+// Returns the hour id for a time point with respect to UTC.
+uint32_t TimePointToHourIdUtc(std::chrono::system_clock::time_point time_point);
 
 // Returns the hour identifier. The hour identifier is calculated as follows:
 //
@@ -115,7 +138,7 @@ CalendarDate DayIndexToCalendarDate(uint32_t day_index);
 // containing that date.
 uint32_t DayIndexToWeekIndex(uint32_t day_index);
 
-// Giver a day index, returns the hour identifier for the start of that day.
+// Given a day index, returns the hour identifier for the start of that day.
 uint32_t DayIndexToHourId(uint32_t day_index);
 
 // Given an hour identifier, returns the index of the Cobalt day containing that hour.
@@ -167,18 +190,30 @@ struct TimeInfo {
   uint32_t hour_id;
 
   // Create a TimeInfo corresponding to the given hour_id. Both the day_index and the hour_id are
-  // set to correspond to the given hour_id
+  // set to correspond to the given hour_id.
   static TimeInfo FromHourId(uint32_t hour_id);
   // Create a TimeInfo corresponding to the given day_index. Both the day_index and the hour_id are
-  // set to correspond to the given day_index (hour_id is set to the start of that day).
+  // set to correspond to the given day_index (hour_id is set to the ID of the first hour of the
+  // day, assuming that daylight savings time is not in force).
   static TimeInfo FromDayIndex(uint32_t day_index);
+
   // Create a TimeInfo corresponding to the given time. Both the day_index and the hour_id are set
-  // to correspond to the start of the given time's period.
+  // to correspond to the start of the given time's period, in the time zone specified by |metric|.
+  static TimeInfo FromTimePoint(std::chrono::system_clock::time_point time,
+                                util::LocalTimeConverterInterface* local_time_converter,
+                                const MetricDefinition& metric);
+
+  // DEPRECATED: to be replaced by the method taking a `LocalTimeConverterInterface`.
+  // Create a TimeInfo corresponding to the given time. Both the day_index and the hour_id are set
+  // to correspond to the start of the given time's period, for the specified time zone policy. Only
+  // supports UTC and LOCAL time zone policies.
   static TimeInfo FromTimePoint(std::chrono::system_clock::time_point time,
                                 MetricDefinition::TimeZonePolicy time_zone);
 
+  // DEPRECATED: to be removed when all `TimeInfo`s are computed using a
+  // `LocalTimeConverterInterface`.
   // Create a TimeInfo corresponding to the given time. The day_index is set to yesterday's
-  // day_index, and the hour_id is set to last hour's hour_id.
+  // day_index, and the hour_id is set to last hour's hour_id
   static TimeInfo FromTimePointPrevious(std::chrono::system_clock::time_point time,
                                         MetricDefinition::TimeZonePolicy time_zone);
 };
