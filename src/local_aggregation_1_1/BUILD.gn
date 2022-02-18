@@ -95,6 +95,7 @@ source_set("backfill_manager") {
 
   deps = [
     "$cobalt_root/src/lib/util:datetime_util",
+    "$cobalt_root/src/public/lib:clock_interfaces",
     "aggregation_procedures",
   ]
 }
