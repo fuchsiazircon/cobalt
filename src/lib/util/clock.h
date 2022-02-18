@@ -13,6 +13,7 @@
 #include <string>
 
 #include "src/public/lib/clock_interfaces.h"
+#include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::util {
 
@@ -199,6 +200,57 @@ class FakeValidatedClock : public util::ValidatedClockInterface {
  private:
   SystemClockInterface* incrementing_clock_;
   std::deque<bool> accurate_sequence_{false};
+};
+
+// A LocalTimeConverterInterface which that converts a time point to a time struct with respect to
+// UTC, regardless of the time zone identifier that is passed to `local_time()`.
+class UtcTimeConverter : public util::LocalTimeConverterInterface {
+ public:
+  lib::statusor::StatusOr<std::tm> local_time(std::chrono::system_clock::time_point time,
+                                              const std::string& /*time_zone*/) override {
+    std::time_t time_t = std::chrono::system_clock::to_time_t(time);
+    std::tm time_struct;
+    gmtime_r(&time_t, &time_struct);
+    return time_struct;
+  }
+};
+
+// An implementation of LocalTimeConverterInterface for use in tests.
+//
+// The converter applies a specific UTC offset and DST flag. If a threshold time point and a second
+// pair (UTC offset, DST flag) are provided, then the converter applies the first set of time zone
+// parameters before the threshold time, and the second pair afterwards. This can be used to test
+// the behavior of local time consumers during time zone transitions, including DST transitions.
+class TestLocalTimeConverter : public util::LocalTimeConverterInterface {
+ public:
+  TestLocalTimeConverter(int start_utc_offset, bool start_isdst, int end_utc_offset = 0,
+                         bool end_isdst = false,
+                         std::chrono::system_clock::time_point threshold =
+                             std::chrono::system_clock::time_point::max())
+      : start_utc_offset_(start_utc_offset),
+        start_isdst_(start_isdst),
+        end_utc_offset_(end_utc_offset),
+        end_isdst_(end_isdst),
+        threshold_(threshold) {}
+
+  lib::statusor::StatusOr<std::tm> local_time(std::chrono::system_clock::time_point time,
+                                              const std::string& /*time_zone*/) override {
+    int utc_offset = (time < threshold_ ? start_utc_offset_ : end_utc_offset_);
+    bool isdst = (time < threshold_ ? start_isdst_ : end_isdst_);
+    std::time_t time_t =
+        std::chrono::system_clock::to_time_t(time + std::chrono::hours(utc_offset));
+    std::tm time_struct;
+    gmtime_r(&time_t, &time_struct);
+    time_struct.tm_isdst = isdst;
+    return time_struct;
+  }
+
+ private:
+  int start_utc_offset_;
+  bool start_isdst_;
+  int end_utc_offset_;
+  bool end_isdst_;
+  std::chrono::system_clock::time_point threshold_;
 };
 
 }  // namespace cobalt::util
