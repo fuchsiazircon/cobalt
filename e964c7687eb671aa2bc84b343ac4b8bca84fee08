@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a80e73bb_5989e95e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-18T01:03:48Z",
+      "side": 1,
+      "message": "Also a nit, but to make sure that we\u0027re aggregating \u003e 1 event into each system profile bucket, I think we want event_vector_buffer_max to be \u003e 0 (so that num_events is \u003e 1). Or else make sure in some other way that multiple occurrence events are aggregated in an individual bucket.",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52196e0_3da2c59d",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-18T01:03:48Z",
+      "side": 1,
+      "message": "nit: 3",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 6
+      },
+      "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8ca82e2_c4d76ee2",
         "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
         "patchSetId": 27
@@ -65,6 +111,29 @@
         "startChar": 91,
         "endLine": 751,
         "endChar": 94
+      },
+      "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6947d694_9a7e553f",
+        "filename": "src/local_aggregation_1_1/local_aggregation_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-18T01:03:48Z",
+      "side": 1,
+      "message": "Is it worth testing migration from ReportAll as well? (I think that the inner workings of that migration are checked in the other test file, but if this is supported then it may be worth adding a test at this level.)",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 48
       },
       "revId": "e964c7687eb671aa2bc84b343ac4b8bca84fee08",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
