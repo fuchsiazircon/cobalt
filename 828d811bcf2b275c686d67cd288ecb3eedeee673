@@ -3,6 +3,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d96ab3ba_98ea5721",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: conversion from unsigned int to int",
+      "range": {
+        "startLine": 114,
+        "startChar": 51,
+        "endLine": 114,
+        "endChar": 56
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2413efd_da46c038",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: conversion from unsigned long to int",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91def9c3_a358a54b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: use emplace_back",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747c6249_b8b858d6",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: make a reference (\u0026).",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 97
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c74ad0a_3c255735",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: conversion from uint32_t to int.",
+      "range": {
+        "startLine": 91,
+        "startChar": 65,
+        "endLine": 91,
+        "endChar": 76
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce72a0c_e2b24dcc",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: make into a reference(\u0026)\n\nSame for other similar lines.",
+      "range": {
+        "startLine": 246,
+        "startChar": 35,
+        "endLine": 246,
+        "endChar": 45
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83910499_49195401",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:17:41Z",
+      "side": 1,
+      "message": "lint: conversion from uint32_t to int\n\nSame for other similar lines.",
+      "range": {
+        "startLine": 253,
+        "startChar": 53,
+        "endLine": 253,
+        "endChar": 58
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d95331_f3d307fe",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
         "patchSetId": 15
