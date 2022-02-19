@@ -166,6 +166,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3562e9_38a9fa5c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T00:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5a73f2_90182f25",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d201f90_fec7d87d",
@@ -697,6 +721,30 @@
       "side": 1,
       "message": "I think it should be (outside the for loop):\n\nEXPECT_THAT(histogram.string_hashes, UnorderedElementsAreArray(expected_hashes))\n\nOr, if you don\u0027t expect all of them in the current histogram:\n\nEXPECT_THAT(histogram.string_hashes, IsSubsetOf(expected_hashes))",
       "parentUuid": "84175ee8_f03a19dc",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "72dc9ae0e64ad9e8103256167cf848491beca549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762c2540_094ece73",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T00:53:24Z",
+      "side": 1,
+      "message": "These are much better options than what I was trying to use.",
+      "parentUuid": "1cca28be_f240b10a",
       "range": {
         "startLine": 116,
         "startChar": 18,
