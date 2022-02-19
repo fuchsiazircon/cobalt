@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d95331_f3d307fe",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:01:47Z",
+      "side": 1,
+      "message": "Not being used. Will remove.",
+      "range": {
+        "startLine": 842,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 4
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbb4b86_4f42591e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-19T01:01:47Z",
+      "side": 1,
+      "message": "Will delete extra line.",
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
