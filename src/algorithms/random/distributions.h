@@ -74,12 +74,26 @@ class GeometricDistribution : public DiscreteDistribution<uint64_t> {
 // Entropy is obtained from a uniform random bit generator |gen|.
 class PoissonDistribution : public DiscreteDistribution<int> {
  public:
-  PoissonDistribution(BitGeneratorInterface<uint32_t>* gen, int mean);
+  PoissonDistribution(BitGeneratorInterface<uint32_t>* gen, PoissonParameter mean);
   int Sample() override;
 
  private:
   BitGeneratorInterface<uint32_t>* gen_;
-  std::poisson_distribution<int> dist_;
+  std::poisson_distribution<> dist_;
+};
+
+// Provides samples from the zero-truncated poisson distribution with parameter
+// lambda. This implementation is optimized for small lambda parameters.
+// Entropy is obtained from a uniform random bit generator |gen|.
+class ZeroTruncatedPoissonDistribution : public DiscreteDistribution<int> {
+ public:
+  ZeroTruncatedPoissonDistribution(BitGeneratorInterface<uint32_t>* gen, PoissonParameter lambda);
+  int Sample() override;
+
+ private:
+  std::uniform_real_distribution<> dist_;
+  BitGeneratorInterface<uint32_t>* gen_;
+  PoissonParameter lambda_;
 };
 
 }  // namespace cobalt
