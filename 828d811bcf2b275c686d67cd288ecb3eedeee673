@@ -95,6 +95,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfcb8efc_130d3bad",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-22T19:57:43Z",
+      "side": 1,
+      "message": "Perhaps also verify the contents of the string_hashes?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 11
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3860e699_95d9b955",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-22T19:57:43Z",
+      "side": 1,
+      "message": "This assertion needs to be before the line above where you rely on the by_day_index containing this value.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c74ad0a_3c255735",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
         "patchSetId": 15
@@ -198,6 +244,30 @@
       "writtenOn": "2022-02-19T01:01:47Z",
       "side": 1,
       "message": "Will delete extra line.",
+      "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f2c166_f1455af4",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-22T19:57:43Z",
+      "side": 1,
+      "message": "\u003e \"hitogram\" is a possible misspelling of \"histogram\".\n\nPlease fix throughout the file.",
+      "parentUuid": "0075dfa4_81bbc933",
+      "range": {
+        "startLine": 929,
+        "startChar": 28,
+        "endLine": 929,
+        "endChar": 36
+      },
       "revId": "828d811bcf2b275c686d67cd288ecb3eedeee673",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }

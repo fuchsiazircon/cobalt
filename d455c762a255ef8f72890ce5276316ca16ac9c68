@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "910eab08_0973f8bc",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-22T19:57:43Z",
+      "side": 1,
+      "message": "I think you only use unique_strings_indices in places where you are calling .insert() on it. So if you replace those uses with data_to_send[event_vector], then the reference will only be created if there is something to insert. I don\u0027t see how it is possible to create an empty reference in that case.",
+      "parentUuid": "f0303e93_4e9c876b",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58a706d5_e6033107",
         "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
         "patchSetId": 13
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Should I do the same for the line where there is a check for the current event vector within the event vectors set?",
       "parentUuid": "95ab4a2b_86e42ae8",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca04c2ed_284699a5",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-22T19:57:43Z",
+      "side": 1,
+      "message": "Yes, this advice applies to any use of .count(). If you are using a proto map, there is a .contains() method that returns a boolean. But for stdlib maps/sets, there is only .count() which you should compare to an int.",
+      "parentUuid": "179816ca_bf0f7bcc",
       "range": {
         "startLine": 88,
         "startChar": 14,
