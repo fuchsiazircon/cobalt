@@ -76,9 +76,25 @@ TEST_F(DistributionsTest, GeometricSample) {
 }
 
 TEST_F(DistributionsTest, PoissonSample) {
-  int mean = 5;
-  int sigma = mean;
-  auto u = PoissonDistribution(GetGenerator(), mean);
+  PoissonParameter lambda(5);
+  double mean = lambda.get();
+  double sigma = lambda.get();
+  auto u = PoissonDistribution(GetGenerator(), lambda);
+  int count_more_than_2_sigma = 0;
+  for (int i = 0; i < 1000; i++) {
+    auto sample = u.Sample();
+    if (sample > mean + 2 * sigma || sample < mean - 2 * sigma) {
+      count_more_than_2_sigma++;
+    }
+  }
+  EXPECT_LT(count_more_than_2_sigma, 50);
+}
+
+TEST_F(DistributionsTest, ZeroTruncatedPoissonSample) {
+  double lambda = 5;
+  double mean = lambda * (std::exp(lambda)) / (std::exp(lambda) - 1);
+  double sigma = mean * (1 + lambda - mean);
+  auto u = ZeroTruncatedPoissonDistribution(GetGenerator(), PoissonParameter(lambda));
   int count_more_than_2_sigma = 0;
   for (int i = 0; i < 1000; i++) {
     auto sample = u.Sample();
