@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d18b63a_c9481216",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-02-23T22:49:56Z",
+      "side": 1,
+      "message": "Can we add an internal metric for this case? I\u0027d like to be able to track how often we are ignoring corrupted filtered_system_profiles stores.",
+      "revId": "9529273f6debaf76cc6eacbf766c482b613bf90d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
