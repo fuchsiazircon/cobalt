@@ -34,6 +34,24 @@
       "parentUuid": "2d18b63a_c9481216",
       "revId": "9529273f6debaf76cc6eacbf766c482b613bf90d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8729a694_c0d80836",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-02-23T23:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5e3e56_9931c319",
+      "revId": "9529273f6debaf76cc6eacbf766c482b613bf90d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
