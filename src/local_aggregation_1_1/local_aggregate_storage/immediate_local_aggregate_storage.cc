@@ -35,8 +35,9 @@ ImmediateLocalAggregateStorage::ImmediateLocalAggregateStorage(
   if (fs_->FileExists(filtered_system_profiles_file)) {
     auto status = proto_store_.Read(filtered_system_profiles_file, &filtered_system_profiles_);
     if (!status.ok()) {
-      LOG(FATAL) << "Failed to read the FilteredSystemProfiles from file '"
+      LOG(ERROR) << "Failed to load the stored FilteredSystemProfiles from file '"
                  << filtered_system_profiles_file << "':" << status;
+      filtered_system_profiles_.clear_by_system_profile_hash();
     }
   }
 
