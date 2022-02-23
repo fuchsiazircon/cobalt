@@ -213,6 +213,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8271a0d2_b333f105",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-23T21:32:14Z",
+      "side": 1,
+      "message": "That\u0027s so much simpler. Thanks for the clarification!",
+      "parentUuid": "910eab08_0973f8bc",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a706d5_e6033107",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "Yes, this advice applies to any use of .count(). If you are using a proto map, there is a .contains() method that returns a boolean. But for stdlib maps/sets, there is only .count() which you should compare to an int.",
       "parentUuid": "179816ca_bf0f7bcc",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "d455c762a255ef8f72890ce5276316ca16ac9c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa0f9a7_b4aec8db",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-23T21:32:14Z",
+      "side": 1,
+      "message": "Got it. That makes sense.",
+      "parentUuid": "ca04c2ed_284699a5",
       "range": {
         "startLine": 88,
         "startChar": 14,
