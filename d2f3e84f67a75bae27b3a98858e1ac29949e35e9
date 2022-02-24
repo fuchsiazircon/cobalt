@@ -16,6 +16,70 @@
       "message": "I think Laura mentioned she might want to review once more. Maybe check with her before submitting.",
       "revId": "d2f3e84f67a75bae27b3a98858e1ac29949e35e9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a0429b_4c19384a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-24T22:03:19Z",
+      "side": 1,
+      "message": "LGTM with a couple of nits!",
+      "parentUuid": "06ad15e3_5b5d4d2d",
+      "revId": "d2f3e84f67a75bae27b3a98858e1ac29949e35e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5603fc79_e068deff",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-24T22:03:19Z",
+      "side": 1,
+      "message": "I think you want this to be an ASSERT_TRUE (and same for the other `contains()` checks in here) since you\u0027re accessing the value at that key in the next expectation, and want to avoid doing that if the key isn\u0027t present.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "revId": "d2f3e84f67a75bae27b3a98858e1ac29949e35e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e6de72_0326aad1",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-02-24T22:03:19Z",
+      "side": 1,
+      "message": "minor nit: use snake_case for C++ variable names (unless they\u0027re constants of the form kVariableName).",
+      "range": {
+        "startLine": 731,
+        "startChar": 38,
+        "endLine": 731,
+        "endChar": 49
+      },
+      "revId": "d2f3e84f67a75bae27b3a98858e1ac29949e35e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
