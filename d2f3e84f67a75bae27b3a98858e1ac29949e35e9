@@ -59,6 +59,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20231af1_b33c63c6",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-24T22:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5603fc79_e068deff",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "revId": "d2f3e84f67a75bae27b3a98858e1ac29949e35e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e6de72_0326aad1",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-02-24T22:03:19Z",
       "side": 1,
       "message": "minor nit: use snake_case for C++ variable names (unless they\u0027re constants of the form kVariableName).",
+      "range": {
+        "startLine": 731,
+        "startChar": 38,
+        "endLine": 731,
+        "endChar": 49
+      },
+      "revId": "d2f3e84f67a75bae27b3a98858e1ac29949e35e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7407cc98_1925253e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-24T22:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e6de72_0326aad1",
       "range": {
         "startLine": 731,
         "startChar": 38,
