@@ -16,6 +16,115 @@
       "message": "Adding Pritish from Algo Privacy as a reviewer.",
       "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883caa11_78c1ad19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2022-02-25T03:06:57Z",
+      "side": 1,
+      "message": "Thanks Alex (and Laura)! Please see a few comments below.",
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec99b885_18b4a69e",
+        "filename": "src/algorithms/privacy/poisson.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2022-02-25T03:06:57Z",
+      "side": 1,
+      "message": "This is quite clever!\n\nBut I\u0027m wondering if the following approach will be simpler:\n\nWe want: X1, ... , Xt ~ Poisson(lambda).\n\nNote: X1 + ... + Xt ~ Poisson(t * lambda).\n\nSo another way to sample (X1, ... , Xt) is:\n- sample K ~ Poisson(t * lambda)\n- sample (X1, ... , Xt) | X1 + ... + Xt \u003d K\n\nThe key idea is that this conditional distribution is simply a t-way multinomial distribution with all parameters \u003d K/t, equivalent to throwing K balls uniformly at random in t buckets.\n\nThat is we sample a random index in {0, ... , t-1} and push it to with_noise; repeat this K times.\n\nThis approach avoids having to implement ZeroTruncatedPoissonDistribution separately.\n\nWDYT?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc71651b_dc7c6901",
+        "filename": "src/algorithms/random/distributions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2022-02-25T03:06:57Z",
+      "side": 1,
+      "message": "Would this be more efficient to write as\nlambda / (std::exp(lambda) - 1) ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e390427_d6a3460e",
+        "filename": "src/algorithms/random/distributions_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2022-02-25T03:06:57Z",
+      "side": 1,
+      "message": "I might be misunderstanding something, but why is sigma set to lambda (which is the variance) and not sqrt(lambda) (which is the standard deviation) ?",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35ef202_0f769a22",
+        "filename": "src/algorithms/random/distributions_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2022-02-25T03:06:57Z",
+      "side": 1,
+      "message": "I verified this calculation, but since this is a slightly non-trivial derivation, can you add some short comments in the code explaining it? Also, I have the same question as above: is sigma meant to be variance or standard deviation?",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
