@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "117dec1b_1b3cc4be",
+        "filename": "src/algorithms/privacy/poisson.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2022-02-25T03:15:59Z",
+      "side": 1,
+      "message": "\u003e That is we sample a random index in {0, ... , t-1} and push it to with_noise; repeat this K times.\n\nEven better, we could directly use some pre-existing method to sample from the multinomial distribution. I am not sure what is the best library for this, but here is one for example:\nhttps://www.gnu.org/software/gsl/doc/html/randist.html#the-multinomial-distribution",
+      "parentUuid": "ec99b885_18b4a69e",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc71651b_dc7c6901",
         "filename": "src/algorithms/random/distributions.cc",
         "patchSetId": 4
