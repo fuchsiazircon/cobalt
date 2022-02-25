@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd83dd8_d4f426e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-02-25T17:19:13Z",
+      "side": 1,
+      "message": "Lint Error: Please run `sysroot/bin/gn format src/local_aggregation_1_1/aggregation_procedures/BUILD.gn`",
+      "revId": "06293020f326838d9ebee62f2ddba8237bc49e8a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
