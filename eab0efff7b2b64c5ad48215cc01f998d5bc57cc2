@@ -167,6 +167,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1e144b_a9996f06",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-02T16:25:45Z",
+      "side": 1,
+      "message": "(obsolete)",
+      "parentUuid": "0f0d4a05_cd085efb",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65c4c9d_f22e8445",
@@ -416,6 +440,30 @@
       "side": 1,
       "message": "The Status message is incorrect then. It should say something about why there is an error that is useful to the caller. In this case, I think SystemClockIsAccurate needs to be called before this method?",
       "parentUuid": "e8df0509_af63e5d3",
+      "range": {
+        "startLine": 250,
+        "startChar": 30,
+        "endLine": 250,
+        "endChar": 49
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca8929f_ae0ca4d1",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-02T16:25:45Z",
+      "side": 1,
+      "message": "(obsolete)",
+      "parentUuid": "32b6007a_9303ee2d",
       "range": {
         "startLine": 250,
         "startChar": 30,
