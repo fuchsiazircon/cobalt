@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b5562c_e002addc",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T21:26:16Z",
+      "side": 1,
+      "message": "Also UNIQUE_DEVICE_STRING_COUNTS?",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2e1951_ab3bd8b5",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T21:26:16Z",
+      "side": 1,
+      "message": "When is the SELECT_DEFAULT changed to REPORT_ALL? Currently this looks like it will return an error if I don\u0027t set the system_profile_selection on reports like FLEETWIDE_MEANS.",
+      "range": {
+        "startLine": 140,
+        "startChar": 41,
+        "endLine": 140,
+        "endChar": 80
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f75926c_d53d67b8",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 42
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T21:26:16Z",
+      "side": 1,
+      "message": "Also UNIQUE_DEVICE_STRING_COUNTS.",
+      "range": {
+        "startLine": 923,
+        "startChar": 48,
+        "endLine": 923,
+        "endChar": 68
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f782254_a7102d1f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 42
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T21:26:16Z",
+      "side": 1,
+      "message": "\"resolve do\"?",
+      "range": {
+        "startLine": 939,
+        "startChar": 69,
+        "endLine": 939,
+        "endChar": 71
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7da48a_cef3a07e",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 42
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T21:26:16Z",
+      "side": 1,
+      "message": "Also UNIQUE_DEVICE_STRING_COUNTS.",
+      "range": {
+        "startLine": 956,
+        "startChar": 41,
+        "endLine": 956,
+        "endChar": 61
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
