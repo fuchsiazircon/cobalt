@@ -344,6 +344,29 @@
       },
       "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd33d55_e07050d2",
+        "filename": "src/public/lib/clock_interfaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T23:17:31Z",
+      "side": 1,
+      "message": "What does time_point refer to? I assume it is a system time. If so, it should instead be std::chrono::time_point\u003cstd::chrono::system_clock\u003e? Also should be documented in the comment.",
+      "range": {
+        "startLine": 54,
+        "startChar": 81,
+        "endLine": 54,
+        "endChar": 91
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
