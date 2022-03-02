@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cadddccf_60d04ed0",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T22:26:15Z",
+      "side": 1,
+      "message": "Does that happen before this runs? Add a comment about the process here.",
+      "parentUuid": "610f4749_7495762e",
+      "range": {
+        "startLine": 140,
+        "startChar": 41,
+        "endLine": 140,
+        "endChar": 80
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f75926c_d53d67b8",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 42
