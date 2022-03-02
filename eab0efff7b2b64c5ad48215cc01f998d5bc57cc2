@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3812ad2_dcd46fdb",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-02T16:24:32Z",
+      "side": 1,
+      "message": "This is absolutely right - in the version of this CL that you looked at last, I didn\u0027t realize that the hour ID was shifted by 1 during DST. So in that version, the correct observations would be generated most of the time (but with off-by-1 hour IDs), but time zone transitions like DST start/end would not be handled properly.\n\nI implemented the approach we discussed, using an interface (implemented by each embedding) to convert time points to local time, over this + 2 follow-up CLs. This CL now just adds the new registry option + config validation.",
+      "parentUuid": "fb3abec7_d107aff2",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b010f4_1b55efa6",
