@@ -172,6 +172,30 @@
       },
       "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad6cb74_8f6c2d2c",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-02T22:42:10Z",
+      "side": 1,
+      "message": "I definitely need a default in the short term, until the client implementations are done, but hadn\u0027t decided yet whether to make this a temporary fallback or not. Where do you think is the right place to fail if the converter is not provided -- in the CobaltService constructor (I think this is my preference, in a world where the constructor is fallible), or when an OTHER_TIME_ZONE metric is logged?",
+      "parentUuid": "e1ae667e_488dce88",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 95
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
