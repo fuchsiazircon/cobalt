@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118643ca_1b09221c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:28:19Z",
+      "side": 1,
+      "message": "Still LGTM with 1 nit.",
+      "revId": "1f6b9042ba8fecb2b710673af2105688229a2518",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce106c2_8fef0f14",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:28:19Z",
+      "side": 1,
+      "message": "Should we link to https://iana.org/time-zones in the error message in addition to the proto?",
+      "revId": "1f6b9042ba8fecb2b710673af2105688229a2518",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
