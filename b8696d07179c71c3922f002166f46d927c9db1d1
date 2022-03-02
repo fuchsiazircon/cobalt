@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d60cc4_af4a8c2c",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T22:23:52Z",
+      "side": 0,
+      "message": "Regarding my other comments about using TimeInfos. I think this is the right place to convert a system time to a TimeInfo once. This is where you know which metric this is for, and so you know which TimeZonePolicy and other_time_zone to apply.\n\nOne thing to consider, is that this method should perhaps cache the results of the conversion for each time zone. That way if we have a lot of metrics that use one time zone (e.g. MTV), then the conversion only needs to happen once per observation generation cycle.",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

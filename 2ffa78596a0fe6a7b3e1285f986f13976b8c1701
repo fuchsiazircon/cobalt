@@ -56,6 +56,98 @@
       "message": "src/public/lib/clock_interfaces.h is included in observation_generator.h, so \"$cobalt_root/src/public/lib:clock_interfaces\" should be in public_deps.",
       "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdd5e89_971208b6",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T22:23:52Z",
+      "side": 1,
+      "message": "On Fuchsia, 2 FIDL calls are needed to write this log message. I think it should be zero. Either pass the TimeInfo to this method (as I commented about in the .h file), or log something different.",
+      "range": {
+        "startLine": 114,
+        "startChar": 21,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34cc78a3_4ac597cf",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T22:23:52Z",
+      "side": 1,
+      "message": "This change also adds another FIDL call. Again, I think you would be better off if this method (and the CalculateBackfill) could just deal with TimeInfos.",
+      "range": {
+        "startLine": 191,
+        "startChar": 42,
+        "endLine": 191,
+        "endChar": 55
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c4ddcc_aded4bb2",
+        "filename": "src/local_aggregation_1_1/observation_generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T22:23:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this method is changing. What prevents you from converting the time to a TimeInfo at a higher level and passing it down to these other methods? I think that would result in a cleaner change and less dependence on the time converter.",
+      "range": {
+        "startLine": 89,
+        "startChar": 77,
+        "endLine": 89,
+        "endChar": 85
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ae667e_488dce88",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T22:23:52Z",
+      "side": 1,
+      "message": "Is this a temporary fallback (until you can implement the time zone converter in Fuchsia and other platforms), or permanent? I think it should be temporary, otherwise misconfiguration of the CobaltService will result in bad data.",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 95
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
