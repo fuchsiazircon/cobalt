@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0bc17b_4f9d51e7",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:14:20Z",
+      "side": 1,
+      "message": "I\u0027m not so sure about this error fallback. Should we perhaps just bubble up the Status to the caller of this method? Picking a single default fallback feels bugprone.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfbee1f_ed7f14f5",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:14:20Z",
+      "side": 1,
+      "message": "Same as my comment above.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23277ae_54d7cab2",
+        "filename": "src/lib/util/datetime_util_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:14:20Z",
+      "side": 1,
+      "message": "I don\u0027t see anything here that tests the error case where TimePointToTimeStruct returns a non OK status.",
+      "range": {
+        "startLine": 403,
+        "startChar": 23,
+        "endLine": 403,
+        "endChar": 56
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
