@@ -16,6 +16,46 @@
       "message": "This CL is ready for feedback, though I might upload minor changes after this.",
       "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770fff03_8ebf8fac",
+        "filename": "src/local_aggregation_1_1/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:25:24Z",
+      "side": 1,
+      "message": "src/public/lib/clock_interfaces.h is included in backfill_manager.h, so this should be in the public_deps.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef73f93_5b72af57",
+        "filename": "src/local_aggregation_1_1/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:25:24Z",
+      "side": 1,
+      "message": "src/public/lib/clock_interfaces.h is included in observation_generator.h, so \"$cobalt_root/src/public/lib:clock_interfaces\" should be in public_deps.",
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
