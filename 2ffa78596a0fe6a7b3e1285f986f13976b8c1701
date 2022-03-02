@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "738d8821_7fcd07fc",
+        "filename": "src/local_aggregation_1_1/observation_generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-02T22:37:07Z",
+      "side": 1,
+      "message": "The reason I made this change is that the BackfillManager needs to know the absolute end time (not a TimeInfo with respect to some time zone) in order to properly calculate backfill across time zone transitions. Otherwise, we\u0027ll introduce small inaccuracies like skipping hourly aggregates around the start/end of DST.\n\nThe BackfillManager change in this CL is one of the places where it would be most helpful to get feedback now, actually -- when you have a chance, could you take a look and let me know if it lines up with your expectations?",
+      "parentUuid": "21c4ddcc_aded4bb2",
+      "range": {
+        "startLine": 89,
+        "startChar": 77,
+        "endLine": 89,
+        "endChar": 85
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1ae667e_488dce88",
         "filename": "src/public/cobalt_config.h",
         "patchSetId": 4
