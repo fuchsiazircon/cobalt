@@ -33,6 +33,29 @@
       "message": "Should we link to https://iana.org/time-zones in the error message in addition to the proto?",
       "revId": "1f6b9042ba8fecb2b710673af2105688229a2518",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6782d7d_3d2f6962",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-02T21:33:55Z",
+      "side": 1,
+      "message": "Hour ID is an internal implementation detail. I don\u0027t think we should expose it to our customers.",
+      "range": {
+        "startLine": 394,
+        "startChar": 54,
+        "endLine": 394,
+        "endChar": 61
+      },
+      "revId": "1f6b9042ba8fecb2b710673af2105688229a2518",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
