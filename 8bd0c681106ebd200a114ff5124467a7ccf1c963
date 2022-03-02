@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5f1577_48b3d96d",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b5562c_e002addc",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de2e1951_ab3bd8b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-02T21:26:16Z",
       "side": 1,
       "message": "When is the SELECT_DEFAULT changed to REPORT_ALL? Currently this looks like it will return an error if I don\u0027t set the system_profile_selection on reports like FLEETWIDE_MEANS.",
+      "range": {
+        "startLine": 140,
+        "startChar": 41,
+        "endLine": 140,
+        "endChar": 80
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610f4749_7495762e",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:33:45Z",
+      "side": 1,
+      "message": "See the previous CL in this chain. It\u0027s done in \u0027expand_defaults\u0027: https://fuchsia-review.googlesource.com/c/cobalt/+/602370/37/src/bin/config_parser/src/config_parser/expand_defaults.go",
+      "parentUuid": "de2e1951_ab3bd8b5",
       "range": {
         "startLine": 140,
         "startChar": 41,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d9192f_82f12204",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 42
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f75926c_d53d67b8",
+      "range": {
+        "startLine": 923,
+        "startChar": 48,
+        "endLine": 923,
+        "endChar": 68
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f782254_a7102d1f",
@@ -93,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d507a6_a2c59887",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 42
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f782254_a7102d1f",
+      "range": {
+        "startLine": 939,
+        "startChar": 69,
+        "endLine": 939,
+        "endChar": 71
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f7da48a_cef3a07e",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-03-02T21:26:16Z",
       "side": 1,
       "message": "Also UNIQUE_DEVICE_STRING_COUNTS.",
+      "range": {
+        "startLine": 956,
+        "startChar": 41,
+        "endLine": 956,
+        "endChar": 61
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b332db95_d96e711c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 42
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-02T21:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7da48a_cef3a07e",
       "range": {
         "startLine": 956,
         "startChar": 41,
