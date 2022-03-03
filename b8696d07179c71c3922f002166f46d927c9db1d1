@@ -356,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8c0c989_28c7e83e",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-03T19:55:38Z",
+      "side": 1,
+      "message": "My thought was to make the changes in https://fuchsia-review.googlesource.com/c/cobalt/+/648261 first, and then pass the status through in a follow-up to that CL. (In any case, the code path won\u0027t be used until there is an OTHER_TIME_ZONE metric in the registry). If you\u0027d rather wait to +2 this CL until both of those changes have been reviewed, that\u0027s fine, but it would be great to go ahead with review of fxr/648261 in the meantime if you think this CL is stable enough.",
+      "parentUuid": "856200eb_29cc4670",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edfbee1f_ed7f14f5",
         "filename": "src/lib/util/datetime_util.cc",
         "patchSetId": 4
