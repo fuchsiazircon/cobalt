@@ -332,6 +332,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748b7685_b41396cd",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-03T04:03:36Z",
+      "side": 1,
+      "message": "(obsolete)",
+      "parentUuid": "9f7cf22b_7f02b3c2",
+      "range": {
+        "startLine": 81,
+        "startChar": 37,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68feb57e_e709f289",
@@ -369,6 +393,30 @@
       "side": 1,
       "message": "I don\u0027t think we have to live with it forever, if it\u0027s undesirable -- I think it would be easy enough to clone the system clock and pass in two owned clocks here, for example. (Will follow up in chat on this too.)",
       "parentUuid": "68feb57e_e709f289",
+      "range": {
+        "startLine": 207,
+        "startChar": 68,
+        "endLine": 207,
+        "endChar": 87
+      },
+      "revId": "eab0efff7b2b64c5ad48215cc01f998d5bc57cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6ae8ce_6af7fe65",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-03T04:03:36Z",
+      "side": 1,
+      "message": "(obsolete)",
+      "parentUuid": "11dba7fc_f164df22",
       "range": {
         "startLine": 207,
         "startChar": 68,

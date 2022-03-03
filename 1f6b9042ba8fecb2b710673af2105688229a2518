@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8502e5_b95baece",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-03T04:03:36Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "7ce106c2_8fef0f14",
+      "revId": "1f6b9042ba8fecb2b710673af2105688229a2518",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6782d7d_3d2f6962",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-02T21:33:55Z",
       "side": 1,
       "message": "Hour ID is an internal implementation detail. I don\u0027t think we should expose it to our customers.",
+      "range": {
+        "startLine": 394,
+        "startChar": 54,
+        "endLine": 394,
+        "endChar": 61
+      },
+      "revId": "1f6b9042ba8fecb2b710673af2105688229a2518",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d549072_d2e387d1",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-03T04:03:36Z",
+      "side": 1,
+      "message": "OK, that makes sense. I included it because the existence of hourly reports implies that we also have some kind of notion of hour ID, but I agree it doesn\u0027t need to be made specific here.",
+      "parentUuid": "b6782d7d_3d2f6962",
       "range": {
         "startLine": 394,
         "startChar": 54,
