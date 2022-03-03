@@ -119,6 +119,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41900a4_a2ba5add",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-03T18:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadddccf_60d04ed0",
+      "range": {
+        "startLine": 140,
+        "startChar": 41,
+        "endLine": 140,
+        "endChar": 80
+      },
+      "revId": "8bd0c681106ebd200a114ff5124467a7ccf1c963",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f75926c_d53d67b8",
