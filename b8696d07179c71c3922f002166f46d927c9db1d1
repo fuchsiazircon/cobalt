@@ -402,6 +402,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b3da69_dbf80a37",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-03T20:23:48Z",
+      "side": 1,
+      "message": "I think this CL is probably fine. Just make sure that we change this before any metrics use OTHER_TIME_ZONE.",
+      "parentUuid": "e44c230a_7798eeb1",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edfbee1f_ed7f14f5",
