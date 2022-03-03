@@ -332,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "856200eb_29cc4670",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-03T18:55:57Z",
+      "side": 1,
+      "message": "Can you create that follow-up CL and upload it? I think since the OTHER_TIME_ZONE codepath isn\u0027t used yet I\u0027d be fine with a follow up, but I\u0027d like to see it first.",
+      "parentUuid": "8baeb3b3_5fb259fd",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edfbee1f_ed7f14f5",
         "filename": "src/lib/util/datetime_util.cc",
         "patchSetId": 4
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "(same reply)",
       "parentUuid": "edfbee1f_ed7f14f5",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397accde_8820bda1",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-03T18:55:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6999127_68278187",
       "range": {
         "startLine": 101,
         "startChar": 0,
