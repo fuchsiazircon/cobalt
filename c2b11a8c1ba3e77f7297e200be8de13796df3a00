@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9192e3_7cc593f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-03T04:03:46Z",
+      "side": 1,
+      "message": "PTAL again when you have a chance.",
+      "revId": "c2b11a8c1ba3e77f7297e200be8de13796df3a00",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
