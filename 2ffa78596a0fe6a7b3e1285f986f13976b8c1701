@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4612df05_eb2017c3",
+        "filename": "src/local_aggregation_1_1/backfill_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-03T17:16:27Z",
+      "side": 1,
+      "message": "On further thought, I think hour IDs are needed as we have to generate each hour\u0027s observation independently of other hours for types like HOURLY_NUMERIC_STATS. If we only had types where individual observations don\u0027t matter, like FLEETWIDE_OCCURRENCE_COUNTS, then we may not need Hour IDs.\n\nI also considered another strategy: instead of \"calculating\" all the possible hour IDs between start and end, we could just iterate over the hour IDs between start and end that exist in the local aggregation storage. However, that might have an impact on the privacy encoder\u0027s ability to generate fabricated observations for hour IDs that didn\u0027t have any data.",
+      "parentUuid": "536aebfa_ce9b27cb",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 97
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cdd5e89_971208b6",
         "filename": "src/local_aggregation_1_1/observation_generator.cc",
         "patchSetId": 4
