@@ -16,6 +16,29 @@
       "message": "PTAL again when you have a chance.",
       "revId": "c2b11a8c1ba3e77f7297e200be8de13796df3a00",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b543c0b2_a875bdc7",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-03T17:28:43Z",
+      "side": 1,
+      "message": "The error should be logged here, if you\u0027re going to ignore it.",
+      "range": {
+        "startLine": 305,
+        "startChar": 7,
+        "endLine": 305,
+        "endChar": 11
+      },
+      "revId": "c2b11a8c1ba3e77f7297e200be8de13796df3a00",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
