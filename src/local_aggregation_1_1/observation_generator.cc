@@ -180,15 +180,18 @@ Status ObservationGenerator::GenerateObservationsForReportAggregate(
                                          &current_filtered_system_profile);
   std::map<uint64_t, SystemProfile> system_profile_cache;
 
-  std::vector<util::TimeInfo> to_generate =
+  CB_ASSIGN_OR_RETURN(
+      std::vector<util::TimeInfo> to_generate,
       backfill_manager_.CalculateBackfill(procedure->GetLastTimeInfo(*report_aggregate), end_time,
-                                          *civil_time_converter_, *metric, procedure->IsDaily());
+                                          *civil_time_converter_, *metric, procedure->IsDaily()));
 
   // In general, don't generate observations for the hour ID (if hourly) or the day index (if daily)
   // corresponding to the current time. However, if `report` is a daily expedited report, then do
   // generate observations for the current day.
   if (procedure->IsDaily() && procedure->IsExpedited()) {
-    to_generate.push_back(util::TimeInfo::FromTimePoint(end_time, *civil_time_converter_, *metric));
+    CB_ASSIGN_OR_RETURN(util::TimeInfo end_time_info,
+                        util::TimeInfo::FromTimePoint(end_time, *civil_time_converter_, *metric));
+    to_generate.push_back(end_time_info);
   }
 
   for (util::TimeInfo time_info : to_generate) {
