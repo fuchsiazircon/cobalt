@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455c8334_25015ea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "There are still some unresolved comments here, but it\u0027s ready for another look. Hopefully we can agree on where to convert system times to TimeInfos. I think that something logically equivalent to this change is needed in order to correctly handle time zone transitions (in all cases, including private observation generation). I agree it\u0027s worth introducing some caching, but maybe not in this CL since this isn\u0027t going to be a frequently-used path at first.\n\nOne additional thing I\u0027d like feedback on:\n\nThere is an implicit assumption that the time zone is UTC at this point, in the method that migrates data from AggregationPeriodBuckets: https://fuchsia.googlesource.com/cobalt/+/refs/heads/main/src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.cc#153 (and likewise in the daily case below). I think that\u0027s a one-time migration and probably not worth adding time zone support for -- I\u0027d expect that the migration would have happened by the time OTHER_TIME_ZONE metrics are added, and the change would be somewhat complicated. Does that sound reasonable, given how/when this method will be used?",
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

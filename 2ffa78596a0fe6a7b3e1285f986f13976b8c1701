@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b5ea0d_00fcce8b",
+        "filename": "src/local_aggregation_1_1/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "770fff03_8ebf8fac",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ef73f93_5b72af57",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-02T21:25:24Z",
       "side": 1,
       "message": "src/public/lib/clock_interfaces.h is included in observation_generator.h, so \"$cobalt_root/src/public/lib:clock_interfaces\" should be in public_deps.",
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d15fcbd_94377bd5",
+        "filename": "src/local_aggregation_1_1/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef73f93_5b72af57",
       "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -107,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f9e5337_7be3d63a",
+        "filename": "src/local_aggregation_1_1/backfill_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "Yeah, we need hour IDs to handle aggregations other than SUM over hourly windows. And I don\u0027t think we can simplify the definition much while still generating observations correctly during time zone transitions -- I think Zach\u0027s writeup in https://fuchsia.googlesource.com/cobalt/+/master/docs/hour_id.md explains the issue well. \n\nYou\u0027re correct that we need to calculate the actual sequence of hour IDs (wrt the time zone) in order to generate private observations for all of the necessary aggregation periods, and I think BackfillManager is the natural place to do that.\n\nFWIW, the backwards traversal here is intended to limit the number of conversions we need to do in practice -- usually we won\u0027t need to do any backfill, so we only do one conversion per report here. (This could also be improved by caching, although the cache would have to be maintained over multiple calls to CalculateBackfill() in order.)",
+      "parentUuid": "4612df05_eb2017c3",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 97
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cdd5e89_971208b6",
         "filename": "src/local_aggregation_1_1/observation_generator.cc",
         "patchSetId": 4
@@ -118,6 +184,30 @@
       "writtenOn": "2022-03-02T22:23:52Z",
       "side": 1,
       "message": "On Fuchsia, 2 FIDL calls are needed to write this log message. I think it should be zero. Either pass the TimeInfo to this method (as I commented about in the .h file), or log something different.",
+      "range": {
+        "startLine": 114,
+        "startChar": 21,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0114372_8a229101",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "The *Utc methods don\u0027t use the civil time converter (just the stdlib function `gmtime_r`), so no FIDL calls happen here.\n\nI was unnecessarily duplicating that step though. I\u0027ve added a single method to create a UTC time info and am using it here now.",
+      "parentUuid": "6cdd5e89_971208b6",
       "range": {
         "startLine": 114,
         "startChar": 21,
@@ -141,6 +231,30 @@
       "writtenOn": "2022-03-02T22:23:52Z",
       "side": 1,
       "message": "This change also adds another FIDL call. Again, I think you would be better off if this method (and the CalculateBackfill) could just deal with TimeInfos.",
+      "range": {
+        "startLine": 191,
+        "startChar": 42,
+        "endLine": 191,
+        "endChar": 55
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4558e3_8d365ac3",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "This only adds a FIDL call for OTHER_TIME_ZONE metrics; the code path for UTC and LOCAL metrics just uses stdlib functions. For OTHER_TIME_ZONE metrics, I think we do need to do this calculation (point taken about caching based on time zone, though).\n\nLet\u0027s discuss the CalculateBackfill issue in the thread on BackfillManager.",
+      "parentUuid": "34cc78a3_4ac597cf",
       "range": {
         "startLine": 191,
         "startChar": 42,
@@ -283,6 +397,30 @@
       "side": 1,
       "message": "I think in the construction of the CobaltService this field should eventually be required.",
       "parentUuid": "5ad6cb74_8f6c2d2c",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 95
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13016d8_f8ec183b",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-04T00:22:40Z",
+      "side": 1,
+      "message": "OK, I think I agree that should be the eventual plan (once the constructor can fail and clients are able to handle the error) Do you think there\u0027s any action needed in this CL?",
+      "parentUuid": "97e678f3_52080f84",
       "range": {
         "startLine": 282,
         "startChar": 5,
