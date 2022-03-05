@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555bee43_cb575555",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-03-05T00:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c225d498_32a3b8ca",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 80
+      },
+      "revId": "61f545cc27d33376b709da7b7ed97a3e33e32741",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c9d4f4_74a3b436",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-05T00:03:38Z",
       "side": 1,
       "message": "It\u0027s generally a good idea to keep unit tests focused, as you\u0027re doing here, but I think it would be OK to combine the two *Succeeds tests (and, separately, the two *Fails tests) in order to avoid repeating the setup. In general, the two Get* methods should either both work or both fail for the same set of report types.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 62
+      },
+      "revId": "61f545cc27d33376b709da7b7ed97a3e33e32741",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa20f125_dbe74e8b",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-03-05T00:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c9d4f4_74a3b436",
       "range": {
         "startLine": 177,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2ba06b_a62cd5bd",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-03-05T00:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d71bb293_fe542fb7",
+      "range": {
+        "startLine": 184,
+        "startChar": 7,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "61f545cc27d33376b709da7b7ed97a3e33e32741",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee1916c5_92f93b05",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-05T00:03:38Z",
       "side": 1,
       "message": "How about checking that the result is OK instead (otherwise we might miss some other undesirable error, as happened for the IsImplemented test)? `EXPECT_TRUE(PrivacyEncoder::GetNumCountMinCellsPerHash(...).ok())` should work.",
+      "range": {
+        "startLine": 186,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "61f545cc27d33376b709da7b7ed97a3e33e32741",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed0aec2_fd42e049",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-03-05T00:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee1916c5_92f93b05",
       "range": {
         "startLine": 186,
         "startChar": 3,
@@ -133,6 +229,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6b4036_f047e145",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-03-05T00:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb4f6ad_0bce8d78",
+      "range": {
+        "startLine": 995,
+        "startChar": 34,
+        "endLine": 995,
+        "endChar": 56
+      },
+      "revId": "61f545cc27d33376b709da7b7ed97a3e33e32741",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6533de4_12015eac",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-05T00:03:38Z",
       "side": 1,
       "message": "A useful macros to know when you\u0027re working with Status and StatusOr is `CB_ASSERT_OK_AND_ASSIGN` (defined in src/public/lib/statusor/status_macros.h). It\u0027s a Cobalt version of the `ASSERT_OK_AND_ASSIGN` macro that\u0027s very commonly used with absl::StatusOr. You can write this assignment/expectation a bit more concisely as:\n\n`CB_ASSERT_OK_AND_ASSIGN(uint64_t max_index, PrivacyEncoder::MaxIndexForReport(metric_def, report_def));`\n`EXPECT_EQ(expected_max_index, max_index);`\n\nand that\u0027ll produce a reasonable error message if the assertion fails.",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 56
+      },
+      "revId": "61f545cc27d33376b709da7b7ed97a3e33e32741",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b10b47c_9a688417",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-03-05T00:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6533de4_12015eac",
       "range": {
         "startLine": 999,
         "startChar": 0,
