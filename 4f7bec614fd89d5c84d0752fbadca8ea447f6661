@@ -16,6 +16,23 @@
       "message": "Hi Zach, here\u0027s the CL we talked about on https://fuchsia-review.googlesource.com/c/cobalt/+/648142. (Might change depending on review for https://fuchsia-review.googlesource.com/c/cobalt/+/648261.)",
       "revId": "4f7bec614fd89d5c84d0752fbadca8ea447f6661",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f9dcf7_82d9d1d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-05T00:18:42Z",
+      "side": 1,
+      "message": "Thanks for doing this. LGTM.",
+      "revId": "4f7bec614fd89d5c84d0752fbadca8ea447f6661",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
