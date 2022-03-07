@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441b7471_3789166a",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-07T17:26:56Z",
+      "side": 1,
+      "message": "I think it would make sense to combine this with the previous test, just move line 225 into the `for` block at line 204.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 54
+      },
+      "revId": "004e8ad2c9c5bd02e9dc05526aa2e38c4b2dff71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
