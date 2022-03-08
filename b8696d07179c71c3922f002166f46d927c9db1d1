@@ -70,6 +70,30 @@
       },
       "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bac3b4_419fee8b",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-08T18:29:47Z",
+      "side": 0,
+      "message": "How about we take a look at this together so I can understand what you\u0027re suggesting?\n\nThere are two different TimeInfos that we might want to pass around, and we can\u0027t necessarily calculate one of those TimeInfos from another. If `system_time` is the time point when GenerateObservationsOnce() is called, then we need\n- The TimeInfo of `system_time` itself (for expedited reports, and to calculate the backstop day index)\n- The TimeInfo of `system_time - kOneHour` (to get the largest hour ID that we might need to backfill). The hour ID here might differ from that of `system_time` by 1, 2, or 3 depending on whether/how the DST status is changing at that hour mark.\n\n(To backfill previous hours, we\u0027d also need the TimeInfo of `system_time - n * kOneHour`, but I think you\u0027re suggesting we should still pass `system_time` to BackfillManager so that it can calculate those TimeInfos as needed.)",
+      "parentUuid": "fe87e7be_a992fa7d",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

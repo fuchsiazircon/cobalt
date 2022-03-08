@@ -58,6 +58,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97c3d4c_95678bc2",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-08T18:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410654a7_75397d6a",
+      "range": {
+        "startLine": 231,
+        "startChar": 18,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b761662_5ee1461e",
@@ -117,6 +141,30 @@
       "writtenOn": "2022-03-08T00:21:41Z",
       "side": 1,
       "message": "I think these can be replaced with `TimeToDayIndex() - 1` calls instead.",
+      "range": {
+        "startLine": 251,
+        "startChar": 41,
+        "endLine": 251,
+        "endChar": 62
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ad71e7_9a4de3a4",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-08T18:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7bb601d_2eb8418e",
       "range": {
         "startLine": 251,
         "startChar": 41,

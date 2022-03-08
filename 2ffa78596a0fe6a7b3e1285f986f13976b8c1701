@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "743ae6b1_e1054918",
+        "filename": "src/local_aggregation_1_1/backfill_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-08T18:29:47Z",
+      "side": 1,
+      "message": "It is possible that the difference in hour IDs is equal to 1 -- only for 1 hour a year (for time zones with DST), but if we want to get that hour right, then checking for a gap of 2 wouldn\u0027t work.",
+      "parentUuid": "fed38a21_99acbf07",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 97
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cdd5e89_971208b6",
         "filename": "src/local_aggregation_1_1/observation_generator.cc",
         "patchSetId": 4
