@@ -33,6 +33,98 @@
       "message": "This looks pretty reasonable to me, once Cameron\u0027s comments are addressed.",
       "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410654a7_75397d6a",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 1,
+      "message": "I think this can be removed now, if you adopt my suggestion in the CobaltService.",
+      "range": {
+        "startLine": 231,
+        "startChar": 18,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b761662_5ee1461e",
+        "filename": "src/local_aggregation_1_1/backfill_manager_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 1,
+      "message": "Another way to test this is to use the clock to generate all possible hour IDs from start to finish, and making sure that they are all included in the output. I did this using LOCAL time by increasing the click by one minute and adding all of the resulting hour_ids to a set in a test I wrote locally to try out the current support for timezones with LOCAL:\n\n```\nTEST(BackfillManager, HourlyBackstopStartOfDst) {\n  BackfillManager manager(3);\n  // const uint32_t kStartDayIndex \u003d 100;\n  // Start 13th March 2022 at Midnight, UTC. Daylight savings day.\n  std::tm kStartingTime \u003d {\n      .tm_sec \u003d 0,\n      .tm_min \u003d 0,\n      .tm_hour \u003d 0,\n      .tm_mday \u003d 13,   // 13th\n      .tm_mon \u003d 2,     // March\n      .tm_year \u003d 122,  // 2022\n  };\n  const std::chrono::time_point\u003cstd::chrono::system_clock\u003e kStartingTimePoint \u003d\n      std::chrono::system_clock::from_time_t(timegm(\u0026kStartingTime));\n  const uint32_t kStartHourId \u003d\n      util::TimeInfo::FromTimePoint(kStartingTimePoint, MetricDefinition_TimeZonePolicy_LOCAL)\n          .hour_id;\n  // End one day later on 14th March 2022 at Midnight, UTC. Should be DST now.\n  std::tm kEndingTime \u003d {\n      .tm_sec \u003d 10,\n      .tm_min \u003d 0,\n      .tm_hour \u003d 0,\n      .tm_mday \u003d 14,   // 14th\n      .tm_mon \u003d 2,     // March\n      .tm_year \u003d 122,  // 2022\n  };\n  const std::chrono::time_point\u003cstd::chrono::system_clock\u003e kEndingTimePoint \u003d\n      std::chrono::system_clock::from_time_t(timegm(\u0026kEndingTime));\n  const uint32_t kEndHourId \u003d\n      util::TimeInfo::FromTimePoint(kEndingTimePoint, MetricDefinition_TimeZonePolicy_LOCAL)\n          .hour_id;\n\n  std::vector\u003cuint32_t\u003e hour_sequence \u003d ToHourIds(manager.CalculateBackfill(\n      TimeInfo::FromHourId(kStartHourId), TimeInfo::FromHourId(kEndHourId),\n      MetricDefinition_TimeZonePolicy_LOCAL, false));\n\n  // Generate all possible hour IDs from start to end.\n  std::set\u003cuint32_t\u003e hour_ids;\n  std::chrono::time_point\u003cstd::chrono::system_clock\u003e time \u003d kStartingTimePoint;\n  while (time \u003c kEndingTimePoint) {\n    hour_ids.insert(\n        util::TimeInfo::FromTimePoint(time, MetricDefinition_TimeZonePolicy_LOCAL).hour_id);\n    time +\u003d std::chrono::minutes(1);\n  }\n  hour_ids.erase(kStartHourId);\n  EXPECT_THAT(hour_sequence, testing::UnorderedElementsAreArray(hour_ids));\n}\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 11
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34d6787_8dbc3181",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 1,
+      "message": "Perhaps this makes more sense in the BackfillManager now? I think you would just need to pass in the IsExpedited boolean. Though now that you\u0027re passing in the metric definition, so the BackfillManager is more complex anyway, perhaps just pass in the procedure and the report_aggregate and let the BackfillManager do all this work. I think it should be more readable to have all this logic in one place.",
+      "range": {
+        "startLine": 190,
+        "startChar": 41,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bb601d_2eb8418e",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 1,
+      "message": "I think these can be replaced with `TimeToDayIndex() - 1` calls instead.",
+      "range": {
+        "startLine": 251,
+        "startChar": 41,
+        "endLine": 251,
+        "endChar": 62
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

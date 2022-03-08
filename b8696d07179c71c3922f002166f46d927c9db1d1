@@ -46,6 +46,30 @@
       },
       "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe87e7be_a992fa7d",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 0,
+      "message": "I think you could still calculate the end_time_info once here and pass it around.",
+      "parentUuid": "31a5b8dc_628350db",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "b8696d07179c71c3922f002166f46d927c9db1d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

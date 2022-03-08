@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fed38a21_99acbf07",
+        "filename": "src/local_aggregation_1_1/backfill_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 1,
+      "message": "I think you can do zero conversions in the most common case of calling this method one hour after the previous generation run. If the end_info.hour_id is 2 (or perhaps 4) off from the last_time_info.hour_id, then the only one to generate is the end_info.\n\nNo need to add caching now, but perhaps a bug and TODO would be useful to track the issue.",
+      "parentUuid": "0f9e5337_7be3d63a",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 97
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cdd5e89_971208b6",
         "filename": "src/local_aggregation_1_1/observation_generator.cc",
         "patchSetId": 4
@@ -421,6 +445,30 @@
       "side": 1,
       "message": "OK, I think I agree that should be the eventual plan (once the constructor can fail and clients are able to handle the error) Do you think there\u0027s any action needed in this CL?",
       "parentUuid": "97e678f3_52080f84",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 95
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1f12c5_410b2ecd",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T00:21:41Z",
+      "side": 1,
+      "message": "I don\u0027t think the constructor needs to be able to fail to make this required. Today the file_system input is required and would cause a CHECK failure if it was not provided. You can do the same here.\n\nI think the actions for this CL are:\n- update the comments to indicate this is required.\n\nThen in followup CLs:\n- pass in the FIDL implementation of the interface in Fuchsia\n- pass in the Absl implementation of the interface in other platforms\n- change the CobaltService to CHECK this is set",
+      "parentUuid": "f13016d8_f8ec183b",
       "range": {
         "startLine": 282,
         "startChar": 5,
