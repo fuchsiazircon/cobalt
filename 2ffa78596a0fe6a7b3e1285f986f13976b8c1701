@@ -219,6 +219,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17aa0e5_456c1a8f",
+        "filename": "src/local_aggregation_1_1/backfill_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-08T19:48:03Z",
+      "side": 1,
+      "message": "I was only suggesting this as a short-circuit that would work most of the time. The rest of the time you would detect it wouldn\u0027t work (by the difference being not a multiple of 2) and fall back to doing the current calculation.\n\nBut I think we discussed this optimization f2f and decided not to do it at this time.",
+      "parentUuid": "743ae6b1_e1054918",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 97
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cdd5e89_971208b6",
