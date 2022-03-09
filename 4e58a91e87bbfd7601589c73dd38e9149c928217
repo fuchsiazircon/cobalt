@@ -39,6 +39,30 @@
       },
       "revId": "4e58a91e87bbfd7601589c73dd38e9149c928217",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adad80f1_612a0431",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T17:19:32Z",
+      "side": 1,
+      "message": "The conversion is from hour id (`uint32_t`) -\u003e unix seconds (`int64_t`) -\u003e system time (`std::chrono::system_clock::time_point`). I don\u0027t think we have a util to go directly from hour id to time point.",
+      "parentUuid": "7c28146e_38ec6de3",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 280,
+        "endChar": 31
+      },
+      "revId": "4e58a91e87bbfd7601589c73dd38e9149c928217",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
