@@ -33,47 +33,46 @@ class InternalMetrics {
   static std::unique_ptr<InternalMetrics> NewWithLogger(LoggerInterface* logger,
                                                         DiagnosticsInterface* diagnostics);
 
-  // LoggerCalled (cobalt_internal::metrics::logger_calls_made) and
-  // (cobalt_internal::metrics::per_project_logger_calls_made) are logged for
-  // every call to Logger along with which method was called and the project
-  // that called it.
-  virtual void LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method,
+  // LoggerCalled (cobalt_internal::metrics::logger_calls_made_migrated) and
+  // (cobalt_internal::metrics::per_project_logger_calls_made_migrated) are
+  // logged for every call to Logger along with which method was called and
+  // the project that called it.
+  virtual void LoggerCalled(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod method,
                             const Project& project) = 0;
 
-  // cobalt_internal::metrics::per_device_bytes_uploaded is logged when the
-  // Clearcut Uploader attempts or succeeds to upload observations from the
-  // device.
-  virtual void BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
+  // cobalt_internal::metrics::bytes_uploaded is logged when the Clearcut
+  // Uploader attempts or succeeds to upload observations from the device.
+  virtual void BytesUploaded(BytesUploadedMetricDimensionStatus upload_status,
                              size_t byte_count) = 0;
 
-  // cobalt_internal::metrics::per_project_bytes_uploaded is logged when the
-  // Shipping Manager attempts or succeeds to store observations on the device.
-  virtual void BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus upload_status,
+  // cobalt_internal::metrics::per_project_bytes_uploaded_migrated is logged when
+  // the Shipping Manager attempts or succeeds to store observations on the device.
+  virtual void BytesUploaded(PerProjectBytesUploadedMigratedMetricDimensionStatus upload_status,
                              size_t byte_count, uint32_t customer_id, uint32_t project_id) = 0;
 
-  // cobalt_internal::metrics::per_project_bytes_stored is logged when the
+  // cobalt_internal::metrics::per_project_bytes_stored_migrated is logged when the
   // Observation Store attempts or succeeds to store observations on the device.
-  virtual void BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status,
+  virtual void BytesStored(PerProjectBytesStoredMigratedMetricDimensionStatus upload_status,
                            size_t byte_count, uint32_t customer_id, uint32_t project_id) = 0;
 
-  // cobalt_internal::metrics::idle_observation_upload is logged when the
+  // cobalt_internal::metrics::idle_observation_upload_migrated is logged when the
   // Shipping Manager encrypts and uploads observations.
-  virtual void IdleObservationUpload(IdleObservationUploadMetricDimensionDeviceState state) = 0;
+  virtual void IdleObservationUpload(
+      IdleObservationUploadMigratedMetricDimensionDeviceState state) = 0;
 
-  // cobalt_internal::metrics::inaccurate_clock_events_cached is logged when the
-  // UndatedEventManager saves an event while the clock is inaccurate.
-  virtual void InaccurateClockEventsCached(int64_t event_count, uint32_t customer_id,
-                                           uint32_t project_id) = 0;
+  // cobalt_internal::metrics::inaccurate_clock_events_cached_migrated is logged when
+  // the UndatedEventManager saves an event while the clock is inaccurate.
+  virtual void InaccurateClockEventsCached(int64_t event_count) = 0;
 
-  // cobalt_internal::metrics::inaccurate_clock_events_dropped is logged when the
-  // UndatedEventManager drops a saved event while the clock is inaccurate and it runs out of space.
-  virtual void InaccurateClockEventsDropped(int64_t event_count, uint32_t customer_id,
-                                            uint32_t project_id) = 0;
+  // cobalt_internal::metrics::inaccurate_clock_events_dropped_migrated is logged when
+  // the UndatedEventManager drops a saved event while the clock is inaccurate and it
+  // runs out of space.
+  virtual void InaccurateClockEventsDropped(int64_t event_count) = 0;
 
-  // cobalt_internal::metrics::set_software_distribution_info_called is logged
+  // cobalt_internal::metrics::set_software_distribution_info_called_migrated is logged
   // when the SystemData receives SoftwareDistributionInfo.
   virtual void SetSoftwareDistributionInfoCalled(
-      SetSoftwareDistributionInfoCalledEventCodes event_codes) = 0;
+      SetSoftwareDistributionInfoCalledMigratedEventCodes event_codes) = 0;
 
   // Used to mark which class this disk usage is coming from. Can be:
   // - ObservationStore
@@ -82,7 +81,7 @@ class InternalMetrics {
   // - ObservationHistory
   using StorageClass = MetricsMetricDimensionStorageClass;
 
-  // cobalt_internal::metrics::storage_usage is used to track how much data is stored per-class on
+  // cobalt_internal::metrics::store_usage is used to track how much data is stored per-class on
   // disk.
   virtual void TrackDiskUsage(StorageClass storage_class, size_t bytes, int64_t max_bytes) = 0;
   void TrackDiskUsage(StorageClass storage_class, size_t bytes) {
@@ -106,32 +105,33 @@ class InternalMetrics {
 // no LoggerInterface* was provided.
 class NoOpInternalMetrics : public InternalMetrics {
  public:
-  void LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method,
+  void LoggerCalled(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod method,
                     const Project& project) override {}
 
-  void BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-                     size_t byte_count) override {}
+  void BytesUploaded(BytesUploadedMetricDimensionStatus upload_status, size_t byte_count) override {
+  }
+
+  // TODO(fxbug.dev/85571): NOLINTBEGIN(bugprone-easily-swappable-parameters)
+  void BytesUploaded(PerProjectBytesUploadedMigratedMetricDimensionStatus upload_status,
+                     size_t byte_count, uint32_t customer_id, uint32_t project_id) override {}
+  // NOLINTEND(bugprone-easily-swappable-parameters)
+
+  // TODO(fxbug.dev/85571): NOLINTBEGIN(bugprone-easily-swappable-parameters)
+  void BytesStored(PerProjectBytesStoredMigratedMetricDimensionStatus upload_status,
+                   size_t byte_count, uint32_t customer_id, uint32_t project_id) override {}
+  // NOLINTEND(bugprone-easily-swappable-parameters)
+
+  void IdleObservationUpload(
+      IdleObservationUploadMigratedMetricDimensionDeviceState state) override {}
 
   // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-  void BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus upload_status, size_t byte_count,
-                     uint32_t customer_id, uint32_t project_id) override {}
+  void InaccurateClockEventsCached(int64_t event_count) override {}
 
   // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-  void BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status, size_t byte_count,
-                   uint32_t customer_id, uint32_t project_id) override {}
-
-  void IdleObservationUpload(IdleObservationUploadMetricDimensionDeviceState state) override {}
-
-  // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-  void InaccurateClockEventsCached(int64_t event_count, uint32_t customer_id,
-                                   uint32_t project_id) override {}
-
-  // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-  void InaccurateClockEventsDropped(int64_t event_count, uint32_t customer_id,
-                                    uint32_t project_id) override {}
+  void InaccurateClockEventsDropped(int64_t event_count) override {}
 
   void SetSoftwareDistributionInfoCalled(
-      SetSoftwareDistributionInfoCalledEventCodes event_codes) override {}
+      SetSoftwareDistributionInfoCalledMigratedEventCodes event_codes) override {}
 
   // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
   void TrackDiskUsage(StorageClass storage_class, size_t bytes, int64_t max_bytes) override {}
@@ -150,28 +150,26 @@ class InternalMetricsImpl : public InternalMetrics {
  public:
   InternalMetricsImpl(LoggerInterface* logger, DiagnosticsInterface* diagnostics);
 
-  void LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method,
+  void LoggerCalled(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod method,
                     const Project& project) override;
 
-  void BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-                     size_t byte_count) override;
+  void BytesUploaded(BytesUploadedMetricDimensionStatus upload_status, size_t byte_count) override;
 
-  void BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus upload_status, size_t byte_count,
-                     uint32_t customer_id, uint32_t project_id) override;
+  void BytesUploaded(PerProjectBytesUploadedMigratedMetricDimensionStatus upload_status,
+                     size_t byte_count, uint32_t customer_id, uint32_t project_id) override;
 
-  void BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status, size_t byte_count,
-                   uint32_t customer_id, uint32_t project_id) override;
+  void BytesStored(PerProjectBytesStoredMigratedMetricDimensionStatus upload_status,
+                   size_t byte_count, uint32_t customer_id, uint32_t project_id) override;
 
-  void IdleObservationUpload(IdleObservationUploadMetricDimensionDeviceState state) override;
+  void IdleObservationUpload(
+      IdleObservationUploadMigratedMetricDimensionDeviceState state) override;
 
-  void InaccurateClockEventsCached(int64_t event_count, uint32_t customer_id,
-                                   uint32_t project_id) override;
+  void InaccurateClockEventsCached(int64_t event_count) override;
 
-  void InaccurateClockEventsDropped(int64_t event_count, uint32_t customer_id,
-                                    uint32_t project_id) override;
+  void InaccurateClockEventsDropped(int64_t event_count) override;
 
   void SetSoftwareDistributionInfoCalled(
-      SetSoftwareDistributionInfoCalledEventCodes event_codes) override;
+      SetSoftwareDistributionInfoCalledMigratedEventCodes event_codes) override;
 
   void TrackDiskUsage(StorageClass storage_class, size_t bytes, int64_t max_bytes) override;
 
@@ -221,56 +219,54 @@ class InternalMetricsPauseWrapper : public InternalMetrics {
   explicit InternalMetricsPauseWrapper(InternalMetrics* internal_metrics)
       : wrapped_internal_metrics_(internal_metrics), paused_(false) {}
 
-  void LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method,
+  void LoggerCalled(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod method,
                     const Project& project) override {
     if (!paused_) {
       wrapped_internal_metrics_->LoggerCalled(method, project);
     }
   }
 
-  void BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-                     size_t byte_count) override {
+  void BytesUploaded(BytesUploadedMetricDimensionStatus upload_status, size_t byte_count) override {
     if (!paused_) {
       wrapped_internal_metrics_->BytesUploaded(upload_status, byte_count);
     }
   }
 
-  void BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus upload_status, size_t byte_count,
-                     uint32_t customer_id, uint32_t project_id) override {
+  void BytesUploaded(PerProjectBytesUploadedMigratedMetricDimensionStatus upload_status,
+                     size_t byte_count, uint32_t customer_id, uint32_t project_id) override {
     if (!paused_) {
       wrapped_internal_metrics_->BytesUploaded(upload_status, byte_count, customer_id, project_id);
     }
   }
 
-  void BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status, size_t byte_count,
-                   uint32_t customer_id, uint32_t project_id) override {
+  void BytesStored(PerProjectBytesStoredMigratedMetricDimensionStatus upload_status,
+                   size_t byte_count, uint32_t customer_id, uint32_t project_id) override {
     if (!paused_) {
       wrapped_internal_metrics_->BytesStored(upload_status, byte_count, customer_id, project_id);
     }
   }
 
-  void IdleObservationUpload(IdleObservationUploadMetricDimensionDeviceState state) override {
+  void IdleObservationUpload(
+      IdleObservationUploadMigratedMetricDimensionDeviceState state) override {
     if (!paused_) {
       wrapped_internal_metrics_->IdleObservationUpload(state);
     }
   }
 
-  void InaccurateClockEventsCached(int64_t event_count, uint32_t customer_id,
-                                   uint32_t project_id) override {
+  void InaccurateClockEventsCached(int64_t event_count) override {
     if (!paused_) {
-      wrapped_internal_metrics_->InaccurateClockEventsCached(event_count, customer_id, project_id);
+      wrapped_internal_metrics_->InaccurateClockEventsCached(event_count);
     }
   }
 
-  void InaccurateClockEventsDropped(int64_t event_count, uint32_t customer_id,
-                                    uint32_t project_id) override {
+  void InaccurateClockEventsDropped(int64_t event_count) override {
     if (!paused_) {
-      wrapped_internal_metrics_->InaccurateClockEventsDropped(event_count, customer_id, project_id);
+      wrapped_internal_metrics_->InaccurateClockEventsDropped(event_count);
     }
   }
 
   void SetSoftwareDistributionInfoCalled(
-      SetSoftwareDistributionInfoCalledEventCodes event_codes) override {
+      SetSoftwareDistributionInfoCalledMigratedEventCodes event_codes) override {
     if (!paused_) {
       wrapped_internal_metrics_->SetSoftwareDistributionInfoCalled(event_codes);
     }
