@@ -16,6 +16,29 @@
       "message": "I checked that `fx test cobalt_testapp_no_network` passes with this change (and the submitted time zone changes). Sorry I didn\u0027t do that the first time around!",
       "revId": "4e58a91e87bbfd7601589c73dd38e9149c928217",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c28146e_38ec6de3",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-09T16:51:35Z",
+      "side": 1,
+      "message": "It looks like you\u0027re converting to Unix seconds and then back from Unix seconds. Why is that needed?",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 280,
+        "endChar": 31
+      },
+      "revId": "4e58a91e87bbfd7601589c73dd38e9149c928217",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
