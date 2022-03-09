@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d608b4_c08acc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T05:45:25Z",
+      "side": 1,
+      "message": "I checked that `fx test cobalt_testapp_no_network` passes with this change (and the submitted time zone changes). Sorry I didn\u0027t do that the first time around!",
+      "revId": "4e58a91e87bbfd7601589c73dd38e9149c928217",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
