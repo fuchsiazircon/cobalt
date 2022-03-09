@@ -16,6 +16,24 @@
       "message": "I split out the cobalt config roll into a separate CL, as that blocks https://fxrev.dev/655928, and the rest of the changes here are blocked on clang tidy errors: http://fxbug.dev/95383",
       "revId": "6bd15ea15012ff95d71b8a1445f8a4d616200c6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92958a1f_14817011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-09T23:31:09Z",
+      "side": 1,
+      "message": "will re-add reviewers once the blocking bug is resolved",
+      "parentUuid": "3830c5f8_0d2bc7eb",
+      "revId": "6bd15ea15012ff95d71b8a1445f8a4d616200c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
