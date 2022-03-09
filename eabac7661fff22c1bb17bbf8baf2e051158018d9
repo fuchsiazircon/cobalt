@@ -105,6 +105,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac96a827_784d1619",
+        "filename": "src/local_aggregation_1_1/backfill_manager_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T00:04:30Z",
+      "side": 1,
+      "message": "Added tests like this for start + end of DST.",
+      "parentUuid": "5b761662_5ee1461e",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 11
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34d6787_8dbc3181",
@@ -118,6 +142,30 @@
       "writtenOn": "2022-03-08T00:21:41Z",
       "side": 1,
       "message": "Perhaps this makes more sense in the BackfillManager now? I think you would just need to pass in the IsExpedited boolean. Though now that you\u0027re passing in the metric definition, so the BackfillManager is more complex anyway, perhaps just pass in the procedure and the report_aggregate and let the BackfillManager do all this work. I think it should be more readable to have all this logic in one place.",
+      "range": {
+        "startLine": 190,
+        "startChar": 41,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "eabac7661fff22c1bb17bbf8baf2e051158018d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1ca4d1_fa4d9ebc",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T00:04:30Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. I added a TODO for fxb/92131 here instead of making the change in this CL, since this change would involve writing some new tests for BackfillManager and this change is already pretty big.",
+      "parentUuid": "c34d6787_8dbc3181",
       "range": {
         "startLine": 190,
         "startChar": 41,

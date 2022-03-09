@@ -243,6 +243,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0734631b_58d5d8f1",
+        "filename": "src/local_aggregation_1_1/backfill_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T00:04:30Z",
+      "side": 1,
+      "message": "Sounds good. (We\u0027d still have to do the calculation once to see that the difference was not a multiple of 2! But with some precomputation/caching we can cut out almost all of these calls.) I added a TODO for fxb/92131 for caching.",
+      "parentUuid": "c17aa0e5_456c1a8f",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 97
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cdd5e89_971208b6",
@@ -408,6 +432,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecfed64_adad1c79",
+        "filename": "src/local_aggregation_1_1/observation_generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T00:04:30Z",
+      "side": 1,
+      "message": "(discussion resolved in the thread on BackfillManager)",
+      "parentUuid": "30d3b40a_06c9a86b",
+      "range": {
+        "startLine": 89,
+        "startChar": 77,
+        "endLine": 89,
+        "endChar": 85
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ae667e_488dce88",
@@ -517,6 +565,30 @@
       "side": 1,
       "message": "I don\u0027t think the constructor needs to be able to fail to make this required. Today the file_system input is required and would cause a CHECK failure if it was not provided. You can do the same here.\n\nI think the actions for this CL are:\n- update the comments to indicate this is required.\n\nThen in followup CLs:\n- pass in the FIDL implementation of the interface in Fuchsia\n- pass in the Absl implementation of the interface in other platforms\n- change the CobaltService to CHECK this is set",
       "parentUuid": "f13016d8_f8ec183b",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 95
+      },
+      "revId": "2ffa78596a0fe6a7b3e1285f986f13976b8c1701",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bdbcdb_b3de0758",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-09T00:04:30Z",
+      "side": 1,
+      "message": "Added a comment and a TODO for fxb/92131 for this.",
+      "parentUuid": "ff1f12c5_410b2ecd",
       "range": {
         "startLine": 282,
         "startChar": 5,
