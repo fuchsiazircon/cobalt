@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56eb18b0_40953dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-09T23:28:53Z",
+      "side": 1,
+      "message": "FYI I split the cobalt_config change up from the rest of the changes, as this blocks https://fxrev.dev/655928",
+      "revId": "c1a8a3ac7ad3dc8cf21e3e7ff99f1682ab581be8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
