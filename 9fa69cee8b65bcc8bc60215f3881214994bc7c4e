@@ -82,6 +82,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f463c01d_9309ba80",
+        "filename": "src/algorithms/privacy/poisson.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-03-09T17:25:07Z",
+      "side": 1,
+      "message": "As discussed, there are some issues with bringing in another library. Otherwise, done.",
+      "parentUuid": "117dec1b_1b3cc4be",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc71651b_dc7c6901",
@@ -95,6 +119,30 @@
       "writtenOn": "2022-02-25T03:06:57Z",
       "side": 1,
       "message": "Would this be more efficient to write as\nlambda / (std::exp(lambda) - 1) ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95fbcee_a4a03b64",
+        "filename": "src/algorithms/random/distributions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-03-09T17:25:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc71651b_dc7c6901",
       "range": {
         "startLine": 59,
         "startChar": 20,
@@ -128,6 +176,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9df995c_373ecd3d",
+        "filename": "src/algorithms/random/distributions_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-03-09T17:25:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e390427_d6a3460e",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f35ef202_0f769a22",
@@ -141,6 +213,30 @@
       "writtenOn": "2022-02-25T03:06:57Z",
       "side": 1,
       "message": "I verified this calculation, but since this is a slightly non-trivial derivation, can you add some short comments in the code explaining it? Also, I have the same question as above: is sigma meant to be variance or standard deviation?",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "9fa69cee8b65bcc8bc60215f3881214994bc7c4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52736c28_62213b0f",
+        "filename": "src/algorithms/random/distributions_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-03-09T17:25:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f35ef202_0f769a22",
       "range": {
         "startLine": 96,
         "startChar": 9,
