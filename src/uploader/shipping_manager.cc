@@ -294,17 +294,17 @@ void ShippingManager::SendAllEnvelopes() {
     return;
   }
 
-  auto state = logger::IdleObservationUploadMetricDimensionDeviceState::Unreported;
+  auto state = logger::IdleObservationUploadMigratedMetricDimensionDeviceState::Unreported;
   if (activity_listener_ != nullptr) {
     switch (activity_listener_->state()) {
       case ActivityState::ACTIVE:
-        state = logger::IdleObservationUploadMetricDimensionDeviceState::Active;
+        state = logger::IdleObservationUploadMigratedMetricDimensionDeviceState::Active;
         break;
       case ActivityState::UNKNOWN:
-        state = logger::IdleObservationUploadMetricDimensionDeviceState::Unknown;
+        state = logger::IdleObservationUploadMigratedMetricDimensionDeviceState::Unknown;
         break;
       case ActivityState::IDLE:
-        state = logger::IdleObservationUploadMetricDimensionDeviceState::Idle;
+        state = logger::IdleObservationUploadMigratedMetricDimensionDeviceState::Idle;
         break;
     }
   }
@@ -411,7 +411,7 @@ Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const Envelo
   for (const auto& observation_batch : envelope.batch()) {
     const auto& metadata = observation_batch.meta_data();
     internal_metrics_->BytesUploaded(
-        logger::PerProjectBytesUploadedMetricDimensionStatus::Attempted,
+        logger::PerProjectBytesUploadedMigratedMetricDimensionStatus::Attempted,
         observation_batch.ByteSizeLong(), metadata.customer_id(), metadata.project_id());
   }
 
@@ -441,7 +441,7 @@ Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const Envelo
     for (const auto& observation_batch : envelope.batch()) {
       const auto& metadata = observation_batch.meta_data();
       internal_metrics_->BytesUploaded(
-          logger::PerProjectBytesUploadedMetricDimensionStatus::Succeeded,
+          logger::PerProjectBytesUploadedMigratedMetricDimensionStatus::Succeeded,
           observation_batch.GetCachedSize(), metadata.customer_id(), metadata.project_id());
     }
   }
