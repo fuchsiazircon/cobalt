@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3830c5f8_0d2bc7eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-09T23:29:52Z",
+      "side": 1,
+      "message": "I split out the cobalt config roll into a separate CL, as that blocks https://fxrev.dev/655928, and the rest of the changes here are blocked on clang tidy errors: http://fxbug.dev/95383",
+      "revId": "6bd15ea15012ff95d71b8a1445f8a4d616200c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
