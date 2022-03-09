@@ -33,13 +33,14 @@ TEST_F(InternalMetricsImplTest, LoggerCalled) {
   testing::FakeLogger logger;
   InternalMetricsImpl metrics(&logger, nullptr);
 
-  metrics.LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod::LogMemoryUsage,
+  metrics.LoggerCalled(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod::LogMemoryUsage,
                        GetTestProject());
   metrics.Flush();
 
   ASSERT_EQ(logger.call_count(), 2);
-  ASSERT_TRUE(logger.last_event_logged().has_event_count_event());
-  ASSERT_EQ(logger.last_event_logged().event_count_event().component(), "test/project");
+  ASSERT_TRUE(logger.last_event_logged().has_occurrence_event());
+  ASSERT_EQ(logger.last_event_logged().occurrence_event().count(), 1);
+  ASSERT_EQ(logger.last_event_logged().occurrence_event().event_code(0), 10);
 }
 
 TEST_F(InternalMetricsImplTest, LoggerCalledPauseWorks) {
@@ -49,7 +50,7 @@ TEST_F(InternalMetricsImplTest, LoggerCalledPauseWorks) {
 
   metrics.PauseLogging();
   for (int i = 0; i < kMany; i++) {
-    metrics.LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod::LogMemoryUsage,
+    metrics.LoggerCalled(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod::LogMemoryUsage,
                          GetTestProject());
   }
   metrics.ResumeLogging();
@@ -63,7 +64,7 @@ TEST_F(InternalMetricsImplTest, BytesUploaded) {
   InternalMetricsImpl metrics(&logger, nullptr);
 
   ASSERT_EQ(logger.call_count(), 0);
-  metrics.BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus::Attempted, kNumBytes);
+  metrics.BytesUploaded(BytesUploadedMetricDimensionStatus::Attempted, kNumBytes);
   metrics.Flush();
 
   ASSERT_EQ(logger.call_count(), 2);
@@ -79,7 +80,7 @@ TEST_F(InternalMetricsImplTest, BytesUploadedPauseWorks) {
 
   metrics.PauseLogging();
   for (int i = 0; i < kMany; i++) {
-    metrics.BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus::Attempted, kNumBytes);
+    metrics.BytesUploaded(BytesUploadedMetricDimensionStatus::Attempted, kNumBytes);
   }
   metrics.ResumeLogging();
   metrics.Flush();
@@ -91,13 +92,13 @@ TEST_F(InternalMetricsImplTest, MegaBytesUploaded) {
   InternalMetricsImpl metrics(&logger, nullptr);
 
   ASSERT_EQ(logger.call_count(), 0);
-  metrics.BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus::Attempted, kNumBytes,
+  metrics.BytesUploaded(PerProjectBytesUploadedMigratedMetricDimensionStatus::Attempted, kNumBytes,
                         kTestCustomerId, kTestProjectId);
   metrics.Flush();
 
   ASSERT_EQ(logger.call_count(), 1);
-  ASSERT_TRUE(logger.last_event_logged().has_event_count_event());
-  ASSERT_EQ(logger.last_event_logged().event_count_event().count(), kNumBytes);
+  ASSERT_TRUE(logger.last_event_logged().has_integer_event());
+  ASSERT_EQ(logger.last_event_logged().integer_event().value(), kNumBytes);
 }
 
 TEST_F(InternalMetricsImplTest, MegaBytesUploadedPauseWorks) {
@@ -107,7 +108,7 @@ TEST_F(InternalMetricsImplTest, MegaBytesUploadedPauseWorks) {
 
   metrics.PauseLogging();
   for (int i = 0; i < kMany; i++) {
-    metrics.BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus::Attempted, kNumBytes,
+    metrics.BytesUploaded(PerProjectBytesUploadedMigratedMetricDimensionStatus::Attempted, kNumBytes,
                           kTestCustomerId, kTestProjectId);
   }
   metrics.ResumeLogging();
@@ -125,8 +126,8 @@ TEST_F(InternalMetricsImplTest, BytesStored) {
   metrics.Flush();
 
   ASSERT_EQ(logger.call_count(), 1);
-  ASSERT_TRUE(logger.last_event_logged().has_memory_usage_event());
-  ASSERT_EQ(logger.last_event_logged().memory_usage_event().bytes(), kNumBytes);
+  ASSERT_TRUE(logger.last_event_logged().has_integer_event());
+  ASSERT_EQ(logger.last_event_logged().integer_event().value(), kNumBytes);
 }
 
 TEST_F(InternalMetricsImplTest, BytesStoredPauseWorks) {
@@ -149,12 +150,12 @@ TEST_F(InternalMetricsImplTest, IdleObservationUploadWorks) {
   InternalMetricsImpl metrics(&logger, nullptr);
 
   ASSERT_EQ(logger.call_count(), 0);
-  metrics.IdleObservationUpload(IdleObservationUploadMetricDimensionDeviceState_Active);
+  metrics.IdleObservationUpload(IdleObservationUploadMigratedMetricDimensionDeviceState_Active);
   metrics.Flush();
 
   ASSERT_EQ(logger.call_count(), 1);
-  ASSERT_TRUE(logger.last_event_logged().has_event_count_event());
-  ASSERT_EQ(logger.last_event_logged().event_count_event().count(), 1);
+  ASSERT_TRUE(logger.last_event_logged().has_occurrence_event());
+  ASSERT_EQ(logger.last_event_logged().occurrence_event().count(), 1);
 }
 
 TEST_F(InternalMetricsImplTest, IdleObservationUploadPauseWorks) {
@@ -164,7 +165,7 @@ TEST_F(InternalMetricsImplTest, IdleObservationUploadPauseWorks) {
 
   metrics.PauseLogging();
   for (int i = 0; i < kMany; i++) {
-    metrics.IdleObservationUpload(IdleObservationUploadMetricDimensionDeviceState_Active);
+    metrics.IdleObservationUpload(IdleObservationUploadMigratedMetricDimensionDeviceState_Active);
   }
   metrics.ResumeLogging();
   metrics.Flush();
@@ -181,8 +182,8 @@ TEST_F(InternalMetricsImplTest, SetSoftwareDistributionInfoCalledWorks) {
   metrics.Flush();
 
   ASSERT_EQ(logger.call_count(), 1);
-  ASSERT_TRUE(logger.last_event_logged().has_event_count_event());
-  ASSERT_EQ(logger.last_event_logged().event_count_event().count(), 1);
+  ASSERT_TRUE(logger.last_event_logged().has_occurrence_event());
+  ASSERT_EQ(logger.last_event_logged().occurrence_event().count(), 1);
 }
 
 TEST_F(InternalMetricsImplTest, SetSoftwareDistributionInfoCalledPauseWorks) {

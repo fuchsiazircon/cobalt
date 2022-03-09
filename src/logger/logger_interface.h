@@ -231,7 +231,7 @@ class LoggerInterface {
   // (cobalt_internal::metrics::per_project_logger_calls_made) are logged for
   // every call to Logger along with which method was called and the project
   // that called it.
-  virtual void RecordLoggerCall(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method) = 0;
+  virtual void RecordLoggerCall(PerProjectLoggerCallsMadeMigratedMetricDimensionLoggerMethod method) = 0;
 
   // Pauses Cobalt's internal metrics collection.
   virtual void PauseInternalLogging() = 0;
