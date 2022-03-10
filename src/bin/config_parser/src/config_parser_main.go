@@ -55,7 +55,7 @@ func main() {
 
 	// Unless otherwise specified, validate the registry.
 	if !*skipValidation {
-		if err = config_validator.ValidateProjectConfigs(configs); err != nil {
+		if err = config_validator.ValidateProjectConfigStructs(configs); err != nil {
 			fail("validate registry", err)
 		}
 	}
