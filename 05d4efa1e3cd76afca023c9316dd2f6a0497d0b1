@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179ff696_e5ae51d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T21:23:44Z",
+      "side": 1,
+      "message": "Looks good with some nits.",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ceac57_eb386adc",
+        "filename": "src/bin/config_change_validator/src/validator/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T21:23:44Z",
+      "side": 1,
+      "message": "We should probably also add a check that makes sure entries aren\u0027t deleted from the deleted_reports list later.",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc00e4c_4237db47",
+        "filename": "src/bin/config_change_validator/src/validator/projects.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T21:23:44Z",
+      "side": 1,
+      "message": "Same here, make sure that IDs aren\u0027t removed from deleted_metrics.",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e4c26e_3d47970f",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T21:23:44Z",
+      "side": 1,
+      "message": "This file doesn\u0027t have \u0027Next ID\u0027 comments for the messages. It\u0027s a nice thing to have, so we should probably add it.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
