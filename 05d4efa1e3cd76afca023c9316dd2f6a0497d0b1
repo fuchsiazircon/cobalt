@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8038a8b7_dc993594",
+        "filename": "src/bin/config_change_validator/src/validator/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-10T21:55:19Z",
+      "side": 1,
+      "message": "I thought about that, but I think it is of limited use, and it could lead to a bad scenario blocking a legitimate change. For example, what if I need to rollback a change that added a deleted ID to the list? And I don\u0027t see people manually removing these entries themselves, and we could catch that in code review.",
+      "parentUuid": "d3ceac57_eb386adc",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bc00e4c_4237db47",
         "filename": "src/bin/config_change_validator/src/validator/projects.go",
         "patchSetId": 4
