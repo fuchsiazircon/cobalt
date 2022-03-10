@@ -99,6 +99,19 @@ func validateProjectConfigData(c *config_parser.ProjectConfigData) (err error) {
 	if err = validateReplacementMetricSaturation(c.ProjectConfigFile.MetricDefinitions); err != nil {
 		return err
 	}
+
+	for _, deletedProject := range c.DeletedProjects {
+		if c.ProjectId == deletedProject {
+			return fmt.Errorf("IDs from previously deleted projects are being reused, choose a new project ID for: %v", deletedProject)
+		}
+	}
+
+	if len(c.ProjectConfigFile.DeletedMetrics) > 0 {
+		if err = validateDeletedMetricIds(c.ProjectConfigFile.DeletedMetrics, c.ProjectConfigFile.MetricDefinitions); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -135,6 +148,26 @@ func validateReplacementMetricSaturation(metrics []*config.MetricDefinition) (er
 			errs.addError(metric, fmt.Errorf("has replacement_metric_id or no_replacement_metric specified when it is not needed"))
 		}
 		return errs.err()
+	}
+
+	return nil
+}
+
+func validateDeletedMetricIds(deletedMetrics []uint32, metrics []*config.MetricDefinition) (err error) {
+	currentMetrics := make(map[uint32]bool)
+	for _, metric := range metrics {
+		currentMetrics[metric.Id] = true
+	}
+
+	reusedMetrics := []uint32{}
+	for _, deletedMetric := range deletedMetrics {
+		if _, ok := currentMetrics[deletedMetric]; ok {
+			reusedMetrics = append(reusedMetrics, deletedMetric)
+		}
+	}
+
+	if len(reusedMetrics) > 0 {
+		return fmt.Errorf("IDs from previously deleted metrics are being reused, choose new metric IDs for: %v", reusedMetrics)
 	}
 
 	return nil
