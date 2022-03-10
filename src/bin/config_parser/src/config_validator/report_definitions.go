@@ -111,6 +111,11 @@ var ReportAllOnlyReports = map[config.ReportDefinition_ReportType]bool{
 func validateReportDefinitions(m config.MetricDefinition) error {
 	reportErrors := newValidationErrors("report")
 
+	deletedReports := make(map[uint32]bool)
+	for _, deletedReport := range m.DeletedReports {
+		deletedReports[deletedReport] = true
+	}
+
 	reportIds := map[uint32]int{}
 	reportNames := map[string]bool{}
 	for i, r := range m.Reports {
@@ -125,6 +130,10 @@ func validateReportDefinitions(m config.MetricDefinition) error {
 			continue
 		}
 		reportNames[r.ReportName] = true
+
+		if _, ok := deletedReports[r.Id]; ok {
+			reportErrors.addError(r.ReportName, fmt.Errorf("IDs from previously deleted reports are being reused, choose a new report ID for %v", r.Id))
+		}
 
 		if err := validateReportDefinitionForMetric(m, *r); err != nil {
 			reportErrors.addError(r.ReportName, err)
