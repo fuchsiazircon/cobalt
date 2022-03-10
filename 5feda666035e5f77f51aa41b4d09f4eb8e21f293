@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6cb25e_c7c82414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:19:02Z",
+      "side": 1,
+      "message": "LGTM with nit around avoiding bugprone-easily-swappable-parameters",
+      "revId": "5feda666035e5f77f51aa41b4d09f4eb8e21f293",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c72856_46786d8e",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:19:02Z",
+      "side": 1,
+      "message": "If you used \u0027ProjectIdentifier\u0027 here, I don\u0027t think you\u0027d need the NOLINT comment.",
+      "range": {
+        "startLine": 116,
+        "startChar": 40,
+        "endLine": 116,
+        "endChar": 81
+      },
+      "revId": "5feda666035e5f77f51aa41b4d09f4eb8e21f293",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df26955e_b4abb2ed",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:19:02Z",
+      "side": 1,
+      "message": "If you used \u0027ProjectIdentifier\u0027 here, I don\u0027t think you\u0027d need the NOLINT comment.",
+      "range": {
+        "startLine": 121,
+        "startChar": 37,
+        "endLine": 121,
+        "endChar": 79
+      },
+      "revId": "5feda666035e5f77f51aa41b4d09f4eb8e21f293",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
