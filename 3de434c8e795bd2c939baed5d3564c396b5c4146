@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef0d63f_af08e73c",
+        "filename": "src/bin/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-10T20:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa79bcb0_e97eb271",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58bde241_f7860a52",
@@ -77,6 +101,54 @@
       "writtenOn": "2022-03-10T19:14:40Z",
       "side": 1,
       "message": "config_structs?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5139dc7f_6740a76c",
+        "filename": "src/bin/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-10T20:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58bde241_f7860a52",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923520a0_a5d94b20",
+        "filename": "src/bin/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-10T20:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec68aa1_45293744",
       "range": {
         "startLine": 49,
         "startChar": 1,
