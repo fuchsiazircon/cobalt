@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4603017f_78ea0492",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:23:25Z",
+      "side": 1,
+      "message": "Thanks for opening this bug. This definitely needs to be solved before too much longer.",
+      "range": {
+        "startLine": 104,
+        "startChar": 30,
+        "endLine": 104,
+        "endChar": 45
+      },
+      "revId": "12c1c3d3b4d8980880010181c2a8d449fb9d4b36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
