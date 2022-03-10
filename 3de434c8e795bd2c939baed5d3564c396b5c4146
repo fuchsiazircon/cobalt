@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28aaf2e7_ed8b5a20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:14:40Z",
+      "side": 1,
+      "message": "This looks reasonable, but I\u0027m not 100% sure I like the name of the struct you chose. Not a huge issue though, so LGTM.",
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa79bcb0_e97eb271",
+        "filename": "src/bin/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:14:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I feel about \u0027ProjectConfigStruct\u0027 since the \u0027Struct\u0027 suffix feels redundant. Maybe \u0027ProjectConfigData\u0027 or \u0027ProjectConfigInfo\u0027?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bde241_f7860a52",
+        "filename": "src/bin/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:14:40Z",
+      "side": 1,
+      "message": "ParseConfigStructsFromFlags?",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec68aa1_45293744",
+        "filename": "src/bin/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:14:40Z",
+      "side": 1,
+      "message": "config_structs?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "3de434c8e795bd2c939baed5d3564c396b5c4146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
