@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaaae676_3ae9e82d",
+        "filename": "tools/get_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-10T19:21:48Z",
+      "side": 1,
+      "message": "Where does this directory come from? I don\u0027t think I\u0027ve ever seen it before.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "3239b97e2dc35408b56ac0b5025e1087e549afc7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
