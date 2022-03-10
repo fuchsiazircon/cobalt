@@ -22,6 +22,30 @@
       },
       "revId": "3239b97e2dc35408b56ac0b5025e1087e549afc7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27425fa2_6e50140e",
+        "filename": "tools/get_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-10T21:59:24Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure, but upon some digging, I think its a folder created by Intellij\u0027s CLion IDE, which I\u0027ve been using: https://www.jetbrains.com/help/clion/quick-cmake-tutorial.html#lib-targets\n\nInspecting it on my local system, it seems to contain a lot of the build artifacts for every source folder we have, including a lot of generated headers for files.  Apparently lots of those generated headers, clang-tidy is unhappy with the header guard for some reason.",
+      "parentUuid": "eaaae676_3ae9e82d",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "3239b97e2dc35408b56ac0b5025e1087e549afc7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
