@@ -91,6 +91,23 @@
       },
       "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcae7d4_94297f50",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-11T01:44:15Z",
+      "side": 1,
+      "message": "would it maybe be better for our users if this was renamed to `deleted_metric_ids`, since it\u0027s really only the IDs that can\u0027t be reused?  Same for the similar fields for projects and reports",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
