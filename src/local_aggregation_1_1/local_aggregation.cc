@@ -32,7 +32,7 @@ LocalAggregation::LocalAggregation(
           cfg.local_aggregate_store_strategy, cfg.local_aggregate_store_dir, fs,
           global_project_context_factory, metadata_builder,
           cfg.storage_quotas.per_project_reserved_bytes)),
-      observation_generator_(aggregate_storage_.get(), global_project_context_factory, system_data,
+      observation_generator_(*aggregate_storage_, global_project_context_factory, system_data,
                              observation_writer, logger::PrivacyEncoder::MakeSecurePrivacyEncoder(),
                              cfg.generate_observations_with_current_system_profile,
                              cfg.local_aggregation_backfill_days + 1),

@@ -138,7 +138,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
       std::unique_ptr<FakePrivacyEncoder> privacy_encoder,
       bool generate_observations_with_current_system_profile = false) {
     observation_generator_ = std::make_unique<ObservationGenerator>(
-        aggregate_storage_.get(), project_context_factory_.get(), &system_data_, observation_writer,
+        *aggregate_storage_, project_context_factory_.get(), &system_data_, observation_writer,
         std::move(privacy_encoder), generate_observations_with_current_system_profile);
   }
 

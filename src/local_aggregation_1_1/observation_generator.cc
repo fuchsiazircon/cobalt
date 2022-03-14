@@ -28,7 +28,7 @@ namespace cobalt::local_aggregation {
 const std::chrono::seconds kDefaultGenerateObsInterval = std::chrono::hours(1);
 
 ObservationGenerator::ObservationGenerator(
-    LocalAggregateStorage* aggregate_storage,
+    LocalAggregateStorage& aggregate_storage,
     const logger::ProjectContextFactory* global_project_context_factory,
     system_data::SystemDataInterface* system_data,
     const logger::ObservationWriter* observation_writer,
@@ -43,9 +43,7 @@ ObservationGenerator::ObservationGenerator(
       backfill_manager_(backfill_manager_days),
       privacy_encoder_(std::move(privacy_encoder)),
       generate_observations_with_current_system_profile_(
-          generate_observations_with_current_system_profile) {
-  CHECK(aggregate_storage_);
-}
+          generate_observations_with_current_system_profile) {}
 
 void ObservationGenerator::Start(util::SystemClockInterface* clock) {
   auto locked = protected_fields_.lock();
@@ -117,7 +115,7 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
     for (lib::MetricIdentifier metric_identifier : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_identifier);
       lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> aggregate_or =
-          aggregate_storage_->GetMetricAggregate(metric_identifier);
+          aggregate_storage_.GetMetricAggregate(metric_identifier);
       if (!aggregate_or.ok()) {
         generation_errors.push_back(aggregate_or.status());
         continue;
@@ -153,7 +151,7 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
     }
   }
 
-  Status status = aggregate_storage_->GarbageCollection();
+  Status status = aggregate_storage_.GarbageCollection();
   if (!status.ok()) {
     generation_errors.push_back(status);
   }
