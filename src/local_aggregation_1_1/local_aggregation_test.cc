@@ -159,8 +159,8 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
 TEST_F(LocalAggregationTest, AddEventWorks) {
   std::unique_ptr<LocalAggregation> aggregation = MakeLocalAggregation();
 
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
+                                          kProjectId))
                   .ConsumeValueOrDie(),
               Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
 
@@ -169,8 +169,8 @@ TEST_F(LocalAggregationTest, AddEventWorks) {
   record->event()->mutable_occurrence_event();
   aggregation->AddEvent(*record, mock_clock_->now());
 
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
+                                          kProjectId))
                   .ConsumeValueOrDie(),
               Contains(absl::StrCat(kOccurrenceMetricMetricId)));
 }
@@ -180,8 +180,8 @@ TEST_F(LocalAggregationTest, DisableWorks) {
   aggregation->Disable(true);
 
   // Check that the no data is present.
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
+                                          kProjectId))
                   .ConsumeValueOrDie(),
               Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
 
@@ -191,8 +191,8 @@ TEST_F(LocalAggregationTest, DisableWorks) {
   aggregation->AddEvent(*record, mock_clock_->now());
 
   // Check that the data still isn't present.
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
+                                          kProjectId))
                   .ConsumeValueOrDie(),
               Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
 }
