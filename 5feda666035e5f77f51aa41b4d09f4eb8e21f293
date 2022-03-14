@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a723193_a503f5d7",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-14T22:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c72856_46786d8e",
+      "range": {
+        "startLine": 116,
+        "startChar": 40,
+        "endLine": 116,
+        "endChar": 81
+      },
+      "revId": "5feda666035e5f77f51aa41b4d09f4eb8e21f293",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df26955e_b4abb2ed",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-10T19:19:02Z",
       "side": 1,
       "message": "If you used \u0027ProjectIdentifier\u0027 here, I don\u0027t think you\u0027d need the NOLINT comment.",
+      "range": {
+        "startLine": 121,
+        "startChar": 37,
+        "endLine": 121,
+        "endChar": 79
+      },
+      "revId": "5feda666035e5f77f51aa41b4d09f4eb8e21f293",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30340f3_7dd25241",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-14T22:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df26955e_b4abb2ed",
       "range": {
         "startLine": 121,
         "startChar": 37,
