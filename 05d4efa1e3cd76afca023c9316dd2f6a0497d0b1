@@ -53,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f860595_65f06e5e",
+        "filename": "src/bin/config_change_validator/src/validator/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-14T17:37:07Z",
+      "side": 1,
+      "message": "Resolving for now, we can add this check later if needed.",
+      "parentUuid": "8038a8b7_dc993594",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bc00e4c_4237db47",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-03-10T21:23:44Z",
       "side": 1,
       "message": "Same here, make sure that IDs aren\u0027t removed from deleted_metrics.",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d2a2e5_2d506e32",
+        "filename": "src/bin/config_change_validator/src/validator/projects.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-14T17:37:07Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "4bc00e4c_4237db47",
       "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -93,6 +129,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e21c03_3421d51b",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-14T17:37:07Z",
+      "side": 1,
+      "message": "I think there\u0027s some push back against these comments. See for example: b/145816385#comment5\n\nI don\u0027t believe we have any tooling to support it, so the only benefit would be as a hint to the next person to add to these messages of which ID to use. As noted in the link above, for small proto messages with few fields, the use of next id is not needed.\n\nIf you feel strongly about it, this can be done later.",
+      "parentUuid": "21e4c26e_3d47970f",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebcae7d4_94297f50",
@@ -106,6 +166,24 @@
       "writtenOn": "2022-03-11T01:44:15Z",
       "side": 1,
       "message": "would it maybe be better for our users if this was renamed to `deleted_metric_ids`, since it\u0027s really only the IDs that can\u0027t be reused?  Same for the similar fields for projects and reports",
+      "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990898c6_768a7fda",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-14T17:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcae7d4_94297f50",
       "revId": "05d4efa1e3cd76afca023c9316dd2f6a0497d0b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
