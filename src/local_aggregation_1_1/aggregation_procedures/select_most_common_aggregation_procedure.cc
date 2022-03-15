@@ -15,16 +15,16 @@ SelectMostCommonAggregationProcedure::SelectMostCommonAggregationProcedure(
     : AggregationProcedure(metric, report) {}
 
 void SelectMostCommonAggregationProcedure::UpdateAggregateData(
-    const logger::EventRecord &event_record, AggregateData *aggregate_data,
-    AggregationPeriodBucket * /*bucket*/) {
+    const logger::EventRecord &event_record, AggregateData &aggregate_data,
+    AggregationPeriodBucket & /*bucket*/) {
   // TODO(fxbug.dev/53775): Handle the case where event_record is malformed.
-  aggregate_data->set_count(aggregate_data->count() +
-                            event_record.event()->occurrence_event().count());
+  aggregate_data.set_count(aggregate_data.count() +
+                           event_record.event()->occurrence_event().count());
 }
 
-void SelectMostCommonAggregationProcedure::MergeAggregateData(AggregateData *merged_aggregate_data,
+void SelectMostCommonAggregationProcedure::MergeAggregateData(AggregateData &merged_aggregate_data,
                                                               const AggregateData &aggregate_data) {
-  merged_aggregate_data->set_count(merged_aggregate_data->count() + aggregate_data.count());
+  merged_aggregate_data.set_count(merged_aggregate_data.count() + aggregate_data.count());
 }
 
 std::string SelectMostCommonAggregationProcedure::DebugString() const {
