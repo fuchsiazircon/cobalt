@@ -33,6 +33,121 @@
       "message": "Thanks LGTM!",
       "revId": "c44b7123265b1b79918f8cb7088145663089e600",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0562913_fc5d4f75",
+        "filename": "src/algorithms/privacy/poisson.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-15T00:04:17Z",
+      "side": 1,
+      "message": "Could you add a short comment here documenting the optimization? Something like [summarizing my understanding]: \"To minimize the number of calls to `gen`, draw the total number of additional observations from a multiple of the per-bucket Poisson distribution, then distribute those additional observations over the buckets. Since lambda \u003c 1 in practice (and usually \u003c\u003c 1), this is more efficient than drawing repeatedly from the per-bucket distribution.\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "c44b7123265b1b79918f8cb7088145663089e600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eca5168_b88c7157",
+        "filename": "src/algorithms/privacy/poisson.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-15T00:04:17Z",
+      "side": 1,
+      "message": "nit: p -\u003e lambda",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "c44b7123265b1b79918f8cb7088145663089e600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53135388_e619d9ea",
+        "filename": "src/algorithms/privacy/poisson_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-15T00:04:17Z",
+      "side": 1,
+      "message": "nit: p -\u003e lambda in the test names\noptional nit: p -\u003e lambda in the test bodies",
+      "range": {
+        "startLine": 22,
+        "startChar": 25,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "c44b7123265b1b79918f8cb7088145663089e600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02911029_e7503cad",
+        "filename": "src/algorithms/random/distributions_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-15T00:04:17Z",
+      "side": 1,
+      "message": "Should be sqrt(lambda) (sorry if that was my mistake in the existing test!)",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "c44b7123265b1b79918f8cb7088145663089e600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6466125_6086b644",
+        "filename": "src/algorithms/random/strong_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-15T00:04:17Z",
+      "side": 1,
+      "message": "consider -\u003e \"The mean of\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "c44b7123265b1b79918f8cb7088145663089e600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
