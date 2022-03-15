@@ -33,15 +33,15 @@ bool CountAggregationProcedure::IsDaily() const {
 }
 
 void CountAggregationProcedure::UpdateAggregateData(const logger::EventRecord &event_record,
-                                                    AggregateData *aggregate_data,
-                                                    AggregationPeriodBucket * /*bucket*/) {
+                                                    AggregateData &aggregate_data,
+                                                    AggregationPeriodBucket & /*bucket*/) {
   uint64_t occurrence_count = event_record.event()->occurrence_event().count();
-  aggregate_data->set_count(aggregate_data->count() + occurrence_count);
+  aggregate_data.set_count(aggregate_data.count() + occurrence_count);
 }
 
-void CountAggregationProcedure::MergeAggregateData(AggregateData *merged_aggregate_data,
+void CountAggregationProcedure::MergeAggregateData(AggregateData &merged_aggregate_data,
                                                    const AggregateData &aggregate_data) {
-  merged_aggregate_data->set_count(merged_aggregate_data->count() + aggregate_data.count());
+  merged_aggregate_data.set_count(merged_aggregate_data.count() + aggregate_data.count());
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>

@@ -15,19 +15,19 @@ AtLeastOnceAggregationProcedure::AtLeastOnceAggregationProcedure(const MetricDef
     : AggregationProcedure(metric, report), is_expedited_(report.expedited_sending()) {}
 
 void AtLeastOnceAggregationProcedure::UpdateAggregateData(
-    const logger::EventRecord & /*event_record*/, AggregateData *aggregate_data,
-    AggregationPeriodBucket * /*bucket*/) {
+    const logger::EventRecord & /*event_record*/, AggregateData &aggregate_data,
+    AggregationPeriodBucket & /*bucket*/) {
   // TODO(fxbug.dev/53775): Handle the case where event_record is malformed.
-  aggregate_data->mutable_at_least_once()->set_at_least_once(true);
+  aggregate_data.mutable_at_least_once()->set_at_least_once(true);
 }
 
-void AtLeastOnceAggregationProcedure::MergeAggregateData(AggregateData *merged_aggregate_data,
+void AtLeastOnceAggregationProcedure::MergeAggregateData(AggregateData &merged_aggregate_data,
                                                          const AggregateData &aggregate_data) {
   if (aggregate_data.at_least_once().at_least_once()) {
-    merged_aggregate_data->mutable_at_least_once()->set_at_least_once(true);
+    merged_aggregate_data.mutable_at_least_once()->set_at_least_once(true);
     if (aggregate_data.at_least_once().last_day_index() >
-        merged_aggregate_data->at_least_once().last_day_index()) {
-      merged_aggregate_data->mutable_at_least_once()->set_last_day_index(
+        merged_aggregate_data.at_least_once().last_day_index()) {
+      merged_aggregate_data.mutable_at_least_once()->set_last_day_index(
           aggregate_data.at_least_once().last_day_index());
     }
   }
@@ -69,7 +69,7 @@ AtLeastOnceAggregationProcedure::GenerateSingleObservation(
   return logger::Encoder::EncodeIntegerObservation(data);
 }
 
-void AtLeastOnceAggregationProcedure::ObservationsCommitted(ReportAggregate *aggregate,
+void AtLeastOnceAggregationProcedure::ObservationsCommitted(ReportAggregate &aggregate,
                                                             util::TimeInfo info,
                                                             uint64_t system_profile_hash) const {
   std::map<uint64_t, std::vector<AggregateDataToGenerate>> data_to_generate =

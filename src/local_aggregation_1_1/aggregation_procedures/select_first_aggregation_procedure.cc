@@ -18,18 +18,18 @@ SelectFirstAggregationProcedure::SelectFirstAggregationProcedure(const MetricDef
 }
 
 void SelectFirstAggregationProcedure::UpdateAggregateData(
-    const logger::EventRecord & /*event_record*/, AggregateData *aggregate_data,
-    AggregationPeriodBucket * /*bucket*/) {
-  aggregate_data->mutable_at_least_once()->set_at_least_once(true);
+    const logger::EventRecord & /*event_record*/, AggregateData &aggregate_data,
+    AggregationPeriodBucket & /*bucket*/) {
+  aggregate_data.mutable_at_least_once()->set_at_least_once(true);
 }
 
-void SelectFirstAggregationProcedure::MergeAggregateData(AggregateData *merged_aggregate_data,
+void SelectFirstAggregationProcedure::MergeAggregateData(AggregateData &merged_aggregate_data,
                                                          const AggregateData &aggregate_data) {
   if (aggregate_data.at_least_once().at_least_once()) {
-    merged_aggregate_data->mutable_at_least_once()->set_at_least_once(true);
+    merged_aggregate_data.mutable_at_least_once()->set_at_least_once(true);
     if (aggregate_data.at_least_once().last_day_index() >
-        merged_aggregate_data->at_least_once().last_day_index()) {
-      merged_aggregate_data->mutable_at_least_once()->set_last_day_index(
+        merged_aggregate_data.at_least_once().last_day_index()) {
+      merged_aggregate_data.mutable_at_least_once()->set_last_day_index(
           aggregate_data.at_least_once().last_day_index());
     }
   }
@@ -71,7 +71,7 @@ SelectFirstAggregationProcedure::GenerateSingleObservation(
   return logger::Encoder::EncodeIntegerObservation(data);
 }
 
-void SelectFirstAggregationProcedure::ObservationsCommitted(ReportAggregate *aggregate,
+void SelectFirstAggregationProcedure::ObservationsCommitted(ReportAggregate &aggregate,
                                                             util::TimeInfo info,
                                                             uint64_t system_profile_hash) const {
   std::map<uint64_t, std::vector<AggregateDataToGenerate>> data_to_generate =
