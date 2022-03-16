@@ -144,8 +144,8 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
-    return event_aggregator_mgr->GetEventAggregator()->AddUniqueActivesEvent(
-        metric_report_id.second, *event_record);
+    return event_aggregator_mgr->GetEventAggregator().AddUniqueActivesEvent(metric_report_id.second,
+                                                                            *event_record);
   }
 
   static uint32_t GetNumberOfUniqueActivesAggregates(EventAggregatorManager* event_aggregator_mgr) {
@@ -293,7 +293,7 @@ TEST_F(EventAggregatorManagerTest, UpdateAggregationConfigs) {
   // Provide the EventAggregator with the all_report_types registry.
   auto project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   // Check that the number of key-value pairs in the LocalAggregateStore is
   // now equal to the number of locally aggregated reports in the
@@ -310,7 +310,7 @@ TEST_F(EventAggregatorManagerTest, LogEventsAfterDelete) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK,
@@ -352,7 +352,7 @@ TEST_F(EventAggregatorManagerTest, DeleteData) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK,
@@ -382,7 +382,7 @@ TEST_F(EventAggregatorManagerTest, Disable) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   event_aggregator_mgr->Disable(true);
@@ -429,7 +429,7 @@ TEST_F(EventAggregatorManagerTest, LogEvents) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK,
@@ -501,7 +501,7 @@ TEST_F(EventAggregatorManagerTest, Run) {
   TriggerAndWaitForDoScheduledTasks(event_aggregator_mgr.get());
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   EXPECT_EQ(StatusCode::OK, AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
                                                   expected_id, day_index, /*event_code*/ 1)

@@ -13,6 +13,7 @@
 
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
+#include "src/lib/util/not_null.h"
 #include "src/lib/util/protected_fields.h"
 #include "src/local_aggregation/aggregate_store.h"
 #include "src/local_aggregation/event_aggregator.h"
@@ -81,7 +82,7 @@ class EventAggregatorManager {
   void Reset();
 
   // Returns a pointer to an EventAggregator to be used for logging.
-  EventAggregator* GetEventAggregator() { return event_aggregator_.get(); }
+  EventAggregator& GetEventAggregator() { return *event_aggregator_; }
 
   // Checks that the worker thread is shut down, and if so, triggers an out of schedule
   // AggregateStore::GenerateObservations() and returns its result. Returns kOther if the
@@ -174,10 +175,10 @@ class EventAggregatorManager {
   std::chrono::steady_clock::time_point next_gc_;
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
 
-  std::unique_ptr<AggregateStore> aggregate_store_;
-  std::unique_ptr<util::ConsistentProtoStore> owned_local_aggregate_proto_store_;
-  std::unique_ptr<util::ConsistentProtoStore> owned_obs_history_proto_store_;
-  std::unique_ptr<EventAggregator> event_aggregator_;
+  util::ConsistentProtoStore owned_local_aggregate_proto_store_;
+  util::ConsistentProtoStore owned_obs_history_proto_store_;
+  util::UniqueNotNullPtr<AggregateStore> aggregate_store_;
+  util::UniqueNotNullPtr<EventAggregator> event_aggregator_;
 
   static const std::chrono::seconds kDefaultAggregateBackupInterval;
   static const std::chrono::seconds kDefaultGenerateObsInterval;
