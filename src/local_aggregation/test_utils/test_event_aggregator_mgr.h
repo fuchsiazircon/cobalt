@@ -5,6 +5,7 @@
 #ifndef COBALT_SRC_LOCAL_AGGREGATION_TEST_UTILS_TEST_EVENT_AGGREGATOR_MGR_H_
 #define COBALT_SRC_LOCAL_AGGREGATION_TEST_UTILS_TEST_EVENT_AGGREGATOR_MGR_H_
 
+#include "src/lib/util/not_null.h"
 #include "src/local_aggregation/event_aggregator_mgr.h"
 
 namespace cobalt::local_aggregation {
@@ -45,7 +46,9 @@ class TestEventAggregatorManager : public EventAggregatorManager {
   }
 
   // Sets the EventAggregatorManager's SteadyClockInterface.
-  void SetSteadyClock(util::SteadyClockInterface* clock) { steady_clock_.reset(clock); }
+  void SetSteadyClock(util::NotNullUniquePtr<util::SteadyClockInterface> clock) {
+    steady_clock_ = std::move(clock);
+  }
 };
 
 }  // namespace cobalt::local_aggregation
