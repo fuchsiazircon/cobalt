@@ -687,8 +687,8 @@ void AggregateStore::SetUniqueActivesLastGeneratedDayIndex(const std::string& re
 Status AggregateStore::GenerateSingleUniqueActivesObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
     uint32_t event_code, const OnDeviceAggregationWindow& window, bool was_active) const {
-  auto encoder_result = encoder_.EncodeUniqueActivesObservation(metric_ref, report, obs_day_index,
-                                                                event_code, was_active, window);
+  auto encoder_result = encoder_.get().EncodeUniqueActivesObservation(
+      metric_ref, report, obs_day_index, event_code, was_active, window);
   if (!encoder_result.status.ok()) {
     return encoder_result.status;
   }
@@ -858,9 +858,9 @@ Status AggregateStore::GenerateSinglePerDeviceNumericObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
     const std::string& component, uint32_t event_code, const OnDeviceAggregationWindow& window,
     int64_t value) const {
-  Encoder::Result encoder_result =
-      encoder_.EncodePerDeviceNumericObservation(metric_ref, report, obs_day_index, component,
-                                                 UnpackEventCodesProto(event_code), value, window);
+  Encoder::Result encoder_result = encoder_.get().EncodePerDeviceNumericObservation(
+      metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
+      window);
   if (!encoder_result.status.ok()) {
     return encoder_result.status;
   }
@@ -879,7 +879,7 @@ Status AggregateStore::GenerateSinglePerDeviceHistogramObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
     const std::string& component, uint32_t event_code, const OnDeviceAggregationWindow& window,
     int64_t value) const {
-  Encoder::Result encoder_result = encoder_.EncodePerDeviceHistogramObservation(
+  Encoder::Result encoder_result = encoder_.get().EncodePerDeviceHistogramObservation(
       metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
       window);
 
@@ -902,7 +902,7 @@ Status AggregateStore::GenerateSingleReportParticipationObservation(const Metric
                                                                     const ReportDefinition* report,
                                                                     uint32_t obs_day_index) const {
   auto encoder_result =
-      encoder_.EncodeReportParticipationObservation(metric_ref, report, obs_day_index);
+      encoder_.get().EncodeReportParticipationObservation(metric_ref, report, obs_day_index);
   if (!encoder_result.status.ok()) {
     return encoder_result.status;
   }
