@@ -73,6 +73,9 @@ class AggregateStore {
                  util::ConsistentProtoStore* local_aggregate_proto_store,
                  util::ConsistentProtoStore* obs_history_proto_store, size_t backfill_days = 0);
 
+  AggregateStore(AggregateStore&&) = default;
+  AggregateStore& operator=(AggregateStore&&) = default;
+
   // Given a ProjectContext, MetricDefinition, and ReportDefinition checks whether a key with the
   // same customer, project, metric, and report ID already exists in the LocalAggregateStore. If
   // not, creates and inserts a new key and value. Returns kInvalidArguments if
@@ -339,8 +342,8 @@ class AggregateStore {
   size_t backfill_days_ = 0;
 
   // Objects used to generate observations.
-  const logger::Encoder& encoder_;                       // not owned
-  const logger::ObservationWriter* observation_writer_;  // not owned
+  std::reference_wrapper<const logger::Encoder> encoder_;  // not owned
+  const logger::ObservationWriter* observation_writer_;    // not owned
 
   // Used for loading and backing up the proto stores to disk.
   util::ConsistentProtoStore* local_aggregate_proto_store_;  // not owned

@@ -7,6 +7,7 @@
 
 #include <mutex>
 #include <shared_mutex>
+#include <type_traits>
 
 // ProtectedFields is a useful abstraction for having a set of fields that are protected by a mutex.
 // Using protected fields instead of a plain mutex has several advantages including:
@@ -167,6 +168,14 @@ class BaseProtectedFields {
   BaseProtectedFields& operator=(const BaseProtectedFields&) = delete;
   BaseProtectedFields(const BaseProtectedFields&) = delete;
   BaseProtectedFields() = default;
+
+  // Make BaseProtectedFields Move constructible/assignable
+  BaseProtectedFields& operator=(BaseProtectedFields&& other) noexcept {
+    std::unique_lock<Mutex> lock(other.mutex_);
+    fields_ = std::move(other.fields_);
+    return *this;
+  }
+  BaseProtectedFields(BaseProtectedFields&& other) noexcept { *this = other; }
 };
 
 // The default implementation of ProtectedFields. Uses standard mutexes.
