@@ -81,7 +81,7 @@ class EventAggregatorManager {
   void Reset();
 
   // Returns a pointer to an EventAggregator to be used for logging.
-  EventAggregator* GetEventAggregator() { return event_aggregator_.get(); }
+  EventAggregator& GetEventAggregator() { return *event_aggregator_; }
 
   // Checks that the worker thread is shut down, and if so, triggers an out of schedule
   // AggregateStore::GenerateObservations() and returns its result. Returns kOther if the
