@@ -9,6 +9,7 @@
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/file_system.h"
+#include "src/lib/util/not_null.h"
 #include "src/lib/util/status_builder.h"
 #include "src/public/lib/statusor/status_macros.h"
 #include "src/registry/window_size.pb.h"
@@ -36,12 +37,12 @@ EventAggregatorManager::EventAggregatorManager(const CobaltConfig& cfg, util::Fi
       aggregate_backup_interval_(kDefaultAggregateBackupInterval),
       generate_obs_interval_(kDefaultGenerateObsInterval),
       gc_interval_(kDefaultGCInterval),
-      owned_local_aggregate_proto_store_(
-          new ConsistentProtoStore(cfg.local_aggregate_proto_store_path, fs)),
-      owned_obs_history_proto_store_(
-          new ConsistentProtoStore(cfg.obs_history_proto_store_path, fs)) {
-  Reset();
-}
+      owned_local_aggregate_proto_store_(cfg.local_aggregate_proto_store_path, fs),
+      owned_obs_history_proto_store_(cfg.obs_history_proto_store_path, fs),
+      aggregate_store_(util::MakeNotNullUniquePtr<AggregateStore>(
+          encoder_, observation_writer, &owned_local_aggregate_proto_store_,
+          &owned_obs_history_proto_store_, backfill_days_)),
+      event_aggregator_(util::MakeNotNullUniquePtr<EventAggregator>(aggregate_store_.get())) {}
 
 void EventAggregatorManager::Start(std::unique_ptr<util::SystemClockInterface> clock) {
   auto locked = protected_worker_thread_controller_.lock();
@@ -184,13 +185,12 @@ void EventAggregatorManager::TriggerBackups() {
 }
 
 void EventAggregatorManager::Reset() {
-  aggregate_store_ = std::make_unique<AggregateStore>(
-      encoder_, observation_writer_, owned_local_aggregate_proto_store_.get(),
-      owned_obs_history_proto_store_.get(), backfill_days_);
+  aggregate_store_.swap(util::MakeNotNullUniquePtr<AggregateStore>(
+      encoder_, observation_writer_, &owned_local_aggregate_proto_store_,
+      &owned_obs_history_proto_store_, backfill_days_));
   aggregate_store_->ResetInternalMetrics(internal_metrics_);
 
-  event_aggregator_ = std::make_unique<EventAggregator>(aggregate_store_.get());
-  steady_clock_ = std::make_unique<SteadyClock>();
+  event_aggregator_.swap(util::MakeNotNullUniquePtr<EventAggregator>(aggregate_store_.get()));
 }
 
 }  // namespace cobalt::local_aggregation
