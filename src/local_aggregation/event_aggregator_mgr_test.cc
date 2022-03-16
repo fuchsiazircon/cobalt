@@ -8,6 +8,7 @@
 
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
+#include "src/lib/util/not_null.h"
 #include "src/lib/util/proto_util.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation/test_utils/test_event_aggregator_mgr.h"
@@ -78,13 +79,13 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
     return test_clock;
   }
 
-  IncrementingSteadyClock* GetTestSteadyClock() {
+  util::NotNullUniquePtr<IncrementingSteadyClock> GetTestSteadyClock() {
     test_steady_clock_ptr_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    return test_steady_clock_ptr_;
+    return util::TESTONLY_TakeRawPointer(test_steady_clock_ptr_);
   }
 
   std::unique_ptr<TestEventAggregatorManager> GetEventAggregatorManager(
-      IncrementingSteadyClock* steady_clock) {
+      util::NotNullUniquePtr<IncrementingSteadyClock> steady_clock) {
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -93,7 +94,7 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
 
     auto event_aggregator_mgr = std::make_unique<TestEventAggregatorManager>(
         cfg, fs_, *encoder_, observation_writer_.get(), *metadata_builder_);
-    event_aggregator_mgr->SetSteadyClock(steady_clock);
+    event_aggregator_mgr->SetSteadyClock(std::move(steady_clock));
     return event_aggregator_mgr;
   }
 
@@ -144,8 +145,8 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
-    return event_aggregator_mgr->GetEventAggregator()->AddUniqueActivesEvent(
-        metric_report_id.second, *event_record);
+    return event_aggregator_mgr->GetEventAggregator().AddUniqueActivesEvent(metric_report_id.second,
+                                                                            *event_record);
   }
 
   static uint32_t GetNumberOfUniqueActivesAggregates(EventAggregatorManager* event_aggregator_mgr) {
@@ -293,7 +294,7 @@ TEST_F(EventAggregatorManagerTest, UpdateAggregationConfigs) {
   // Provide the EventAggregator with the all_report_types registry.
   auto project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   // Check that the number of key-value pairs in the LocalAggregateStore is
   // now equal to the number of locally aggregated reports in the
@@ -310,7 +311,7 @@ TEST_F(EventAggregatorManagerTest, LogEventsAfterDelete) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK,
@@ -352,7 +353,7 @@ TEST_F(EventAggregatorManagerTest, DeleteData) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK,
@@ -382,7 +383,7 @@ TEST_F(EventAggregatorManagerTest, Disable) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   event_aggregator_mgr->Disable(true);
@@ -429,7 +430,7 @@ TEST_F(EventAggregatorManagerTest, LogEvents) {
   // Provide the EventAggregator with the all_report_types registry.
   std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK,
@@ -501,7 +502,7 @@ TEST_F(EventAggregatorManagerTest, Run) {
   TriggerAndWaitForDoScheduledTasks(event_aggregator_mgr.get());
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   EXPECT_EQ(StatusCode::OK, AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
                                                   expected_id, day_index, /*event_code*/ 1)

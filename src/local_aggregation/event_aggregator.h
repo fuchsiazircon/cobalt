@@ -35,6 +35,11 @@ class EventAggregator {
   // aggregate_store: an AggregateStore, which is used to store the local aggregates.
   explicit EventAggregator(AggregateStore* aggregate_store);
 
+  // EventAggregator should be move-only.
+  EventAggregator(EventAggregator const&) = delete;
+  EventAggregator& operator=(EventAggregator const&) = delete;
+  EventAggregator& operator=(EventAggregator&&) = default;
+
   // Updates the EventAggregator's view of the Cobalt metric and report
   // registry.
   //

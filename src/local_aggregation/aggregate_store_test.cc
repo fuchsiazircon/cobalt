@@ -17,6 +17,7 @@
 
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
+#include "src/lib/util/not_null.h"
 #include "src/lib/util/proto_util.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation/aggregation_utils.h"
@@ -223,7 +224,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
         cfg, fs(), *encoder_, observation_writer_.get(), *metadata_builder_);
     day_store_created_ = CurrentDayIndex();
     test_steady_clock_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    event_aggregator_mgr_->SetSteadyClock(test_steady_clock_);
+    event_aggregator_mgr_->SetSteadyClock(util::TESTONLY_TakeRawPointer(test_steady_clock_));
   }
 
   // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
@@ -399,7 +400,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
             .ValueOrDie();
     event_record->event()->set_day_index(day_index);
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
-    Status status = event_aggregator_mgr_->GetEventAggregator()->AddUniqueActivesEvent(
+    Status status = event_aggregator_mgr_->GetEventAggregator().AddUniqueActivesEvent(
         metric_report_id.second, *event_record);
     if (logged_activity == nullptr) {
       return status;
@@ -431,7 +432,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     event_count_event->set_component(component);
     event_count_event->add_event_code(event_code);
     event_count_event->set_count(count);
-    Status status = event_aggregator_mgr_->GetEventAggregator()->AddEventCountEvent(
+    Status status = event_aggregator_mgr_->GetEventAggregator().AddEventCountEvent(
         metric_report_id.second, *event_record);
     if (logged_values == nullptr) {
       return status;
@@ -463,7 +464,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     elapsed_time_event->set_component(component);
     elapsed_time_event->add_event_code(event_code);
     elapsed_time_event->set_elapsed_micros(micros);
-    Status status = event_aggregator_mgr_->GetEventAggregator()->AddElapsedTimeEvent(
+    Status status = event_aggregator_mgr_->GetEventAggregator().AddElapsedTimeEvent(
         metric_report_id.second, *event_record);
     if (logged_values == nullptr) {
       return status;
@@ -496,7 +497,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     frame_rate_event->add_event_code(event_code);
     int64_t frames_per_1000_seconds = std::lround(fps * 1000.0);
     frame_rate_event->set_frames_per_1000_seconds(frames_per_1000_seconds);
-    Status status = event_aggregator_mgr_->GetEventAggregator()->AddFrameRateEvent(
+    Status status = event_aggregator_mgr_->GetEventAggregator().AddFrameRateEvent(
         metric_report_id.second, *event_record);
     if (logged_values == nullptr) {
       return status;
@@ -531,7 +532,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
       memory_usage_event->add_event_code(event_code);
     }
     memory_usage_event->set_bytes(bytes);
-    Status status = event_aggregator_mgr_->GetEventAggregator()->AddMemoryUsageEvent(
+    Status status = event_aggregator_mgr_->GetEventAggregator().AddMemoryUsageEvent(
         metric_report_id.second, *event_record);
     if (logged_values == nullptr) {
       return status;
@@ -922,7 +923,7 @@ class AggregateStoreTestWithProjectContext : public AggregateStoreTest {
 
   void SetUp() override {
     AggregateStoreTest::SetUp();
-    event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
+    event_aggregator_mgr_->GetEventAggregator().UpdateAggregationConfigs(*project_context_);
   }
 
   // Adds an EventOccurredEvent to the local aggregations for the MetricReportId of a locally
@@ -1179,7 +1180,7 @@ TEST_F(AggregateStoreTest, SetActive) {
   auto project_context = GetProjectContextFor(metric);
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_FALSE(IsActive(kTestReportIdentifier, kTestEventCode, kTestDayIndex));
@@ -1195,7 +1196,7 @@ TEST_F(AggregateStoreTest, SetActiveTwice) {
   auto project_context = GetProjectContextFor(metric);
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   EXPECT_FALSE(IsActive(kTestReportIdentifier, kTestEventCode, kTestDayIndex));
 
@@ -1215,7 +1216,7 @@ TEST_F(AggregateStoreTest, SetActiveFail) {
   auto project_context = GetProjectContextFor(metric);
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   ASSERT_EQ(StatusCode::INVALID_ARGUMENT,
             GetAggregateStore()
@@ -1234,7 +1235,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationSUM) {
   const int64_t kSecondValue = 7;
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK, GetAggregateStore()
@@ -1261,7 +1262,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationMAX) {
   const int64_t kSecondValue = 7;
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK, GetAggregateStore()
@@ -1286,7 +1287,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationMIN) {
   const int64_t kSecondValue = 7;
 
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
 
   EXPECT_EQ(StatusCode::OK, GetAggregateStore()
@@ -1359,7 +1360,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsNoEvents) {
   // Provide the all_report_types test registry to the EventAggregator.
   auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   // Generate locally aggregated Observations for the current day index.
   EXPECT_EQ(StatusCode::OK, GenerateObservations(CurrentDayIndex()).error_code());
@@ -1375,7 +1376,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsTwice) {
   // Provide the all_report_types test registry to the EventAggregator.
   auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   // Check that Observations are generated when GenerateObservations is called
   // for the current day index for the first time.
@@ -1419,7 +1420,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsFromBadStoreMultiReport) {
   // Provide the all_report_types test registry to the EventAggregator.
   auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(StatusCode::OK, event_aggregator_mgr_->GetEventAggregator()
-                                ->UpdateAggregationConfigs(*project_context)
+                                .UpdateAggregationConfigs(*project_context)
                                 .error_code());
   EXPECT_EQ(StatusCode::OK, GenerateObservations(CurrentDayIndex()).error_code());
   std::vector<Observation> observations(0);
