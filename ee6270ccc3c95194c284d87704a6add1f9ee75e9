@@ -22,6 +22,30 @@
       },
       "revId": "ee6270ccc3c95194c284d87704a6add1f9ee75e9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d72d34_c4f79fc9",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-03-17T23:39:46Z",
+      "side": 1,
+      "message": "Yea, its noted in the CL description\u0027s TEST line.  I don\u0027t have actual hardware, but the `cobalt_testapp_no_network` in a Fuchsia emulator fails on the cobalt repo\u0027s head, and passes when I cherry pick this CL.",
+      "parentUuid": "9be1c91c_9bba3ada",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "ee6270ccc3c95194c284d87704a6add1f9ee75e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
