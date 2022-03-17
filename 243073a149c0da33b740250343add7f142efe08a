@@ -33,6 +33,46 @@
       "message": "Hi Alex, could you add an internal build rule for `poisson` first? Otherwise I think the import isn\u0027t going to build.",
       "revId": "243073a149c0da33b740250343add7f142efe08a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10b43ef_61339629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-17T21:37:33Z",
+      "side": 1,
+      "message": "Thinking through the steps for testing the Poisson encoding: I think that currently the config parser will populate the RAPPOR fields of the ReportDefinition based on the privacy level, and with this implementation, there\u0027s no way to configure a report that uses only Poisson but not RAPPOR encoding. It would be useful to have a 1:1 comparison. Have you thought about how to make that possible in the short term (and probably also longer-term)? There is the use_poisson_encoding flag in the ReportDefinition, which I don\u0027t think is read anywhere right now.",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f89acc9_2ffb98fb",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-17T21:37:33Z",
+      "side": 1,
+      "message": "Could you update the documentation for this method to mention the new encoding step?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 71
+      },
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
