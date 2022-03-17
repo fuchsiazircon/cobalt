@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "243073a149c0da33b740250343add7f142efe08a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c776ab73_06e00574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-17T21:24:53Z",
+      "side": 1,
+      "message": "Hi Alex, could you add an internal build rule for `poisson` first? Otherwise I think the import isn\u0027t going to build.",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
