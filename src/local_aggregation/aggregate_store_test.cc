@@ -193,7 +193,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
+        *observation_store_, update_recipient_.get(), observation_encrypter_.get());
     ResetEventAggregator();
   }
 
@@ -1367,7 +1367,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsNoEvents) {
   std::vector<Observation> observations(0);
   EXPECT_TRUE(FetchAggregatedObservations(
       &observations, logger::testing::all_report_types::kExpectedAggregationParams,
-      observation_store_.get(), update_recipient_.get()));
+      *observation_store_, update_recipient_.get()));
 }
 
 // Tests that EventAggregator::GenerateObservations() only generates
@@ -1385,7 +1385,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsTwice) {
   std::vector<Observation> observations(0);
   EXPECT_TRUE(FetchAggregatedObservations(
       &observations, logger::testing::all_report_types::kExpectedAggregationParams,
-      observation_store_.get(), update_recipient_.get()));
+      *observation_store_, update_recipient_.get()));
   // Check that no Observations are generated when GenerateObservations is
   // called for the currentday index for the second time.
   ResetObservationStore();
@@ -1426,7 +1426,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsFromBadStoreMultiReport) {
   std::vector<Observation> observations(0);
   EXPECT_TRUE(FetchAggregatedObservations(
       &observations, logger::testing::all_report_types::kExpectedAggregationParams,
-      observation_store_.get(), update_recipient_.get()));
+      *observation_store_, update_recipient_.get()));
 }
 
 // When the LocalAggregateStore contains one ReportAggregates proto and that
@@ -1504,7 +1504,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservations) {
     EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index - 1).error_code());
     EXPECT_TRUE(FetchAggregatedObservations(
         &observations, logger::testing::unique_actives::kExpectedAggregationParams,
-        observation_store_.get(), update_recipient_.get()));
+        *observation_store_, update_recipient_.get()));
     for (int i = 0; i < 2; i++) {
       EXPECT_EQ(StatusCode::OK,
                 AddUniqueActivesEvent(
@@ -1529,7 +1529,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservations) {
   EXPECT_EQ(StatusCode::OK, GenerateObservations(CurrentDayIndex() - 1).error_code());
   EXPECT_TRUE(FetchAggregatedObservations(
       &observations, logger::testing::unique_actives::kExpectedAggregationParams,
-      observation_store_.get(), update_recipient_.get()));
+      *observation_store_, update_recipient_.get()));
 }
 
 // Tests that GenerateObservations() returns a positive status and that the
@@ -1556,7 +1556,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithGc) {
     EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index - 1).error_code());
     EXPECT_TRUE(FetchAggregatedObservations(
         &observations, logger::testing::unique_actives::kExpectedAggregationParams,
-        observation_store_.get(), update_recipient_.get()));
+        *observation_store_, update_recipient_.get()));
     EXPECT_EQ(StatusCode::OK, GarbageCollect(day_index).error_code());
     for (int i = 0; i < 2; i++) {
       EXPECT_EQ(StatusCode::OK,
@@ -1583,7 +1583,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithGc) {
   EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index - 1).error_code());
   EXPECT_TRUE(FetchAggregatedObservations(
       &observations, logger::testing::unique_actives::kExpectedAggregationParams,
-      observation_store_.get(), update_recipient_.get()));
+      *observation_store_, update_recipient_.get()));
   EXPECT_EQ(StatusCode::OK, GarbageCollect(day_index).error_code());
 }
 
@@ -1761,8 +1761,8 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesNoEvents)
   EXPECT_EQ(StatusCode::OK, GenerateObservations(current_day_index).error_code());
   auto expected_obs = MakeNullExpectedUniqueActivesObservations(
       logger::testing::unique_actives_noise_free::kExpectedAggregationParams, current_day_index);
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
-                                             update_recipient_.get()));
+  EXPECT_TRUE(
+      CheckUniqueActivesObservations(expected_obs, *observation_store_, update_recipient_.get()));
 }
 
 // Checks that UniqueActivesObservations with the expected values are
@@ -1835,8 +1835,8 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesSingleDay
                                {7, {false, true, false, false, false}}};
 
   // Check the contents of the FakeObservationStore.
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
-                                             update_recipient_.get()));
+  EXPECT_TRUE(
+      CheckUniqueActivesObservations(expected_obs, *observation_store_, update_recipient_.get()));
 }
 
 // Checks that UniqueActivesObservations with the expected values are
@@ -1942,7 +1942,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesMultiDay)
     // Generate locally aggregated Observations.
     EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index).error_code());
     // Check the generated Observations against the expectation.
-    EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[offset], observation_store_.get(),
+    EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[offset], *observation_store_,
                                                update_recipient_.get()));
     AdvanceClock(kDay);
   }
@@ -2059,7 +2059,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest,
     // AggregatedObservationHistoryStore.
     DoScheduledTasksNow();
     // Check the generated Observations against the expectation.
-    EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[offset], observation_store_.get(),
+    EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[offset], *observation_store_,
                                                update_recipient_.get()));
   }
 }
@@ -2157,7 +2157,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
         }
         expected_obs[{expected_id, start_day_index}] = {{1, {true, false, false, false, false}},
                                                         {7, {true, false, false, false, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2166,7 +2166,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 1);
         expected_obs[{expected_id, start_day_index + 1}] = {{1, {false, true, false, false, false}},
                                                             {7, {true, true, false, false, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2175,7 +2175,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 2);
         expected_obs[{expected_id, start_day_index + 2}] = {{1, {false, true, true, false, false}},
                                                             {7, {true, true, true, false, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2184,7 +2184,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 3);
         expected_obs[{expected_id, start_day_index + 3}] = {{1, {false, false, false, true, false}},
                                                             {7, {true, true, true, true, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2193,7 +2193,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 4);
         expected_obs[{expected_id, start_day_index + 4}] = {{1, {false, false, true, false, true}},
                                                             {7, {true, true, true, true, true}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2202,7 +2202,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 5);
         expected_obs[{expected_id, start_day_index + 5}] = {
             {1, {false, false, false, false, false}}, {7, {true, true, true, true, true}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2220,12 +2220,12 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             {1, {false, false, false, false, false}}, {7, {false, true, true, true, true}}};
         expected_obs[{expected_id, start_day_index + 8}] = {{1, {false, false, false, false, true}},
                                                             {7, {false, true, true, true, true}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
       default:
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
     }
     AdvanceClock(kDay);
@@ -2332,7 +2332,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
         }
         expected_obs[{expected_id, start_day_index}] = {{1, {true, false, false, false, false}},
                                                         {7, {true, false, false, false, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2341,7 +2341,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 1);
         expected_obs[{expected_id, start_day_index + 1}] = {{1, {false, true, false, false, false}},
                                                             {7, {true, true, false, false, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2350,7 +2350,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 2);
         expected_obs[{expected_id, start_day_index + 2}] = {{1, {false, true, true, false, false}},
                                                             {7, {true, true, true, false, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2359,7 +2359,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 3);
         expected_obs[{expected_id, start_day_index + 3}] = {{1, {false, false, false, true, false}},
                                                             {7, {true, true, true, true, false}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2368,7 +2368,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 4);
         expected_obs[{expected_id, start_day_index + 4}] = {{1, {false, false, true, false, true}},
                                                             {7, {true, true, true, true, true}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2377,7 +2377,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             MakeNullExpectedUniqueActivesObservations(expected_params, start_day_index + 5);
         expected_obs[{expected_id, start_day_index + 5}] = {
             {1, {false, false, false, false, false}}, {7, {true, true, true, true, true}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
@@ -2395,12 +2395,12 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
             {1, {false, false, false, false, false}}, {7, {false, true, true, true, true}}};
         expected_obs[{expected_id, start_day_index + 8}] = {{1, {false, false, false, false, true}},
                                                             {7, {false, true, true, true, true}}};
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
         break;
       }
       default:
-        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, *observation_store_,
                                                    update_recipient_.get()));
     }
   }
@@ -2518,8 +2518,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservations) {
     observations.clear();
     ResetObservationStore();
     EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index - 1).error_code());
-    EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params,
-                                            observation_store_.get(), update_recipient_.get()));
+    EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params, *observation_store_,
+                                            update_recipient_.get()));
     for (int i = 0; i < 2; i++) {
       EXPECT_EQ(StatusCode::OK,
                 AddPerDeviceEventCountEvent(
@@ -2562,7 +2562,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservations) {
   observations.clear();
   ResetObservationStore();
   EXPECT_EQ(StatusCode::OK, GenerateObservations(CurrentDayIndex() - 1).error_code());
-  EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params, observation_store_.get(),
+  EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params, *observation_store_,
                                           update_recipient_.get()));
 }
 
@@ -2591,8 +2591,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithGc) {
     observations.clear();
     ResetObservationStore();
     EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index - 1).error_code());
-    EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params,
-                                            observation_store_.get(), update_recipient_.get()));
+    EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params, *observation_store_,
+                                            update_recipient_.get()));
     EXPECT_EQ(StatusCode::OK, GarbageCollect(day_index).error_code());
     for (int i = 0; i < 2; i++) {
       EXPECT_EQ(StatusCode::OK,
@@ -2637,7 +2637,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithGc) {
   ResetObservationStore();
   auto day_index = CurrentDayIndex();
   EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index - 1).error_code());
-  EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params, observation_store_.get(),
+  EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_params, *observation_store_,
                                           update_recipient_.get()));
   EXPECT_EQ(StatusCode::OK, GarbageCollect(day_index).error_code());
 }
@@ -2846,7 +2846,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesNoEvents) {
   const auto& expected_report_participation_obs = MakeExpectedReportParticipationObservations(
       logger::testing::per_device_numeric_stats::kExpectedAggregationParams, current_day_index);
   EXPECT_TRUE(CheckPerDeviceNumericObservations({}, expected_report_participation_obs,
-                                                observation_store_.get(), update_recipient_.get()));
+                                                *observation_store_, update_recipient_.get()));
 }
 
 // Check that the expected PerDeviceNumericObservations and
@@ -2955,7 +2955,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesSingleDay) {
 
   EXPECT_TRUE(CheckPerDeviceNumericObservations(expected_per_device_numeric_obs,
                                                 expected_report_participation_obs,
-                                                observation_store_.get(), update_recipient_.get()));
+                                                *observation_store_, update_recipient_.get()));
 }
 
 // Checks that PerDeviceNumericObservations with the expected values are
@@ -3068,9 +3068,9 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesMultiDay) {
     ResetObservationStore();
     // Generate locally aggregated Observations.
     EXPECT_EQ(StatusCode::OK, GenerateObservations(day_index).error_code());
-    EXPECT_TRUE(CheckPerDeviceNumericObservations(
-        expected_per_device_numeric_obs[offset], expected_report_participation_obs[offset],
-        observation_store_.get(), update_recipient_.get()))
+    EXPECT_TRUE(CheckPerDeviceNumericObservations(expected_per_device_numeric_obs[offset],
+                                                  expected_report_participation_obs[offset],
+                                                  *observation_store_, update_recipient_.get()))
         << "offset = " << offset;
     AdvanceClock(kDay);
   }
@@ -3147,9 +3147,9 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesMultiDayWithGar
     // |test_clock_|. Back up the LocalAggregateStore and
     // AggregatedObservationHistoryStore.
     DoScheduledTasksNow();
-    EXPECT_TRUE(CheckPerDeviceNumericObservations(
-        expected_per_device_numeric_obs[offset], expected_report_participation_obs[offset],
-        observation_store_.get(), update_recipient_.get()));
+    EXPECT_TRUE(CheckPerDeviceNumericObservations(expected_per_device_numeric_obs[offset],
+                                                  expected_report_participation_obs[offset],
+                                                  *observation_store_, update_recipient_.get()));
   }
 }
 
@@ -3206,8 +3206,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
           }
         }
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 1: {
@@ -3216,8 +3216,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 2: {
@@ -3227,8 +3227,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 3: {
@@ -3238,8 +3238,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 4: {
@@ -3249,8 +3249,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 5: {
@@ -3260,8 +3260,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 8: {
@@ -3282,14 +3282,14 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
           }
         }
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       default:
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
     }
     AdvanceClock(kDay);
   }
@@ -3354,8 +3354,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
           }
         }
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 1: {
@@ -3364,8 +3364,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 2: {
@@ -3375,8 +3375,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 3: {
@@ -3386,8 +3386,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 4: {
@@ -3397,8 +3397,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 5: {
@@ -3408,8 +3408,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 8: {
@@ -3430,14 +3430,14 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
           }
         }
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       default:
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
     }
   }
 }
@@ -3595,8 +3595,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
           }
         }
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 1: {
@@ -3608,9 +3608,9 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
                                                                        {7, {{"A", 1u, 3}}}};
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
-        EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()))
+        EXPECT_TRUE(CheckPerDeviceNumericObservations(expected_per_device_numeric_obs,
+                                                      expected_report_participation_obs,
+                                                      *observation_store_, update_recipient_.get()))
             << "day 1";
         break;
       }
@@ -3627,8 +3627,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 3: {
@@ -3641,8 +3641,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 4: {
@@ -3658,8 +3658,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 5: {
@@ -3672,8 +3672,8 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
         expected_report_participation_obs =
             MakeExpectedReportParticipationObservations(expected_params, day_index);
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       case 8: {
@@ -3712,14 +3712,14 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
           }
         }
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
         break;
       }
       default:
         EXPECT_TRUE(CheckPerDeviceNumericObservations(
-            expected_per_device_numeric_obs, expected_report_participation_obs,
-            observation_store_.get(), update_recipient_.get()));
+            expected_per_device_numeric_obs, expected_report_participation_obs, *observation_store_,
+            update_recipient_.get()));
     }
   }
 }
@@ -3766,7 +3766,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalBeforeUTC) {
   // all event codes, for both reports.
   expected_obs[0] = MakeNullExpectedUniqueActivesObservations(
       logger::testing::mixed_time_zone::kExpectedAggregationParams, start_day_index - 1);
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[0], observation_store_.get(),
+  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[0], *observation_store_,
                                              update_recipient_.get()));
   ResetObservationStore();
   // Advance the day index in UTC, but not in local time, and log 1 event for
@@ -3784,7 +3784,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalBeforeUTC) {
   // Observations for that report.
   expected_obs[1][{logger::testing::mixed_time_zone::kFeaturesActiveMetricReportId,
                    start_day_index}] = {{1, {true, false, false}}};
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[1], observation_store_.get(),
+  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[1], *observation_store_,
                                              update_recipient_.get()));
   ResetObservationStore();
   // Advance the day index in local time so that it is equal to the day index in UTC. Add 1 event
@@ -3802,7 +3802,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalBeforeUTC) {
   // Observations for that report.
   expected_obs[2][{logger::testing::mixed_time_zone::kDeviceBootsMetricReportId, start_day_index}] =
       {{1, {true, true, false}}};
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[2], observation_store_.get(),
+  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[2], *observation_store_,
                                              update_recipient_.get()));
 }
 
@@ -3828,7 +3828,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalAfterUTC) {
   // all event codes, for both reports.
   expected_obs[0] = MakeNullExpectedUniqueActivesObservations(
       logger::testing::mixed_time_zone::kExpectedAggregationParams, start_day_index - 1);
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[0], observation_store_.get(),
+  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[0], *observation_store_,
                                              update_recipient_.get()));
   ResetObservationStore();
   // Advance the day index in local time, but not in UTC, and log 1 event for
@@ -3846,7 +3846,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalAfterUTC) {
   // Observations for that report.
   expected_obs[1][{logger::testing::mixed_time_zone::kDeviceBootsMetricReportId, start_day_index}] =
       {{1, {true, false, false}}};
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[1], observation_store_.get(),
+  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[1], *observation_store_,
                                              update_recipient_.get()));
   ResetObservationStore();
   // Advance the day index in UTC so that it is equal to the day index in local time. Add 1 event
@@ -3864,7 +3864,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalAfterUTC) {
   // Observations for that report.
   expected_obs[2][{logger::testing::mixed_time_zone::kFeaturesActiveMetricReportId,
                    start_day_index}] = {{1, {true, true, false}}};
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[2], observation_store_.get(),
+  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[2], *observation_store_,
                                              update_recipient_.get()));
 }
 }  // namespace local_aggregation
