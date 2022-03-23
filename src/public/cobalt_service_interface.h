@@ -49,7 +49,7 @@ class CobaltServiceInterface {
 
   // system_data returns a pointer to the internal SystemDataInterface object. This should only be
   // used for updating the Experiment state or channel in the system data.
-  virtual system_data::SystemDataInterface* system_data() = 0;
+  virtual system_data::SystemDataInterface& system_data() = 0;
 
   enum class DataCollectionPolicy {
     // In COLLECT_AND_UPLOAD mode, we collect and upload data as normal.
