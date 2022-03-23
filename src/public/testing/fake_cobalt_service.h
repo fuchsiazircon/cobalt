@@ -74,7 +74,7 @@ class FakeCobaltService : public CobaltServiceInterface {
     data_collection_policy_ = policy;
   }
 
-  system_data::SystemDataInterface* system_data() override { return &system_data_; }
+  system_data::SystemDataInterface& system_data() override { return &system_data_; }
 
   //
   // The remaining methods from the CobaltServiceInterface are not used in testing with this fake,
