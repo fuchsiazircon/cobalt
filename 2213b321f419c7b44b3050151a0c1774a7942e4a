@@ -16,6 +16,24 @@
       "message": "Looks pretty good. But I\u0027m concerned that there could be places that are mistakenly copying the FileSystem. Can you make the FileSystem non-copyable so that we are sure that no classes are copying it?",
       "revId": "2213b321f419c7b44b3050151a0c1774a7942e4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd139e2_fd761977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-24T20:30:33Z",
+      "side": 1,
+      "message": "FileSystem is pure virtual, so I don\u0027t think it\u0027s copyable by default. But I\u0027ve explicitly deleted the copy constructors.",
+      "parentUuid": "0156d517_5d951965",
+      "revId": "2213b321f419c7b44b3050151a0c1774a7942e4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
