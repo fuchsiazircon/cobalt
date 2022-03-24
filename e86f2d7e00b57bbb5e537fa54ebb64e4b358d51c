@@ -22,6 +22,30 @@
       },
       "revId": "e86f2d7e00b57bbb5e537fa54ebb64e4b358d51c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f678a71_a072f3fe",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-24T23:04:04Z",
+      "side": 1,
+      "message": "Unfortunately, no. Since it is an abstract type its size isn\u0027t known at compile time (since it could either be Immediate or Delayed local aggregate storage). As such it needs to be allocated on the heap instead of the stack, and thereby must be a pointer.",
+      "parentUuid": "eeb9e0f3_e47b2978",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "e86f2d7e00b57bbb5e537fa54ebb64e4b358d51c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
