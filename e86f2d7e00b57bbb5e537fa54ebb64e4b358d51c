@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb9e0f3_e47b2978",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-24T23:00:03Z",
+      "side": 1,
+      "message": "Can this just be a non-pointer variable now?",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "e86f2d7e00b57bbb5e537fa54ebb64e4b358d51c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
