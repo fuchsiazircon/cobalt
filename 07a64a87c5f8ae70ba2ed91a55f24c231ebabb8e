@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb8a3a8_08be652e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-25T19:21:32Z",
+      "side": 1,
+      "message": "Hey Andrew. This CL is mostly mechanical, it is basically switching all cases of MetadataBuilder* (that are assumed to be non-null) with MetadataBuilder\u0026 (which *cannot* be null enforced by the type system).",
+      "revId": "07a64a87c5f8ae70ba2ed91a55f24c231ebabb8e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
