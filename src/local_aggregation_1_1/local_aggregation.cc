@@ -27,7 +27,7 @@ LocalAggregation::LocalAggregation(
     const CobaltConfig &cfg, const logger::ProjectContextFactory *global_project_context_factory,
     system_data::SystemDataInterface &system_data, MetadataBuilder &metadata_builder,
     util::FileSystem &fs, const logger::ObservationWriter &observation_writer,
-    util::CivilTimeConverterInterface *civil_time_converter)
+    util::CivilTimeConverterInterface &civil_time_converter)
     : global_project_context_factory_(global_project_context_factory),
       aggregate_storage_(LocalAggregateStorage::New(
           cfg.local_aggregate_store_strategy, cfg.local_aggregate_store_dir, fs,
