@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "src/lib/util/posix_file_system.h"
+#include "src/public/lib/clock_interfaces.h"
 #include "third_party/abseil-cpp/absl/strings/escaping.h"
 
 namespace cobalt {
@@ -54,10 +55,8 @@ class CobaltServiceTest : public ::testing::Test {
     return cobalt_service->observation_store();
   }
 
-  // Gives access to the private getter method civil_time_converter() for the
-  // given |cobalt_service|.
-  static util::CivilTimeConverterInterface* GetCivilTimeConverter(CobaltService* cobalt_service) {
-    return cobalt_service->civil_time_converter();
+  static util::CivilTimeConverterInterface* GetCivilTimeConverter(CobaltService& cobalt_service) {
+    return cobalt_service.civil_time_converter_.get();
   }
 };
 
@@ -114,10 +113,10 @@ TEST_F(CobaltServiceTest, CreatesClearcutV1ShippingManager) {
 
 TEST_F(CobaltServiceTest, CreatesDefaultCivilTimeConverter) {
   auto cfg = MinConfigForTesting();
-  ASSERT_FALSE(cfg.civil_time_converter);
+  EXPECT_EQ(cfg.civil_time_converter, nullptr);
   cfg.global_registry = std::make_unique<CobaltRegistry>();
   CobaltService service(std::move(cfg));
-  EXPECT_TRUE(GetCivilTimeConverter(&service));
+  EXPECT_NE(GetCivilTimeConverter(service), nullptr);
 }
 
 }  // namespace cobalt
