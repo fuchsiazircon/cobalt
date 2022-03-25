@@ -13,6 +13,7 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/encrypted_message_util.h"
+#include "src/lib/util/not_null.h"
 #include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
 #include "src/logger/internal_metrics.h"
@@ -150,8 +151,6 @@ class CobaltService : public CobaltServiceInterface {
 
   uploader::ShippingManager *shipping_manager() { return shipping_manager_.get(); }
 
-  util::CivilTimeConverterInterface *civil_time_converter() { return civil_time_converter_.get(); }
-
   const bool enable_replacement_metrics_;
 
   std::unique_ptr<util::FileSystem> fs_;
@@ -165,7 +164,7 @@ class CobaltService : public CobaltServiceInterface {
   MetadataBuilder metadata_builder_;
   logger::Encoder logger_encoder_;
   logger::ObservationWriter observation_writer_;
-  std::unique_ptr<util::CivilTimeConverterInterface> civil_time_converter_;
+  util::PinnedUniquePtr<util::CivilTimeConverterInterface> civil_time_converter_;
   local_aggregation::EventAggregatorManager event_aggregator_manager_;
   local_aggregation::LocalAggregation local_aggregation_;
   std::shared_ptr<logger::UndatedEventManager> undated_event_manager_;
