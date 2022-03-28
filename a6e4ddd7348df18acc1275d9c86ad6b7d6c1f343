@@ -16,6 +16,24 @@
       "message": "Looks like one of the tests are failing.\n\n[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReport\n../src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc:271: Failure\nExpected equality of these values:\n  report_aggregate.daily().by_day_index_size()\n    Which is: 1\n  0\n[  FAILED  ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReport (4 ms)",
       "revId": "a6e4ddd7348df18acc1275d9c86ad6b7d6c1f343",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d7004b_39544928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-28T21:45:48Z",
+      "side": 1,
+      "message": "That error was actually introduced by the previous CL in this chain, not this one. I\u0027ve fixed it and restarted the CQ.",
+      "parentUuid": "899936b4_bc72a298",
+      "revId": "a6e4ddd7348df18acc1275d9c86ad6b7d6c1f343",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
