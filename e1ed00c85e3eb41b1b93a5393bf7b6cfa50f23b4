@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89a6dd7_51246996",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T23:59:10Z",
+      "side": 1,
+      "message": "Why are these classes needed? Why not just use refs like in the other CLs? Is it going to be needed only for these local_aggregation objects, or elsewhere as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
