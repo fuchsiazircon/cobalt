@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387d23f8_d63b50fe",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T20:44:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this error type is appropriate. Perhaps INVALID_ARGUMENT instead. From the status code proto for OUT_OF_RANGE:\n\n  // Unlike `INVALID_ARGUMENT`, this error indicates a problem that may\n  // be fixed if the system state changes. For example, a 32-bit file\n  // system will generate `INVALID_ARGUMENT` if asked to read at an\n  // offset that is not in the range [0,2^32-1], but it will generate\n  // `OUT_OF_RANGE` if asked to read from an offset past the current\n  // file size.",
+      "range": {
+        "startLine": 152,
+        "startChar": 45,
+        "endLine": 152,
+        "endChar": 57
+      },
+      "revId": "9fe0948971edfb7a4644bf58f9bfd2b7ca96ad8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152d9825_560eb98b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T20:44:25Z",
+      "side": 1,
+      "message": "I don\u0027t think these errors are logged by the callers, so they should be logged here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 7,
+        "endLine": 210,
+        "endChar": 12
+      },
+      "revId": "9fe0948971edfb7a4644bf58f9bfd2b7ca96ad8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab222ebd_514c4b8c",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T20:44:25Z",
+      "side": 1,
+      "message": "This is incorrect, and possibly is not actually an error. The issue is not that the aggregate data could not be found. In this case, the only issue is that the number of stored event vectors has reached the event_vector_buffer_max limit. If you want to use an error to represent this condition, perhaps RESOURCE_EXHAUSTED would work.",
+      "range": {
+        "startLine": 232,
+        "startChar": 28,
+        "endLine": 232,
+        "endChar": 37
+      },
+      "revId": "9fe0948971edfb7a4644bf58f9bfd2b7ca96ad8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071c1a82_f15749e3",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T20:44:25Z",
+      "side": 1,
+      "message": "Comment needs updating.",
+      "range": {
+        "startLine": 212,
+        "startChar": 41,
+        "endLine": 213,
+        "endChar": 14
+      },
+      "revId": "9fe0948971edfb7a4644bf58f9bfd2b7ca96ad8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ffeb93_a1cb2c16",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T20:44:25Z",
+      "side": 1,
+      "message": "Comment needs updating.",
+      "range": {
+        "startLine": 221,
+        "startChar": 76,
+        "endLine": 222,
+        "endChar": 78
+      },
+      "revId": "9fe0948971edfb7a4644bf58f9bfd2b7ca96ad8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
