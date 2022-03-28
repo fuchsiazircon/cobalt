@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1031ed11_37ffdf5b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-03-28T22:21:14Z",
+      "side": 1,
+      "message": "nit: no trailing underscore on the event_vector_buffer_max, to aid in searching to find the proto.",
+      "range": {
+        "startLine": 234,
+        "startChar": 65,
+        "endLine": 234,
+        "endChar": 89
+      },
+      "revId": "0e092932a91e6b5ec995abbe9dc0fe6e6c119422",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
