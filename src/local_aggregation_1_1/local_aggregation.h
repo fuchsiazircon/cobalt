@@ -36,7 +36,7 @@ class LocalAggregation {
   // |observation_writer|: An implementation of the ObservationWriter interface.
   // |civil_time_converter|: Converts a `time_point` to a civil time for a given time zone.
   LocalAggregation(const CobaltConfig &cfg,
-                   const logger::ProjectContextFactory *global_project_context_factory,
+                   const logger::ProjectContextFactory &global_project_context_factory,
                    system_data::SystemDataInterface &system_data, MetadataBuilder &metadata_builder,
                    util::FileSystem &fs, const logger::ObservationWriter &observation_writer,
                    util::CivilTimeConverterInterface &civil_time_converter);
@@ -89,7 +89,7 @@ class LocalAggregation {
   int64_t SlushUsed() const;
 
  private:
-  const logger::ProjectContextFactory *global_project_context_factory_;
+  const logger::ProjectContextFactory &global_project_context_factory_;
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
   ObservationGenerator observation_generator_;
   std::unique_ptr<util::SystemClockInterface> system_clock_;
