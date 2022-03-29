@@ -172,8 +172,8 @@ class PinnedUniquePtr {
 
   // Access the contained ptr. Guaranteed never to return null.
   [[nodiscard]] T* get() const noexcept { return ptr_.get(); }
-  T* operator->() { return ptr_.operator->(); }
-  T& operator*() { return ptr_.operator*(); }
+  T* operator->() const noexcept { return ptr_.operator->(); }
+  T& operator*() const noexcept { return ptr_.operator*(); }
 
  private:
   std::unique_ptr<T> ptr_;
