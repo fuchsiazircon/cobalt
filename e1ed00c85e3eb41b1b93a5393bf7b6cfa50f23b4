@@ -94,6 +94,30 @@
       },
       "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b202f6_5d3a52a6",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-29T22:18:36Z",
+      "side": 1,
+      "message": "I actually figured out how to make EventAggregator and AggregateStore both move-assignable, so now neither of them need to be pointers, and can just be plain objects or references. \n\nWe still need a pointer for steady_clock_ since it is an abstract type.",
+      "parentUuid": "26df4e72_29a793b1",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
