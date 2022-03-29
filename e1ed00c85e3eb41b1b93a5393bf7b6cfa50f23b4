@@ -46,6 +46,30 @@
       },
       "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072964bd_539cacb2",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-29T18:40:28Z",
+      "side": 1,
+      "message": "Actually, to extend this, in order for Reset to work, EventAggregator must be a pointer. It contains a ProtectedFields, which contains a Mutex which is not movable, which means EventAggregator can never be movable.",
+      "parentUuid": "5052265a_88fc3693",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
