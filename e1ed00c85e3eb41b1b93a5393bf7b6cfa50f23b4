@@ -70,6 +70,30 @@
       },
       "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26df4e72_29a793b1",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-29T19:46:39Z",
+      "side": 1,
+      "message": "(In the previous comment, when I said EventAggregator, I meant AggregateStore)",
+      "parentUuid": "072964bd_539cacb2",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
