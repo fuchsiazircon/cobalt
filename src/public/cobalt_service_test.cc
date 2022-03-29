@@ -60,12 +60,6 @@ class CobaltServiceTest : public ::testing::Test {
   }
 };
 
-TEST_F(CobaltServiceTest, CrashesWhenConstructingWithNoGlobalRegistry) {
-  auto cfg = MinConfigForTesting();
-  cfg.global_registry = nullptr;
-  ASSERT_DEATH(CobaltService service(std::move(cfg)), "Cannot initialize store");
-}
-
 TEST_F(CobaltServiceTest, DoesNotCreateInternalLoggerWithEmptyGlobalRegistry) {
   auto cfg = MinConfigForTesting();
   cfg.global_registry = std::make_unique<CobaltRegistry>();
