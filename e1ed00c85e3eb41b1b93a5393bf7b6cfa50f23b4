@@ -22,6 +22,30 @@
       },
       "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5052265a_88fc3693",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-03-29T01:06:51Z",
+      "side": 1,
+      "message": "There are a few cases where I see these being useful.\n\n1) In EventAggregatorMgr which supports a \u0027Reset\u0027 method. (to do this without pointers would require making EventAggregator and AggregateStore move-assignable, which is not a trivial amount of work)\n2) Cases where a concrete type cannot be used (FileSystem, ObservationStore, LocalAggregateStorage), but we still want a guarantee at the type level that the object cannot be null (like what we get for free with concrete types).",
+      "parentUuid": "e89a6dd7_51246996",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "e1ed00c85e3eb41b1b93a5393bf7b6cfa50f23b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
