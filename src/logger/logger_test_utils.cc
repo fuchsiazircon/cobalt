@@ -383,9 +383,9 @@ bool CheckUniqueActivesObservations(const ExpectedUniqueActivesObservations& exp
         if (window_pair.second[event_code]) {
           ValuePart value;
           value.set_index_value(0u);
-          encoder->Encode(value, &basic_rappor_obs);
+          encoder->Encode(value, basic_rappor_obs);
         } else {
-          encoder->EncodeNullObservation(&basic_rappor_obs);
+          encoder->EncodeNullObservation(basic_rappor_obs);
         }
         expected_values[id_pair.first][window_pair.first][event_code] = basic_rappor_obs.data();
         expected_params.num_obs_per_report[id_pair.first.first]++;
