@@ -28,12 +28,12 @@ void ReadKey(const std::string& filename, std::string* key_bytes) {
 }
 
 // Encrypt some non-empty proto using the supplied EncryptedMessageMaker.
-void EncryptSomething(cobalt::util::EncryptedMessageMaker* maker,
+void EncryptSomething(cobalt::util::EncryptedMessageMaker& maker,
                       cobalt::EncryptedMessage* encrypted_message) {
   cobalt::Observation observation;
   observation.set_random_id("random id");
 
-  ASSERT_TRUE(maker->Encrypt(observation, encrypted_message));
+  ASSERT_TRUE(maker.Encrypt(observation, encrypted_message));
 }
 
 TEST(KeysTests, TestShufflerCobaltEncryptionDevKey) {
@@ -44,7 +44,7 @@ TEST(KeysTests, TestShufflerCobaltEncryptionDevKey) {
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*maker_result.value().Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 1u);
@@ -58,7 +58,7 @@ TEST(KeysTests, TestAnalyzerCobaltEncryptionDevKey) {
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*maker_result.value().Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 2u);
@@ -71,7 +71,7 @@ TEST(KeysTests, TestShufflerCobaltEncryptionProdKey) {
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*maker_result.value().Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 3u);
@@ -85,7 +85,7 @@ TEST(KeysTests, TestAnalyzerCobaltEncryptionProdKey) {
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*maker_result.value().Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 4u);

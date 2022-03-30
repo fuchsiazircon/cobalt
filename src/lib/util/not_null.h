@@ -73,6 +73,8 @@ class NotNullUniquePtr {
   NotNullUniquePtr(NotNullUniquePtr<U>&& other)  // NOLINT(google-explicit-constructor)
       : ptr_(std::move(other.ptr_)) {}
 
+  std::unique_ptr<T> Unwrap() { return std::move(ptr_); }
+
  private:
   std::unique_ptr<T> ptr_;
 };
