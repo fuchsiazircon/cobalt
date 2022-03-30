@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "src/lib/crypto_util/random.h"
+#include "src/lib/util/not_null.h"
 #include "src/logging.h"
 #include "src/tracing.h"
 
@@ -47,22 +48,22 @@ std::string DebugString(const ValuePart& value) {
 //
 // p = prob_0_becomes_1
 // q = prob_1_stays_1
-Status FlipBits(Prob0Becomes1 p, Prob1Stays1 q, crypto::Random* random, std::string* data) {
+Status FlipBits(Prob0Becomes1 p, Prob1Stays1 q, crypto::Random& random, std::string& data) {
   if (p.get() <= 0.0 && q.get() >= 1.0) {
     return Status::OkStatus();
   }
 
-  TRACE_DURATION("cobalt_core", "FlipBits", "sz", data->size());
-  auto p_mask = std::make_unique<byte[]>(data->size());
-  auto q_mask = std::make_unique<byte[]>(data->size());
-  if (!random->RandomBits(static_cast<float>(p.get()), p_mask.get(), data->size()) ||
-      !random->RandomBits(static_cast<float>(q.get()), q_mask.get(), data->size())) {
+  TRACE_DURATION("cobalt_core", "FlipBits", "sz", data.size());
+  auto p_mask = std::make_unique<byte[]>(data.size());
+  auto q_mask = std::make_unique<byte[]>(data.size());
+  if (!random.RandomBits(static_cast<float>(p.get()), p_mask.get(), data.size()) ||
+      !random.RandomBits(static_cast<float>(q.get()), q_mask.get(), data.size())) {
     return Status(StatusCode::INVALID_ARGUMENT,
                   "Data size exceeds maximum supported for bit flipping");
   }
 
-  for (size_t i = 0; i < data->size(); i++) {
-    data->at(i) = static_cast<char>((p_mask[i] & ~data->at(i)) | (q_mask[i] & data->at(i)));
+  for (size_t i = 0; i < data.size(); i++) {
+    data.at(i) = static_cast<char>((p_mask[i] & ~data.at(i)) | (q_mask[i] & data.at(i)));
   }
 
   return Status::OkStatus();
@@ -73,19 +74,19 @@ constexpr uint32_t kBitsPerByte = 8;
 }  // namespace
 
 BasicRapporEncoder::BasicRapporEncoder(const BasicRapporConfig& config, ClientSecret client_secret)
-    : config_(new RapporConfigValidator(config)),
-      random_(new crypto::Random()),
+    : config_(config),
+      random_(util::MakeNotNullUniquePtr<crypto::Random>()),
       client_secret_(std::move(client_secret)) {}
 
-Status BasicRapporEncoder::Encode(const ValuePart& value, BasicRapporObservation* observation_out) {
+Status BasicRapporEncoder::Encode(const ValuePart& value, BasicRapporObservation& observation_out) {
   TRACE_DURATION("cobalt_core", "BasicRapporEncoder::Encode");
   std::string data;
-  Status status = InitializeObservationData(&data);
+  Status status = InitializeObservationData(data);
   if (!status.ok()) {
     return status;
   }
 
-  auto bit_index = config_->bit_index(value);
+  auto bit_index = config_.bit_index(value);
   if (bit_index == -1) {
     std::stringstream err;
     err << "BasicRapporEncoder::Encode(): The given value was not one of "
@@ -103,34 +104,34 @@ Status BasicRapporEncoder::Encode(const ValuePart& value, BasicRapporObservation
   // TODO(fxbug.dev/87116): Consider supporting prr in future versions of Cobalt.
 
   // Randomly flip some of the bits based on the probabilities p and q.
-  status = FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(), random_.get(), &data);
+  status = FlipBits(config_.prob_0_becomes_1(), config_.prob_1_stays_1(), *random_, data);
   if (!status.ok()) {
     return status;
   }
 
-  observation_out->set_data(data);
+  observation_out.set_data(data);
   return Status::OkStatus();
 }
 
-Status BasicRapporEncoder::EncodeNullObservation(BasicRapporObservation* observation_out) {
+Status BasicRapporEncoder::EncodeNullObservation(BasicRapporObservation& observation_out) {
   std::string data;
-  auto status = InitializeObservationData(&data);
+  auto status = InitializeObservationData(data);
   if (!status.ok()) {
     return status;
   }
   // Randomly flip some of the bits based on the probabilities p and q.
-  status = FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(), random_.get(), &data);
+  status = FlipBits(config_.prob_0_becomes_1(), config_.prob_1_stays_1(), *random_, data);
   if (!status.ok()) {
     return status;
   }
-  observation_out->set_data(data);
+  observation_out.set_data(data);
   return Status::OkStatus();
 }
 
 // Initialize |data| to a string of all zero bytes.
 // (The C++ Protocol Buffer API uses string to represent an array of bytes.)
-Status BasicRapporEncoder::InitializeObservationData(std::string* data) {
-  if (!config_->valid()) {
+Status BasicRapporEncoder::InitializeObservationData(std::string& data) {
+  if (!config_.valid()) {
     return Status(StatusCode::OUT_OF_RANGE, "Invalid configuration");
   }
   if (!client_secret_.valid()) {
@@ -139,9 +140,9 @@ Status BasicRapporEncoder::InitializeObservationData(std::string* data) {
     LOG(ERROR) << err.str();
     return Status(StatusCode::OUT_OF_RANGE, err.str());
   }
-  uint32_t num_bits = config_->num_bits();
+  uint32_t num_bits = config_.num_bits();
   uint32_t num_bytes = (num_bits + kBitsPerByte - 1) / kBitsPerByte;
-  *data = std::string(num_bytes, static_cast<char>(0));
+  data = std::string(num_bytes, static_cast<char>(0));
   return Status::OkStatus();
 }
 
