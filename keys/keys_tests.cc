@@ -4,10 +4,10 @@
 
 #include <gtest/gtest.h>
 
-#include "glog/logging.h"
 #include "proto/tink.pb.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/lib/util/file_util.h"
+#include "src/logging.h"
 #include "src/pb/encrypted_message.pb.h"
 #include "src/pb/observation.pb.h"
 
@@ -21,30 +21,33 @@ const char* kKeysDir;
 // Read the key from disk.
 void ReadKey(const std::string& filename, std::string* key_bytes) {
   cobalt::util::Path path(kKeysDir + filename);
-  auto key_bytes_result = cobalt::util::ReadNonEmptyTextFile(path);
+  cobalt::lib::statusor::StatusOr<std::string> key_bytes_result =
+      cobalt::util::ReadNonEmptyTextFile(path);
   ASSERT_TRUE(key_bytes_result.ok());
 
   *key_bytes = key_bytes_result.value();
 }
 
 // Encrypt some non-empty proto using the supplied EncryptedMessageMaker.
-void EncryptSomething(cobalt::util::EncryptedMessageMaker* maker,
+void EncryptSomething(cobalt::util::EncryptedMessageMaker& maker,
                       cobalt::EncryptedMessage* encrypted_message) {
   cobalt::Observation observation;
   observation.set_random_id("random id");
 
-  ASSERT_TRUE(maker->Encrypt(observation, encrypted_message));
+  ASSERT_TRUE(maker.Encrypt(observation, encrypted_message));
 }
 
 TEST(KeysTests, TestShufflerCobaltEncryptionDevKey) {
   std::string key_bytes;
   ReadKey("shuffler_public.cobalt_key", &key_bytes);
 
-  auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
+  cobalt::lib::statusor::StatusOr<
+      cobalt::util::NotNullUniquePtr<cobalt::util::EncryptedMessageMaker>>
+      maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*std::move(maker_result.value()).Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 1u);
@@ -54,11 +57,13 @@ TEST(KeysTests, TestAnalyzerCobaltEncryptionDevKey) {
   std::string key_bytes;
   ReadKey("analyzer_public.cobalt_key", &key_bytes);
 
-  auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
+  cobalt::lib::statusor::StatusOr<
+      cobalt::util::NotNullUniquePtr<cobalt::util::EncryptedMessageMaker>>
+      maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*std::move(maker_result.value()).Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 2u);
@@ -67,11 +72,13 @@ TEST(KeysTests, TestShufflerCobaltEncryptionProdKey) {
   std::string key_bytes;
   ReadKey("shuffler_prod_public.cobalt_key", &key_bytes);
 
-  auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
+  cobalt::lib::statusor::StatusOr<
+      cobalt::util::NotNullUniquePtr<cobalt::util::EncryptedMessageMaker>>
+      maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*std::move(maker_result.value()).Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 3u);
@@ -81,11 +88,13 @@ TEST(KeysTests, TestAnalyzerCobaltEncryptionProdKey) {
   std::string key_bytes;
   ReadKey("analyzer_prod_public.cobalt_key", &key_bytes);
 
-  auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
+  cobalt::lib::statusor::StatusOr<
+      cobalt::util::NotNullUniquePtr<cobalt::util::EncryptedMessageMaker>>
+      maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
   ASSERT_TRUE(maker_result.ok());
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.value().get(), &encrypted_message);
+  EncryptSomething(*std::move(maker_result.value()).Unwrap(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 4u);
