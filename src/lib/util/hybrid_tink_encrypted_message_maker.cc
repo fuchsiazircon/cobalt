@@ -11,15 +11,16 @@
 namespace cobalt::util {
 
 Status StatusFromTinkStatus(const ::crypto::tink::util::Status& tink_status) {
-  #ifndef TINK_USE_ABSL_STATUS
+#ifndef TINK_USE_ABSL_STATUS
   return Status(static_cast<StatusCode>(tink_status.error_code()), tink_status.error_message());
-  #else
+#else
   return Status(static_cast<StatusCode>(tink_status.code()), std::string(tink_status.message()));
-  #endif
+#endif
 }
 
 // Make a HybridTinkEncryptedMessageMaker from a serialized encoded keyset.
-lib::statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>> MakeHybridTinkEncryptedMessageMaker(
+lib::statusor::StatusOr<util::NotNullUniquePtr<EncryptedMessageMaker>>
+MakeHybridTinkEncryptedMessageMaker(
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
     const std::string& public_keyset_bytes, const std::string& context_info, uint32_t key_index) {
   auto status = ::crypto::tink::HybridConfig::Register();
@@ -38,10 +39,8 @@ lib::statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>> MakeHybridTinkEn
     return StatusFromTinkStatus(primitive_result.status());
   }
 
-  std::unique_ptr<EncryptedMessageMaker> maker(new HybridTinkEncryptedMessageMaker(
-      std::move(primitive_result.ValueOrDie()), context_info, key_index));
-
-  return maker;
+  return {util::MakeNotNullUniquePtr<HybridTinkEncryptedMessageMaker>(
+      std::move(primitive_result.ValueOrDie()), context_info, key_index)};
 }
 
 HybridTinkEncryptedMessageMaker::HybridTinkEncryptedMessageMaker(
