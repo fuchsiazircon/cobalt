@@ -42,9 +42,11 @@ TEST(KeysTests, TestShufflerCobaltEncryptionDevKey) {
 
   auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
   ASSERT_TRUE(maker_result.ok());
+  cobalt::util::PinnedUniquePtr<cobalt::util::EncryptedMessageMaker> maker(
+      std::move(maker_result.ValueOrDie()));
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.ValueOrDie().get(), &encrypted_message);
+  EncryptSomething(maker.get(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 1u);
@@ -56,9 +58,11 @@ TEST(KeysTests, TestAnalyzerCobaltEncryptionDevKey) {
 
   auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
   ASSERT_TRUE(maker_result.ok());
+  cobalt::util::PinnedUniquePtr<cobalt::util::EncryptedMessageMaker> maker(
+      std::move(maker_result.ValueOrDie()));
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.ValueOrDie().get(), &encrypted_message);
+  EncryptSomething(maker.get(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 2u);
@@ -69,9 +73,11 @@ TEST(KeysTests, TestShufflerCobaltEncryptionProdKey) {
 
   auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
   ASSERT_TRUE(maker_result.ok());
+  cobalt::util::PinnedUniquePtr<cobalt::util::EncryptedMessageMaker> maker(
+      std::move(maker_result.ValueOrDie()));
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.ValueOrDie().get(), &encrypted_message);
+  EncryptSomething(maker.get(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 3u);
@@ -83,9 +89,11 @@ TEST(KeysTests, TestAnalyzerCobaltEncryptionProdKey) {
 
   auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
   ASSERT_TRUE(maker_result.ok());
+  cobalt::util::PinnedUniquePtr<cobalt::util::EncryptedMessageMaker> maker(
+      std::move(maker_result.ValueOrDie()));
 
   cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.ValueOrDie().get(), &encrypted_message);
+  EncryptSomething(maker.get(), &encrypted_message);
 
   EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
   EXPECT_EQ(encrypted_message.key_index(), 4u);
