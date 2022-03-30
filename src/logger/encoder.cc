@@ -60,7 +60,7 @@ Encoder::Result Encoder::EncodeBasicRapporObservation(
 
   Encoder::Result result = NewObservationWithMetadata(metric, report, day_index);
   Observation* observation = result.observation.get();
-  BasicRapporObservation* basic_rappor_observation = observation->mutable_basic_rappor();
+  BasicRapporObservation& basic_rappor_observation = *observation->mutable_basic_rappor();
 
   rappor::BasicRapporConfig basic_rappor_config;
   basic_rappor_config.prob_rr = RapporConfigHelper::kProbRR;
@@ -308,7 +308,7 @@ Encoder::Result Encoder::EncodeNullBasicRapporObservation(
     uint32_t day_index, uint32_t num_categories) const {
   Encoder::Result result = NewObservationWithMetadata(metric, report, day_index);
   Observation* observation = result.observation.get();
-  BasicRapporObservation* basic_rappor_observation = observation->mutable_basic_rappor();
+  BasicRapporObservation& basic_rappor_observation = *observation->mutable_basic_rappor();
 
   rappor::BasicRapporConfig basic_rappor_config;
   basic_rappor_config.prob_rr = RapporConfigHelper::kProbRR;
