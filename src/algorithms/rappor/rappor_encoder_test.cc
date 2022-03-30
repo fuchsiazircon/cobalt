@@ -30,10 +30,10 @@ void TestBasicRapporConfig(const BasicRapporConfig& config, StatusCode expected_
   BasicRapporObservation obs;
   ValuePart value;
   value.set_string_value("cat");
-  EXPECT_EQ(expected_status_code, encoder.Encode(value, &obs).error_code())
+  EXPECT_EQ(expected_status_code, encoder.Encode(value, obs).error_code())
       << "Invoked from line number: " << caller_line_number;
   BasicRapporObservation null_obs;
-  EXPECT_EQ(expected_status_code, encoder.EncodeNullObservation(&null_obs).error_code())
+  EXPECT_EQ(expected_status_code, encoder.EncodeNullObservation(null_obs).error_code())
       << "Invoked from line number: " << caller_line_number;
 }
 
@@ -106,9 +106,9 @@ TEST(RapporEncoderTest, BasicRapporConfigValidation) {
   BasicRapporObservation obs;
   ValuePart value;
   value.set_string_value("dummy");
-  EXPECT_EQ(StatusCode::OUT_OF_RANGE, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::OUT_OF_RANGE, encoder.Encode(value, obs).error_code());
   BasicRapporObservation null_obs;
-  EXPECT_EQ(StatusCode::OUT_OF_RANGE, encoder.EncodeNullObservation(&null_obs).error_code());
+  EXPECT_EQ(StatusCode::OUT_OF_RANGE, encoder.EncodeNullObservation(null_obs).error_code());
 }
 
 // Test Config Validation with integer categories
@@ -126,15 +126,15 @@ TEST(RapporEncoderTest, BasicRapporWithIntsConfigValidation) {
   BasicRapporObservation obs;
   ValuePart value;
   value.set_int_value(-1);
-  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, obs).error_code());
 
   // Perform an encode with a value not equal to one of the listed categories
   value.set_int_value(2);
-  EXPECT_EQ(StatusCode::INVALID_ARGUMENT, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::INVALID_ARGUMENT, encoder.Encode(value, obs).error_code());
 
   // Perform an encode of a null observation
   BasicRapporObservation null_obs;
-  EXPECT_EQ(StatusCode::OK, encoder.EncodeNullObservation(&null_obs).error_code());
+  EXPECT_EQ(StatusCode::OK, encoder.EncodeNullObservation(null_obs).error_code());
 }
 
 // Performs a test of BasicRapporEncoder::Encode() and
@@ -193,14 +193,14 @@ void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
     auto category_name = CategoryName(i);
     ValuePart value;
     value.set_string_value(category_name);
-    ASSERT_EQ(StatusCode::OK, encoder.Encode(value, &obs).error_code()) << category_name;
+    ASSERT_EQ(StatusCode::OK, encoder.Encode(value, obs).error_code()) << category_name;
     auto expected_pattern = BuildBitPatternString(expected_num_bits, i, index_char, other_char);
     EXPECT_EQ(DataToBinaryString(obs.data()), expected_pattern);
   }
 
   // Encode a null observation and check that the bit pattern is as expected.
   BasicRapporObservation null_obs;
-  ASSERT_EQ(StatusCode::OK, encoder.EncodeNullObservation(&null_obs).error_code())
+  ASSERT_EQ(StatusCode::OK, encoder.EncodeNullObservation(null_obs).error_code())
       << "Null observation";
   std::vector<uint16_t> index_of_1s(0);
   if (!q_is_one) {
@@ -244,8 +244,7 @@ class BasicRapporDeterministicTest : public ::testing::Test {
         new BasicRapporEncoder(config, ClientSecret::FromToken(kClientSecretToken)));
 
     // Give the encoder a deterministic RNG.
-    encoder->SetRandomForTesting(
-        std::unique_ptr<crypto::Random>(new crypto::DeterministicRandom()));
+    encoder->SetRandomForTesting(util::MakeNotNullUniquePtr<crypto::DeterministicRandom>());
 
     return encoder;
   }
@@ -278,7 +277,7 @@ class BasicRapporDeterministicTest : public ::testing::Test {
       obs.Clear();
       ValuePart value;
       value.set_string_value(category_name);
-      EXPECT_EQ(StatusCode::OK, encoder->Encode(value, &obs).error_code());
+      EXPECT_EQ(StatusCode::OK, encoder->Encode(value, obs).error_code());
       for (int bit_index = 0; bit_index < num_categories; bit_index++) {
         if (IsSet(obs.data(), bit_index)) {
           counts[bit_index]++;
@@ -349,7 +348,7 @@ class BasicRapporDeterministicTest : public ::testing::Test {
     std::vector<int> counts(num_categories, 0);
     for (size_t i = 0; i < kNumTrials; i++) {
       null_obs.Clear();
-      EXPECT_EQ(StatusCode::OK, encoder->EncodeNullObservation(&null_obs).error_code());
+      EXPECT_EQ(StatusCode::OK, encoder->EncodeNullObservation(null_obs).error_code());
       for (int bit_index = 0; bit_index < num_categories; bit_index++) {
         if (IsSet(null_obs.data(), bit_index)) {
           counts[bit_index]++;
@@ -447,7 +446,7 @@ TEST(BasicRapporEncoderTest, BadCategory) {
   BasicRapporObservation obs;
   ValuePart value;
   value.set_string_value("fish");
-  EXPECT_EQ(StatusCode::INVALID_ARGUMENT, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::INVALID_ARGUMENT, encoder.Encode(value, obs).error_code());
 }
 
 // Tests that BasicRapporEncoder::Encode() correctly handles values of type
@@ -468,21 +467,21 @@ TEST(BasicRapporEncoderTest, EncodeIndex) {
   // Validate that category indices 0, 1 and 4 yield the correct data.
   ValuePart value;
   value.set_index_value(0);
-  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, obs).error_code());
   EXPECT_EQ("00000001", DataToBinaryString(obs.data()));
   obs.Clear();
   value.set_index_value(1);
-  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, obs).error_code());
   EXPECT_EQ("00000010", DataToBinaryString(obs.data()));
   obs.Clear();
   value.set_index_value(4);
-  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::OK, encoder.Encode(value, obs).error_code());
   EXPECT_EQ("00010000", DataToBinaryString(obs.data()));
   obs.Clear();
 
   // Validate that category index 5 yields StatusCode::INVALID_ARGUMENT.
   value.set_index_value(5);
-  EXPECT_EQ(StatusCode::INVALID_ARGUMENT, encoder.Encode(value, &obs).error_code());
+  EXPECT_EQ(StatusCode::INVALID_ARGUMENT, encoder.Encode(value, obs).error_code());
 }
 
 }  // namespace cobalt::rappor

@@ -20,6 +20,7 @@
 #include "src/pb/metadata_builder.h"
 #include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/registry_identifiers.h"
+#include "src/public/lib/statusor/status_macros.h"
 #include "src/system_data/configuration_data.h"
 #include "src/uploader/shipping_manager.h"
 
@@ -157,11 +158,15 @@ std::unique_ptr<logger::Logger> CobaltService::NewLogger(uint32_t customer_id, u
 }
 
 std::unique_ptr<logger::Logger> CobaltService::NewLogger(
-    std::unique_ptr<logger::ProjectContext> project_context, bool include_internal_logger,
-    std::vector<uint32_t> experiment_ids) {
-  if (project_context == nullptr) {
+    std::unique_ptr<logger::ProjectContext> maybe_null_project_context,
+    bool include_internal_logger, std::vector<uint32_t> experiment_ids) {
+  auto not_null_project_context = util::WrapNotNullUniquePtr(std::move(maybe_null_project_context));
+
+  if (!not_null_project_context.ok()) {
     return nullptr;
   }
+
+  auto project_context = std::move(not_null_project_context.ValueOrDie());
 
   cobalt::logger::InternalMetrics *metrics =
       include_internal_logger ? internal_metrics_.get() : nullptr;

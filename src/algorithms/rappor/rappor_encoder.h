@@ -11,6 +11,7 @@
 
 #include "src/algorithms/rappor/rappor_config_validator.h"
 #include "src/lib/crypto_util/random.h"
+#include "src/lib/util/not_null.h"
 #include "src/pb/observation.pb.h"
 #include "src/public/lib/status.h"
 #include "src/system_data/client_secret.h"
@@ -31,13 +32,13 @@ class BasicRapporEncoder {
   // that was passed to the constructor. Returns kOK on success, kInvalidConfig
   // if the |config| passed to the constructor is not valid, and kInvalidInput
   // if |value| is not one of the |categories|.
-  Status Encode(const ValuePart& value, BasicRapporObservation* observation_out);
+  Status Encode(const ValuePart& value, BasicRapporObservation& observation_out);
 
   // Applies Basic RAPPOR encoding to a sequence of 0-bits whose length is equal
   // to the number of categories in the config which was passed to the
   // constructor. Returns kOK on success and kInvalidConfig if the config that
   // was passed to the constructor is not valid.
-  Status EncodeNullObservation(BasicRapporObservation* observation_out);
+  Status EncodeNullObservation(BasicRapporObservation& observation_out);
 
  private:
   friend class BasicRapporAnalyzerTest;
@@ -46,13 +47,15 @@ class BasicRapporEncoder {
   // Initializes |data| with a number of 0 bytes determined by the |num_bits|
   // field of |config_| and returns |kOK|. Returns |kInvalidConfig| if |config_|
   // or |client_secret_| is invalid.
-  Status InitializeObservationData(std::string* data);
+  Status InitializeObservationData(std::string& data);
 
   // Allows Friend classess to set a special RNG for use in tests.
-  void SetRandomForTesting(std::unique_ptr<crypto::Random> random) { random_ = std::move(random); }
+  void SetRandomForTesting(util::NotNullUniquePtr<crypto::Random> random) {
+    random_ = std::move(random);
+  }
 
-  std::unique_ptr<RapporConfigValidator> config_;
-  std::unique_ptr<crypto::Random> random_;
+  RapporConfigValidator config_;
+  util::PinnedUniquePtr<crypto::Random> random_;
   system_data::ClientSecret client_secret_;
 };
 
