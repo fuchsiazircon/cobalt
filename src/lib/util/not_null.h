@@ -33,7 +33,6 @@ class NotNullUniquePtr {
   template <typename U, typename V, class... Args>
   friend constexpr NotNullUniquePtr<V> WrapNotNullUniquePtrOrDefault(std::unique_ptr<V>&& other,
                                                                      Args&&... args);
-
   template <typename U>
   friend constexpr NotNullUniquePtr<U> TESTONLY_TakeRawPointer(U* other);
 
