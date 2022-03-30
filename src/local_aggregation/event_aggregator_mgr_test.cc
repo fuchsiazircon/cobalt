@@ -81,7 +81,7 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
 
   util::NotNullUniquePtr<IncrementingSteadyClock> GetTestSteadyClock() {
     test_steady_clock_ptr_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    return util::TESTONLY_TakeRawPointer(test_steady_clock_ptr_);
+    return util::MaybeTakeRawPointer(test_steady_clock_ptr_).ValueOrDie();
   }
 
   std::unique_ptr<TestEventAggregatorManager> GetEventAggregatorManager(

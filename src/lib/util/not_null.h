@@ -10,6 +10,7 @@
 #include <type_traits>
 
 #include "src/logging.h"
+#include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::util {
 
@@ -38,6 +39,9 @@ class NotNullUniquePtr {
 
   template <typename U>
   friend constexpr NotNullUniquePtr<U> TESTONLY_TakeRawPointer(U* other);
+
+  template <typename U>
+  friend constexpr lib::statusor::StatusOr<NotNullUniquePtr<U>> MaybeTakeRawPointer(U* other);
 
   // PinnedUniquePtr is move-constructed from a NotNullUniquePtr, and thus needs to access the
   // contained ptr_.
@@ -95,13 +99,15 @@ constexpr NotNullUniquePtr<U> WrapNotNullUniquePtrOrDefault(std::unique_ptr<U>&&
   return NotNullUniquePtr<U>(std::make_unique<T>(std::forward<Args>(args)...));
 }
 
-// TESTONLY_TakeRawPointer is a hack to allow a test to keep a reference to a pointer while passing
-// a NotNullUniquePtr to another class. It is currently only used in testing Cobalt 1.0 local
-// aggregation and is not the preferred solution.
+// MaybeWrapRawPointer takes a (possibly null) pointer to an object of type T. If the pointer is
+// non-null it will return a NotNullUniquePtr<T> that takes ownership of the provided pointer..
+// Otherwise, it will return a non-OK status.
 template <typename T>
-constexpr NotNullUniquePtr<T> TESTONLY_TakeRawPointer(T* other) {
-  CHECK(other) << "Expected non-null other in TESTONLY_TakeRawPointer";
-  return NotNullUniquePtr<T>(std::unique_ptr<T>(other));
+constexpr lib::statusor::StatusOr<NotNullUniquePtr<T>> MaybeTakeRawPointer(T* other) {
+  if (other) {
+    return NotNullUniquePtr<T>(std::unique_ptr<T>(other));
+  }
+  return Status(StatusCode::FAILED_PRECONDITION, "Pointer provided to MaybeWrapRawPointer is null");
 }
 
 // PinnedUniquePtr is a wrapper around std::unique_ptr<T> that guarantees that the held pointer is

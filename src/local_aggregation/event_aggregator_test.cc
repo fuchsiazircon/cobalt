@@ -122,7 +122,8 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
     unowned_test_clock_ = test_clock_.get();
     day_store_created_ = CurrentDayIndex();
     test_steady_clock_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    event_aggregator_mgr_->SetSteadyClock(util::TESTONLY_TakeRawPointer(test_steady_clock_));
+    event_aggregator_mgr_->SetSteadyClock(
+        util::MaybeTakeRawPointer(test_steady_clock_).ValueOrDie());
   }
 
   // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())

@@ -224,7 +224,8 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
         cfg, fs(), *encoder_, *observation_writer_, *metadata_builder_);
     day_store_created_ = CurrentDayIndex();
     test_steady_clock_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    event_aggregator_mgr_->SetSteadyClock(util::TESTONLY_TakeRawPointer(test_steady_clock_));
+    event_aggregator_mgr_->SetSteadyClock(
+        util::MaybeTakeRawPointer(test_steady_clock_).ValueOrDie());
   }
 
   // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
