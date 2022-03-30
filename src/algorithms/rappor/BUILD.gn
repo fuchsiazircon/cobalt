@@ -56,6 +56,7 @@ source_set("rappor_encoder") {
   ]
   public_deps = [
     "$cobalt_root/src/lib/crypto_util",
+    "$cobalt_root/src/lib/util:not_null",
     "$cobalt_root/src/pb",
   ]
   configs += [ ":rappor_gn_config" ]
