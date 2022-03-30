@@ -14,6 +14,8 @@
 
 namespace cobalt::logger::encoder {
 
+using ::google::protobuf::RepeatedField;
+
 lib::statusor::StatusOr<std::unique_ptr<Observation>> EncodeIntegerObservation(
     const std::vector<std::tuple<std::vector<uint32_t>, int64_t>>& data) {
   auto observation = std::make_unique<Observation>();
