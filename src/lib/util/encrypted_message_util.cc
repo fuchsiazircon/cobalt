@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "google/protobuf/message_lite.h"
+#include "src/lib/util/not_null.h"
 #include "src/logging.h"
 #include "src/pb/encrypted_message.pb.h"
 #include "src/pb/key.pb.h"
@@ -52,13 +53,13 @@ lib::statusor::StatusOr<cobalt::CobaltEncryptionKey> ParseCobaltEncryptionKey(
 }
 }  // namespace
 
-std::unique_ptr<EncryptedMessageMaker> EncryptedMessageMaker::MakeUnencrypted() {
+util::NotNullUniquePtr<EncryptedMessageMaker> EncryptedMessageMaker::MakeUnencrypted() {
   VLOG(5) << "WARNING: encryption_scheme is NONE. Cobalt data will not be "
              "encrypted!";
-  return std::make_unique<UnencryptedMessageMaker>();
+  return util::MakeNotNullUniquePtr<UnencryptedMessageMaker>();
 }
 
-lib::statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+lib::statusor::StatusOr<util::NotNullUniquePtr<EncryptedMessageMaker>>
 EncryptedMessageMaker::MakeForEnvelopes(const std::string& cobalt_encryption_key_bytes) {
   auto cobalt_encryption_key_or_result = ParseCobaltEncryptionKey(cobalt_encryption_key_bytes);
   if (!cobalt_encryption_key_or_result.ok()) {
@@ -75,12 +76,11 @@ EncryptedMessageMaker::MakeForEnvelopes(const std::string& cobalt_encryption_key
                                              kShufflerContextInfo,
                                              cobalt_encryption_key.key_index());
 #else
-  std::unique_ptr<EncryptedMessageMaker> maker(new UnencryptedMessageMaker());
-  return maker;
+  return EncryptedMessageMaker::MakeUnencrypted();
 #endif
 }
 
-lib::statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+lib::statusor::StatusOr<util::NotNullUniquePtr<EncryptedMessageMaker>>
 EncryptedMessageMaker::MakeForObservations(const std::string& cobalt_encryption_key_bytes) {
   auto cobalt_encryption_key_or_result = ParseCobaltEncryptionKey(cobalt_encryption_key_bytes);
   if (!cobalt_encryption_key_or_result.ok()) {
@@ -97,8 +97,7 @@ EncryptedMessageMaker::MakeForObservations(const std::string& cobalt_encryption_
                                              kAnalyzerContextInfo,
                                              cobalt_encryption_key.key_index());
 #else
-  std::unique_ptr<EncryptedMessageMaker> maker(new UnencryptedMessageMaker());
-  return maker;
+  return EncryptedMessageMaker::MakeUnencrypted();
 #endif
 }
 
