@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f2448b_a3eafa23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-31T22:03:27Z",
+      "side": 1,
+      "message": "Added a check that the poisson mean is nonnegative, still ready for review.",
+      "revId": "edc3eac307a9edb7480049e8d435fe2b5526e124",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
