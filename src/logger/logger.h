@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "src/lib/util/clock.h"
+#include "src/lib/util/not_null.h"
 #include "src/local_aggregation/event_aggregator.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
 #include "src/logger/encoder.h"
@@ -43,7 +44,7 @@ class Logger : public LoggerInterface {
   // Constructor for a Logger when the system clock is, and will remain, accurate.
   //
   // |project_context| The ProjectContext of the client-side project for which
-  // the Logger will log events. Must not be null.
+  // the Logger will log events.
   //
   // |encoder| The system's singleton instance of Encoder. This must remain
   // valid as long as the Logger is being used. The Logger uses this to
@@ -75,7 +76,7 @@ class Logger : public LoggerInterface {
   // |internal_metrics| An instance of InternalMetrics, used internally by the
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such internal
   // logging will be performed by this Logger.
-  Logger(std::unique_ptr<ProjectContext> project_context, const Encoder& encoder,
+  Logger(util::NotNullUniquePtr<ProjectContext> project_context, const Encoder& encoder,
          local_aggregation::EventAggregator& event_aggregator,
          local_aggregation::LocalAggregation& local_aggregation,
          ObservationWriter& observation_writer, system_data::SystemDataInterface& system_data,
@@ -86,7 +87,7 @@ class Logger : public LoggerInterface {
   // Constructor for a Logger when the clock is not yet accurate.
   //
   // |project_context| The ProjectContext of the client-side project for which
-  // the Logger will log events. Must not be null.
+  // the Logger will log events.
   //
   // |encoder| The system's singleton instance of Encoder. This must remain
   // valid as long as the Logger is being used. The Logger uses this to
@@ -124,7 +125,7 @@ class Logger : public LoggerInterface {
   // |internal_metrics| An instance of InternalMetrics, used internally by the
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such internal
   // logging will be performed by this Logger.
-  Logger(std::unique_ptr<ProjectContext> project_context, const Encoder& encoder,
+  Logger(util::NotNullUniquePtr<ProjectContext> project_context, const Encoder& encoder,
          local_aggregation::EventAggregator& event_aggregator,
          local_aggregation::LocalAggregation& local_aggregation,
          ObservationWriter& observation_writer, system_data::SystemDataInterface& system_data,
@@ -199,7 +200,7 @@ class Logger : public LoggerInterface {
 
   // ProjectContext is shared as it is used in all created EventRecords, which can outlive the
   // Logger class.
-  const std::shared_ptr<const ProjectContext> project_context_;
+  const util::NotNullSharedPtr<const ProjectContext> project_context_;
 
   const Encoder& encoder_;
   local_aggregation::EventAggregator& event_aggregator_;
