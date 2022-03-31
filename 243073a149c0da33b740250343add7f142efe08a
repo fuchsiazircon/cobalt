@@ -88,6 +88,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59a3ca1_44e46f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-03-31T22:06:34Z",
+      "side": 1,
+      "message": "Hey, sorry, could you remind me what the conclusion was? I still think that we would like to be able to encode with Poisson only in the short term, and currently the config parser populates the RAPPOR prob_bit_flip field for all reports.",
+      "parentUuid": "d5056581_f80961cd",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f89acc9_2ffb98fb",
