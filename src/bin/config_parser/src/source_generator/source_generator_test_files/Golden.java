@@ -87,6 +87,10 @@ public final class Golden {
     private EventGroupsMetricDimensionASecondGroup(int code) {
       this.code = code;
     }
+
+    public int getCode() {
+      return code;
+    }
   }
   public static final int EVENT_GROUPS_METRIC_DIMENSION_A_SECOND_GROUP_THIS = EventGroupsMetricDimensionASecondGroup.THIS.code;
   public static final int EVENT_GROUPS_METRIC_DIMENSION_A_SECOND_GROUP_IS = EventGroupsMetricDimensionASecondGroup.IS.code;
@@ -105,6 +109,10 @@ public final class Golden {
 
     private EventGroupsMetricDimension2(int code) {
       this.code = code;
+    }
+
+    public int getCode() {
+      return code;
     }
   }
   public static final int EVENT_GROUPS_METRIC_DIMENSION_2_THIS_METRIC = EventGroupsMetricDimension2.THIS_METRIC.code;
@@ -125,6 +133,10 @@ public final class Golden {
     private MetricMetricDimensionFirst(int code) {
       this.code = code;
     }
+
+    public int getCode() {
+      return code;
+    }
   }
   public static final int METRIC_METRIC_DIMENSION_FIRST_A = MetricMetricDimensionFirst.A.code;
   public static final int METRIC_METRIC_DIMENSION_FIRST_SET = MetricMetricDimensionFirst.SET.code;
@@ -143,6 +155,10 @@ public final class Golden {
 
     private SecondMetricMetricDimensionFirst(int code) {
       this.code = code;
+    }
+
+    public int getCode() {
+      return code;
     }
   }
   public static final int SECOND_METRIC_METRIC_DIMENSION_FIRST_A = SecondMetricMetricDimensionFirst.A.code;
@@ -163,6 +179,10 @@ public final class Golden {
     private MetricMetricDimensionSecond(int code) {
       this.code = code;
     }
+
+    public int getCode() {
+      return code;
+    }
   }
   public static final int METRIC_METRIC_DIMENSION_SECOND_SOME = MetricMetricDimensionSecond.SOME.code;
   public static final int METRIC_METRIC_DIMENSION_SECOND_MORE = MetricMetricDimensionSecond.MORE.code;
@@ -181,6 +201,10 @@ public final class Golden {
 
     private SecondMetricMetricDimensionSecond(int code) {
       this.code = code;
+    }
+
+    public int getCode() {
+      return code;
     }
   }
   public static final int SECOND_METRIC_METRIC_DIMENSION_SECOND_SOME = SecondMetricMetricDimensionSecond.SOME.code;
