@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75cf4ec_fba733a7",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2022-04-01T12:05:24Z",
+      "side": 1,
+      "message": "needed for https://critique.corp.google.com/cl/438279585/depot/google3/java/com/google/android/libraries/privatetelemetry/tqcobalt/worker/LogUploader.java?left\u003dr42\u0026right\u003ds1#422R",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "868a6188ab78b17e18539b154bb6e0d86699dafb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
