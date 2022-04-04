@@ -22,6 +22,29 @@
       },
       "revId": "f4ae1a509c8c71a15ffd5d593f72100105642a54",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba76dc8_ea0c529c",
+        "filename": "src/lib/util/named_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 62704
+      },
+      "writtenOn": "2022-04-04T21:12:24Z",
+      "side": 1,
+      "message": "I guess, this should be sorted.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "f4ae1a509c8c71a15ffd5d593f72100105642a54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
