@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83be015_15020c94",
+        "filename": "src/lib/util/named_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-04T21:11:44Z",
+      "side": 1,
+      "message": "Should be sorted?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "f4ae1a509c8c71a15ffd5d593f72100105642a54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
