@@ -45,6 +45,54 @@
       },
       "revId": "f4ae1a509c8c71a15ffd5d593f72100105642a54",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36d4297_2903456c",
+        "filename": "src/lib/util/named_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-04T21:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e83be015_15020c94",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "f4ae1a509c8c71a15ffd5d593f72100105642a54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e539303_7f7fae4d",
+        "filename": "src/lib/util/named_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-04T21:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba76dc8_ea0c529c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "f4ae1a509c8c71a15ffd5d593f72100105642a54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
