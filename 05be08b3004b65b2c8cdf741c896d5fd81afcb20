@@ -22,6 +22,30 @@
       },
       "revId": "05be08b3004b65b2c8cdf741c896d5fd81afcb20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acbf3d5_1d664112",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-04-04T16:13:28Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s just add some documentation after all.",
+      "parentUuid": "7dabd331_ee044c8e",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "05be08b3004b65b2c8cdf741c896d5fd81afcb20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
