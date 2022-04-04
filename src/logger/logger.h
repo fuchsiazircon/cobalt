@@ -11,7 +11,6 @@
 #include <vector>
 
 #include "src/lib/util/clock.h"
-#include "src/local_aggregation/event_aggregator.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
 #include "src/logger/encoder.h"
 #include "src/logger/internal_metrics.h"
@@ -76,7 +75,6 @@ class Logger : public LoggerInterface {
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such internal
   // logging will be performed by this Logger.
   Logger(std::unique_ptr<ProjectContext> project_context, const Encoder& encoder,
-         local_aggregation::EventAggregator& event_aggregator,
          local_aggregation::LocalAggregation& local_aggregation,
          ObservationWriter& observation_writer, system_data::SystemDataInterface& system_data,
          util::CivilTimeConverterInterface& civil_time_converter,
@@ -125,7 +123,6 @@ class Logger : public LoggerInterface {
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such internal
   // logging will be performed by this Logger.
   Logger(std::unique_ptr<ProjectContext> project_context, const Encoder& encoder,
-         local_aggregation::EventAggregator& event_aggregator,
          local_aggregation::LocalAggregation& local_aggregation,
          ObservationWriter& observation_writer, system_data::SystemDataInterface& system_data,
          util::ValidatedClockInterface* validated_clock,
@@ -202,7 +199,6 @@ class Logger : public LoggerInterface {
   const std::shared_ptr<const ProjectContext> project_context_;
 
   const Encoder& encoder_;
-  local_aggregation::EventAggregator& event_aggregator_;
   local_aggregation::LocalAggregation& local_aggregation_;
   const ObservationWriter& observation_writer_;
   const system_data::SystemDataInterface& system_data_;
