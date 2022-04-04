@@ -106,6 +106,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00afe1a_31772b58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-04-04T22:36:02Z",
+      "side": 1,
+      "message": "We\u0027re updating the config parser to not populate prob_bit_flip before we start populating the poisson_mean field.",
+      "parentUuid": "c59a3ca1_44e46f73",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f89acc9_2ffb98fb",
