@@ -106,9 +106,23 @@ AggregationProcedure::AggregationProcedure(const MetricDefinition &metric,
 AggregationPeriodBucket &AggregationProcedure::GetAggregationPeriodBucket(
     const util::TimeInfo &time, ReportAggregate &aggregate) const {
   if (IsDaily()) {
-    return (*aggregate.mutable_daily()->mutable_by_day_index())[time.day_index];
+    for (ByDayIndex &by_day_index : *aggregate.mutable_daily()->mutable_by_day_index()) {
+      if (by_day_index.day_index() == time.day_index) {
+        return *by_day_index.mutable_bucket();
+      }
+    }
+    ByDayIndex *by_day_index = aggregate.mutable_daily()->add_by_day_index();
+    by_day_index->set_day_index(time.day_index);
+    return *by_day_index->mutable_bucket();
   }
-  return (*aggregate.mutable_hourly()->mutable_by_hour_id())[time.hour_id];
+  for (ByHourId &by_hour_id : *aggregate.mutable_hourly()->mutable_by_hour_id()) {
+    if (by_hour_id.hour_id() == time.hour_id) {
+      return *by_hour_id.mutable_bucket();
+    }
+  }
+  ByHourId *by_hour_id = aggregate.mutable_hourly()->add_by_hour_id();
+  by_hour_id->set_hour_id(time.hour_id);
+  return *by_hour_id->mutable_bucket();
 }
 
 bool AggregationProcedure::IsValidEventType(Event::TypeCase type) const {
@@ -300,6 +314,29 @@ util::TimeInfo AggregationProcedure::GetStartTimeInfo(
   return current_time_info;
 }
 
+namespace {
+
+AggregationPeriodBucket *FindAggregationPeriodBucket(DailyAggregate *aggregate,
+                                                     uint32_t day_index) {
+  for (ByDayIndex &by_day_index : *aggregate->mutable_by_day_index()) {
+    if (by_day_index.day_index() == day_index) {
+      return by_day_index.mutable_bucket();
+    }
+  }
+  return nullptr;
+}
+
+AggregationPeriodBucket *FindAggregationPeriodBucket(HourlyAggregate *aggregate, uint32_t hour_id) {
+  for (ByHourId &by_hour_id : *aggregate->mutable_by_hour_id()) {
+    if (by_hour_id.hour_id() == hour_id) {
+      return by_hour_id.mutable_bucket();
+    }
+  }
+  return nullptr;
+}
+
+}  // namespace
+
 std::map<uint64_t, std::vector<AggregateDataToGenerate>>
 AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info,
                                                  ReportAggregate &aggregate) const {
@@ -315,10 +352,10 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
       uint32_t first_seen_timestamp = UINT32_MAX;
       std::vector<AggregateDataToGenerate> data_to_generate_for_system_profile;
       for (uint32_t i = time_info.day_index; i >= start_time_info.day_index; i--) {
-        if (!aggregate.daily().by_day_index().contains(i)) {
+        AggregationPeriodBucket *agg = FindAggregationPeriodBucket(aggregate.mutable_daily(), i);
+        if (agg == nullptr) {
           continue;
         }
-        AggregationPeriodBucket *agg = &(*aggregate.mutable_daily()->mutable_by_day_index())[i];
         AggregateDataToGenerate agg_to_generate = {.string_hashes = agg->string_hashes()};
         for (SystemProfileAggregate &system_profile_aggregate :
              *agg->mutable_system_profile_aggregates()) {
@@ -348,10 +385,10 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
       }
     } else if (system_profile_selection_policy_ == REPORT_ALL) {
       for (uint32_t i = time_info.day_index; i >= start_time_info.day_index; i--) {
-        if (!aggregate.daily().by_day_index().contains(i)) {
+        AggregationPeriodBucket *agg = FindAggregationPeriodBucket(aggregate.mutable_daily(), i);
+        if (agg == nullptr) {
           continue;
         }
-        AggregationPeriodBucket *agg = &(*aggregate.mutable_daily()->mutable_by_day_index())[i];
         for (SystemProfileAggregate &system_profile_aggregate :
              *agg->mutable_system_profile_aggregates()) {
           AggregateDataToGenerate agg_to_generate = {.string_hashes = agg->string_hashes()};
@@ -364,9 +401,9 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
       }
     }
   } else {
-    if (aggregate.hourly().by_hour_id().contains(start_time_info.hour_id)) {
-      AggregationPeriodBucket *agg =
-          &(*aggregate.mutable_hourly()->mutable_by_hour_id())[start_time_info.hour_id];
+    AggregationPeriodBucket *agg =
+        FindAggregationPeriodBucket(aggregate.mutable_hourly(), start_time_info.hour_id);
+    if (agg != nullptr) {
       for (SystemProfileAggregate &system_profile_aggregate :
            *agg->mutable_system_profile_aggregates()) {
         AggregateDataToGenerate agg_to_generate{.string_hashes = agg->string_hashes()};
@@ -406,26 +443,22 @@ void AggregationProcedure::ObservationsCommitted(ReportAggregate &aggregate,
 
   // Clean up aggregates that will never be used again.
   if (IsDaily()) {
-    std::vector<uint32_t> days_to_delete;
-    for (const auto &day : aggregate.daily().by_day_index()) {
-      if (day.first <= delete_before.day_index) {
-        days_to_delete.push_back(day.first);
+    auto *by_day_index = aggregate.mutable_daily()->mutable_by_day_index();
+    for (auto by_day_index_it = by_day_index->begin(); by_day_index_it != by_day_index->end();) {
+      if (by_day_index_it->day_index() <= delete_before.day_index) {
+        by_day_index_it = by_day_index->erase(by_day_index_it);
+      } else {
+        ++by_day_index_it;
       }
-    }
-
-    for (auto day : days_to_delete) {
-      aggregate.mutable_daily()->mutable_by_day_index()->erase(day);
     }
   } else {
-    std::vector<uint32_t> hours_to_delete;
-    for (const auto &hour : aggregate.hourly().by_hour_id()) {
-      if (hour.first <= delete_before.hour_id) {
-        hours_to_delete.push_back(hour.first);
+    auto *by_hour_id = aggregate.mutable_hourly()->mutable_by_hour_id();
+    for (auto by_hour_id_it = by_hour_id->begin(); by_hour_id_it != by_hour_id->end();) {
+      if (by_hour_id_it->hour_id() <= delete_before.hour_id) {
+        by_hour_id_it = by_hour_id->erase(by_hour_id_it);
+      } else {
+        ++by_hour_id_it;
       }
-    }
-
-    for (auto hour : hours_to_delete) {
-      aggregate.mutable_hourly()->mutable_by_hour_id()->erase(hour);
     }
   }
 
