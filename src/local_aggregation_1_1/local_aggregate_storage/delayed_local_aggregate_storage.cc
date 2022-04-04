@@ -81,74 +81,72 @@ void DelayedLocalAggregateStorage::DeleteData() {
 }
 
 void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
-  std::vector<std::tuple<uint32_t, uint32_t>> projects_to_delete;
-  std::vector<std::tuple<uint32_t, uint32_t, uint32_t>> metrics_to_delete;
-  for (auto [customer_id, customer] : aggregates_.by_customer_id()) {
-    for (auto [project_id, project] : customer.by_project_id()) {
+  for (ByCustomerId& by_customer_id : *aggregates_.mutable_by_customer_id()) {
+    auto* by_project_id = by_customer_id.mutable_aggregate()->mutable_by_project_id();
+    for (auto by_project_id_it = by_project_id->begin();
+         by_project_id_it != by_project_id->end();) {
       std::unique_ptr<logger::ProjectContext> ctx =
           global_project_context_factory_->NewProjectContext(
-              lib::CustomerIdentifier(customer_id).ForProject(project_id));
+              lib::CustomerIdentifier(by_customer_id.customer_id())
+                  .ForProject(by_project_id_it->project_id()));
       if (!ctx) {
         LOG(WARNING) << "Found customer/project that is not present in the registry: ("
-                     << customer_id << ", " << project_id << "): Deleting it.";
-        projects_to_delete.emplace_back(std::make_tuple(customer_id, project_id));
+                     << by_customer_id.customer_id() << ", " << by_project_id_it->project_id()
+                     << "): Deleting it.";
+        by_project_id_it = by_project_id->erase(by_project_id_it);
         continue;
       }
 
-      for (auto [metric_id, _] : project.by_metric_id()) {
-        if (!ctx->GetMetric(metric_id)) {
-          LOG(WARNING) << "Found metric that is not present in the registry: (" << customer_id
-                       << ", " << project_id << ", " << metric_id << "): Deleting it.";
-          metrics_to_delete.emplace_back(std::make_tuple(customer_id, project_id, metric_id));
+      auto* by_metric_id = by_project_id_it->mutable_aggregate()->mutable_by_metric_id();
+      for (auto by_metric_id_it = by_metric_id->begin(); by_metric_id_it != by_metric_id->end();) {
+        if (!ctx->GetMetric(by_metric_id_it->metric_id())) {
+          LOG(WARNING) << "Found metric that is not present in the registry: ("
+                       << by_customer_id.customer_id() << ", " << by_project_id_it->project_id()
+                       << ", " << by_metric_id_it->metric_id() << "): Deleting it.";
+          by_metric_id_it = by_metric_id->erase(by_metric_id_it);
+        } else {
+          ++by_metric_id_it;
         }
       }
+
+      ++by_project_id_it;
     }
-  }
-
-  for (auto [customer_id, project_id] : projects_to_delete) {
-    aggregates_.mutable_by_customer_id()
-        ->at(customer_id)
-        .mutable_by_project_id()
-        ->erase(project_id);
-  }
-
-  for (auto [customer_id, project_id, metric_id] : metrics_to_delete) {
-    aggregates_.mutable_by_customer_id()
-        ->at(customer_id)
-        .mutable_by_project_id()
-        ->at(project_id)
-        .mutable_by_metric_id()
-        ->erase(metric_id);
   }
 }
 
 void DelayedLocalAggregateStorage::MigrateStoredData() {
   bool changed = false;
-  for (auto& [customer_id, customer] : *aggregates_.mutable_by_customer_id()) {
-    for (auto& [project_id, project] : *customer.mutable_by_project_id()) {
+  for (ByCustomerId& by_customer_id : *aggregates_.mutable_by_customer_id()) {
+    for (ByProjectId& by_project_id :
+         *by_customer_id.mutable_aggregate()->mutable_by_project_id()) {
       std::unique_ptr<logger::ProjectContext> ctx =
           global_project_context_factory_->NewProjectContext(
-              lib::CustomerIdentifier(customer_id).ForProject(project_id));
+              lib::CustomerIdentifier(by_customer_id.customer_id())
+                  .ForProject(by_project_id.project_id()));
       if (!ctx) {
         // This shouldn't happen since DeleteOutdatedMetrics() is called before MigrateStoredData().
-        LOG(ERROR) << "Found customer/project that is not present in the registry: (" << customer_id
-                   << ", " << project_id << "): it will not be migrated.";
+        LOG(ERROR) << "Found customer/project that is not present in the registry: ("
+                   << by_customer_id.customer_id() << ", " << by_project_id.project_id()
+                   << "): it will not be migrated.";
         continue;
       }
-      for (auto& [metric_id, metric] : *project.mutable_by_metric_id()) {
-        const MetricDefinition* metric_def = ctx->GetMetric(metric_id);
+      for (ByMetricId& by_metric_id : *by_project_id.mutable_aggregate()->mutable_by_metric_id()) {
+        const MetricDefinition* metric_def = ctx->GetMetric(by_metric_id.metric_id());
         if (!metric_def) {
           // This shouldn't happen since DeleteOutdatedMetrics() is called before
           // MigrateStoredData().
-          LOG(ERROR) << "Found metric that is not present in the registry: (" << customer_id << ", "
-                     << project_id << ", " << metric_id << "): it will not be migrated.";
+          LOG(ERROR) << "Found metric that is not present in the registry: ("
+                     << by_customer_id.customer_id() << ", " << by_project_id.project_id() << ", "
+                     << by_metric_id.metric_id() << "): it will not be migrated.";
           continue;
         }
 
-        if (LocalAggregateStorage::MigrateStoredData(metric, *metric_def, metadata_builder_)) {
+        if (LocalAggregateStorage::MigrateStoredData(*by_metric_id.mutable_aggregate(), *metric_def,
+                                                     metadata_builder_)) {
           changed = true;
-          LOG(INFO) << "Migrated some local aggregate data for metric: " << customer_id << "-"
-                    << project_id << "-" << metric_id;
+          LOG(INFO) << "Migrated some local aggregate data for metric: "
+                    << by_customer_id.customer_id() << "-" << by_project_id.project_id() << "-"
+                    << by_metric_id.metric_id();
         }
       }
     }
@@ -163,12 +161,12 @@ void DelayedLocalAggregateStorage::MigrateStoredData() {
 }
 
 void DelayedLocalAggregateStorage::InitializePersistentStore() {
-  for (auto [customer_id, customer] : aggregates_.by_customer_id()) {
-    lib::CustomerIdentifier cust(customer_id);
-    for (auto [project_id, project] : customer.by_project_id()) {
-      for (auto [unused, metric] : project.by_metric_id()) {
-        UpdateProjectSizeBy(cust.ForProject(project_id),
-                            static_cast<int64_t>(metric.ByteSizeLong()));
+  for (ByCustomerId by_customer_id : aggregates_.by_customer_id()) {
+    lib::CustomerIdentifier customer_id(by_customer_id.customer_id());
+    for (ByProjectId by_project_id : by_customer_id.aggregate().by_project_id()) {
+      for (ByMetricId by_metric_id : by_project_id.aggregate().by_metric_id()) {
+        UpdateProjectSizeBy(customer_id.ForProject(by_project_id.project_id()),
+                            static_cast<int64_t>(by_metric_id.aggregate().ByteSizeLong()));
       }
     }
   }
@@ -249,33 +247,73 @@ void DelayedLocalAggregateStorage::Run() {
   }
 }
 
-bool DelayedLocalAggregateStorage::HasMetricAggregate(lib::MetricIdentifier metric) {
-  if (aggregates_.by_customer_id().count(metric.customer_id())) {
-    CustomerAggregates& customer = aggregates_.mutable_by_customer_id()->at(metric.customer_id());
-    if (customer.by_project_id().count(metric.project_id())) {
-      ProjectAggregates& project = customer.mutable_by_project_id()->at(metric.project_id());
-      if (project.by_metric_id().count(metric.metric_id())) {
-        return true;
+MetricAggregate* DelayedLocalAggregateStorage::FindMetricAggregate(lib::MetricIdentifier metric) {
+  for (ByCustomerId& by_customer_id : *aggregates_.mutable_by_customer_id()) {
+    if (by_customer_id.customer_id() == metric.customer_id()) {
+      for (ByProjectId& by_project_id :
+           *by_customer_id.mutable_aggregate()->mutable_by_project_id()) {
+        if (by_project_id.project_id() == metric.project_id()) {
+          for (ByMetricId& by_metric_id :
+               *by_project_id.mutable_aggregate()->mutable_by_metric_id()) {
+            if (by_metric_id.metric_id() == metric.metric_id()) {
+              return by_metric_id.mutable_aggregate();
+            }
+          }
+          return nullptr;
+        }
       }
+      return nullptr;
     }
   }
-
-  return false;
+  return nullptr;
 }
+
+CustomerAggregates* DelayedLocalAggregateStorage::FindOrCreateCustomerAggregate(
+    uint32_t customer_id) {
+  for (ByCustomerId& by_customer_id : *aggregates_.mutable_by_customer_id()) {
+    if (by_customer_id.customer_id() == customer_id) {
+      return by_customer_id.mutable_aggregate();
+    }
+  }
+  ByCustomerId* by_customer_id = aggregates_.add_by_customer_id();
+  by_customer_id->set_customer_id(customer_id);
+  return by_customer_id->mutable_aggregate();
+}
+
+namespace {
+
+ProjectAggregates* FindOrCreateProjectAggregate(CustomerAggregates* aggregate,
+                                                uint32_t project_id) {
+  for (ByProjectId& by_project_id : *aggregate->mutable_by_project_id()) {
+    if (by_project_id.project_id() == project_id) {
+      return by_project_id.mutable_aggregate();
+    }
+  }
+  ByProjectId* by_project_id = aggregate->add_by_project_id();
+  by_project_id->set_project_id(project_id);
+  return by_project_id->mutable_aggregate();
+}
+
+MetricAggregate* FindOrCreateMetricAggregate(ProjectAggregates* aggregate, uint32_t metric_id) {
+  for (ByMetricId& by_metric_id : *aggregate->mutable_by_metric_id()) {
+    if (by_metric_id.metric_id() == metric_id) {
+      return by_metric_id.mutable_aggregate();
+    }
+  }
+  ByMetricId* by_metric_id = aggregate->add_by_metric_id();
+  by_metric_id->set_metric_id(metric_id);
+  return by_metric_id->mutable_aggregate();
+}
+
+}  // namespace
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
 DelayedLocalAggregateStorage::GetMetricAggregate(lib::MetricIdentifier metric) {
   std::unique_lock<std::mutex> data_lock(data_mutex_);
 
-  if (HasMetricAggregate(metric)) {
-    return MetricAggregateRef(metric,
-                              &aggregates_.mutable_by_customer_id()
-                                   ->at(metric.customer_id())
-                                   .mutable_by_project_id()
-                                   ->at(metric.project_id())
-                                   .mutable_by_metric_id()
-                                   ->at(metric.metric_id()),
-                              this, std::move(data_lock));
+  MetricAggregate* existing_aggregate = FindMetricAggregate(metric);
+  if (existing_aggregate != nullptr) {
+    return MetricAggregateRef(metric, existing_aggregate, this, std::move(data_lock));
   }
 
   std::unique_ptr<logger::ProjectContext> ctx =
@@ -287,8 +325,8 @@ DelayedLocalAggregateStorage::GetMetricAggregate(lib::MetricIdentifier metric) {
         .Build();
   }
 
-  CustomerAggregates& customer = (*aggregates_.mutable_by_customer_id())[metric.customer_id()];
-  ProjectAggregates& project = (*customer.mutable_by_project_id())[metric.project_id()];
+  CustomerAggregates* customer = FindOrCreateCustomerAggregate(metric.customer_id());
+  ProjectAggregates* project = FindOrCreateProjectAggregate(customer, metric.project_id());
   if (!ctx->GetMetric(metric)) {
     return util::StatusBuilder(StatusCode::NOT_FOUND, "Metric id `")
         .AppendMsg(metric.metric_id())
@@ -298,26 +336,31 @@ DelayedLocalAggregateStorage::GetMetricAggregate(lib::MetricIdentifier metric) {
         .Build();
   }
 
-  return MetricAggregateRef(metric, &(*project.mutable_by_metric_id())[metric.metric_id()], this,
+  return MetricAggregateRef(metric, FindOrCreateMetricAggregate(project, metric.metric_id()), this,
                             std::move(data_lock));
 }
 
 void DelayedLocalAggregateStorage::StoreFilteredSystemProfile(
     uint64_t system_profile_hash, const SystemProfile& filtered_system_profile) {
-  if (!aggregates_.filtered_system_profiles().by_system_profile_hash().contains(
-          system_profile_hash)) {
-    (*aggregates_.mutable_filtered_system_profiles()
-          ->mutable_by_system_profile_hash())[system_profile_hash] = filtered_system_profile;
+  for (BySystemProfileHash by_system_profile_hash :
+       aggregates_.filtered_system_profiles().by_system_profile_hash()) {
+    if (by_system_profile_hash.system_profile_hash() == system_profile_hash) {
+      return;
+    }
   }
+  BySystemProfileHash* by_system_profile_hash =
+      aggregates_.mutable_filtered_system_profiles()->add_by_system_profile_hash();
+  by_system_profile_hash->set_system_profile_hash(system_profile_hash);
+  *by_system_profile_hash->mutable_system_profile() = filtered_system_profile;
 }
 
 lib::statusor::StatusOr<SystemProfile> DelayedLocalAggregateStorage::RetrieveFilteredSystemProfile(
     uint64_t system_profile_hash) const {
-  const google::protobuf::Map<uint64_t, SystemProfile>& by_system_profile_hash =
-      aggregates_.filtered_system_profiles().by_system_profile_hash();
-  const auto& system_profile_it = by_system_profile_hash.find(system_profile_hash);
-  if (system_profile_it != by_system_profile_hash.end()) {
-    return system_profile_it->second;
+  for (const BySystemProfileHash& by_system_profile_hash :
+       aggregates_.filtered_system_profiles().by_system_profile_hash()) {
+    if (by_system_profile_hash.system_profile_hash() == system_profile_hash) {
+      return by_system_profile_hash.system_profile();
+    }
   }
   return util::StatusBuilder(StatusCode::NOT_FOUND, "SystemProfile hash `")
       .AppendMsg(system_profile_hash)
@@ -338,21 +381,24 @@ Status DelayedLocalAggregateStorage::GarbageCollection() {
   std::set<uint64_t> system_profiles_in_use;
 
   // Find the hashes of all the system_profiles that are currently in use in the aggregate data.
-  for (const auto& [_, customer] : aggregates_.by_customer_id()) {
-    for (const auto& [_, project] : customer.by_project_id()) {
-      for (const auto& [_, metric] : project.by_metric_id()) {
-        for (const auto& [_, report] : metric.by_report_id()) {
-          switch (report.time_period_case()) {
+  for (const ByCustomerId& by_customer_id : aggregates_.by_customer_id()) {
+    for (const ByProjectId& by_project_id : by_customer_id.aggregate().by_project_id()) {
+      for (const ByMetricId& by_metric_id : by_project_id.aggregate().by_metric_id()) {
+        for (const ByReportId& by_report_id : by_metric_id.aggregate().by_report_id()) {
+          switch (by_report_id.aggregate().time_period_case()) {
             case ReportAggregate::kHourly:
-              for (const auto& [_, bucket] : report.hourly().by_hour_id()) {
-                for (const SystemProfileAggregate& aggregate : bucket.system_profile_aggregates()) {
+              for (const ByHourId& by_hour_id : by_report_id.aggregate().hourly().by_hour_id()) {
+                for (const SystemProfileAggregate& aggregate :
+                     by_hour_id.bucket().system_profile_aggregates()) {
                   system_profiles_in_use.insert(aggregate.system_profile_hash());
                 }
               }
               break;
             case ReportAggregate::kDaily:
-              for (const auto& [_, bucket] : report.daily().by_day_index()) {
-                for (const SystemProfileAggregate& aggregate : bucket.system_profile_aggregates()) {
+              for (const ByDayIndex& by_day_index :
+                   by_report_id.aggregate().daily().by_day_index()) {
+                for (const SystemProfileAggregate& aggregate :
+                     by_day_index.bucket().system_profile_aggregates()) {
                   system_profiles_in_use.insert(aggregate.system_profile_hash());
                 }
               }
@@ -370,7 +416,7 @@ Status DelayedLocalAggregateStorage::GarbageCollection() {
       aggregates_.mutable_filtered_system_profiles()->mutable_by_system_profile_hash();
   int removed = 0;
   for (auto it = by_system_profiles->begin(); it != by_system_profiles->end();) {
-    if (system_profiles_in_use.count(it->first) == 0) {
+    if (system_profiles_in_use.count(it->system_profile_hash()) == 0) {
       ++removed;
       it = by_system_profiles->erase(it);
     } else {

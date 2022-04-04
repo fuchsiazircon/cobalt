@@ -59,7 +59,7 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   DelayedLocalAggregateStorage &operator=(DelayedLocalAggregateStorage const &) = delete;
 
   ~DelayedLocalAggregateStorage() override;
-  bool HasMetricAggregate(lib::MetricIdentifier metric);
+  MetricAggregate *FindMetricAggregate(lib::MetricIdentifier metric);
   lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       lib::MetricIdentifier metric) override;
 
@@ -118,6 +118,8 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   // The main method run by the worker thread. Executes a loop that exits when ShutDown() is
   // invoked.
   void Run();
+
+  CustomerAggregates *FindOrCreateCustomerAggregate(uint32_t customer_id);
 
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
