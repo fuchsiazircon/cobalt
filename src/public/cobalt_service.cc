@@ -112,12 +112,11 @@ CobaltService::CobaltService(CobaltConfig cfg)
       observation_writer_(*observation_store_, shipping_manager_.get(), encrypt_to_analyzer_.get()),
       civil_time_converter_(cfg.civil_time_converter ? std::move(cfg.civil_time_converter)
                                                      : std::make_unique<util::UtcTimeConverter>()),
-      event_aggregator_manager_(cfg, *fs_, logger_encoder_, observation_writer_, metadata_builder_),
       local_aggregation_(cfg, global_project_context_factory_.get(), system_data_,
                          metadata_builder_, *fs_, observation_writer_, civil_time_converter()),
-      undated_event_manager_(new logger::UndatedEventManager(
-          logger_encoder_, event_aggregator_manager_.GetEventAggregator(), local_aggregation_,
-          observation_writer_, system_data_, civil_time_converter())),
+      undated_event_manager_(new logger::UndatedEventManager(logger_encoder_, local_aggregation_,
+                                                             observation_writer_, system_data_,
+                                                             civil_time_converter())),
       validated_clock_(cfg.validated_clock),
       internal_logger_(
           (global_project_context_factory_)
@@ -134,7 +133,6 @@ CobaltService::CobaltService(CobaltConfig cfg)
     shipping_manager_->ResetInternalMetrics(internal_metrics_.get());
     observation_store_->ResetInternalMetrics(internal_metrics_.get());
     system_data_.ResetInternalMetrics(internal_metrics_.get());
-    event_aggregator_manager_.ResetInternalMetrics(internal_metrics_.get());
     local_aggregation_.ResetInternalMetrics(internal_metrics_.get());
   }
   if (start_worker_threads_) {
@@ -178,15 +176,14 @@ std::unique_ptr<logger::Logger> CobaltService::NewLogger(
       include_internal_logger ? internal_metrics_.get() : nullptr;
   if (undated_event_manager_) {
     return std::make_unique<logger::Logger>(
-        std::move(project_context), logger_encoder_, event_aggregator_manager_.GetEventAggregator(),
-        local_aggregation_, observation_writer_, system_data_, validated_clock_,
-        civil_time_converter(), undated_event_manager_, std::move(experiment_ids),
-        enable_replacement_metrics_, metrics);
+        std::move(project_context), logger_encoder_, local_aggregation_, observation_writer_,
+        system_data_, validated_clock_, civil_time_converter(), undated_event_manager_,
+        std::move(experiment_ids), enable_replacement_metrics_, metrics);
   }
-  return std::make_unique<logger::Logger>(
-      std::move(project_context), logger_encoder_, event_aggregator_manager_.GetEventAggregator(),
-      local_aggregation_, observation_writer_, system_data_, civil_time_converter(),
-      std::move(experiment_ids), enable_replacement_metrics_, metrics);
+  return std::make_unique<logger::Logger>(std::move(project_context), logger_encoder_,
+                                          local_aggregation_, observation_writer_, system_data_,
+                                          civil_time_converter(), std::move(experiment_ids),
+                                          enable_replacement_metrics_, metrics);
 }
 
 void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInterface> system_clock,
@@ -203,7 +200,6 @@ void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInter
 
   if (start_event_aggregator_worker && start_worker_threads_) {
     local_aggregation_.Start(std::make_unique<util::SystemClockRef>(system_clock.get()));
-    event_aggregator_manager_.Start(std::make_unique<util::SystemClockRef>(system_clock.get()));
   }
 
   system_clock_ = std::move(system_clock);
@@ -214,14 +210,12 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
     case CobaltService::DataCollectionPolicy::COLLECT_AND_UPLOAD:
       LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy COLLECT_AND_UPLOAD";
       observation_store_->Disable(false);
-      event_aggregator_manager_.Disable(false);
       local_aggregation_.Disable(false);
       shipping_manager_->Disable(false);
       break;
     case CobaltService::DataCollectionPolicy::DO_NOT_UPLOAD:
       LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy DO_NOT_UPLOAD";
       observation_store_->Disable(false);
-      event_aggregator_manager_.Disable(false);
       local_aggregation_.Disable(false);
       shipping_manager_->Disable(true);
       break;
@@ -229,9 +223,6 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
       LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy DO_NOT_COLLECT";
       observation_store_->Disable(true);
       observation_store_->DeleteData();
-
-      event_aggregator_manager_.Disable(true);
-      event_aggregator_manager_.DeleteData();
 
       local_aggregation_.Disable(true);
       local_aggregation_.DeleteData();
@@ -243,17 +234,8 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
 
 Status CobaltService::GenerateAggregatedObservations() {
   std::chrono::system_clock::time_point now = system_clock_->now();
-  std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
-  uint32_t utc_day_index = util::TimeToDayIndex(now_time_t, MetricDefinition::UTC) - 1;
-  uint32_t local_day_index = util::TimeToDayIndex(now_time_t, MetricDefinition::LOCAL) - 1;
 
-  Status status =
-      event_aggregator_manager_.GenerateObservationsNoWorker(utc_day_index, local_day_index);
-  if (!status.ok()) {
-    return status;
-  }
-
-  status = local_aggregation_.GenerateAggregatedObservations(now);
+  Status status = local_aggregation_.GenerateAggregatedObservations(now);
   if (!status.ok()) {
     LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: "
                << status.error_message();
@@ -264,15 +246,7 @@ Status CobaltService::GenerateAggregatedObservations() {
 }
 
 Status CobaltService::GenerateAggregatedObservations(uint32_t final_day_index_utc) {
-  Status status = event_aggregator_manager_.GenerateObservationsNoWorker(final_day_index_utc);
-  if (!status.ok()) {
-    return status;
-  }
-
-  // In order to generate observations for day indices less than or equal to `final_day_index_utc`,
-  // the time passed to `GenerateAggregatedObservations` must belong to the following day. Use the
-  // first hour of the day after `final_day_index_utc` to generate observations.
-  status = local_aggregation_.GenerateAggregatedObservations(util::FromUnixSeconds(
+  Status status = local_aggregation_.GenerateAggregatedObservations(util::FromUnixSeconds(
       util::HourIdToUnixSeconds(util::DayIndexToHourId(final_day_index_utc + 1))));
 
   if (!status.ok()) {

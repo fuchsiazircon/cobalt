@@ -194,7 +194,6 @@ source_set("event_loggers") {
     ":event_record",
     ":observation_writer",
     "$cobalt_root/src:tracing",
-    "$cobalt_root/src/local_aggregation:event_aggregator",
     "$cobalt_root/src/local_aggregation_1_1:local_aggregation",
     "$cobalt_root/src/local_aggregation_1_1:proto",
     "$cobalt_root/src/public/lib:status",
@@ -219,7 +218,6 @@ source_set("logger") {
     ":observation_writer",
     ":undated_event_manager",
     "$cobalt_root/src/lib/util:clock",
-    "$cobalt_root/src/local_aggregation:event_aggregator",
     "$cobalt_root/src/local_aggregation_1_1:local_aggregation",
   ]
 
@@ -242,7 +240,6 @@ source_set("undated_event_manager") {
     ":logger_interface",
     ":observation_writer",
     "$cobalt_root/src/lib/util:clock",
-    "$cobalt_root/src/local_aggregation:event_aggregator_mgr",
     "//third_party/protobuf:protobuf_lite",
   ]
 }
@@ -278,7 +275,6 @@ source_set("fake_logger") {
     ":project_context_factory",
     "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/lib/util:posix_file_system",
-    "$cobalt_root/src/local_aggregation:cobalt_local_aggregation_proto",
     "$cobalt_root/src/logger:logger_interface",
     "$cobalt_root/src/public/lib:status",
     "$cobalt_root/src/registry:project_configs",
@@ -303,8 +299,6 @@ source_set("logger_test_utils") {
     "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/lib/util:encrypted_message_util",
     "$cobalt_root/src/lib/util:posix_file_system",
-    "$cobalt_root/src/local_aggregation:aggregation_utils",
-    "$cobalt_root/src/local_aggregation:cobalt_local_aggregation_proto",
     "$cobalt_root/src/observation_store",
     "$cobalt_root/src/observation_store:observation_store_update_recipient",
     "$cobalt_root/src/public/lib:status",
@@ -322,7 +316,6 @@ source_set("event_loggers_test") {
   sources = [ "event_loggers_test.cc" ]
 
   deps = [
-    "$cobalt_root/src/local_aggregation/test_utils:test_event_aggregator_mgr",
     "$cobalt_root/src/system_data:client_secret",
   ]
 
@@ -331,7 +324,6 @@ source_set("event_loggers_test") {
     ":logger_test_utils",
     ":testing_constants",
     "$cobalt_root/src/lib/util/testing:test_with_files",
-    "$cobalt_root/src/local_aggregation:event_aggregator_mgr",
     "$cobalt_root/src/local_aggregation_1_1:local_aggregation",
     "$cobalt_root/src/pb:metadata_builder",
     "$cobalt_root/src/system_data:fake_system_data",
@@ -347,7 +339,6 @@ source_set("logger_test") {
 
   deps = [
     "$cobalt_root/src/lib/util:hash",
-    "$cobalt_root/src/local_aggregation/test_utils:test_event_aggregator_mgr",
     "$cobalt_root/src/logger:fake_logger",
     "$cobalt_root/src/system_data:client_secret",
   ]
@@ -357,7 +348,6 @@ source_set("logger_test") {
     ":logger_test_utils",
     ":testing_constants",
     "$cobalt_root/src/lib/util/testing:test_with_files",
-    "$cobalt_root/src/local_aggregation:event_aggregator_mgr",
     "$cobalt_root/src/pb:metadata_builder",
     "$cobalt_root/src/system_data:fake_system_data",
     "//third_party/googletest:gtest",
@@ -393,7 +383,6 @@ source_set("encoder_test") {
   public_deps = [
     ":encoder",
     "$cobalt_root/src/lib/util/testing:test_with_files",
-    "$cobalt_root/src/local_aggregation:aggregation_utils",
     "$cobalt_root/src/system_data:fake_system_data",
     "test_registries:encoder_test_registry",
     "//third_party/abseil-cpp/absl/strings",
@@ -441,7 +430,6 @@ source_set("internal_metrics_test") {
   public_deps = [
     ":internal_metrics",
     ":logger_test_utils",
-    "$cobalt_root/src/local_aggregation:cobalt_local_aggregation_proto",
     "$cobalt_root/src/public/lib:registry_identifiers",
     "//third_party/abseil-cpp",
     "//third_party/googletest:gtest",

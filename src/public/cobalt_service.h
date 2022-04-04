@@ -13,7 +13,6 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/encrypted_message_util.h"
-#include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logger/logger.h"
@@ -105,9 +104,7 @@ class CobaltService : public CobaltServiceInterface {
   // less than or equal to final_day_index_utc (including hourly observations).
   Status GenerateAggregatedObservations(uint32_t final_day_index_utc) override;
 
-  [[nodiscard]] uint64_t num_aggregator_runs() const override {
-    return event_aggregator_manager_.num_runs();
-  }
+  [[nodiscard]] uint64_t num_aggregator_runs() const override { return 0; }
 
   [[nodiscard]] uint64_t num_observations_added() const override {
     return observation_store_->num_observations_added();
@@ -144,10 +141,6 @@ class CobaltService : public CobaltServiceInterface {
 
   observation_store::ObservationStore &observation_store() { return *observation_store_; }
 
-  local_aggregation::EventAggregatorManager *event_aggregator_manager() {
-    return &event_aggregator_manager_;
-  }
-
   uploader::ShippingManager *shipping_manager() { return shipping_manager_.get(); }
 
   util::CivilTimeConverterInterface *civil_time_converter() { return civil_time_converter_.get(); }
@@ -166,7 +159,6 @@ class CobaltService : public CobaltServiceInterface {
   logger::Encoder logger_encoder_;
   logger::ObservationWriter observation_writer_;
   std::unique_ptr<util::CivilTimeConverterInterface> civil_time_converter_;
-  local_aggregation::EventAggregatorManager event_aggregator_manager_;
   local_aggregation::LocalAggregation local_aggregation_;
   std::shared_ptr<logger::UndatedEventManager> undated_event_manager_;
   util::ValidatedClockInterface *validated_clock_;
