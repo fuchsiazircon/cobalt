@@ -61,6 +61,21 @@ bool LocalAggregation::CanStore(lib::ProjectIdentifier project) const {
   return SlushUsed() < SlushSize();
 }
 
+namespace {
+
+ReportAggregate &FindOrCreateReportAggregate(MetricAggregate *aggregate, uint32_t report_id) {
+  for (ByReportId &by_report_id : *aggregate->mutable_by_report_id()) {
+    if (by_report_id.report_id() == report_id) {
+      return *by_report_id.mutable_aggregate();
+    }
+  }
+  ByReportId *by_report_id = aggregate->add_by_report_id();
+  by_report_id->set_report_id(report_id);
+  return *by_report_id->mutable_aggregate();
+}
+
+}  // namespace
+
 Status LocalAggregation::AddEvent(const logger::EventRecord &event_record,
                                   const std::chrono::system_clock::time_point &event_timestamp) {
   if (IsDisabled()) {
@@ -89,9 +104,8 @@ Status LocalAggregation::AddEvent(const logger::EventRecord &event_record,
     CB_ASSIGN_OR_RETURN(std::unique_ptr<AggregationProcedure> procedure,
                         AggregationProcedure::Get(*event_record.metric(), report));
     if (procedure) {
-      google::protobuf::Map<uint32_t, ReportAggregate> *by_report_id =
-          aggregate.aggregate()->mutable_by_report_id();
-      ReportAggregate &report_aggregate = (*by_report_id)[report.id()];
+      ReportAggregate &report_aggregate =
+          FindOrCreateReportAggregate(aggregate.aggregate(), report.id());
 
       // Get the filtered global system profile for this report.
       SystemProfile filtered_system_profile;

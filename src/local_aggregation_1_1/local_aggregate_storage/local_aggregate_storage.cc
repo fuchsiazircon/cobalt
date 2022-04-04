@@ -131,8 +131,8 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
   // ReportAggregates for reports not found in the Registry are also removed.
   auto* by_report_id = metric.mutable_by_report_id();
   for (auto report_it = by_report_id->begin(); report_it != by_report_id->end();) {
-    uint32_t report_id = report_it->first;
-    ReportAggregate& report = report_it->second;
+    uint32_t report_id = report_it->report_id();
+    ReportAggregate& report = *report_it->mutable_aggregate();
     const ReportDefinition* report_def = FindReportDefinition(metric_definition, report_id);
 
     if (report_def == nullptr) {
@@ -147,7 +147,9 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
 
     switch (report.time_period_case()) {
       case ReportAggregate::kHourly:
-        for (auto& [hour_id, bucket] : *report.mutable_hourly()->mutable_by_hour_id()) {
+        for (ByHourId& by_hour_id : *report.mutable_hourly()->mutable_by_hour_id()) {
+          uint32_t hour_id = by_hour_id.hour_id();
+          AggregationPeriodBucket& bucket = *by_hour_id.mutable_bucket();
           if (bucket.deprecated_by_event_code_size() > 0) {
             changed = true;
             MigrateAggregationPeriodBucket(bucket, util::TimeInfo::FromHourId(hour_id),
@@ -169,7 +171,9 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
         }
         break;
       case ReportAggregate::kDaily:
-        for (auto& [day_index, bucket] : *report.mutable_daily()->mutable_by_day_index()) {
+        for (ByDayIndex& by_day_index : *report.mutable_daily()->mutable_by_day_index()) {
+          uint32_t day_index = by_day_index.day_index();
+          AggregationPeriodBucket& bucket = *by_day_index.mutable_bucket();
           if (bucket.deprecated_by_event_code_size() > 0) {
             changed = true;
             MigrateAggregationPeriodBucket(bucket, util::TimeInfo::FromDayIndex(day_index),
@@ -198,10 +202,14 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
 
   // Migration from deprecated_at_least_once boolean to new AtLeastOnce message.
   // Must come after the migration to use system_profile_aggregates.
-  for (auto& [report_id, report] : *metric.mutable_by_report_id()) {
+  for (ByReportId& by_report_id : *metric.mutable_by_report_id()) {
+    uint32_t report_id = by_report_id.report_id();
+    ReportAggregate& report = *by_report_id.mutable_aggregate();
     if (report.has_daily()) {
       uint32_t last_day_index = report.daily().last_day_index();
-      for (auto& [day_index, bucket] : *report.mutable_daily()->mutable_by_day_index()) {
+      for (ByDayIndex& by_day_index : *report.mutable_daily()->mutable_by_day_index()) {
+        uint32_t day_index = by_day_index.day_index();
+        AggregationPeriodBucket& bucket = *by_day_index.mutable_bucket();
         for (SystemProfileAggregate& system_profile_agg :
              *bucket.mutable_system_profile_aggregates()) {
           for (EventCodesAggregateData& data : *system_profile_agg.mutable_by_event_code()) {
@@ -221,7 +229,9 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
       }
     }
     if (report.has_hourly()) {
-      for (auto& [hour_id, bucket] : *report.mutable_hourly()->mutable_by_hour_id()) {
+      for (ByHourId& by_hour_id : *report.mutable_hourly()->mutable_by_hour_id()) {
+        uint32_t hour_id = by_hour_id.hour_id();
+        AggregationPeriodBucket& bucket = *by_hour_id.mutable_bucket();
         for (SystemProfileAggregate& system_profile_agg :
              *bucket.mutable_system_profile_aggregates()) {
           for (EventCodesAggregateData& data : *system_profile_agg.mutable_by_event_code()) {

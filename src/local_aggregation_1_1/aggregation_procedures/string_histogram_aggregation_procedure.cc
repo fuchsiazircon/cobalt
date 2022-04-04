@@ -15,24 +15,44 @@
 
 namespace cobalt::local_aggregation {
 
+namespace {
+
+cobalt::local_aggregation::HistogramBucket *FindOrCreateHistogramBucket(
+    StringHistogram *string_histogram, uint32_t bucket_index) {
+  for (cobalt::local_aggregation::HistogramBucket &histogram_bucket :
+       *string_histogram->mutable_histogram()) {
+    if (histogram_bucket.bucket_index() == bucket_index) {
+      return &histogram_bucket;
+    }
+  }
+  cobalt::local_aggregation::HistogramBucket *histogram_bucket = string_histogram->add_histogram();
+  histogram_bucket->set_bucket_index(bucket_index);
+  return histogram_bucket;
+}
+
+}  // namespace
+
 void StringHistogramAggregationProcedure::UpdateAggregateData(
     const logger::EventRecord &event_record, AggregateData &aggregate_data,
     AggregationPeriodBucket &bucket) {
-  StringHistogram *histogram = aggregate_data.mutable_string_histogram();
-
   std::string bytes =
       util::FarmhashFingerprint(event_record.event()->string_event().string_value());
 
   for (int i = 0; i < bucket.string_hashes_size(); i++) {
     if (bucket.string_hashes(i) == bytes) {
-      (*histogram->mutable_histogram())[i] += 1;
+      cobalt::local_aggregation::HistogramBucket *histogram_bucket =
+          FindOrCreateHistogramBucket(aggregate_data.mutable_string_histogram(), i);
+      histogram_bucket->set_bucket_count(histogram_bucket->bucket_count() + 1);
       return;
     }
   }
 
   if (bucket.string_hashes_size() < string_buffer_max_) {
     // Add new entry
-    (*histogram->mutable_histogram())[bucket.string_hashes_size()] += 1;
+    cobalt::local_aggregation::HistogramBucket *histogram_bucket =
+        aggregate_data.mutable_string_histogram()->add_histogram();
+    histogram_bucket->set_bucket_index(bucket.string_hashes_size());
+    histogram_bucket->set_bucket_count(1);
     bucket.add_string_hashes(bytes);
   }
 }
@@ -43,8 +63,13 @@ void StringHistogramAggregationProcedure::MergeAggregateData(AggregateData &merg
   // This only works correctly if the AggregateData objects are both part of the same
   // AggregationPeriodBucket, such that their string_index values both refer to the same repeated
   // string_hashes field in the bucket.
-  for (const auto &[string_index, count] : aggregate_data.string_histogram().histogram()) {
-    (*merged_aggregate_data.mutable_string_histogram()->mutable_histogram())[string_index] += count;
+  for (const cobalt::local_aggregation::HistogramBucket &histogram_bucket :
+       aggregate_data.string_histogram().histogram()) {
+    cobalt::local_aggregation::HistogramBucket *merged_histogram_bucket =
+        FindOrCreateHistogramBucket(merged_aggregate_data.mutable_string_histogram(),
+                                    histogram_bucket.bucket_index());
+    merged_histogram_bucket->set_bucket_count(merged_histogram_bucket->bucket_count() +
+                                              histogram_bucket.bucket_count());
   }
 }
 
@@ -59,8 +84,10 @@ StringHistogramAggregationProcedure::GenerateHourlyObservation(
     std::vector<uint32_t> event_codes(aggregate_data.event_codes().begin(),
                                       aggregate_data.event_codes().end());
     std::vector<std::tuple<uint32_t, int64_t>> event_code_histogram;
-    for (const auto &[index, count] : histogram.histogram()) {
-      event_code_histogram.emplace_back(index, count);
+    for (const cobalt::local_aggregation::HistogramBucket &histogram_bucket :
+         histogram.histogram()) {
+      event_code_histogram.emplace_back(histogram_bucket.bucket_index(),
+                                        histogram_bucket.bucket_count());
     }
 
     data.emplace_back(event_codes, event_code_histogram);

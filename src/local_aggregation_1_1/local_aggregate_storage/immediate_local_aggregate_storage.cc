@@ -246,20 +246,26 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(lib::MetricIdentifier metric)
 
 void ImmediateLocalAggregateStorage::StoreFilteredSystemProfile(
     uint64_t system_profile_hash, const SystemProfile &filtered_system_profile) {
-  if (!filtered_system_profiles_.by_system_profile_hash().contains(system_profile_hash)) {
-    (*filtered_system_profiles_.mutable_by_system_profile_hash())[system_profile_hash] =
-        filtered_system_profile;
-    filtered_system_profiles_changed_ = true;
+  for (BySystemProfileHash by_system_profile_hash :
+       filtered_system_profiles_.by_system_profile_hash()) {
+    if (by_system_profile_hash.system_profile_hash() == system_profile_hash) {
+      return;
+    }
   }
+  BySystemProfileHash *by_system_profile_hash =
+      filtered_system_profiles_.add_by_system_profile_hash();
+  by_system_profile_hash->set_system_profile_hash(system_profile_hash);
+  *by_system_profile_hash->mutable_system_profile() = filtered_system_profile;
+  filtered_system_profiles_changed_ = true;
 }
 
 lib::statusor::StatusOr<SystemProfile>
 ImmediateLocalAggregateStorage::RetrieveFilteredSystemProfile(uint64_t system_profile_hash) const {
-  const google::protobuf::Map<uint64_t, SystemProfile> &by_system_profile_hash =
-      filtered_system_profiles_.by_system_profile_hash();
-  const auto &system_profile_it = by_system_profile_hash.find(system_profile_hash);
-  if (system_profile_it != by_system_profile_hash.end()) {
-    return system_profile_it->second;
+  for (const BySystemProfileHash &by_system_profile_hash :
+       filtered_system_profiles_.by_system_profile_hash()) {
+    if (by_system_profile_hash.system_profile_hash() == system_profile_hash) {
+      return by_system_profile_hash.system_profile();
+    }
   }
   return util::StatusBuilder(StatusCode::NOT_FOUND, "SystemProfile hash `")
       .AppendMsg(system_profile_hash)
@@ -321,18 +327,20 @@ Status ImmediateLocalAggregateStorage::GarbageCollection() {
                               metric_aggregate));
       }
 
-      for (const auto &[_, report] : metric_aggregate->by_report_id()) {
-        switch (report.time_period_case()) {
+      for (const ByReportId &by_report_id : metric_aggregate->by_report_id()) {
+        switch (by_report_id.aggregate().time_period_case()) {
           case ReportAggregate::kHourly:
-            for (const auto &[_, bucket] : report.hourly().by_hour_id()) {
-              for (const SystemProfileAggregate &aggregate : bucket.system_profile_aggregates()) {
+            for (const ByHourId &by_hour_id : by_report_id.aggregate().hourly().by_hour_id()) {
+              for (const SystemProfileAggregate &aggregate :
+                   by_hour_id.bucket().system_profile_aggregates()) {
                 system_profiles_in_use.insert(aggregate.system_profile_hash());
               }
             }
             break;
           case ReportAggregate::kDaily:
-            for (const auto &[_, bucket] : report.daily().by_day_index()) {
-              for (const SystemProfileAggregate &aggregate : bucket.system_profile_aggregates()) {
+            for (const ByDayIndex &by_day_index : by_report_id.aggregate().daily().by_day_index()) {
+              for (const SystemProfileAggregate &aggregate :
+                   by_day_index.bucket().system_profile_aggregates()) {
                 system_profiles_in_use.insert(aggregate.system_profile_hash());
               }
             }
@@ -348,7 +356,7 @@ Status ImmediateLocalAggregateStorage::GarbageCollection() {
   auto *by_system_profiles = filtered_system_profiles_.mutable_by_system_profile_hash();
   int removed = 0;
   for (auto it = by_system_profiles->begin(); it != by_system_profiles->end();) {
-    if (system_profiles_in_use.count(it->first) == 0) {
+    if (system_profiles_in_use.count(it->system_profile_hash()) == 0) {
       ++removed;
       it = by_system_profiles->erase(it);
     } else {

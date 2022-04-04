@@ -15,20 +15,31 @@
 
 namespace cobalt::local_aggregation {
 
-using google::protobuf::Map;
-
 AtLeastOnceStringAggregationProcedure::AtLeastOnceStringAggregationProcedure(
     const MetricDefinition &metric, const ReportDefinition &report)
     : AggregationProcedure(metric, report),
       is_expedited_(report.expedited_sending()),
       string_buffer_max_(metric.string_buffer_max()) {}
 
+namespace {
+
+UniqueStringBucket *FindOrCreateUniqueStringBucket(UniqueStrings *unique_strings,
+                                                   int string_index) {
+  for (UniqueStringBucket &unique_string_bucket : *unique_strings->mutable_unique_strings()) {
+    if (unique_string_bucket.string_index() == string_index) {
+      return &unique_string_bucket;
+    }
+  }
+  UniqueStringBucket *unique_string_bucket = unique_strings->add_unique_strings();
+  unique_string_bucket->set_string_index(string_index);
+  return unique_string_bucket;
+}
+
+}  // namespace
+
 void AtLeastOnceStringAggregationProcedure::UpdateAggregateData(
     const logger::EventRecord &event_record, AggregateData &aggregate_data,
     AggregationPeriodBucket &bucket) {
-  Map<uint32_t, UniqueString> *unique_strings =
-      aggregate_data.mutable_unique_strings()->mutable_unique_strings();
-
   std::string bytes =
       util::FarmhashFingerprint(event_record.event()->string_event().string_value());
 
@@ -37,16 +48,16 @@ void AtLeastOnceStringAggregationProcedure::UpdateAggregateData(
   // if the index of the string hash doesn't exist in the current UniqueString mapping.
   for (int i = 0; i < bucket.string_hashes_size(); i++) {
     if (bucket.string_hashes(i) == bytes) {
-      if (!unique_strings->contains(i)) {
-        (*unique_strings)[i] = UniqueString();
-      }
+      FindOrCreateUniqueStringBucket(aggregate_data.mutable_unique_strings(), i);
       return;
     }
   }
 
   if (bucket.string_hashes_size() < string_buffer_max_) {
     // Add new entry
-    (*unique_strings)[bucket.string_hashes_size()] = UniqueString();
+    UniqueStringBucket *unique_string_bucket =
+        aggregate_data.mutable_unique_strings()->add_unique_strings();
+    unique_string_bucket->set_string_index(bucket.string_hashes_size());
     bucket.add_string_hashes(bytes);
   }
 }
@@ -57,19 +68,14 @@ void AtLeastOnceStringAggregationProcedure::MergeAggregateData(
   // This only works correctly if the AggregateData objects are both part of the same
   // AggregationPeriodBucket, such that their string_index values both refer to the same repeated
   // string_hashes field in the bucket.
-  for (const auto &[string_index, unique_string] :
+  for (const UniqueStringBucket &unique_string_bucket :
        aggregate_data.unique_strings().unique_strings()) {
-    if (merged_aggregate_data.unique_strings().unique_strings().contains(string_index)) {
-      if (unique_string.last_day_index() > merged_aggregate_data.unique_strings()
-                                               .unique_strings()
-                                               .at(string_index)
-                                               .last_day_index()) {
-        (*merged_aggregate_data.mutable_unique_strings()->mutable_unique_strings())[string_index]
-            .set_last_day_index(unique_string.last_day_index());
-      }
-    } else {
-      (*merged_aggregate_data.mutable_unique_strings()->mutable_unique_strings())[string_index] =
-          unique_string;
+    UniqueStringBucket *merged_unique_string_bucket = FindOrCreateUniqueStringBucket(
+        merged_aggregate_data.mutable_unique_strings(), unique_string_bucket.string_index());
+    if (unique_string_bucket.unique_string().last_day_index() >
+        merged_unique_string_bucket->unique_string().last_day_index()) {
+      merged_unique_string_bucket->mutable_unique_string()->set_last_day_index(
+          unique_string_bucket.unique_string().last_day_index());
     }
   }
 }
@@ -100,13 +106,14 @@ AtLeastOnceStringAggregationProcedure::GenerateSingleObservation(
       }
 
       // Create or add on to a unique event vector's string historgram indices.
-      for (const auto &[index, unique_string] :
+      for (const UniqueStringBucket &unique_string_bucket :
            aggregate_data.data().unique_strings().unique_strings()) {
-        if (unique_string.last_day_index() >= time_info.day_index) {
+        if (unique_string_bucket.unique_string().last_day_index() >= time_info.day_index) {
           continue;
         }
 
-        const std::string hash = bucket.string_hashes.at(static_cast<int>(index));
+        const std::string hash =
+            bucket.string_hashes.at(static_cast<int>(unique_string_bucket.string_index()));
         if (seen_hashes.count(hash) > 0) {
           data_to_send[event_vector].insert(seen_hashes[hash]);
         } else if (hashes.size() < string_buffer_max_) {
@@ -165,13 +172,13 @@ void AtLeastOnceStringAggregationProcedure::ObservationsCommitted(
           continue;
         }
 
-        for (auto &[index, unique_string] :
+        for (UniqueStringBucket &unique_string_bucket :
              *aggregate_data.mutable_data()->mutable_unique_strings()->mutable_unique_strings()) {
-          if (unique_string.last_day_index() >= info.day_index) {
+          if (unique_string_bucket.unique_string().last_day_index() >= info.day_index) {
             continue;
           }
 
-          unique_string.set_last_day_index(info.day_index);
+          unique_string_bucket.mutable_unique_string()->set_last_day_index(info.day_index);
         }
       }
     }
