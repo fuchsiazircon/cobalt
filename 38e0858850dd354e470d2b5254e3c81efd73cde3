@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07e31b6_7d197c37",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-05T21:27:38Z",
+      "side": 1,
+      "message": "Isn\u0027t it better to access this from the method instead of through the private variable? This test already violates go/totw/135#dont-make-the-entire-test-fixture-a-friend so we should think about how to improve it.",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "38e0858850dd354e470d2b5254e3c81efd73cde3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
