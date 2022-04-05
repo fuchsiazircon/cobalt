@@ -70,6 +70,30 @@
       },
       "revId": "05be08b3004b65b2c8cdf741c896d5fd81afcb20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5927ca7e_aedf0eb9",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-04-05T18:28:42Z",
+      "side": 1,
+      "message": "OK, it looks like proto already just uses ints to represent uint32 in java code, so this is fine. Ignore my original comment.",
+      "parentUuid": "5742af3e_d09a515d",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "05be08b3004b65b2c8cdf741c896d5fd81afcb20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
