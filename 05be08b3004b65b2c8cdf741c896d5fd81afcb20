@@ -46,6 +46,30 @@
       },
       "revId": "05be08b3004b65b2c8cdf741c896d5fd81afcb20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5742af3e_d09a515d",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-05T17:32:37Z",
+      "side": 1,
+      "message": "Unsigned types are not a good idea (in general, but specifically in java). We should not even be using them in our protos for that reason: go/proto-tips#integer-types",
+      "parentUuid": "3acbf3d5_1d664112",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "05be08b3004b65b2c8cdf741c896d5fd81afcb20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
