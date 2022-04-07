@@ -44,9 +44,9 @@ def main():
         cmd = [
             CONFIG_PARSER_BIN, '-config_dir', CONFIG_DIR, '-out_format', format,
             '-privacy_encoding_params_file', PRIVACY_ENCODING_PARAMS_FILE,
-            '-customer_id',
-            str(customer_id), '-project_id',
-            str(project_id)
+            '-features', 'generate-dimension-name-maps',
+            '-customer_id', str(customer_id),
+            '-project_id', str(project_id)
         ]
         if format == 'go':
           cmd.append('-go_package')
