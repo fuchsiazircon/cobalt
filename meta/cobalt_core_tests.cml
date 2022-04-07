@@ -7,19 +7,10 @@
         runner: "elf",
         binary: "test/cobalt_core_tests",
     },
-    capabilities: [
+    use: [
         {
-            protocol: [
-                "isolated-temp",
-            ],
-        },
-    ],
-    expose: [
-        {
-            protocol: [
-                "isolated-temp",
-            ],
-            from: "self",
+            storage: "tmp",
+            path: "/tmp",
         },
     ],
 }
