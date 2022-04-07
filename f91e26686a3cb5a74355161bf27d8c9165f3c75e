@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b433b6c6_9d42055e",
+        "filename": "src/bin/config_parser/src/source_generator/cpp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-04-07T23:54:32Z",
+      "side": 1,
+      "message": "nit: I don\u0027t write Go code very often so I\u0027m not sure if theres maybe an advantage for re-using the `name` variable, but from a readability standpoint its a little bit confusing that theres the `name` argument on line 124, an assignment to it on line 125, and then this re-use of it again. It would be easier to read if this was renamed to `dimensionValue`, or maybe the function\u0027s argument was renamed to `dimensionName`, or both.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 6
+      },
+      "revId": "f91e26686a3cb5a74355161bf27d8c9165f3c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68756f3f_17c6e16b",
+        "filename": "src/bin/config_parser/src/source_generator/cpp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-04-07T23:54:32Z",
+      "side": 1,
+      "message": "Do we allow dimensions to allow the same string value assigned to multiple IDs? I can\u0027t really think of a reason why a user would actually want to do that, but if there is some valid use case I\u0027m not thinking of, this might break.  Probably not something we need to necessarily think about unless there is a valid use case for it, but I thought I\u0027d mention it.",
+      "revId": "f91e26686a3cb5a74355161bf27d8c9165f3c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
