@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26a97d1d_d3ab53fa",
+        "filename": "src/bin/config_parser/src/source_generator/cpp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-08T20:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b433b6c6_9d42055e",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 6
+      },
+      "revId": "f91e26686a3cb5a74355161bf27d8c9165f3c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "68756f3f_17c6e16b",
         "filename": "src/bin/config_parser/src/source_generator/cpp.go",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2022-04-07T23:54:32Z",
       "side": 1,
       "message": "Do we allow dimensions to allow the same string value assigned to multiple IDs? I can\u0027t really think of a reason why a user would actually want to do that, but if there is some valid use case I\u0027m not thinking of, this might break.  Probably not something we need to necessarily think about unless there is a valid use case for it, but I thought I\u0027d mention it.",
+      "revId": "f91e26686a3cb5a74355161bf27d8c9165f3c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93494a12_312de015",
+        "filename": "src/bin/config_parser/src/source_generator/cpp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-08T20:29:01Z",
+      "side": 1,
+      "message": "I think since this is currently an opt-in feature, we don\u0027t need to think about this. If it becomes an issue we can solve it then.",
+      "parentUuid": "68756f3f_17c6e16b",
       "revId": "f91e26686a3cb5a74355161bf27d8c9165f3c75e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
