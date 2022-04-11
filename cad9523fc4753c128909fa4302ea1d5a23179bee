@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72212b9a_9b15fec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-11T22:20:04Z",
+      "side": 1,
+      "message": "Have you run the fuchsia size check on this CL? How much does Cobalt increase?",
+      "revId": "cad9523fc4753c128909fa4302ea1d5a23179bee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929be5e9_589db9df",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-11T22:20:04Z",
+      "side": 1,
+      "message": "This type of boolean flag usage doesn\u0027t seem great to me. Perhaps this should be promoted out of the \"features\" to become a top-level option, where the metric names can be listed instead of these awkward very long flag names.\n\nAlso, on that note, we shouldn\u0027t be using metric names. It will just cause issues when customers want to rename their metrics, which we want to support. This should be done by IDs.",
+      "range": {
+        "startLine": 18,
+        "startChar": 38,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "cad9523fc4753c128909fa4302ea1d5a23179bee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
