@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "src/lib/util/posix_file_system.h"
+#include "src/public/internal_metrics_config.cb.h"
 #include "third_party/abseil-cpp/absl/strings/escaping.h"
 
 namespace cobalt {
@@ -82,7 +83,7 @@ TEST_F(CobaltServiceTest, CreatesInternalLoggerWithValidRegistry) {
   auto cfg = MinConfigForTesting();
   cfg.global_registry = std::make_unique<CobaltRegistry>();
   std::string registry_bytes;
-  ASSERT_TRUE(absl::Base64Unescape(cobalt::logger::kConfig, &registry_bytes));
+  ASSERT_TRUE(absl::Base64Unescape(cobalt::internal_metrics::kConfig, &registry_bytes));
   ASSERT_TRUE(cfg.global_registry->ParseFromString(registry_bytes));
   CobaltService service(std::move(cfg));
   EXPECT_TRUE(service.has_internal_logger());
@@ -99,7 +100,7 @@ TEST_F(CobaltServiceTest, CreatesClearcutV1ShippingManager) {
   cfg.global_registry = std::make_unique<CobaltRegistry>();
   cfg.target_pipeline = MinClearcutTargetPipeline();
   std::string registry_bytes;
-  ASSERT_TRUE(absl::Base64Unescape(cobalt::logger::kConfig, &registry_bytes));
+  ASSERT_TRUE(absl::Base64Unescape(cobalt::internal_metrics::kConfig, &registry_bytes));
   ASSERT_TRUE(cfg.global_registry->ParseFromString(registry_bytes));
   CobaltService service(std::move(cfg));
   EXPECT_TRUE(service.has_internal_logger());

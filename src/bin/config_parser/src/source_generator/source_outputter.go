@@ -45,16 +45,22 @@ type outputLanguage interface {
 type OutputFormatter func(c, filtered *config.CobaltRegistry) (outputBytes []byte, err error)
 
 type generatorFeatures struct {
-	enabledFeatures map[string]bool
+	enabledFeatures              map[string]bool
+	generateDimensionNameMapsFor map[uint32]bool
 }
 
-func newGeneratorFeatures(features []string) generatorFeatures {
+func newGeneratorFeatures(features []string, generateDimensionNameMapsFor []uint32) generatorFeatures {
 	enabledFeatures := map[string]bool{}
 	for _, feature := range features {
 		enabledFeatures[feature] = true
 	}
 
-	return generatorFeatures{enabledFeatures: enabledFeatures}
+	generateDimensionNameMapsForMap := map[uint32]bool{}
+	for _, metricId := range generateDimensionNameMapsFor {
+		generateDimensionNameMapsForMap[metricId] = true
+	}
+
+	return generatorFeatures{enabledFeatures: enabledFeatures, generateDimensionNameMapsFor: generateDimensionNameMapsForMap}
 }
 
 func (f *generatorFeatures) isForTesting() bool {
@@ -66,7 +72,11 @@ func (f *generatorFeatures) shouldGenerateConfigBase64() bool {
 }
 
 func (f *generatorFeatures) shouldGenerateNameMaps() bool {
-	return f.enabledFeatures["generate-dimension-name-maps"]
+	return len(f.generateDimensionNameMapsFor) > 0
+}
+
+func (f *generatorFeatures) shouldGenerateNameMapsFor(metricId uint32) bool {
+	return f.generateDimensionNameMapsFor[metricId]
 }
 
 type sourceOutputter struct {
@@ -78,21 +88,21 @@ type sourceOutputter struct {
 	outFilename string
 }
 
-func newSourceOutputter(language outputLanguage, varName string, features []string) *sourceOutputter {
-	return newSourceOutputterWithNamespaces(language, varName, []string{}, features)
+func newSourceOutputter(language outputLanguage, varName string, features []string, generateDimensionNameMapsFor []uint32) *sourceOutputter {
+	return newSourceOutputterWithNamespaces(language, varName, []string{}, features, generateDimensionNameMapsFor)
 }
 
-func newSourceOutputterWithNamespaces(language outputLanguage, varName string, namespaces []string, features []string) *sourceOutputter {
-	return newSourceOutputterWithNamespacesAndFilename(language, varName, namespaces, features, "")
+func newSourceOutputterWithNamespaces(language outputLanguage, varName string, namespaces []string, features []string, generateDimensionNameMapsFor []uint32) *sourceOutputter {
+	return newSourceOutputterWithNamespacesAndFilename(language, varName, namespaces, features, generateDimensionNameMapsFor, "")
 }
 
-func newSourceOutputterWithNamespacesAndFilename(language outputLanguage, varName string, namespaces []string, features []string, outFilename string) *sourceOutputter {
+func newSourceOutputterWithNamespacesAndFilename(language outputLanguage, varName string, namespaces []string, features []string, generateDimensionNameMapsFor []uint32, outFilename string) *sourceOutputter {
 	return &sourceOutputter{
 		buffer:      new(bytes.Buffer),
 		language:    language,
 		varName:     varName,
 		namespaces:  namespaces,
-		features:    newGeneratorFeatures(features),
+		features:    newGeneratorFeatures(features, generateDimensionNameMapsFor),
 		outFilename: outFilename,
 	}
 }
@@ -165,6 +175,7 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[string
 
 type EnumName struct {
 	prefix, suffix string
+	addNameMap     bool
 }
 
 type EnumEntry struct {
@@ -232,7 +243,7 @@ func (so *sourceOutputter) writeEnum(entry EnumEntry, projectName string, allEnu
 				prefix = projectNamePrefix
 			}
 
-			if so.features.shouldGenerateNameMaps() {
+			if name.addNameMap {
 				so.writeCommentFmt("String map for %s (%s)", prefix, name.suffix)
 				so.language.writeConstMap(so, entry.events, name.prefix, name.suffix, "name map")
 				so.writeLine("")
@@ -263,7 +274,7 @@ func (so *sourceOutputter) writeEnum(entry EnumEntry, projectName string, allEnu
 			so.writeCommentFmt("Alias for %s (%s) which has the same event codes", name.prefix, name.suffix)
 			so.language.writeTypeAlias(so, []string{first.prefix, first.suffix}, []string{name.prefix, name.suffix})
 
-			if so.features.shouldGenerateNameMaps() {
+			if name.addNameMap {
 				so.writeCommentFmt("String map for %s (%s)", name.prefix, name.suffix)
 				so.language.writeConstMap(so, entry.events, name.prefix, name.suffix, "name map")
 				so.writeLine("")
@@ -356,7 +367,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 				found := false
 				for i, e := range enums {
 					if reflect.DeepEqual(e.events, events) && reflect.DeepEqual(e.aliases, md.EventCodeAliases) {
-						enums[i].names = append(enums[i].names, EnumName{prefix: metric.MetricName, suffix: varname})
+						enums[i].names = append(enums[i].names, EnumName{prefix: metric.MetricName, suffix: varname, addNameMap: so.features.shouldGenerateNameMapsFor(metric.Id)})
 						found = true
 						break
 					}
@@ -367,8 +378,9 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 						aliases: md.EventCodeAliases,
 						names: []EnumName{
 							{
-								prefix: metric.MetricName,
-								suffix: varname,
+								prefix:     metric.MetricName,
+								suffix:     varname,
+								addNameMap: so.features.shouldGenerateNameMapsFor(metric.Id),
 							},
 						},
 					})
@@ -466,7 +478,7 @@ func (so *sourceOutputter) getOutputFormatter() OutputFormatter {
 	}
 }
 
-func getOutputFormatter(format, namespace, goPackageName, varName string, features []string, outFilename string, errorCalculator *privacy.ErrorCalculator) (OutputFormatter, error) {
+func getOutputFormatter(format, namespace, goPackageName, varName string, features []string, generateDimensionNameMapsFor []uint32, outFilename string, errorCalculator *privacy.ErrorCalculator) (OutputFormatter, error) {
 	namespaceList := []string{}
 	if namespace != "" {
 		namespaceList = strings.Split(namespace, ".")
@@ -477,20 +489,20 @@ func getOutputFormatter(format, namespace, goPackageName, varName string, featur
 	case "b64":
 		return Base64Output, nil
 	case "cpp":
-		return CppOutputFactory(varName, namespaceList, features), nil
+		return CppOutputFactory(varName, namespaceList, features, generateDimensionNameMapsFor), nil
 	case "dart":
-		return DartOutputFactory(varName, features), nil
+		return DartOutputFactory(varName, features, generateDimensionNameMapsFor), nil
 	case "go":
 		if goPackageName == "" {
 			return nil, fmt.Errorf("no package name specified for go output formatter")
 		}
-		return GoOutputFactory(varName, goPackageName, features), nil
+		return GoOutputFactory(varName, goPackageName, features, generateDimensionNameMapsFor), nil
 	case "java":
-		return JavaOutputFactory(varName, namespaceList, features, outFilename), nil
+		return JavaOutputFactory(varName, namespaceList, features, generateDimensionNameMapsFor, outFilename), nil
 	case "json":
 		return JSONOutputFactory(errorCalculator), nil
 	case "rust":
-		return RustOutputFactory(varName, namespaceList, features), nil
+		return RustOutputFactory(varName, namespaceList, features, generateDimensionNameMapsFor), nil
 	default:
 		return nil, fmt.Errorf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', 'go', 'java', 'rust', and 'json' are the only valid values for out_format.", format)
 	}
