@@ -66,7 +66,16 @@ func (f *generatorFeatures) shouldGenerateConfigBase64() bool {
 }
 
 func (f *generatorFeatures) shouldGenerateNameMaps() bool {
-	return f.enabledFeatures["generate-dimension-name-maps"]
+	for feat := range f.enabledFeatures {
+		if strings.HasPrefix(feat, "generate-dimension-name-maps") {
+			return true
+		}
+	}
+	return false
+}
+
+func (f *generatorFeatures) shouldGenerateNameMapsFor(metricId uint32, dimensionName string) bool {
+	return f.enabledFeatures[fmt.Sprintf("generate-dimension-name-maps-for-%d-%s", metricId, dimensionName)] || f.enabledFeatures["generate-dimension-name-maps-all"]
 }
 
 type sourceOutputter struct {
@@ -165,6 +174,7 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[string
 
 type EnumName struct {
 	prefix, suffix string
+	addNameMap     bool
 }
 
 type EnumEntry struct {
@@ -232,7 +242,7 @@ func (so *sourceOutputter) writeEnum(entry EnumEntry, projectName string, allEnu
 				prefix = projectNamePrefix
 			}
 
-			if so.features.shouldGenerateNameMaps() {
+			if name.addNameMap {
 				so.writeCommentFmt("String map for %s (%s)", prefix, name.suffix)
 				so.language.writeConstMap(so, entry.events, name.prefix, name.suffix, "name map")
 				so.writeLine("")
@@ -263,7 +273,7 @@ func (so *sourceOutputter) writeEnum(entry EnumEntry, projectName string, allEnu
 			so.writeCommentFmt("Alias for %s (%s) which has the same event codes", name.prefix, name.suffix)
 			so.language.writeTypeAlias(so, []string{first.prefix, first.suffix}, []string{name.prefix, name.suffix})
 
-			if so.features.shouldGenerateNameMaps() {
+			if name.addNameMap {
 				so.writeCommentFmt("String map for %s (%s)", name.prefix, name.suffix)
 				so.language.writeConstMap(so, entry.events, name.prefix, name.suffix, "name map")
 				so.writeLine("")
@@ -356,7 +366,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 				found := false
 				for i, e := range enums {
 					if reflect.DeepEqual(e.events, events) && reflect.DeepEqual(e.aliases, md.EventCodeAliases) {
-						enums[i].names = append(enums[i].names, EnumName{prefix: metric.MetricName, suffix: varname})
+						enums[i].names = append(enums[i].names, EnumName{prefix: metric.MetricName, suffix: varname, addNameMap: so.features.shouldGenerateNameMapsFor(metric.Id, md.Dimension)})
 						found = true
 						break
 					}
@@ -367,8 +377,9 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 						aliases: md.EventCodeAliases,
 						names: []EnumName{
 							{
-								prefix: metric.MetricName,
-								suffix: varname,
+								prefix:     metric.MetricName,
+								suffix:     varname,
+								addNameMap: so.features.shouldGenerateNameMapsFor(metric.Id, md.Dimension),
 							},
 						},
 					})
