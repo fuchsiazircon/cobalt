@@ -129,7 +129,7 @@ func (_ CPP) writeConstMap(so *sourceOutputter, value map[uint32]string, name ..
 	}
 	sort.Slice(keys, func(i, j int) bool { return keys[i] < keys[j] })
 
-	so.writeLineFmt("const std::map<std::string, uint32_t> %s = {", toCamelCase(name...))
+	so.writeLineFmt("inline const std::map<std::string, uint32_t> %s = {", toCamelCase(name...))
 	for _, id := range keys {
 		dimensionValue := value[id]
 		so.writeLineFmt("    {\"%s\", %d},", dimensionValue, id)
@@ -172,6 +172,6 @@ func (_ CPP) writeStructEnd(so *sourceOutputter) {
 // varName will be the name of the variable containing the base64-encoded serialized proto.
 // namespace is a list of nested namespaces inside of which the variable will be defined.
 // If forTesting is true, a constant will be generated for each report ID, based on the report's name.
-func CppOutputFactory(varName string, namespace []string, features []string) OutputFormatter {
-	return newSourceOutputterWithNamespaces(CPP{}, varName, namespace, features).getOutputFormatter()
+func CppOutputFactory(varName string, namespace []string, features []string, generateDimensionNameMapsFor []uint32) OutputFormatter {
+	return newSourceOutputterWithNamespaces(CPP{}, varName, namespace, features, generateDimensionNameMapsFor).getOutputFormatter()
 }

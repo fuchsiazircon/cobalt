@@ -42,7 +42,7 @@ const uint32_t kMetricMetricId = 600;
 const uint32_t kSecondMetricMetricId = 601;
 
 // String map for the_other_metric_name (Metric Dimension 0)
-const std::map<std::string, uint32_t> kTheOtherMetricNameMetricDimension0NameMap = {
+inline const std::map<std::string, uint32_t> kTheOtherMetricNameMetricDimension0NameMap = {
     {"AnEvent", 0},
     {"AnotherEvent", 1},
     {"A third event", 2},
@@ -64,7 +64,7 @@ const TheOtherMetricNameMetricDimension0 TheOtherMetricNameMetricDimension0_AThi
 // Alias for event groups (Metric Dimension The First Group) which has the same event codes
 using EventGroupsMetricDimensionTheFirstGroup = TheOtherMetricNameMetricDimension0;
 // String map for event groups (Metric Dimension The First Group)
-const std::map<std::string, uint32_t> kEventGroupsMetricDimensionTheFirstGroupNameMap = {
+inline const std::map<std::string, uint32_t> kEventGroupsMetricDimensionTheFirstGroupNameMap = {
     {"AnEvent", 0},
     {"AnotherEvent", 1},
     {"A third event", 2},
@@ -75,7 +75,7 @@ const EventGroupsMetricDimensionTheFirstGroup EventGroupsMetricDimensionTheFirst
 const EventGroupsMetricDimensionTheFirstGroup EventGroupsMetricDimensionTheFirstGroup_AThirdEvent = EventGroupsMetricDimensionTheFirstGroup::AThirdEvent;
 
 // String map for the_project (Metric Dimension A second group)
-const std::map<std::string, uint32_t> kEventGroupsMetricDimensionASecondGroupNameMap = {
+inline const std::map<std::string, uint32_t> kEventGroupsMetricDimensionASecondGroupNameMap = {
     {"This", 1},
     {"Is", 2},
     {"another", 3},
@@ -100,7 +100,7 @@ const EventGroupsMetricDimensionASecondGroup EventGroupsMetricDimensionASecondGr
 const EventGroupsMetricDimensionASecondGroup EventGroupsMetricDimensionASecondGroup_Test = EventGroupsMetricDimensionASecondGroup::Test;
 
 // String map for the_project (Metric Dimension 2)
-const std::map<std::string, uint32_t> kEventGroupsMetricDimension2NameMap = {
+inline const std::map<std::string, uint32_t> kEventGroupsMetricDimension2NameMap = {
     {"ThisMetric", 0},
     {"HasNo", 2},
     {"Name", 4},
@@ -124,7 +124,7 @@ const EventGroupsMetricDimension2 EventGroupsMetricDimension2_Name = EventGroups
 const EventGroupsMetricDimension2 EventGroupsMetricDimension2_Alias = EventGroupsMetricDimension2::Alias;
 
 // String map for the_project (Metric Dimension First)
-const std::map<std::string, uint32_t> kMetricMetricDimensionFirstNameMap = {
+inline const std::map<std::string, uint32_t> kMetricMetricDimensionFirstNameMap = {
     {"A", 1},
     {"Set", 2},
     {"OfEvent", 3},
@@ -151,7 +151,7 @@ const MetricMetricDimensionFirst MetricMetricDimensionFirst_Codes = MetricMetric
 // Alias for second metric (Metric Dimension First) which has the same event codes
 using SecondMetricMetricDimensionFirst = TheProjectMetricDimensionFirst;
 // String map for second metric (Metric Dimension First)
-const std::map<std::string, uint32_t> kSecondMetricMetricDimensionFirstNameMap = {
+inline const std::map<std::string, uint32_t> kSecondMetricMetricDimensionFirstNameMap = {
     {"A", 1},
     {"Set", 2},
     {"OfEvent", 3},
@@ -164,7 +164,7 @@ const SecondMetricMetricDimensionFirst SecondMetricMetricDimensionFirst_OfEvent 
 const SecondMetricMetricDimensionFirst SecondMetricMetricDimensionFirst_Codes = SecondMetricMetricDimensionFirst::Codes;
 
 // String map for the_project (Metric Dimension Second)
-const std::map<std::string, uint32_t> kMetricMetricDimensionSecondNameMap = {
+inline const std::map<std::string, uint32_t> kMetricMetricDimensionSecondNameMap = {
     {"Some", 0},
     {"More", 4},
     {"Event", 8},
@@ -191,7 +191,7 @@ const MetricMetricDimensionSecond MetricMetricDimensionSecond_Codes = MetricMetr
 // Alias for second metric (Metric Dimension Second) which has the same event codes
 using SecondMetricMetricDimensionSecond = TheProjectMetricDimensionSecond;
 // String map for second metric (Metric Dimension Second)
-const std::map<std::string, uint32_t> kSecondMetricMetricDimensionSecondNameMap = {
+inline const std::map<std::string, uint32_t> kSecondMetricMetricDimensionSecondNameMap = {
     {"Some", 0},
     {"More", 4},
     {"Event", 8},

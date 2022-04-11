@@ -7,6 +7,7 @@ visibility = [ "$cobalt_root/*" ]
 import("$cobalt_root/metrics_registry.gni")
 
 metrics_registry("a") {
+  testonly = true
   customer_id = 11
   project_id = 1
   skip_validation = true
@@ -22,6 +23,7 @@ metrics_registry("a") {
 }
 
 metrics_registry("b") {
+  testonly = true
   customer_id = 22
   project_id = 1
   skip_validation = true
@@ -37,6 +39,7 @@ metrics_registry("b") {
 }
 
 metrics_registry("c") {
+  testonly = true
   global = true
   skip_validation = true
   features = [

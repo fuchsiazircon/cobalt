@@ -7,6 +7,8 @@ visibility = [ "$cobalt_root/*" ]
 import("$cobalt_root/metrics_registry.gni")
 
 metrics_registry("test_registry") {
+  testonly = true
+
   project_id = 1
 
   skip_validation = true
