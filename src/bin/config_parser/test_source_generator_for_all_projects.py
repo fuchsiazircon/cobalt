@@ -50,7 +50,7 @@ def main():
             '-privacy_encoding_params_file',
             PRIVACY_ENCODING_PARAMS_FILE,
             '-features',
-            'generate-dimension-name-maps',
+            'generate-dimension-name-maps-all',
         ]
         cmd.extend(['-customer_id', str(customer_id)])
         cmd.extend(['-project_id', str(project_id)])
