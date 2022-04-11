@@ -149,6 +149,6 @@ func (_ Java) writeStructEnd(so *sourceOutputter) {
 // varName will be the name of the variable containing the base64-encoded serialized proto.
 // namespace is a list of nested namespaces inside of which the variable will be defined.
 // If features contains "testing", constants will also be generated for each report.
-func JavaOutputFactory(varName string, namespace []string, features []string, outFilename string) OutputFormatter {
-	return newSourceOutputterWithNamespacesAndFilename(Java{}, varName, namespace, features, outFilename).getOutputFormatter()
+func JavaOutputFactory(varName string, namespace []string, features []string, generateDimensionNameMapsFor []uint32, outFilename string) OutputFormatter {
+	return newSourceOutputterWithNamespacesAndFilename(Java{}, varName, namespace, features, generateDimensionNameMapsFor, outFilename).getOutputFormatter()
 }

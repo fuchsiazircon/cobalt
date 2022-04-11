@@ -2,6 +2,19 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("$cobalt_root/metrics_registry.gni")
+
+metrics_registry("internal_metrics_config") {
+  # This must match the IDs of our Cobalt project as specified in:
+  # third_party/cobalt_config/projects.yaml
+  customer_id = 2147483647
+  project_id = 205836624
+  namespace = "cobalt.internal_metrics"
+  features = [ "generate-config-base64" ]
+
+  generate_cc = true
+}
+
 source_set("cobalt_config") {
   sources = [
     "cobalt_config.cc",
@@ -102,6 +115,7 @@ source_set("cobalt_service_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
     ":cobalt_service",
+    ":internal_metrics_config",
     "$cobalt_root/src/lib/util:posix_file_system",
     "//third_party/googletest:gtest",
   ]
