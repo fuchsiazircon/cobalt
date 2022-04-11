@@ -15,7 +15,7 @@ metrics_registry("internal_metrics_config") {
   namespace = "cobalt.logger"
   features = [
     "generate-config-base64",
-    "generate-dimension-name-maps",
+    "generate-dimension-name-maps-for-15-projects",
   ]
 
   generate_cc = true
