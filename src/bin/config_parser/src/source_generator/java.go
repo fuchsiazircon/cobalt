@@ -6,6 +6,7 @@
 package source_generator
 
 import (
+	"sort"
 	"strings"
 )
 
@@ -29,6 +30,10 @@ func (_ Java) writeExtraHeader(so *sourceOutputter, projectName, customerName st
 	so.writeLine("")
 	so.writeLine("import java.util.Arrays;")
 	so.writeLine("import java.util.List;")
+	if so.features.shouldGenerateNameMaps() {
+		so.writeLine("import java.util.Map;")
+		so.writeLine("import static java.util.Map.entry;")
+	}
 }
 
 func (_ Java) writeExtraFooter(so *sourceOutputter, projectName, customerName string, namespaces []string) {
@@ -90,6 +95,22 @@ func (_ Java) writeConstUint32(so *sourceOutputter, value uint32, name ...string
 
 func (_ Java) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
 	so.writeLineFmt("  public static final long %s = %dL;", toUpperSnakeCase(name...), value)
+}
+
+func (_ Java) writeConstMap(so *sourceOutputter, value map[uint32]string, name ...string) {
+
+	var keys []uint32
+	for k := range value {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool { return keys[i] < keys[j] })
+
+	so.writeLineFmt("  public static Map<String, long> %s = Map.ofEntries(", toUpperSnakeCase(name...))
+	for _, id := range keys {
+		dimensionValue := value[id]
+		so.writeLineFmt("    entry(\"%s\", %d),",  dimensionValue, id)
+	}
+	so.writeLineFmt("  );")
 }
 
 func (_ Java) writeStringConstant(so *sourceOutputter, value string, name ...string) {
