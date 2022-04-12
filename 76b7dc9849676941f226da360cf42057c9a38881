@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc698d4_b21e0ad4",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-12T22:24:50Z",
+      "side": 1,
+      "message": "New flag needs to be documented here.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "76b7dc9849676941f226da360cf42057c9a38881",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eda2658_a2a8d8d0",
+        "filename": "src/bin/config_parser/src/source_generator/writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-12T22:24:50Z",
+      "side": 1,
+      "message": "I think the name of this flag should include that it is for metric IDs. I realize that adding that would make it quite long. Perhaps there are other less important words in the name that can be dropped. \"dimensionNameMapsForMetricIds\" maybe?",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "76b7dc9849676941f226da360cf42057c9a38881",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

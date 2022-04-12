@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a31d5b33_9d483ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-12T22:24:50Z",
+      "side": 1,
+      "message": "Ping.\n\nI know how to run the size check locally, if you\u0027d like to do that.",
+      "parentUuid": "72212b9a_9b15fec9",
+      "revId": "cad9523fc4753c128909fa4302ea1d5a23179bee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "929be5e9_589db9df",
         "filename": "src/logger/BUILD.gn",
         "patchSetId": 4
