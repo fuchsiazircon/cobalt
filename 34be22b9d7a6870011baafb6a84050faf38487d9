@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d4f21b_43805678",
+        "filename": "src/local_aggregation_1_1/local_aggregation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-04-12T02:15:16Z",
+      "side": 1,
+      "message": "nit: add the new argument to the doc string",
+      "revId": "34be22b9d7a6870011baafb6a84050faf38487d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
