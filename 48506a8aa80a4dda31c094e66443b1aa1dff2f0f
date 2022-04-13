@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdaffd9_06406595",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/GoldenWithNameMaps.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-13T00:33:36Z",
+      "side": 1,
+      "message": "Since Java 9 you can use Map.ofEntries to create an unmodifiable map:\n\nhttps://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html#ofEntries(java.util.Map.Entry...)",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6610307e_26ca0381",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_with_name_maps.cb.dart",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-13T00:33:36Z",
+      "side": 1,
+      "message": "Have you looked into how these other languages handle global constant maps? Possibly C++ is not the only one that will have an issue. I only know about Java, which I commented on, but I can\u0027t tell if these are the right things to do for some of the other languages.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c92e1c_811e2b46",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_with_name_maps.cb.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-13T00:33:36Z",
+      "side": 1,
+      "message": "Does this create a new map every time the constant is accessed?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed944525_24da2250",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-13T00:33:36Z",
+      "side": 1,
+      "message": "If you want to do this for all metrics, we need to see stats on how much that will increase the build size. Fist of all, we need the numbers for Fuchsia. Then we need to see the equivalent Copybara CL for this, fixed so it builds, and run the demo app APK size change on it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3782a4_4af561f6",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-13T00:33:36Z",
+      "side": 1,
+      "message": "You\u0027re still creating a global const std::map here. Won\u0027t this still blow up the size? Can\u0027t you just use the kPerProjectBytesStoredMigratedMetricDimensionProjectsNameMap in the places where the project_map is currently used? I think go/totw/110 and go/totw/170 are still relevant to this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
