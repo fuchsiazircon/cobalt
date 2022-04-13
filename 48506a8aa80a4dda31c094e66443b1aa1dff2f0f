@@ -189,6 +189,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30b6cbb_dbb44038",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-13T19:53:42Z",
+      "side": 1,
+      "message": "I\u0027ve added the filtering, and am re-running the size tests.",
+      "parentUuid": "b36731e5_a14977d7",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec3782a4_4af561f6",
