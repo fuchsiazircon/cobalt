@@ -50,6 +50,29 @@
       "message": "ptal",
       "revId": "55b8573c8e1625b049d25e243d19de81d372f9c7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6603f349_83d27f28",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-13T18:19:20Z",
+      "side": 1,
+      "message": "nit: let\u0027s name the type here.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 6
+      },
+      "revId": "55b8573c8e1625b049d25e243d19de81d372f9c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
