@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa55576b_5a989930",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/GoldenWithNameMaps.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-13T01:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acdaffd9_06406595",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6610307e_26ca0381",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8597d3dd_e44b5e41",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_with_name_maps.cb.dart",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-13T01:02:34Z",
+      "side": 1,
+      "message": "Dart is basically javascript, and I don\u0027t believe there\u0027s anything weird about constants there. Rust doesn\u0027t have builtin static maps, so I have a Vec of tuples, and go only has one way of defining constants (though it\u0027s not technically a constant because, of course it is)\n\nReally this crops up because of c++\u0027s weird header/source file setup that no other languages we support use.",
+      "parentUuid": "6610307e_26ca0381",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c92e1c_811e2b46",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-13T00:33:36Z",
       "side": 1,
       "message": "Does this create a new map every time the constant is accessed?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db175930_f2e82339",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_with_name_maps.cb.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-13T01:02:34Z",
+      "side": 1,
+      "message": "No, it guarantees there will only be one copy, rather than a copy per inclusion of the header file. See go/totw/168\n\n\"Almost every global variable defined in a header file should be marked as inline -- and should generally be constexpr too. If they are not marked as inline then there will be a separate instance of the variable for each .cc file that includes the header, which can lead to subtle violations of the ODR (one definition rule).\"",
+      "parentUuid": "68c92e1c_811e2b46",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b36731e5_a14977d7",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-13T01:02:34Z",
+      "side": 1,
+      "message": "According to https://turquoise-internal-review.googlesource.com/c/integration/+/518590 there is no significant change in cobalt binary size.",
+      "parentUuid": "ed944525_24da2250",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec3782a4_4af561f6",
         "filename": "src/logger/internal_metrics.cc",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2022-04-13T00:33:36Z",
       "side": 1,
       "message": "You\u0027re still creating a global const std::map here. Won\u0027t this still blow up the size? Can\u0027t you just use the kPerProjectBytesStoredMigratedMetricDimensionProjectsNameMap in the places where the project_map is currently used? I think go/totw/110 and go/totw/170 are still relevant to this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d9add8_a92a3679",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-13T01:02:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t create another copy of the source data, and just copies the data at run time. The totws you mention all refer to constants in header files. This is a source file, and no such problems exist.",
+      "parentUuid": "ec3782a4_4af561f6",
       "range": {
         "startLine": 18,
         "startChar": 0,
