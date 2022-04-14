@@ -102,6 +102,7 @@ func TestMakeJSONReport(t *testing.T) {
 	systemProfile := []config.SystemProfileField{config.SystemProfileField_OS, config.SystemProfileField_ARCH}
 	aggregationPercentile := uint32(80)
 	eventVectorBufferMax := uint64(10)
+	stringBufferMax := uint32(1234)
 
 	r := config.ReportDefinition{
 		ReportName:                           name,
@@ -112,6 +113,7 @@ func TestMakeJSONReport(t *testing.T) {
 		CandidateFile:                        candidateFile,
 		CandidateList:                        candidateList,
 		EventVectorBufferMax:                 eventVectorBufferMax,
+		StringBufferMax:                      stringBufferMax,
 		SystemProfileField:                   systemProfile,
 		AggregationType:                      config.ReportDefinition_SUM,
 		WindowSize:                           []config.WindowSize{config.WindowSize_WINDOW_7_DAYS},
@@ -136,6 +138,7 @@ func TestMakeJSONReport(t *testing.T) {
 		CandidateFile:                        candidateFile,
 		CandidateList:                        candidateList,
 		EventVectorBufferMax:                 eventVectorBufferMax,
+		StringBufferMax:                      stringBufferMax,
 		SystemProfileField:                   []string{"OS", "ARCH"},
 		AggregationType:                      "SUM",
 		WindowSize:                           []string{"WINDOW_7_DAYS"},
@@ -169,7 +172,6 @@ func TestMakeJSONMetric(t *testing.T) {
 	}
 	metricUnitOther := "test_metric_unit"
 	candidateFile := "test_candidate_file_string"
-	stringBufferMax := uint32(1234)
 	protoName := "test_proto_name"
 	replacementId := uint32(12345)
 
@@ -186,7 +188,6 @@ func TestMakeJSONMetric(t *testing.T) {
 		MetricUnits:         config.MetricUnits_NANOSECONDS,
 		MetricUnitsOther:    metricUnitOther,
 		StringCandidateFile: candidateFile,
-		StringBufferMax:     stringBufferMax,
 		ProtoName:           protoName,
 		ReplacementMetricId: replacementId,
 		Reports:             reports,
@@ -205,7 +206,6 @@ func TestMakeJSONMetric(t *testing.T) {
 		Units:               "NANOSECONDS",
 		UnitsOther:          metricUnitOther,
 		StringCandidateFile: candidateFile,
-		StringBufferMax:     stringBufferMax,
 		ProtoName:           protoName,
 		ReplacementMetricId: replacementId,
 		Reports:             emptyReports,
