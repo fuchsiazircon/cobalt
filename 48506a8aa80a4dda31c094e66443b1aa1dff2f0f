@@ -237,6 +237,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf9572b_263e4f37",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-14T19:18:01Z",
+      "side": 1,
+      "message": "I\u0027ve fixed the build. (cl/441563877)",
+      "parentUuid": "cf143f83_6d145b1b",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "48506a8aa80a4dda31c094e66443b1aa1dff2f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec3782a4_4af561f6",
