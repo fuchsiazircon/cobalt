@@ -16,6 +16,24 @@
       "message": "I think the first step in this process is to change all the registry entries that contain string_buffer_max on the metric, to copy the field to the reports. Then you can switch all the code from using the field on the metric, to instead use the field on the report. Finally, you can remove the field on the metric from all the registry entries, and then remove the field from the MetricDefinition proto.\n\nOr do you have a different plan?",
       "revId": "173eb3539c6438c08bf131ad80cc7e9b715520b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93694ebd_58826b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-15T23:45:49Z",
+      "side": 1,
+      "message": "Done.\n\nfxr/669902\ntqr/519821\ncl/442114442",
+      "parentUuid": "b3837686_9e33c741",
+      "revId": "173eb3539c6438c08bf131ad80cc7e9b715520b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
