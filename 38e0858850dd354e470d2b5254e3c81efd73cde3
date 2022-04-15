@@ -22,6 +22,30 @@
       },
       "revId": "38e0858850dd354e470d2b5254e3c81efd73cde3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ac0c10_bc317fbf",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-15T20:35:42Z",
+      "side": 1,
+      "message": "I switched to using a Peer class.",
+      "parentUuid": "c07e31b6_7d197c37",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "38e0858850dd354e470d2b5254e3c81efd73cde3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
