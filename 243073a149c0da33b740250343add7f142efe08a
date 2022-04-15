@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96b7091f_355db339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-15T19:23:45Z",
+      "side": 1,
+      "message": "I took another look today at how this is handled in the config parser. IIUC, in the short term, we want to manually populate *all* of the privacy encoding-related fields when we use the Poisson scheme (including num_index_points and the string sketch dimensions), right? All of those depend on the MSE, so they\u0027re going to depend on the encoding scheme.\n\nHere are the minor changes I think we should make to the config validator \u0026 parser before landing this change:\n- Check that num_index_points and/or the string sketch parameters are nonzero when required for the report type, when use_poisson_mechanism_for_privacy is set. (Currently we only check that poisson_mean is nonzero.)\n- Return early here if use_poisson_mechanism_for_privacy is set: https://fuchsia.googlesource.com/cobalt/+/refs/heads/main/src/bin/config_parser/src/config_parser/populate_privacy_params.go#54\n\nThen we\u0027ll have validation that a reasonable combination of fields are set. We won\u0027t be able to use both Poisson and RAPPOR for a single report, but we will be able to test them individually. Does that sound OK?",
+      "parentUuid": "fa563c72_6c42b562",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f89acc9_2ffb98fb",
         "filename": "src/logger/privacy_encoder.cc",
         "patchSetId": 1
