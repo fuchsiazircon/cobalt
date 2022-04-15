@@ -16,6 +16,24 @@
       "message": "nit: add the new argument to the doc string",
       "revId": "34be22b9d7a6870011baafb6a84050faf38487d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47d2350_1c4994c1",
+        "filename": "src/local_aggregation_1_1/local_aggregation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-15T03:36:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43d4f21b_43805678",
+      "revId": "34be22b9d7a6870011baafb6a84050faf38487d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
