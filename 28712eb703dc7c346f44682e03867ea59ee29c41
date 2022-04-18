@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d363b9a1_b537756d",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T18:18:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the motivation is for this change. Is this functionality needed outside of a test?\n\nI also don\u0027t like the \"Maybe\" prefix on names. Just like avoiding the \"_or\" suffix on StatusOr variable names, I think the functionality should be obvious from the types without needing a prefix/suffix: go/totw/181#avoiding-the-or-suffix",
+      "range": {
+        "startLine": 103,
+        "startChar": 55,
+        "endLine": 103,
+        "endChar": 74
+      },
+      "revId": "28712eb703dc7c346f44682e03867ea59ee29c41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
