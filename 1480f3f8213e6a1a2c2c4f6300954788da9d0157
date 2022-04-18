@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f835407_3f252091",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T21:30:04Z",
+      "side": 1,
+      "message": "STRING is not a report type.",
+      "range": {
+        "startLine": 462,
+        "startChar": 71,
+        "endLine": 462,
+        "endChar": 77
+      },
+      "revId": "1480f3f8213e6a1a2c2c4f6300954788da9d0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564c2ef8_d36716c7",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T21:30:04Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 473,
+        "startChar": 71,
+        "endLine": 473,
+        "endChar": 77
+      },
+      "revId": "1480f3f8213e6a1a2c2c4f6300954788da9d0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
