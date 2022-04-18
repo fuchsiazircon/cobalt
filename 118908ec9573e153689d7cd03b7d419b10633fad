@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b27ead_ca441af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T21:05:22Z",
+      "side": 1,
+      "message": "As mentioned in chat, I think you can fix the test failures by manually rolling the cobalt registry changes into the Cobalt Core repo: cobaltb.py sync_with_fuchsia. You can include the changes it makes in this CL, or do that first in a separate CL.",
+      "revId": "118908ec9573e153689d7cd03b7d419b10633fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
