@@ -520,7 +520,8 @@ message ReportDefinition {
     // (See report_row.proto)
     //
     // ReportDefinition fields particular to this type:
-    //    candidate_file
+    //   - candidate_file
+    //   - string_buffer_max
     STRING_COUNTS = 20;
 
     // For each system_profile SP, each event_vector EV, and each string value
@@ -548,6 +549,7 @@ message ReportDefinition {
     // ReportDefinition fields particular to this type:
     //   - candidate_file
     //   - local_aggregation_period
+    //   - string_buffer_max
     //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
     //     uniqueness, REPORT_ALL may be useful in some cases)
     UNIQUE_DEVICE_STRING_COUNTS = 21;
