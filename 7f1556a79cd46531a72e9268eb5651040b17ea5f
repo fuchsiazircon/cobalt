@@ -16,6 +16,24 @@
       "message": "It might be fine in practice to remove the StringBufferMax field from jsonMetric in this change (I don\u0027t think it\u0027s used anywhere), but I would add StringBufferMax to jsonReport now and then remove the field from jsonMetric when you remove it from MetricDefinition.",
       "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da8f63b_4c0c4cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T17:54:24Z",
+      "side": 1,
+      "message": "I agree. I think the next step, now that all registry entries should have string_buffer_max in the report, is to add validation that the report\u0027s all have string_buffer_max. Perhaps the process looks like this:\n\n1. Copy string_buffer_max to the reports in the registry. (done)\n2. Require the string_buffer_max in the report (config_validator).\n3. Use the string_buffer_max from the report in other code (privacy params, local aggregation procedures).\n4. Remove the parsing and requirement for the string_buffer_max in the metric.\n5. Remove the string_buffer_max from the proto MetricDefintion.\n\nThe last step should be coded (but not submitted) before step 4 is submitted, so that you can be sure that you found and migrated all the code locations that were using it from the metric.",
+      "parentUuid": "2a63b0d1_694b753b",
+      "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
