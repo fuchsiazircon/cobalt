@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679ddf09_25db7bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-18T17:27:08Z",
+      "side": 1,
+      "message": "Underscores are not necessary, and are recommended against by golint.",
+      "revId": "c3d64f0e86e754bbd1f53418b3f424c6f9377dc0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
