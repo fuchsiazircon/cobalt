@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a292ddf_1d793014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T23:49:11Z",
+      "side": 1,
+      "message": "I added one comment, but I think Zach should review as he wrote the sync_with_fuchsia and so knows best how to use it.",
+      "revId": "0ad690598011f143d5c24c26cbc5adfb95a5e93a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b259366_649f2587",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-18T23:49:11Z",
+      "side": 1,
+      "message": "I think you should mention something about how this \"roll\" works. It doesn\u0027t just update to head, but instead updates to the latest version that is in Fuchsia\u0027s integration tree.",
+      "range": {
+        "startLine": 138,
+        "startChar": 47,
+        "endLine": 140,
+        "endChar": 24
+      },
+      "revId": "0ad690598011f143d5c24c26cbc5adfb95a5e93a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
