@@ -16,6 +16,24 @@
       "message": "Another comment on ordering of changes -- again, this is probably fine in practice, but I think it\u0027s preferable to add validation for the new report-level field in the config validator before (or in the same change as) changes to code using that field. Then we won\u0027t get stuck in a state with less validation coverage if a follow-up change ends up taking longer than expected. WDYT about moving the validation from the follow-up into this change (or a separate change before this one)? You can leave the validation of the metric-level field in place until the report-level field is fully supported.",
       "revId": "3820be42c9fa68e92548056f0fa75e1147b92bb8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ba3ea3_b6c81c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-18T18:01:21Z",
+      "side": 1,
+      "message": "Basically, what Cameron just said on your previous change :)",
+      "parentUuid": "7f67ff4f_69c0182c",
+      "revId": "3820be42c9fa68e92548056f0fa75e1147b92bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
