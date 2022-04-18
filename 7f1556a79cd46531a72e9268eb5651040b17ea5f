@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a63b0d1_694b753b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-18T17:42:48Z",
+      "side": 1,
+      "message": "It might be fine in practice to remove the StringBufferMax field from jsonMetric in this change (I don\u0027t think it\u0027s used anywhere), but I would add StringBufferMax to jsonReport now and then remove the field from jsonMetric when you remove it from MetricDefinition.",
+      "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
