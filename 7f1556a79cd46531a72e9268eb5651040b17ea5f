@@ -34,6 +34,24 @@
       "parentUuid": "2a63b0d1_694b753b",
       "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52c7b72_b0de68cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-18T18:29:35Z",
+      "side": 1,
+      "message": "I see to keep the back-compatibility don\u0027t remove the StringBufferMax fields from the Metric Definitions.\n\nI will be making the config_validator changes separate, and perform some commit juggling to get the ideal order of commits.",
+      "parentUuid": "3da8f63b_4c0c4cb6",
+      "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
