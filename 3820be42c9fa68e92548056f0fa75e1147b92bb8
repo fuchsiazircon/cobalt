@@ -34,6 +34,24 @@
       "parentUuid": "7f67ff4f_69c0182c",
       "revId": "3820be42c9fa68e92548056f0fa75e1147b92bb8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c589edc8_6508572f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-18T18:28:35Z",
+      "side": 1,
+      "message": "Makes sense, I am making changes in a new branch for the config validator and will reshuffle the commits in the correct order.",
+      "parentUuid": "e3ba3ea3_b6c81c0e",
+      "revId": "3820be42c9fa68e92548056f0fa75e1147b92bb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
