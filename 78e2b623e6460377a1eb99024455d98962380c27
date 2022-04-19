@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fabefe_6282afff",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-19T23:28:42Z",
+      "side": 1,
+      "message": "Remove this comment.",
+      "range": {
+        "startLine": 897,
+        "startChar": 4,
+        "endLine": 898,
+        "endChar": 78
+      },
+      "revId": "78e2b623e6460377a1eb99024455d98962380c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb78d982_3871b440",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-19T23:28:42Z",
+      "side": 1,
+      "message": "also UNIQUE_DEVICE_STRING_COUNTS",
+      "range": {
+        "startLine": 901,
+        "startChar": 72,
+        "endLine": 901,
+        "endChar": 85
+      },
+      "revId": "78e2b623e6460377a1eb99024455d98962380c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d39dae_b8a75061",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-04-19T23:28:42Z",
+      "side": 1,
+      "message": "Add to the comments:\n\nThis is a required field for reports of type ...",
+      "range": {
+        "startLine": 908,
+        "startChar": 9,
+        "endLine": 908,
+        "endChar": 26
+      },
+      "revId": "78e2b623e6460377a1eb99024455d98962380c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
