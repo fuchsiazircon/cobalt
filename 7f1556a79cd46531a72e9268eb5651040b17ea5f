@@ -52,6 +52,24 @@
       "parentUuid": "3da8f63b_4c0c4cb6",
       "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e016f7b3_0461a574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-19T19:00:27Z",
+      "side": 1,
+      "message": "All changes have been made. Some changes do not show up under the Relation Chain. Those are the changes to the registries and rolling up those changes to Cobalt core.\n\nfxr/670598\ntqr/521113\ncl/442871690",
+      "parentUuid": "d52c7b72_b0de68cc",
+      "revId": "7f1556a79cd46531a72e9268eb5651040b17ea5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
