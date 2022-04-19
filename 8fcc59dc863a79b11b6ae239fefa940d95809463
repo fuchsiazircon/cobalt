@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c0adcd_78198ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-19T20:47:19Z",
+      "side": 1,
+      "message": "In the next change in this chain, you\u0027re moving or removing the `string_buffer_max` field from some test metric defined under src/logger/. Could you make those changes in this CL instead? The reason you can remove them (in fact I think you can remove all of the `string_buffer_max`s from the logger test registries and from src/logger/privacy_encoder_test.cc) is that there are no tests that actually use those values, but if there were, the tests would need to be changed in sync with these local aggregation changes. So I think it\u0027s a bit cleaner to combine the local aggregation + logger changes in this CL, and the config validator + source generator changes in the following CL.",
+      "revId": "8fcc59dc863a79b11b6ae239fefa940d95809463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
