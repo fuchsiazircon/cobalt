@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dd7245_54ecf68c",
+        "filename": "README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-04-19T20:04:02Z",
+      "side": 1,
+      "message": "I think it\u0027s probably worth mentioning that this tool does more than update submodules. It also sync the prebuilts into `cobalt.ensure` and copies several files over from the fuchsia repository.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "2a94167b0e1633fcc921b1afd6c14947b49bc3e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
