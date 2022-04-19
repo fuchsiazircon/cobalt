@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35d199f_f1161122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-19T20:50:16Z",
+      "side": 1,
+      "message": "As noted on the previous change in this chain, I think the src/logger/ changes should go in the previous CL (and the `string_buffer_max` fields can just be removed from the src/logger/ files; no need to add them to the report definitions, since they aren\u0027t used). Then this CL will just contain changes to src/bin/.",
+      "revId": "84d75513ca239f478608915aa2f4d91365d2c306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
