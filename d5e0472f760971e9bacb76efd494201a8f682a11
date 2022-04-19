@@ -16,6 +16,24 @@
       "message": "Blocked on removing string_buffer_max from cobalt registries.",
       "revId": "d5e0472f760971e9bacb76efd494201a8f682a11",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911152f6_4e56626e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-19T18:57:28Z",
+      "side": 1,
+      "message": "Need to wait for all of these CLs to be submitted first.\nfxr/670598\ntqr/521113\ncl/442871690\n\nAs well as, submitting the roll up sync.",
+      "parentUuid": "cf66e476_234778b9",
+      "revId": "d5e0472f760971e9bacb76efd494201a8f682a11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
