@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9e0ffba_dfb209e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-21T17:52:10Z",
+      "side": 1,
+      "message": "The code LGTM. \n- Could you tag fxbug.dev/93951 in the CL description, and add a sentence saying that this is a new option that doesn\u0027t replace RAPPOR?\n- So that we keep track of the future config updates we\u0027ll need, could you also add a TODO with that bug ID to the comment on AddNoise() noting that the same num_index_points and string_sketch_params are currently used for both schemes and that this should be updated in the future to allow different parameters for each scheme?",
+      "parentUuid": "82781d89_ab88e573",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f89acc9_2ffb98fb",
         "filename": "src/logger/privacy_encoder.cc",
         "patchSetId": 1
