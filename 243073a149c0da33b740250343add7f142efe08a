@@ -178,6 +178,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82781d89_ab88e573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-04-21T16:31:38Z",
+      "side": 1,
+      "message": "Can you ptal now that that\u0027s landed?",
+      "parentUuid": "b3f26400_5f18e7de",
+      "revId": "243073a149c0da33b740250343add7f142efe08a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f89acc9_2ffb98fb",
