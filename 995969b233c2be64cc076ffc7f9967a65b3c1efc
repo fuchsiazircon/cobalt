@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b285fba9_809e4c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-21T00:42:58Z",
+      "side": 1,
+      "message": "Hi Alex, here are the changes we talked about on https://fuchsia-review.googlesource.com/c/cobalt/+/659766.",
+      "revId": "995969b233c2be64cc076ffc7f9967a65b3c1efc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
