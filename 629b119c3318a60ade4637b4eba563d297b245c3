@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29af038c_2c5063a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-22T19:53:58Z",
+      "side": 1,
+      "message": "Cobalt UI changes to move string_buffer_max field from metric definition to report definition.\ncl/443734201",
+      "revId": "629b119c3318a60ade4637b4eba563d297b245c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
