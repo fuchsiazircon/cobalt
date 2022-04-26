@@ -9,6 +9,10 @@
 
 namespace cobalt {
 
+// See DoubleToIndex.
+uint64_t IntegerToIndex(int64_t value, int64_t min_value, int64_t max_value,
+                        uint64_t num_index_points, BitGeneratorInterface<uint32_t>* gen);
+
 // Given a |value|, the DoubleToIndex() function returns an index in the range
 // [0, |num_index_points| - 1] using randomized fixed-point encoding.
 //
@@ -20,10 +24,6 @@ namespace cobalt {
 // Value must be in the range [|min_value|, |max_value|].
 uint64_t DoubleToIndex(double value, double min_value, double max_value, uint64_t num_index_points,
                        BitGeneratorInterface<uint32_t>* gen);
-
-// See DoubleToIndex.
-uint64_t IntegerToIndex(int64_t value, int64_t min_value, int64_t max_value,
-                        uint64_t num_index_points, BitGeneratorInterface<uint32_t>* gen);
 
 // Encodes a |count| to the range [|num_index_points|, 2 * |num_index_points| - 1]. See
 // DoubleToIndex for a description of the encoding scheme.
@@ -41,21 +41,25 @@ uint64_t HistogramBucketAndCountToIndex(uint32_t bucket_index, uint64_t bucket_c
 double DoubleFromIndex(uint64_t index, double min_value, double max_value,
                        uint64_t num_index_points);
 
-// See DoubleFromIndex.
-int64_t IntegerFromIndex(uint64_t index, int64_t min_value, int64_t max_value,
-                         uint64_t num_index_points);
+// Decodes an |index| that was encoded with CountToIndex, as a double representing an approximate
+// count.
+double CountFromIndex(uint64_t index, uint64_t max_count, uint64_t num_index_points);
 
-// Decodes an |index| that was encoded with CountToIndex.
-uint64_t CountFromIndex(uint64_t index, uint64_t max_count, uint64_t num_index_points);
-
+// DEPRECATED: Rename to CountFromIndex() is in progress.
+// TODO(fxbug.dev/95956): Remove once users have switched to the new name.
+//
 // Decodes an |index| that was encoded with CountToIndex, as a double representing an approximate
 // count.
 double CountAsDoubleFromIndex(uint64_t index, uint64_t max_count, uint64_t num_index_points);
 
-// Decodes an |index| that was encoded with HistogramBucketAndCountToIndex.
+// Decodes an |index| that was encoded with HistogramBucketAndCountToIndex, decoding the count value
+// as a double.
 void HistogramBucketAndCountFromIndex(uint64_t index, uint64_t max_count, uint64_t num_index_points,
-                                      uint32_t* bucket_index, uint64_t* bucket_count);
+                                      uint32_t* bucket_index, double* bucket_count);
 
+// DEPRECATED: Rename to HistogramBucketAndCountFromIndex() is in progress.
+// TODO(fxbug.dev/95956): Remove once users have switched to the new name.
+//
 // Decodes an |index| that was encoded with HistogramBucketAndCountToIndex, decoding the count value
 // as a double.
 void HistogramBucketAndCountAsDoubleFromIndex(uint64_t index, uint64_t max_count,
