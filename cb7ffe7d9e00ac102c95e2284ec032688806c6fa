@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2254ad0_992c3243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-26T22:56:40Z",
+      "side": 1,
+      "message": "See b/174841923 and the follow-up cl/444690149.",
+      "revId": "cb7ffe7d9e00ac102c95e2284ec032688806c6fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
