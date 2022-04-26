@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0589a590_13999f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-26T21:14:38Z",
+      "side": 1,
+      "message": "Hi Alex, this is ready for review. I tested the copybara import.",
+      "revId": "f5a09a23babe0358160af5e6d34863a44699be9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0732ee6_8fa718b6",
+        "filename": "src/algorithms/privacy/numeric_encoding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-26T21:14:38Z",
+      "side": 1,
+      "message": "Preferable to cast directly to a double rather than unsigned int -\u003e signed int -\u003e double.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "f5a09a23babe0358160af5e6d34863a44699be9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

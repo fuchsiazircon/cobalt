@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1c7999_4c95b5e2",
+        "filename": "src/algorithms/privacy/numeric_encoding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-26T21:14:38Z",
+      "side": 0,
+      "message": "No longer used anywhere.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "7478d6dacab91672ca958ab51b9a1a4f93f990ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36defec_3f60635c",
+        "filename": "src/lib/privacy/private_index_decoding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-26T21:14:38Z",
+      "side": 0,
+      "message": "No longer used anywhere.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "7478d6dacab91672ca958ab51b9a1a4f93f990ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
