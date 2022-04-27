@@ -16,6 +16,23 @@
       "message": "Hi Alex, ptal. This is the last change for fxb/95956 (thanks for the other reviews!)",
       "revId": "5edc01e65570967f364c5db9be37a74e8e30d3a6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c6a033_c40281a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2022-04-27T21:33:26Z",
+      "side": 1,
+      "message": "Beautiful red!",
+      "revId": "5edc01e65570967f364c5db9be37a74e8e30d3a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
