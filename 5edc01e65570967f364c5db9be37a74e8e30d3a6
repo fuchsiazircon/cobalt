@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a89f5d_8e2ecaa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-04-27T21:10:37Z",
+      "side": 1,
+      "message": "Hi Alex, ptal. This is the last change for fxb/95956 (thanks for the other reviews!)",
+      "revId": "5edc01e65570967f364c5db9be37a74e8e30d3a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
