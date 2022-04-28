@@ -220,7 +220,7 @@ uint32_t DayIndexToWeekIndex(uint32_t day_index) {
   return (day_index + 4) / kDaysPerWeek;
 }
 
-uint32_t DayIndexToHourId(uint32_t day_index) { return day_index * kHourIdsPerDay; }
+uint32_t DayIndexToHourId(uint32_t day_index) { return day_index * kHourIdsPerDay + 1; }
 uint32_t HourIdToDayIndex(uint32_t hour_id) { return (hour_id / kHourIdsPerDay); }
 
 uint32_t CalendarDateToWeekIndex(const CalendarDate& calendar_date) {

@@ -738,6 +738,24 @@ TEST(DatetimeUtilTest, FailingCivilTimeConverter) {
   ASSERT_FALSE(TimeInfo::FromTimePoint(time, converter, metric).ok());
 }
 
+TEST(DatetimeUtilTest, TimeInfoFromDayIndex) {
+  const uint32_t day_index = 100;
+  TimeInfo info = TimeInfo::FromDayIndex(day_index);
+  EXPECT_EQ(info.day_index, day_index);
+  // The hour ID should be day_index * util::kHourIdsPerDay + 1, since this function assumes that
+  // DST is not in force.
+  EXPECT_EQ(info.hour_id, 2401u);
+}
+
+TEST(DatetimeUtilTest, TimeInfoFromHourId) {
+  const uint32_t hour_id_dst = 2400;
+  const uint32_t hour_id_nodst = 2401;
+  TimeInfo info_dst = TimeInfo::FromHourId(hour_id_dst);
+  TimeInfo info_nodst = TimeInfo::FromHourId(hour_id_nodst);
+  EXPECT_EQ(info_dst.day_index, 100u);
+  EXPECT_EQ(info_nodst.day_index, 100u);
+}
+
 TEST(DatetimeUtilTest, TimeInfoFromTimePointDeprecated) {
   const uint32_t day_index = 100;
   auto time = FromUnixSeconds(static_cast<int64_t>(day_index) * util::kNumUnixSecondsPerDay);
