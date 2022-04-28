@@ -137,6 +137,26 @@ TEST(BackfillManager, DailyBackfill) {
   EXPECT_EQ(ToDayIndices(backfill), std::vector<uint32_t>({10002, 10003, 10004, 10005, 10006}));
 }
 
+TEST(BackfillManager, DailyBackfillExpedited) {
+  BackfillManager manager(2);
+  util::UtcTimeConverter converter;
+
+  const uint32_t kStartDayIndex = 10001;
+  const uint32_t kNumPastDays = 2;
+  std::chrono::system_clock::time_point end_time(
+      std::chrono::hours(util::kNumHoursPerDay * (kStartDayIndex + kNumPastDays + 1)));
+
+  CB_ASSERT_OK_AND_ASSIGN(
+      std::vector<TimeInfo> backfill,
+      manager.CalculateBackfill(TimeInfo::FromDayIndex(kStartDayIndex), end_time, converter,
+                                MetricWithTimeZonePolicy(MetricDefinition::UTC), /*is_daily=*/true,
+                                /*is_expedited=*/true));
+
+  // Expect day indices for the 2 past days in addition to the day index of `end_time`.
+  ASSERT_EQ(util::TimePointToDayIndexUtc(end_time), 10004);
+  EXPECT_EQ(ToDayIndices(backfill), std::vector<uint32_t>({10002, 10003, 10004}));
+}
+
 TEST(BackfillManager, DailyBackstop) {
   BackfillManager manager(10);
   util::UtcTimeConverter converter;
