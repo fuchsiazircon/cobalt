@@ -104,6 +104,74 @@ Status ObservationGenerator::GenerateObservations(
   return Status::OkStatus();
 }
 
+class TimeInfoManager {
+ public:
+  TimeInfoManager(std::chrono::system_clock::time_point system_time,
+                  const util::CivilTimeConverterInterface& civil_time_converter)
+      : system_time_(system_time), civil_time_converter_(civil_time_converter) {}
+
+  struct TimeInfoRecord {
+    // The entry at index `i` is the TimeInfo corresponding to the day index of `system_time_` minus
+    // `i` days.
+    std::map<int, util::TimeInfo> daily;
+    // The entry at index `i` is the TimeInfo corresponding to the hour ID fo `system_time_` minus
+    // `i` hours.
+    std::map<int, util::TimeInfo> hourly;
+  };
+
+  lib::statusor::StatusOr<util::TimeInfo> GetDailyTimeInfo(int past_days,
+                                                           const MetricDefinition& metric) {
+    std::string time_zone_id = GetTimeZoneId(metric);
+    if (cache_[time_zone_id].daily.count(past_days) == 0) {
+      CB_ASSIGN_OR_RETURN(util::TimeInfo time_info,
+                          util::TimeInfo::FromTimePoint(system_time_ - util::kOneDay * past_days,
+                                                        civil_time_converter_, metric));
+      AddDailyRecord(time_zone_id, past_days, time_info);
+      return time_info;
+    }
+    return cache_[time_zone_id].daily[past_days];
+  }
+
+  lib::statusor::StatusOr<util::TimeInfo> GetHourlyTimeInfo(int past_hours,
+                                                            const MetricDefinition& metric) {
+    std::string time_zone_id = GetTimeZoneId(metric);
+    if (cache_[time_zone_id].hourly.count(past_hours) == 0) {
+      CB_ASSIGN_OR_RETURN(util::TimeInfo time_info,
+                          util::TimeInfo::FromTimePoint(system_time_ - util::kOneHour * past_hours,
+                                                        civil_time_converter_, metric));
+      AddHourlyRecord(time_zone_id, past_hours, time_info);
+      return time_info;
+    }
+    return cache_[time_zone_id].hourly[past_hours];
+  }
+
+ private:
+  void AddDailyRecord(const std::string& time_zone_id, int past_days, util::TimeInfo time_info) {
+    cache_[time_zone_id].daily.try_emplace(past_days, time_info);
+  }
+
+  void AddHourlyRecord(const std::string& time_zone_id, int past_hours, util::TimeInfo time_info) {
+    cache_[time_zone_id].hourly.try_emplace(past_hours, time_info);
+  }
+
+  std::string GetTimeZoneId(const MetricDefinition& metric) {
+    switch (metric.time_zone_policy()) {
+      case MetricDefinition::UTC:
+        return "UTC";
+      case MetricDefinition::LOCAL:
+        return "LOCAL";
+      case MetricDefinition::OTHER_TIME_ZONE:
+        return metric.other_time_zone();
+      default:
+        return "";
+    }
+  }
+
+  std::chrono::system_clock::time_point system_time_;
+  const util::CivilTimeConverterInterface& civil_time_converter_;
+  std::map<std::string, TimeInfoRecord> cache_;
+};
+
 // TODO(fxbug.dev/92131): Cache `TimeInfo`s corresponding to `system_time` in the time zones
 // used by each metric, and consider precomputing and caching `TimeInfo`s for at least one hour
 // in the past.
