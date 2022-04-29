@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048f1c53_753779cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-04-29T16:37:36Z",
+      "side": 1,
+      "message": "Just for my understanding, the experiment_id is completely optional for report definitions for all report types, right?",
+      "revId": "5c5efa406535340bdb28e9fc771de055fd7f0ee2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
