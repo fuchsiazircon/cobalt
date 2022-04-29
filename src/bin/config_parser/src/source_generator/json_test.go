@@ -102,6 +102,7 @@ func TestMakeJSONReport(t *testing.T) {
 	systemProfile := []config.SystemProfileField{config.SystemProfileField_OS, config.SystemProfileField_ARCH}
 	aggregationPercentile := uint32(80)
 	eventVectorBufferMax := uint64(10)
+	experimentId := []int64{123456789, 987654321}
 
 	r := config.ReportDefinition{
 		ReportName:                           name,
@@ -118,6 +119,7 @@ func TestMakeJSONReport(t *testing.T) {
 		LocalAggregationPeriod:               config.WindowSize_WINDOW_7_DAYS,
 		LocalAggregationProcedure:            config.ReportDefinition_SUM_PROCEDURE,
 		LocalAggregationProcedurePercentileN: aggregationPercentile,
+		ExperimentId:                         experimentId,
 	}
 	m := config.MetricDefinition{
 		MetricName: name,
@@ -142,6 +144,7 @@ func TestMakeJSONReport(t *testing.T) {
 		LocalAggregationPeriod:               7,
 		LocalAggregationProcedure:            "SUM_PROCEDURE",
 		LocalAggregationProcedurePercentileN: aggregationPercentile,
+		ExperimentId:                         experimentId,
 	}
 
 	got := jo.makeJSONReport(&r, &m)
