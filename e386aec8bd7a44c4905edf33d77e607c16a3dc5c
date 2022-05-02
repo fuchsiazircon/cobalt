@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7981b3e3_9093ea59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-02T20:50:27Z",
+      "side": 1,
+      "message": "Hi Zach, ptal. I tested the copybara import.",
+      "revId": "e386aec8bd7a44c4905edf33d77e607c16a3dc5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
