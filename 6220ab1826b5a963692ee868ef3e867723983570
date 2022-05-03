@@ -228,6 +228,30 @@
       },
       "revId": "6220ab1826b5a963692ee868ef3e867723983570",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384c5d5a_21f4950c",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T22:49:07Z",
+      "side": 1,
+      "message": "OK, what do you think of this pair of changes as a replacement for this one?\nhttps://fuchsia-review.googlesource.com/c/cobalt/+/675867\nhttps://fuchsia-review.googlesource.com/c/cobalt/+/675870\n\nThe CivilTimeManager test is much nicer in that alternative, and I think the datetime utils are a bit more readable as well. If this generally looks good to you, I\u0027ll send you fxr/675867 for review and move the second set of changes into this CL.",
+      "parentUuid": "0a6b5ded_b3bcdd8e",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
