@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6833c6_e3e11187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T01:49:13Z",
+      "side": 1,
+      "message": "Hi Cameron, ptal. This addresses a TODO from the implementation of general time zone support.",
+      "revId": "87ccd90354f82dbcb9cf1af034ee078ffdc30d63",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
