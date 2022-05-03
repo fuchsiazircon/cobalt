@@ -39,6 +39,30 @@
       },
       "revId": "87ccd90354f82dbcb9cf1af034ee078ffdc30d63",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0b61fc_417f4b68",
+        "filename": "src/local_aggregation_1_1/backfill_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T18:09:53Z",
+      "side": 1,
+      "message": "Good point, changed to required.",
+      "parentUuid": "1b259f3c_44ffecf4",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "87ccd90354f82dbcb9cf1af034ee078ffdc30d63",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
