@@ -16,6 +16,29 @@
       "message": "Hi Cameron, ptal. This addresses a TODO from the implementation of general time zone support.",
       "revId": "87ccd90354f82dbcb9cf1af034ee078ffdc30d63",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b259f3c_44ffecf4",
+        "filename": "src/local_aggregation_1_1/backfill_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-03T17:18:58Z",
+      "side": 1,
+      "message": "Perhaps this should not be optional? I think it is only excluded in the tests, which shouldn\u0027t really be testing this method differently than the actual code.",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "87ccd90354f82dbcb9cf1af034ee078ffdc30d63",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
