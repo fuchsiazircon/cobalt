@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c36ba5f_e26e2551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T01:51:15Z",
+      "side": 1,
+      "message": "Hi Cameron, this is ready for review whenever you\u0027re happy with the previous CL in the chain. (Even if you want some changes there, it would be great to get some early feedback on this.) Thanks!\n\nAndrew, cc\u0027ing you since we were thinking of this as a prerequisite for implementing general time zone support for metrics on Fuchsia.",
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
