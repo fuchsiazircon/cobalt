@@ -109,7 +109,8 @@ Status ObservationGenerator::GenerateObservations(
 // in the past.
 Status ObservationGenerator::GenerateObservationsOnce(
     std::chrono::system_clock::time_point system_time) {
-  util::TimeInfo utc_time_info = util::TimeInfo::FromTimePointUtc(system_time);
+  util::TimeInfo utc_time_info =
+      util::TimeInfo::FromTimePointUtc(system_time, civil_time_converter_);
   LOG(INFO) << "Generating aggregated observations for periods ending before system time: "
             << std::chrono::system_clock::to_time_t(system_time) << " (day index "
             << utc_time_info.day_index << ", hour ID " << utc_time_info.hour_id << " in UTC)";

@@ -99,7 +99,7 @@ TEST(BackfillManager, HourlyBackstopDayAligned) {
 
   std::vector<uint32_t> hour_sequence = ToHourIds(backfill);
   ASSERT_EQ(hour_sequence.size(), 24);
-  EXPECT_EQ(*hour_sequence.rbegin(), util::TimePointToHourIdUtc(end_time) - 2);
+  EXPECT_EQ(*hour_sequence.rbegin(), util::TimePointToHourIdUtc(end_time, converter) - 2);
 }
 
 TEST(BackfillManager, HourlyBackstopDayUnaligned) {
@@ -119,7 +119,7 @@ TEST(BackfillManager, HourlyBackstopDayUnaligned) {
                                 /*is_expedited=*/false));
 
   std::vector<uint32_t> hour_sequence = ToHourIds(backfill);
-  ASSERT_EQ(*hour_sequence.rbegin(), util::TimePointToHourIdUtc(end_time) - 2);
+  ASSERT_EQ(*hour_sequence.rbegin(), util::TimePointToHourIdUtc(end_time, converter) - 2);
   EXPECT_EQ(hour_sequence.size(), 20);
 }
 
@@ -156,7 +156,7 @@ TEST(BackfillManager, DailyBackfillExpedited) {
                                 /*is_expedited=*/true));
 
   // Expect day indices for the 2 past days in addition to the day index of `end_time`.
-  ASSERT_EQ(util::TimePointToDayIndexUtc(end_time), 10004);
+  ASSERT_EQ(util::TimePointToDayIndexUtc(end_time, converter), 10004);
   EXPECT_EQ(ToDayIndices(backfill), std::vector<uint32_t>({10002, 10003, 10004}));
 }
 
@@ -238,11 +238,11 @@ TEST(BackfillManager, HourlyBackfillOtherTimeZoneEarlyBackstop) {
   std::chrono::system_clock::time_point end_time =
       start_time + std::chrono::hours(kNumHoursToGenerate + 1);
 
+  util::FakeCivilTimeConverter converter(/*start_utc_offset=*/-23, /*start_isdst=*/false);
+
   // The end time has day index 101 with respect to UTC, and the backfill period is 2 days.
   // The backfill manager should only return hour IDs that correspond to day indices 100 and 101.
-  ASSERT_EQ(util::TimePointToDayIndexUtc(end_time), 101);
-
-  util::FakeCivilTimeConverter converter(/*start_utc_offset=*/-23, /*start_isdst=*/false);
+  ASSERT_EQ(util::TimePointToDayIndexUtc(end_time, converter), 101);
 
   // All times between `start_time` and `end_time`-3h have day index 99 with respect to `metric`'s
   // time zone. Only the hours `end_time`-2h and `end_time`-1h (hour IDs 4801 and 4803) fall within

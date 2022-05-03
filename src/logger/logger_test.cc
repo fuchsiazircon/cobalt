@@ -1104,7 +1104,8 @@ TEST_F(LoggerTest, LogInOtherTimeZone) {
   // The day index of `start_time_` with respect to UTC.
   // Since `start_time_` is 6 hours after midnight UTC, the day index of `start_time_` should be 1
   // less in the initial time zone of `civil_time_converter_` (UTC-8h).
-  const uint32_t kUtcStartDayIndex = util::TimePointToDayIndexUtc(start_time_);
+  const uint32_t kUtcStartDayIndex =
+      util::TimePointToDayIndexUtc(start_time_, *civil_time_converter_);
 
   // Log an event at `start_time_`.
   EXPECT_EQ(StatusCode::OK, logger_

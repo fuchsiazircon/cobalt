@@ -695,8 +695,8 @@ TEST(DatetimeUtilTest, TimeInfoFromTimePointUtcConverter) {
 
   EXPECT_EQ(time_info_now.day_index, 100u);
   EXPECT_EQ(time_info_now.hour_id, kNumHoursPerDay * kHourIdsPerHour * 100u + 1);
-  EXPECT_EQ(TimePointToDayIndexUtc(time), 100u);
-  EXPECT_EQ(TimePointToHourIdUtc(time), kNumHoursPerDay * kHourIdsPerHour * 100u + 1);
+  EXPECT_EQ(TimePointToDayIndexUtc(time, converter), 100u);
+  EXPECT_EQ(TimePointToHourIdUtc(time, converter), kNumHoursPerDay * kHourIdsPerHour * 100u + 1);
 }
 
 TEST(DatetimeUtilTest, TimeInfoFromTimePointFakeCivilTimeConverter) {
