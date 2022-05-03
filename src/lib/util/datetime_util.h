@@ -110,11 +110,13 @@ lib::statusor::StatusOr<uint32_t> TimePointToDayIndex(
 
 // Returns the hour id for a time point, with respect to UTC. Prefer
 // `TimeInfo::FromTimePointUtc()` when both the day index and hour ID are needed.
-uint32_t TimePointToHourIdUtc(std::chrono::system_clock::time_point time_point);
+uint32_t TimePointToHourIdUtc(std::chrono::system_clock::time_point time_point,
+                              const util::CivilTimeConverterInterface& civil_time_converter);
 
 // Returns the day index for a time point, with respect to UTC. Prefer
 // `TimeInfo::FromTimePointUtc()` when both the day index and hour ID are needed.
-uint32_t TimePointToDayIndexUtc(std::chrono::system_clock::time_point time_point);
+uint32_t TimePointToDayIndexUtc(std::chrono::system_clock::time_point time_point,
+                                const util::CivilTimeConverterInterface& civil_time_converter);
 
 // DEPRECATED: to be replaced by `TimePointToHourId`.
 // Returns the hour identifier. The hour identifier is calculated as follows:
@@ -217,7 +219,8 @@ struct TimeInfo {
 
   // Create a TimeInfo corresponding to the given time with respect to UTC. Both the day_index and
   // the hour_id are set to correspond to the start of the given time's period.
-  static TimeInfo FromTimePointUtc(std::chrono::system_clock::time_point time);
+  static TimeInfo FromTimePointUtc(std::chrono::system_clock::time_point time,
+                                   const util::CivilTimeConverterInterface& civil_time_converter);
 
   // DEPRECATED: to be replaced by the method taking a `CivilTimeConverterInterface`.
   // Create a TimeInfo corresponding to the given time. Both the day_index and the hour_id are set

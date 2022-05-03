@@ -60,22 +60,16 @@ CalendarDate TimeStructToCalendarDate(const TimeStruct& time_struct) {
 lib::statusor::StatusOr<std::tm> TimePointToTimeStruct(
     std::chrono::system_clock::time_point time_point,
     const util::CivilTimeConverterInterface& civil_time_converter, const MetricDefinition& metric) {
-  if (metric.time_zone_policy() == MetricDefinition::OTHER_TIME_ZONE) {
-    return civil_time_converter.civil_time(time_point, metric.other_time_zone());
-  }
-  std::tm time_struct;
-  std::time_t time = std::chrono::system_clock::to_time_t(time_point);
   switch (metric.time_zone_policy()) {
-    case MetricDefinition::LOCAL:
-      localtime_r(&time, &time_struct);
-      break;
     case MetricDefinition::UTC:
-      gmtime_r(&time, &time_struct);
-      break;
+      return civil_time_converter.utc_time(time_point);
+    case MetricDefinition::LOCAL:
+      return civil_time_converter.local_time(time_point);
+    case MetricDefinition::OTHER_TIME_ZONE:
+      return civil_time_converter.civil_time(time_point, metric.other_time_zone());
     default:
       return Status(StatusCode::INVALID_ARGUMENT, "invalid time_zone_policy");
   }
-  return time_struct;
 }
 
 }  // namespace
@@ -96,13 +90,15 @@ lib::statusor::StatusOr<uint32_t> TimePointToDayIndex(
   return time_info.day_index;
 }
 
-uint32_t TimePointToHourIdUtc(std::chrono::system_clock::time_point time_point) {
-  TimeInfo time_info = TimeInfo::FromTimePointUtc(time_point);
+uint32_t TimePointToHourIdUtc(std::chrono::system_clock::time_point time_point,
+                              const util::CivilTimeConverterInterface& civil_time_converter) {
+  TimeInfo time_info = TimeInfo::FromTimePointUtc(time_point, civil_time_converter);
   return time_info.hour_id;
 }
 
-uint32_t TimePointToDayIndexUtc(std::chrono::system_clock::time_point time_point) {
-  TimeInfo time_info = TimeInfo::FromTimePointUtc(time_point);
+uint32_t TimePointToDayIndexUtc(std::chrono::system_clock::time_point time_point,
+                                const util::CivilTimeConverterInterface& civil_time_converter) {
+  TimeInfo time_info = TimeInfo::FromTimePointUtc(time_point, civil_time_converter);
   return time_info.day_index;
 }
 
@@ -302,11 +298,10 @@ lib::statusor::StatusOr<TimeInfo> TimeInfo::FromTimePoint(
   return data;
 }
 
-TimeInfo TimeInfo::FromTimePointUtc(std::chrono::system_clock::time_point time) {
+TimeInfo TimeInfo::FromTimePointUtc(std::chrono::system_clock::time_point time,
+                                    const util::CivilTimeConverterInterface& civil_time_converter) {
   TimeInfo data;
-  std::time_t as_time_t = std::chrono::system_clock::to_time_t(time);
-  std::tm time_struct;
-  gmtime_r(&as_time_t, &time_struct);
+  std::tm time_struct = civil_time_converter.utc_time(time);
   data.day_index = CalendarDateToDayIndex(TimeStructToCalendarDate(time_struct));
   data.hour_id = (kHourIdsPerDay * data.day_index) +
                  static_cast<uint32_t>(time_struct.tm_hour * 2) + (time_struct.tm_isdst ? 0 : 1);
