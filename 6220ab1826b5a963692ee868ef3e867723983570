@@ -204,6 +204,30 @@
       },
       "revId": "6220ab1826b5a963692ee868ef3e867723983570",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6b5ded_b3bcdd8e",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T22:06:55Z",
+      "side": 1,
+      "message": "I drafted a change that moves all the cases into the CivilTimeConverter and I don\u0027t hate it. I\u0027ll reply here in a few minutes with links to that CL + an updated version of this CL that takes advantage of the change.",
+      "parentUuid": "bc14dc1f_45ebcf31",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
