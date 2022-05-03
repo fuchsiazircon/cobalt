@@ -16,6 +16,98 @@
       "message": "Hi Cameron, this is ready for review whenever you\u0027re happy with the previous CL in the chain. (Even if you want some changes there, it would be great to get some early feedback on this.) Thanks!\n\nAndrew, cc\u0027ing you since we were thinking of this as a prerequisite for implementing general time zone support for metrics on Fuchsia.",
       "revId": "6220ab1826b5a963692ee868ef3e867723983570",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ff7ac0_ae461549",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-03T18:06:52Z",
+      "side": 1,
+      "message": "Variable isn\u0027t needed.",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcad2c35_3e4cc134",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-03T18:06:52Z",
+      "side": 1,
+      "message": "If you do need access to the internals (see comment in the tests for how to avoid that), I think using a test peer would be preferable: go/totw/135#using-peers-to-avoid-exposing-implementation",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7243c2f7_4c4d643d",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-03T18:06:52Z",
+      "side": 1,
+      "message": "This method seems simple enough to inline, unless you think having it separate is adding to readability.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d511ca_b43b7b00",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-03T18:06:52Z",
+      "side": 1,
+      "message": "It\u0027s usually not a good idea to test the internals of a class like this. The implementation should be able to change, without having to change the tests.\n\nHow about this alternative: use a mock for the CivilTimeConverter, and the tests verify that the calls to it are the minimum required due to the caching? I think that should be able to verify all that we need to test about this class.",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
