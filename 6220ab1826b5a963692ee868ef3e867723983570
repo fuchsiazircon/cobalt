@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbec35fa_49b3d608",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T19:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ff7ac0_ae461549",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcad2c35_3e4cc134",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-03T18:06:52Z",
       "side": 1,
       "message": "If you do need access to the internals (see comment in the tests for how to avoid that), I think using a test peer would be preferable: go/totw/135#using-peers-to-avoid-exposing-implementation",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f406b03_ded52ba4",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T19:33:58Z",
+      "side": 1,
+      "message": "Leaving this open until the thread on the test file is resolved.",
+      "parentUuid": "bcad2c35_3e4cc134",
       "range": {
         "startLine": 47,
         "startChar": 15,
@@ -87,6 +135,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8fb11a_b8b70837",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T19:33:58Z",
+      "side": 1,
+      "message": "You\u0027re right, I don\u0027t think separating it adds much.",
+      "parentUuid": "7243c2f7_4c4d643d",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d511ca_b43b7b00",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-03T18:06:52Z",
       "side": 1,
       "message": "It\u0027s usually not a good idea to test the internals of a class like this. The implementation should be able to change, without having to change the tests.\n\nHow about this alternative: use a mock for the CivilTimeConverter, and the tests verify that the calls to it are the minimum required due to the caching? I think that should be able to verify all that we need to test about this class.",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc14dc1f_45ebcf31",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T19:33:58Z",
+      "side": 1,
+      "message": "I mostly agree. The thing I\u0027m unsure about with this approach is that, while results for UTC and LOCAL are cached, those civil time conversions don\u0027t go through the CivilTimeConverter. Instead, they\u0027re done within util::TimeInfo::FromTimePoint() using stdlib methods. So this testing strategy would work fine for OTHER_TIME_ZONE metrics, but it doesn\u0027t give full information for the other time zone policies. I did make the change in this patch set so you can take a look, fwiw.\n\nMaybe it\u0027s a mistake to handle UTC and LOCAL separately, and those conversions should be moved into the CivilTimeConverter?",
+      "parentUuid": "89d511ca_b43b7b00",
       "range": {
         "startLine": 50,
         "startChar": 57,
