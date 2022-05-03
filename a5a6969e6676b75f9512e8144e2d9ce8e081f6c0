@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942e1b6b_d36f7d9c",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-05-03T23:18:20Z",
+      "side": 1,
+      "message": "For testing purposes would it make sense to separate the `add to cache` functionality from the `getter`?\n\nA suggestion would be to return a `bool` from the `getter` and call it `TryGetTimeInfo`, which takes in the same parameters, but additionally takes in a pointer to `time_info`, which will be set if the cache has the time_info. Then `TryGetTimeInfo` will return `true` and have the `time_info` if the cache is hit, or return `false` if the cache is missed. Then where this function is called, a `false` would trigger an `add to cache`.",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 85
+      },
+      "revId": "a5a6969e6676b75f9512e8144e2d9ce8e081f6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c248b21_e42c9de5",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-05-03T23:18:20Z",
+      "side": 1,
+      "message": "Would we ever want to invalidate the cache? I understand that the civil time doesn\u0027t really change, but just for the sake of covering all basis.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "a5a6969e6676b75f9512e8144e2d9ce8e081f6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
