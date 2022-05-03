@@ -32,7 +32,8 @@ lib::statusor::StatusOr<std::vector<TimeInfo>> BackfillManager::CalculateBackfil
   // Calculate the backstop day index with respect to the current UTC time. It is not useful to send
   // observations for earlier day indices, since the shuffler's lookback period is calculated with
   // respect to UTC. Observations with smaller day indices will be dropped.
-  uint32_t backstop_day_index = util::TimePointToDayIndexUtc(end_time) - backstop_days_;
+  uint32_t backstop_day_index =
+      util::TimePointToDayIndexUtc(end_time, civil_time_converter) - backstop_days_;
 
   std::vector<TimeInfo> backfill;
   // If calculating backfill for a daily report, select every day index since the last one (or the

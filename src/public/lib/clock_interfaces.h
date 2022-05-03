@@ -42,8 +42,8 @@ class ValidatedClockInterface {
   virtual std::optional<std::chrono::system_clock::time_point> now() = 0;
 };
 
-// An abstract interface to a class that has access to a time zone database, and that converts
-// time points to civil time in a specified time zone.
+// An interface to a class that has access to a time zone database, and that
+// converts time points to civil time in a specified time zone.
 class CivilTimeConverterInterface {
  public:
   virtual ~CivilTimeConverterInterface() = default;
@@ -53,6 +53,20 @@ class CivilTimeConverterInterface {
   // example, returns an error if `time_zone` is not a valid time zone identifier.
   [[nodiscard]] virtual lib::statusor::StatusOr<std::tm> civil_time(
       std::chrono::system_clock::time_point time, const std::string& time_zone) const = 0;
+
+  [[nodiscard]] std::tm utc_time(std::chrono::system_clock::time_point time) const {
+    std::tm time_struct;
+    std::time_t time_t = std::chrono::system_clock::to_time_t(time);
+    gmtime_r(&time_t, &time_struct);
+    return time_struct;
+  }
+
+  [[nodiscard]] std::tm local_time(std::chrono::system_clock::time_point time) const {
+    std::tm time_struct;
+    std::time_t time_t = std::chrono::system_clock::to_time_t(time);
+    localtime_r(&time_t, &time_struct);
+    return time_struct;
+  }
 };
 
 }  // namespace cobalt::util
