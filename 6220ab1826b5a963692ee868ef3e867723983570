@@ -252,6 +252,30 @@
       },
       "revId": "6220ab1826b5a963692ee868ef3e867723983570",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f248b6_d922b746",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-03T23:17:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the need for the other change. The caching of UTC and local time doesn\u0027t seem particularly relevant to the testing. AIUI, those calculations are simple and done without making any external calls, so you can just test that the correct value is returned, and that no calls to the CivilTimeConverter were made for them.\n\nI think the downside of the new change is that it makes it harder to tell when the external calls can occur. By passing the CivilTimeConverter to the datetime_util static methods, it opens up the possibility that those methods can now trigger an external call. I preferred it when the CivilTimeConverter was *only* used for the possible external call, and so it was clear when such a call could be triggered.\n\nWhat do you think?",
+      "parentUuid": "384c5d5a_21f4950c",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
