@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748806af_1c3e5d30",
+        "filename": "src/local_aggregation_1_1/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-05-03T22:49:26Z",
+      "side": 1,
+      "message": "remove visibility field",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "5acc44835440f687860cc73d7bf2540d2621eb4c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
