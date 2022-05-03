@@ -276,6 +276,30 @@
       },
       "revId": "6220ab1826b5a963692ee868ef3e867723983570",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb23f881_e0f19f5d",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T23:51:58Z",
+      "side": 1,
+      "message": "\u003e The caching of UTC and local time doesn\u0027t seem particularly relevant to the testing.\n\nMy concern was that it\u0027s not possible (with this setup) to test that UTC and local times are being cached, even though that is part of the intended behavior of the CivilTimeManager.\n\nIt\u0027s true that the only compelling reason for caching is to avoid making repeated external calls, though, so maybe it is enough to just run the tests in the current patch set.\n\nI did think that the new change was an improvement to the readability of the datetime utils, and that the (to my mind) improved tests for the CivilTimeManager were a nice bonus, but I don\u0027t feel very strongly about it.\n\nDo you think the tests in this version are reasonably complete?",
+      "parentUuid": "12f248b6_d922b746",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

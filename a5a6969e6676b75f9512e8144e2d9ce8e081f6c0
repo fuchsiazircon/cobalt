@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d23e454_0334430e",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T23:51:58Z",
+      "side": 1,
+      "message": "With this change, would the BackfillManager and ObservationGenerator be responsible for adding to the cache? If so, I think the manager class wouldn\u0027t add much value beyond a plain map, and it might make sense to just inline the lookup/insertion code. (That would solve the testing issue in that we wouldn\u0027t have a separate class, but I don\u0027t think there would be an easy way to test the caching functionality from the BackfillManager/ObservationGenerator.)",
+      "parentUuid": "942e1b6b_d36f7d9c",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 85
+      },
+      "revId": "a5a6969e6676b75f9512e8144e2d9ce8e081f6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c248b21_e42c9de5",
         "filename": "src/local_aggregation_1_1/civil_time_manager.h",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-03T23:18:20Z",
       "side": 1,
       "message": "Would we ever want to invalidate the cache? I understand that the civil time doesn\u0027t really change, but just for the sake of covering all basis.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "a5a6969e6676b75f9512e8144e2d9ce8e081f6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d5e5d1_f43ac32c",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T23:51:58Z",
+      "side": 1,
+      "message": "We just want to invalidate it when the initial time changes (concretely, whenever we start a new round of observation generation), and right now there\u0027s no reason to otherwise. I think it makes sense to construct a new instance for each initial time; the manager is meant to be a very thin wrapper around the cache itself.",
+      "parentUuid": "9c248b21_e42c9de5",
       "range": {
         "startLine": 36,
         "startChar": 6,

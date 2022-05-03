@@ -22,6 +22,30 @@
       },
       "revId": "5acc44835440f687860cc73d7bf2540d2621eb4c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0d792d_0146391f",
+        "filename": "src/local_aggregation_1_1/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-03T23:51:58Z",
+      "side": 1,
+      "message": "It looks weird, but this is actually necessary. You can\u0027t overwrite a nonempty visibility list with another nonempty list in gn.",
+      "parentUuid": "748806af_1c3e5d30",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "5acc44835440f687860cc73d7bf2540d2621eb4c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
