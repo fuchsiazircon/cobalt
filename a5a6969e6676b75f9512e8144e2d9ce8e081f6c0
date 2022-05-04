@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "512e45fa_f67bc90c",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-05-04T00:18:48Z",
+      "side": 1,
+      "message": "Right, with this change a manager class would not be needed, but we could still have a very simple class that exposes the `get cache` and `add to cache` functionality called `CivilTimeInfoCache`, that the BackfillManager/ObservationGenerator can use, that way the cache testing doesn\u0027t live under BackfillManager/ObservationGenerator.",
+      "parentUuid": "5d23e454_0334430e",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 85
+      },
+      "revId": "a5a6969e6676b75f9512e8144e2d9ce8e081f6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c248b21_e42c9de5",
         "filename": "src/local_aggregation_1_1/civil_time_manager.h",
         "patchSetId": 11
