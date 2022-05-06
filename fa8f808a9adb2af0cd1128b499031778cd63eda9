@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da66e54_e23a7660",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-06T20:58:38Z",
+      "side": 1,
+      "message": "When I used TimeInfo::FromDayIndex() in the CivilTimeManager test, I noticed that this function is always called with the assumption that the relevant time zone is not in DST. However, the hour IDs returned here were always even (which should only happen in DST). I fixed that and added a couple of missing tests for TimeInfo::FromDayIndex() and TimeInfo::FromHourId().",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 51
+      },
+      "revId": "fa8f808a9adb2af0cd1128b499031778cd63eda9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

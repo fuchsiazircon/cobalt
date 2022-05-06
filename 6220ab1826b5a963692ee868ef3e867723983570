@@ -112,6 +112,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0956044d_ffdfcaf1",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-06T20:58:38Z",
+      "side": 1,
+      "message": "No more internal access from tests.",
+      "parentUuid": "9f406b03_ded52ba4",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7243c2f7_4c4d643d",
@@ -316,6 +340,30 @@
       "side": 1,
       "message": "As discussed F2F, I think you\u0027re working on using gmock for this.",
       "parentUuid": "eb23f881_e0f19f5d",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "6220ab1826b5a963692ee868ef3e867723983570",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabb2a95_56f70680",
+        "filename": "src/local_aggregation_1_1/civil_time_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-05-06T20:58:38Z",
+      "side": 1,
+      "message": "Yes: the conclusion of the discussion was that we don\u0027t care about testing that UTC and LOCAL conversions are cached (even though the manager does cache them now), since they don\u0027t require an external call. In this version, I\u0027m using gmock to check that the converter is only invoked once when the same TimeInfo is fetched repeatedly for an OTHER_TIME_ZONE metric.",
+      "parentUuid": "1bf3f42d_517b7318",
       "range": {
         "startLine": 50,
         "startChar": 57,
