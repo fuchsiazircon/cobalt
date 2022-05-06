@@ -96,6 +96,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d3b52b_582f58f9",
+        "filename": "src/local_aggregation_1_1/civil_time_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-05-06T22:22:21Z",
+      "side": 1,
+      "message": "That\u0027s valid.",
+      "parentUuid": "14372663_ee3e81f2",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 85
+      },
+      "revId": "a5a6969e6676b75f9512e8144e2d9ce8e081f6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c248b21_e42c9de5",
