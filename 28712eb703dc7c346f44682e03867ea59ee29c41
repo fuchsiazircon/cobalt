@@ -22,6 +22,30 @@
       },
       "revId": "28712eb703dc7c346f44682e03867ea59ee29c41",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917320ef_a24559f7",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-05-06T16:48:09Z",
+      "side": 1,
+      "message": "Fair point. In a later CL I make a version of this that is used outside of tests, but I\u0027ll wait until that CL to make that change.",
+      "parentUuid": "d363b9a1_b537756d",
+      "range": {
+        "startLine": 103,
+        "startChar": 55,
+        "endLine": 103,
+        "endChar": 74
+      },
+      "revId": "28712eb703dc7c346f44682e03867ea59ee29c41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
