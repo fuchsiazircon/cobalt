@@ -70,16 +70,16 @@ class CobaltServicePeer {
 TEST(CobaltService, CrashesWhenConstructingWithNoGlobalRegistry) {
   auto cfg = MinConfigForTesting();
   cfg.global_registry = nullptr;
-  ASSERT_DEATH(CobaltService service(std::move(cfg)), "Cannot initialize store");
+  ASSERT_DEATH(CobaltService::Create(std::move(cfg)), "Cannot initialize store");
 }
 
 TEST(CobaltService, DoesNotCreateInternalLoggerWithEmptyGlobalRegistry) {
   auto cfg = MinConfigForTesting();
   cfg.global_registry = std::make_unique<CobaltRegistry>();
-  CobaltService service(std::move(cfg));
-  EXPECT_FALSE(service.has_internal_logger());
-  EXPECT_TRUE(CobaltServicePeer::HasShippingManager(service, ShippingManager::Impl::OTHER));
-  EXPECT_FALSE(CobaltServicePeer::HasRealInternalMetrics(service));
+  auto service = CobaltService::Create(std::move(cfg)).ValueOrDie();
+  EXPECT_FALSE(service->has_internal_logger());
+  EXPECT_TRUE(CobaltServicePeer::HasShippingManager(*service, ShippingManager::Impl::OTHER));
+  EXPECT_FALSE(CobaltServicePeer::HasRealInternalMetrics(*service));
 }
 
 TEST(CobaltService, CreatesInternalLoggerWithValidRegistry) {
@@ -88,10 +88,10 @@ TEST(CobaltService, CreatesInternalLoggerWithValidRegistry) {
   std::string registry_bytes;
   ASSERT_TRUE(absl::Base64Unescape(cobalt::logger::kConfig, &registry_bytes));
   ASSERT_TRUE(cfg.global_registry->ParseFromString(registry_bytes));
-  CobaltService service(std::move(cfg));
-  EXPECT_TRUE(service.has_internal_logger());
-  EXPECT_TRUE(CobaltServicePeer::HasShippingManager(service, ShippingManager::Impl::OTHER));
-  EXPECT_TRUE(CobaltServicePeer::HasRealInternalMetrics(service));
+  auto service = CobaltService::Create(std::move(cfg)).ValueOrDie();
+  EXPECT_TRUE(service->has_internal_logger());
+  EXPECT_TRUE(CobaltServicePeer::HasShippingManager(*service, ShippingManager::Impl::OTHER));
+  EXPECT_TRUE(CobaltServicePeer::HasRealInternalMetrics(*service));
 }
 
 // Tests that when a real ClearcutV1ShippingManager is used that it
@@ -103,18 +103,18 @@ TEST(CobaltService, CreatesClearcutV1ShippingManager) {
   std::string registry_bytes;
   ASSERT_TRUE(absl::Base64Unescape(cobalt::logger::kConfig, &registry_bytes));
   ASSERT_TRUE(cfg.global_registry->ParseFromString(registry_bytes));
-  CobaltService service(std::move(cfg));
-  EXPECT_TRUE(service.has_internal_logger());
-  ASSERT_TRUE(CobaltServicePeer::HasShippingManager(service, ShippingManager::Impl::CLEARCUTV1));
-  EXPECT_TRUE(CobaltServicePeer::HasRealInternalMetrics(service));
+  auto service = CobaltService::Create(std::move(cfg)).ValueOrDie();
+  EXPECT_TRUE(service->has_internal_logger());
+  ASSERT_TRUE(CobaltServicePeer::HasShippingManager(*service, ShippingManager::Impl::CLEARCUTV1));
+  EXPECT_TRUE(CobaltServicePeer::HasRealInternalMetrics(*service));
 }
 
 TEST(CobaltServiceTest, CreatesDefaultCivilTimeConverter) {
   auto cfg = MinConfigForTesting();
   EXPECT_EQ(cfg.civil_time_converter, nullptr);
   cfg.global_registry = std::make_unique<CobaltRegistry>();
-  CobaltService service(std::move(cfg));
-  EXPECT_TRUE(CobaltServicePeer::HasCivilTimeConverterInterface(service));
+  auto service = CobaltService::Create(std::move(cfg)).ValueOrDie();
+  EXPECT_TRUE(CobaltServicePeer::HasCivilTimeConverterInterface(*service));
 }
 
 }  // namespace cobalt

@@ -453,7 +453,7 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
     cfg.upload_schedule_cfg.initial_interval = upload_interval;
   }
 
-  auto cobalt_service = std::make_unique<CobaltService>(std::move(cfg));
+  auto cobalt_service = CobaltService::Create(std::move(cfg)).ValueOrDie();
 
   std::unique_ptr<LoggerFactory> logger_factory(new internal::RealLoggerFactory(
       std::move(cobalt_service), std::move(project_context_factory),
