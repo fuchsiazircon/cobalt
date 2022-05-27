@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15587dbe_e9640dda",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-05-27T00:52:00Z",
+      "side": 0,
+      "message": "What happens now when the global_registry is null?",
+      "revId": "379c59800c70f58615431029cfe868e68cd50c61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
