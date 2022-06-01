@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b8a93f_032505c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-06-01T23:55:18Z",
+      "side": 1,
+      "message": "Please run the copybara migration and tests: go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
+      "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
