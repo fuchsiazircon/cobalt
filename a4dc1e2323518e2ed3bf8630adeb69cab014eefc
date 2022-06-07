@@ -34,6 +34,52 @@
       "parentUuid": "60b8a93f_032505c0",
       "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0570b3ee_41c8691e",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-06-07T21:53:00Z",
+      "side": 1,
+      "message": "Please use a type here. I\u0027m okay with auto when it\u0027s obvious, like when calling make_unique. I don\u0027t think it\u0027s at all obvious any more what type cobalt_service is.",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 6
+      },
+      "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb058435_9af05950",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-06-07T21:53:00Z",
+      "side": 1,
+      "message": "Same comment in this file about the use of auto.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 6
+      },
+      "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
