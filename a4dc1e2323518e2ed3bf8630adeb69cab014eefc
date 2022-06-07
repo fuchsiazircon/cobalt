@@ -59,6 +59,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be83cf90_5d30dc2e",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-06-07T22:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0570b3ee_41c8691e",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 6
+      },
+      "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb058435_9af05950",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-06-07T21:53:00Z",
       "side": 1,
       "message": "Same comment in this file about the use of auto.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 6
+      },
+      "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfd0b93_8351a30b",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-06-07T22:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb058435_9af05950",
       "range": {
         "startLine": 79,
         "startChar": 2,
