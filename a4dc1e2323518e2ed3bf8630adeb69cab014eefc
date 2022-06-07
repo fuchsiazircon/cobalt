@@ -16,6 +16,24 @@
       "message": "Please run the copybara migration and tests: go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
       "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9838a80_869d5da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-06-07T19:29:17Z",
+      "side": 1,
+      "message": "cl/453480111",
+      "parentUuid": "60b8a93f_032505c0",
+      "revId": "a4dc1e2323518e2ed3bf8630adeb69cab014eefc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
