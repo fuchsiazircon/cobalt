@@ -73,8 +73,7 @@ class TestLoggerFactory : public LoggerFactory {
 };
 
 TestLoggerFactory::TestLoggerFactory(const ProjectContext* project_context)
-    : project_context_(project_context),
-      observation_store_(new FakeObservationStore) {}
+    : project_context_(project_context), observation_store_(new FakeObservationStore) {}
 
 std::unique_ptr<LoggerInterface> TestLoggerFactory::NewLogger(uint32_t /*day_index*/) {
   return nullptr;
@@ -117,7 +116,8 @@ class TestAppTest : public ::testing::Test {
   void SetUp() override {
     auto cobalt_registry = std::make_unique<CobaltRegistry>();
     ASSERT_TRUE(PopulateCobaltRegistry(cobalt_registry.get()));
-    ProjectContextFactory project_context_factory(std::move(cobalt_registry));
+    ProjectContextFactory project_context_factory(
+        util::WrapNotNullUniquePtr(std::move(cobalt_registry)).ValueOrDie());
     ASSERT_TRUE(project_context_factory.is_single_project());
     project_context_ = project_context_factory.TakeSingleProjectContext();
     test_app_ =
