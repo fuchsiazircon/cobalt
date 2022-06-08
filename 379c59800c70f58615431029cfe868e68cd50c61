@@ -16,6 +16,24 @@
       "message": "What happens now when the global_registry is null?",
       "revId": "379c59800c70f58615431029cfe868e68cd50c61",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12a5f8f_d1cb66bd",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-06-08T16:54:26Z",
+      "side": 0,
+      "message": "I\u0027ve changed this case to return a status instead of crashing.",
+      "parentUuid": "15587dbe_e9640dda",
+      "revId": "379c59800c70f58615431029cfe868e68cd50c61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
