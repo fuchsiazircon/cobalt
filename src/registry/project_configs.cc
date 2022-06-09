@@ -39,7 +39,7 @@ std::unique_ptr<ProjectConfigs> ProjectConfigs::CreateFromCobaltRegistryProto(
                << registry.status();
     return nullptr;
   }
-  return std::make_unique<ProjectConfigs>(std::move(registry.ValueOrDie()));
+  return std::make_unique<ProjectConfigs>(std::move(registry.value()));
 }
 
 std::unique_ptr<ProjectConfigs> ProjectConfigs::CreateFromNotNullCobaltRegistryProto(

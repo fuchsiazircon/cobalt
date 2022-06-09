@@ -43,7 +43,7 @@ std::unique_ptr<util::EncryptedMessageMaker> GetEncryptToAnalyzer(CobaltConfig *
   if (cfg->target_pipeline->analyzer_encryption_key()) {
     return util::EncryptedMessageMaker::MakeForObservations(
                *cfg->target_pipeline->analyzer_encryption_key())
-        .ConsumeValueOrDie();
+        .value();
   }
 
   return util::EncryptedMessageMaker::MakeUnencrypted();
@@ -53,7 +53,7 @@ std::unique_ptr<util::EncryptedMessageMaker> GetEncryptToShuffler(
     TargetPipelineInterface *pipeline) {
   if (pipeline->shuffler_encryption_key()) {
     return util::EncryptedMessageMaker::MakeForEnvelopes(*pipeline->shuffler_encryption_key())
-        .ConsumeValueOrDie();
+        .value();
   }
 
   return util::EncryptedMessageMaker::MakeUnencrypted();
@@ -98,8 +98,7 @@ lib::statusor::StatusOr<std::unique_ptr<CobaltService>> CobaltService::Create(Co
         .Build();
   }
 
-  logger::ProjectContextFactory global_project_context_factory(
-      std::move(global_registry.ValueOrDie()));
+  logger::ProjectContextFactory global_project_context_factory(std::move(global_registry.value()));
   return std::unique_ptr<CobaltService>(
       new CobaltService(std::move(cfg), std::move(global_project_context_factory)));
 }

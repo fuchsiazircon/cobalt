@@ -62,7 +62,7 @@ class ImmediateLocalAggregateStorageTest : public util::testing::TestWithFiles {
     system_data_.ResetChangeCallbacks();
     system_data_.SetVersion("100");
     global_project_context_factory_ = std::make_unique<logger::ProjectContextFactory>(
-        util::WrapNotNullUniquePtr(std::move(registry)).ValueOrDie());
+        util::WrapNotNullUniquePtr(std::move(registry)).value());
     mock_clock_ =
         std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->increment_by(std::chrono::hours(24 * 100));
@@ -87,30 +87,26 @@ class ImmediateLocalAggregateStorageTest : public util::testing::TestWithFiles {
 
 TEST_F(ImmediateLocalAggregateStorageTest, MakesExpectedFiles) {
   // Root directory should contain expected customer_id: 123
-  ASSERT_THAT(fs().ListFiles(test_folder()).ConsumeValueOrDie(), Contains("123"));
+  ASSERT_THAT(fs().ListFiles(test_folder()).value(), Contains("123"));
 
   // Customer 123 directory should contain expected project: 100
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).ConsumeValueOrDie(),
-              Contains("100"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).value(), Contains("100"));
 
   // Customer 123 Project 100 directory should *not* contain the metric file: 1
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Not(Contains("1")));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Not(Contains("1")));
 
   {
     StatusOr<MetricAggregateRef> agg_or =
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.StoreFilteredSystemProfile(uint64_t{12345}, SystemProfile());
     agg.Save();
   }
 
-  EXPECT_THAT(fs().ListFiles(test_folder()).ConsumeValueOrDie(),
-              Contains(kFilteredSystemProfilesFile));
+  EXPECT_THAT(fs().ListFiles(test_folder()).value(), Contains(kFilteredSystemProfilesFile));
   // Customer 123 Project 100 directory should contain the metric file: 1
-  EXPECT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Contains("1"));
+  EXPECT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Contains("1"));
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
@@ -123,7 +119,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
 
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(100);
     agg.StoreFilteredSystemProfile(system_profile_hash, system_profile);
     ASSERT_TRUE(agg.Save().ok());
@@ -134,12 +130,11 @@ TEST_F(ImmediateLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
   StatusOr<MetricAggregateRef> agg_or =
       storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
   ASSERT_TRUE(agg_or.ok());
-  MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef agg = std::move(agg_or).value();
   StatusOr<SystemProfile> retrieved_system_profile =
       agg.RetrieveFilteredSystemProfile(system_profile_hash);
   EXPECT_TRUE(agg.Save().ok());
-  EXPECT_EQ(retrieved_system_profile.ConsumeValueOrDie().system_version(),
-            system_profile.system_version());
+  EXPECT_EQ(retrieved_system_profile.value().system_version(), system_profile.system_version());
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldReports) {
@@ -149,7 +144,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldReports) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     ReportAggregate& report_agg =
         (*agg.aggregate()
@@ -164,8 +159,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldReports) {
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
   }
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Contains("1"));
 
   auto registry = GetRegistry();
   google::protobuf::RepeatedPtrField<ReportDefinition>* reports =
@@ -181,7 +175,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldReports) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef metric_agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef metric_agg = std::move(agg_or).value();
   EXPECT_FALSE(metric_agg.aggregate()->by_report_id().contains(
       kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId));
 }
@@ -190,10 +184,9 @@ TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldMetrics) {
   StatusOr<MetricAggregateRef> agg_or =
       storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
   ASSERT_TRUE(agg_or.ok());
-  agg_or.ConsumeValueOrDie().Save();
+  agg_or.value().Save();
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Contains("1"));
 
   auto registry = GetRegistry();
   google::protobuf::RepeatedPtrField<MetricDefinition>* metrics =
@@ -201,27 +194,23 @@ TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldMetrics) {
   metrics->erase(metrics->begin() + kOccurrenceMetricMetricIndex);
   ReplaceRegistry(std::move(registry));
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Not(Contains("1")));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Not(Contains("1")));
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldProjects) {
   StatusOr<MetricAggregateRef> agg_or =
       storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
   ASSERT_TRUE(agg_or.ok());
-  agg_or.ConsumeValueOrDie().Save();
+  agg_or.value().Save();
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).ConsumeValueOrDie(),
-              Contains("100"));
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).value(), Contains("100"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Contains("1"));
 
   auto registry = GetRegistry();
   registry->mutable_customers(0)->mutable_projects()->RemoveLast();
   ReplaceRegistry(std::move(registry));
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).ConsumeValueOrDie(),
-              Not(Contains("100")));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).value(), Not(Contains("100")));
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates) {
@@ -232,15 +221,15 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
   }  // Scope ensures the first MetricAggregateRef gets deleted before another one is created.
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/", kCustomerId, "/", kProjectId))
-                  .ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(
+      fs().ListFiles(absl::StrCat(test_folder(), "/", kCustomerId, "/", kProjectId)).value(),
+      Contains("1"));
 
   // Load the written metric aggregate file.
   MetricAggregate metric_agg;
@@ -272,7 +261,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef migrated_metric_agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef migrated_metric_agg = std::move(agg_or).value();
   report_agg = migrated_metric_agg.aggregate()->by_report_id().at(
       kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId);
   ASSERT_TRUE(report_agg.daily().by_day_index().contains(day_index));
@@ -288,7 +277,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates
   StatusOr<SystemProfile> system_profile_or = migrated_metric_agg.RetrieveFilteredSystemProfile(
       system_profile_aggregate.system_profile_hash());
   ASSERT_EQ(system_profile_or.status().error_code(), StatusCode::OK);
-  SystemProfile system_profile = system_profile_or.ConsumeValueOrDie();
+  SystemProfile system_profile = system_profile_or.value();
   EXPECT_EQ(system_profile.system_version(), system_data_.system_profile().system_version());
   EXPECT_EQ(system_profile.os(), system_data_.system_profile().os());
   EXPECT_EQ(system_profile.board_name(), "");
@@ -302,15 +291,15 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateHourlyToSystemProfileAggregate
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
   }  // Scope ensures the first MetricAggregateRef gets deleted before another one is created.
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/", kCustomerId, "/", kProjectId))
-                  .ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(
+      fs().ListFiles(absl::StrCat(test_folder(), "/", kCustomerId, "/", kProjectId)).value(),
+      Contains("1"));
 
   // Load the written metric aggregate file.
   MetricAggregate metric_agg;
@@ -343,7 +332,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateHourlyToSystemProfileAggregate
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef migrated_metric_agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef migrated_metric_agg = std::move(agg_or).value();
   report_agg = migrated_metric_agg.aggregate()->by_report_id().at(
       kOccurrenceMetricFleetwideOccurrenceCountsReportReportId);
   ASSERT_TRUE(report_agg.hourly().by_hour_id().contains(hour_id));
@@ -358,7 +347,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateHourlyToSystemProfileAggregate
   StatusOr<SystemProfile> system_profile_or = migrated_metric_agg.RetrieveFilteredSystemProfile(
       system_profile_aggregate.system_profile_hash());
   ASSERT_EQ(system_profile_or.status().error_code(), StatusCode::OK);
-  SystemProfile system_profile = system_profile_or.ConsumeValueOrDie();
+  SystemProfile system_profile = system_profile_or.value();
   EXPECT_EQ(system_profile.system_version(), system_data_.system_profile().system_version());
   EXPECT_EQ(system_profile.os(), system_data_.system_profile().os());
   EXPECT_EQ(system_profile.board_name(), "");
@@ -372,15 +361,15 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateAtLeastOnce) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
   }  // Scope ensures the first MetricAggregateRef gets deleted before another one is created.
 
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/", kCustomerId, "/", kProjectId))
-                  .ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(
+      fs().ListFiles(absl::StrCat(test_folder(), "/", kCustomerId, "/", kProjectId)).value(),
+      Contains("1"));
 
   // Load the written metric aggregate file.
   MetricAggregate metric_agg;
@@ -412,7 +401,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, MigrateAtLeastOnce) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  report_agg = agg_or.ConsumeValueOrDie().aggregate()->by_report_id().at(
+  report_agg = agg_or.value().aggregate()->by_report_id().at(
       kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId);
   ASSERT_TRUE(report_agg.daily().by_day_index().contains(day_index));
   const AggregationPeriodBucket& bucket = report_agg.daily().by_day_index().at(day_index);
@@ -430,24 +419,20 @@ TEST_F(ImmediateLocalAggregateStorageTest, DeleteDataWorks) {
     StatusOr<MetricAggregateRef> agg_or =
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.StoreFilteredSystemProfile(uint64_t{12345}, SystemProfile());
     agg.Save();
   }
 
-  EXPECT_THAT(fs().ListFiles(test_folder()).ConsumeValueOrDie(),
-              Contains(kFilteredSystemProfilesFile));
-  ASSERT_THAT(fs().ListFiles(test_folder()).ConsumeValueOrDie(), Contains("123"));
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).ConsumeValueOrDie(),
-              Contains("100"));
-  EXPECT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).ConsumeValueOrDie(),
-              Contains("1"));
+  EXPECT_THAT(fs().ListFiles(test_folder()).value(), Contains(kFilteredSystemProfilesFile));
+  ASSERT_THAT(fs().ListFiles(test_folder()).value(), Contains("123"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123")).value(), Contains("100"));
+  EXPECT_THAT(fs().ListFiles(absl::StrCat(test_folder(), "/123/100")).value(), Contains("1"));
 
   storage_->DeleteData();
 
-  EXPECT_THAT(fs().ListFiles(test_folder()).ConsumeValueOrDie(),
-              Not(Contains(kFilteredSystemProfilesFile)));
-  EXPECT_THAT(fs().ListFiles(test_folder()).ConsumeValueOrDie(), Not(Contains("123")));
+  EXPECT_THAT(fs().ListFiles(test_folder()).value(), Not(Contains(kFilteredSystemProfilesFile)));
+  EXPECT_THAT(fs().ListFiles(test_folder()).value(), Not(Contains("123")));
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, StoreAndSave) {
@@ -463,7 +448,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, StoreAndSave) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     // Add some aggregate data broken down by system profile for the metric.
     uint32_t day_index = 100;
@@ -495,12 +480,11 @@ TEST_F(ImmediateLocalAggregateStorageTest, StoreAndSave) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(system_profile_hash);
     ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-    EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
-              system_profile.system_version());
+    EXPECT_EQ(stored_system_profile.value().system_version(), system_profile.system_version());
   }
 
   // Reload the storage to make sure the system profile changes are persisted to files.
@@ -511,12 +495,11 @@ TEST_F(ImmediateLocalAggregateStorageTest, StoreAndSave) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef agg = std::move(agg_or).value();
   StatusOr<SystemProfile> stored_system_profile =
       agg.RetrieveFilteredSystemProfile(system_profile_hash);
   ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-  EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
-            system_profile.system_version());
+  EXPECT_EQ(stored_system_profile.value().system_version(), system_profile.system_version());
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, GarbageCollection) {
@@ -533,7 +516,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     // Add some aggregate data broken down by system profile for the metric.
     ReportAggregate& report_agg =
@@ -570,12 +553,11 @@ TEST_F(ImmediateLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(system_profile_hash);
     ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-    EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
-              system_profile.system_version());
+    EXPECT_EQ(stored_system_profile.value().system_version(), system_profile.system_version());
 
     // Update the aggregate data to use the updated system profile.
     ReportAggregate& report_agg =
@@ -603,13 +585,13 @@ TEST_F(ImmediateLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(system_profile_hash);
     EXPECT_EQ(stored_system_profile.status().error_code(), StatusCode::NOT_FOUND);
     stored_system_profile = agg.RetrieveFilteredSystemProfile(updated_system_profile_hash);
     ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-    EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
+    EXPECT_EQ(stored_system_profile.value().system_version(),
               updated_system_profile.system_version());
 
     // Remove the aggregate data that used the updated system profile.
@@ -631,7 +613,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(updated_system_profile_hash);
     EXPECT_EQ(stored_system_profile.status().error_code(), StatusCode::NOT_FOUND);
@@ -649,7 +631,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, UsageTrackingWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(proj.ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(100);  // Aggregate should now take up 2 bytes
     agg.Save();
   }
@@ -661,7 +643,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, UsageTrackingWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(proj.ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(1000000);  // Aggregate should now take up 4 bytes.
     agg.Save();
   }
@@ -674,7 +656,7 @@ TEST_F(ImmediateLocalAggregateStorageTest, UsageTrackingWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(proj.ForMetric(2));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(1000000);  // Aggregate should now take up 4 bytes.
     agg.Save();
   }
@@ -708,7 +690,7 @@ class ImmediateLocalAggregateStorageMissingDirectoryTest : public util::testing:
     system_data_.ResetChangeCallbacks();
     system_data_.SetVersion("100");
     global_project_context_factory_ = std::make_unique<logger::ProjectContextFactory>(
-        util::WrapNotNullUniquePtr(std::move(registry)).ValueOrDie());
+        util::WrapNotNullUniquePtr(std::move(registry)).value());
     mock_clock_ =
         std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->increment_by(std::chrono::hours(24 * 100));
@@ -734,24 +716,22 @@ class ImmediateLocalAggregateStorageMissingDirectoryTest : public util::testing:
 
 TEST_F(ImmediateLocalAggregateStorageMissingDirectoryTest, DontAssumeDirectoryExists) {
   // Root directory should contain expected customer_id: 123
-  ASSERT_THAT(fs().ListFiles(test_subfolder()).ConsumeValueOrDie(), Contains("123"));
+  ASSERT_THAT(fs().ListFiles(test_subfolder()).value(), Contains("123"));
 
   // Customer 123 directory should contain expected project: 100
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_subfolder(), "/123")).ConsumeValueOrDie(),
-              Contains("100"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_subfolder(), "/123")).value(), Contains("100"));
 
   // Customer 123 Project 100 directory should *not* contain the metric file: 1
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_subfolder(), "/123/100")).ConsumeValueOrDie(),
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_subfolder(), "/123/100")).value(),
               Not(Contains("1")));
 
   StatusOr<MetricAggregateRef> agg_or =
       storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
   ASSERT_TRUE(agg_or.ok());
-  agg_or.ConsumeValueOrDie().Save();
+  agg_or.value().Save();
 
   // Customer 123 Project 100 directory should contain the metric file: 1
-  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_subfolder(), "/123/100")).ConsumeValueOrDie(),
-              Contains("1"));
+  ASSERT_THAT(fs().ListFiles(absl::StrCat(test_subfolder(), "/123/100")).value(), Contains("1"));
 }
 
 }  // namespace cobalt::local_aggregation

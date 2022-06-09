@@ -64,7 +64,7 @@ class DelayedLocalAggregateStorageTest : public util::testing::TestWithFiles {
     system_data_.ResetChangeCallbacks();
     system_data_.SetVersion("100");
     global_project_context_factory_ = std::make_unique<logger::ProjectContextFactory>(
-        util::WrapNotNullUniquePtr(std::move(registry)).ValueOrDie());
+        util::WrapNotNullUniquePtr(std::move(registry)).value());
     mock_clock_ =
         std::make_unique<util::IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->increment_by(std::chrono::hours(24 * 100));
@@ -93,7 +93,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
 
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(100);
     ASSERT_TRUE(agg.Save().ok());
   }
@@ -105,7 +105,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
 
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     ASSERT_EQ(agg.aggregate()->version(), 100);
     ASSERT_TRUE(agg.Save().ok());
   }
@@ -119,7 +119,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldReports) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ReportAggregate& report_agg =
@@ -150,7 +150,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldReports) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef metric_agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef metric_agg = std::move(agg_or).value();
   EXPECT_FALSE(metric_agg.aggregate()->by_report_id().contains(
       kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId));
 }
@@ -160,7 +160,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldMetrics) {
     StatusOr<MetricAggregateRef> agg_or =
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_TRUE(agg.Save().ok());
@@ -182,7 +182,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldProjects) {
     StatusOr<MetricAggregateRef> agg_or =
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_TRUE(agg.Save().ok());
@@ -205,7 +205,7 @@ TEST_F(DelayedLocalAggregateStorageTest, ClearBySystemProfiles) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
@@ -237,7 +237,7 @@ TEST_F(DelayedLocalAggregateStorageTest, ClearBySystemProfiles) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  EXPECT_EQ(agg_or.ConsumeValueOrDie().aggregate()->deprecated_by_system_profile_size(), 0);
+  EXPECT_EQ(agg_or.value().aggregate()->deprecated_by_system_profile_size(), 0);
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates) {
@@ -248,7 +248,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates) 
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
@@ -287,7 +287,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates) 
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef migrated_metric_agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef migrated_metric_agg = std::move(agg_or).value();
   report_agg = migrated_metric_agg.aggregate()->by_report_id().at(
       kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId);
   EXPECT_TRUE(report_agg.daily().by_day_index().contains(day_index));
@@ -303,7 +303,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateDailyToSystemProfileAggregates) 
   StatusOr<SystemProfile> system_profile_or = migrated_metric_agg.RetrieveFilteredSystemProfile(
       system_profile_aggregate.system_profile_hash());
   ASSERT_EQ(system_profile_or.status().error_code(), StatusCode::OK);
-  SystemProfile system_profile = system_profile_or.ConsumeValueOrDie();
+  SystemProfile system_profile = system_profile_or.value();
   EXPECT_EQ(system_profile.system_version(), system_data_.system_profile().system_version());
   EXPECT_EQ(system_profile.os(), system_data_.system_profile().os());
   EXPECT_EQ(system_profile.board_name(), "");
@@ -317,7 +317,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateHourlyToSystemProfileAggregates)
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
@@ -357,7 +357,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateHourlyToSystemProfileAggregates)
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef migrated_metric_agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef migrated_metric_agg = std::move(agg_or).value();
   report_agg = migrated_metric_agg.aggregate()->by_report_id().at(
       kOccurrenceMetricFleetwideOccurrenceCountsReportReportId);
   ASSERT_TRUE(report_agg.hourly().by_hour_id().contains(hour_id));
@@ -372,7 +372,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateHourlyToSystemProfileAggregates)
   StatusOr<SystemProfile> system_profile_or = migrated_metric_agg.RetrieveFilteredSystemProfile(
       system_profile_aggregate.system_profile_hash());
   ASSERT_EQ(system_profile_or.status().error_code(), StatusCode::OK);
-  SystemProfile system_profile = system_profile_or.ConsumeValueOrDie();
+  SystemProfile system_profile = system_profile_or.value();
   EXPECT_EQ(system_profile.system_version(), system_data_.system_profile().system_version());
   EXPECT_EQ(system_profile.os(), system_data_.system_profile().os());
   EXPECT_EQ(system_profile.board_name(), "");
@@ -386,7 +386,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateAtLeastOnce) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_EQ(agg.Save().error_code(), StatusCode::OK);
@@ -425,7 +425,7 @@ TEST_F(DelayedLocalAggregateStorageTest, MigrateAtLeastOnce) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  report_agg = agg_or.ConsumeValueOrDie().aggregate()->by_report_id().at(
+  report_agg = agg_or.value().aggregate()->by_report_id().at(
       kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId);
   EXPECT_TRUE(report_agg.daily().by_day_index().contains(day_index));
   const AggregationPeriodBucket& bucket = report_agg.daily().by_day_index().at(day_index);
@@ -443,7 +443,7 @@ TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
     StatusOr<MetricAggregateRef> agg_or =
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     agg.aggregate()->set_version(100);
     ASSERT_TRUE(agg.Save().ok());
@@ -464,7 +464,7 @@ TEST_F(DelayedLocalAggregateStorageTest, ShutDownIsFast) {
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
 
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(100);
     ASSERT_TRUE(agg.Save().ok());
   }
@@ -477,7 +477,7 @@ TEST_F(DelayedLocalAggregateStorageTest, ShutDownIsFast) {
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
 
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     ASSERT_EQ(agg.aggregate()->version(), 100);
   }
 }
@@ -495,7 +495,7 @@ TEST_F(DelayedLocalAggregateStorageTest, StoreAndSave) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     // Add some aggregate data broken down by system profile for the metric.
     uint32_t day_index = 100;
@@ -527,12 +527,11 @@ TEST_F(DelayedLocalAggregateStorageTest, StoreAndSave) {
                                        .ForProject(kProjectId)
                                        .ForMetric(kOccurrenceMetricMetricId));
   ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-  MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+  MetricAggregateRef agg = std::move(agg_or).value();
   StatusOr<SystemProfile> stored_system_profile =
       agg.RetrieveFilteredSystemProfile(system_profile_hash);
   ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-  EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
-            system_profile.system_version());
+  EXPECT_EQ(stored_system_profile.value().system_version(), system_profile.system_version());
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, GarbageCollection) {
@@ -549,7 +548,7 @@ TEST_F(DelayedLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     // Add some aggregate data broken down by system profile for the metric.
     ReportAggregate& report_agg =
@@ -587,12 +586,11 @@ TEST_F(DelayedLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(system_profile_hash);
     ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-    EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
-              system_profile.system_version());
+    EXPECT_EQ(stored_system_profile.value().system_version(), system_profile.system_version());
 
     // Update the aggregate data to use the updated system profile.
     ReportAggregate& report_agg =
@@ -621,13 +619,13 @@ TEST_F(DelayedLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(system_profile_hash);
     EXPECT_EQ(stored_system_profile.status().error_code(), StatusCode::NOT_FOUND);
     stored_system_profile = agg.RetrieveFilteredSystemProfile(updated_system_profile_hash);
     ASSERT_EQ(stored_system_profile.status().error_code(), StatusCode::OK);
-    EXPECT_EQ(stored_system_profile.ConsumeValueOrDie().system_version(),
+    EXPECT_EQ(stored_system_profile.value().system_version(),
               updated_system_profile.system_version());
 
     // Remove the aggregate data that used the updated system profile.
@@ -650,7 +648,7 @@ TEST_F(DelayedLocalAggregateStorageTest, GarbageCollection) {
                                          .ForProject(kProjectId)
                                          .ForMetric(kOccurrenceMetricMetricId));
     ASSERT_EQ(agg_or.status().error_code(), StatusCode::OK);
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
     StatusOr<SystemProfile> stored_system_profile =
         agg.RetrieveFilteredSystemProfile(updated_system_profile_hash);
     EXPECT_EQ(stored_system_profile.status().error_code(), StatusCode::NOT_FOUND);
@@ -668,7 +666,7 @@ TEST_F(DelayedLocalAggregateStorageTest, UsageTrackingWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(proj.ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(100);  // Aggregate should now take up 2 bytes
     agg.Save();
   }
@@ -680,7 +678,7 @@ TEST_F(DelayedLocalAggregateStorageTest, UsageTrackingWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(proj.ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(1000000);  // Aggregate should now take up 4 bytes.
     agg.Save();
   }
@@ -693,7 +691,7 @@ TEST_F(DelayedLocalAggregateStorageTest, UsageTrackingWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(proj.ForMetric(2));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = std::move(agg_or.ValueOrDie());
+    MetricAggregateRef agg = std::move(agg_or).value();
     agg.aggregate()->set_version(1000000);  // Aggregate should now take up 4 bytes.
     agg.Save();
   }
@@ -726,7 +724,7 @@ TEST_F(DelayedLocalAggregateStorageTestDeadlock, NoDeadlock) {
     system_data.ResetChangeCallbacks();
     system_data.SetVersion("100");
     logger::ProjectContextFactory global_project_context_factory(
-        util::WrapNotNullUniquePtr(GetRegistry()).ValueOrDie());
+        util::WrapNotNullUniquePtr(GetRegistry()).value());
     util::IncrementingSystemClock mock_clock(std::chrono::system_clock::duration(0));
     mock_clock.increment_by(std::chrono::hours(24 * 100));
     util::FakeValidatedClock validated_clock(&mock_clock);
@@ -740,7 +738,7 @@ TEST_F(DelayedLocalAggregateStorageTestDeadlock, NoDeadlock) {
     StatusOr<MetricAggregateRef> agg_or =
         storage.GetMetricAggregate(lib::CustomerIdentifier(123).ForProject(100).ForMetric(1));
     ASSERT_TRUE(agg_or.ok());
-    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    MetricAggregateRef agg = std::move(agg_or).value();
 
     ASSERT_TRUE(agg.Save().ok());
     ASSERT_TRUE(storage.WaitUntilSaveStart(kMaxWait));
