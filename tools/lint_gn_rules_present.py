@@ -17,6 +17,8 @@ from tools import get_files
 cobalt_root = os.path.abspath(
     os.path.join(os.path.join(os.path.dirname(__file__), '..')))
 
+ALLOW_ABSENCE = []
+
 def main():
   out_path = os.path.join(cobalt_root, 'out')
   p = subprocess.Popen(
