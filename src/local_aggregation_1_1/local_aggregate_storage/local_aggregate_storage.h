@@ -16,12 +16,22 @@
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context_factory.h"
 #include "src/pb/common.pb.h"
-#include "src/pb/metadata_builder.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/status.h"
 #include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::local_aggregation {
+
+// BuildFromProfile constructs an ObservationMetadata instance based on the provided
+// SystemProfile.
+std::unique_ptr<ObservationMetadata> BuildFromProfile(const logger::MetricRef &metric,
+                                                      const ReportDefinition &report,
+                                                      uint32_t day_index,
+                                                      const SystemProfile &profile);
+
+void FilteredSystemProfile(const ReportDefinition &report, const SystemProfile &profile_in,
+                           SystemProfile *profile_out);
+
 // LocalAggregateStorage is the generic interface for storing MetricAggregates.
 //
 // Different systems perform better with different implementations of this class, so it is up to
@@ -109,15 +119,14 @@ class LocalAggregateStorage {
   static std::unique_ptr<LocalAggregateStorage> New(
       StorageStrategy strategy, std::string base_directory, util::FileSystem &fs,
       const logger::ProjectContextFactory &global_project_context_factory,
-      MetadataBuilder &metadata_builder, int64_t per_project_reserved_bytes);
+      int64_t per_project_reserved_bytes);
 
   // MigrateStoredData updates the existing data in the metric to reflect changes that have
   // occurred. Changes that are migrated include:
   // - data that is using deprecated fields, is migrated to use the new fields
   // - data is migrated to reflect registry changes that change the way data is stored
   // Returns true if the data was changed.
-  bool MigrateStoredData(MetricAggregate &metric, const MetricDefinition &metric_definition,
-                         const MetadataBuilder &metadata_builder);
+  bool MigrateStoredData(MetricAggregate &metric, const MetricDefinition &metric_definition);
 
   // GetMetricAggregate returns a pointer to the live, mutable MetricAggregate that was requested.
   // If no such aggregate exists, nullptr will be returned.
@@ -196,8 +205,7 @@ class LocalAggregateStorage {
  private:
   void MigrateAggregationPeriodBucket(AggregationPeriodBucket &bucket, util::TimeInfo time_info,
                                       int64_t timestamp, const MetricDefinition &metric_definition,
-                                      const ReportDefinition &report_def,
-                                      const MetadataBuilder &metadata_builder);
+                                      const ReportDefinition &report_def);
 
   static bool MigrateReportAllData(AggregationPeriodBucket &bucket,
                                    const MetricDefinition &metric_definition,

@@ -30,7 +30,6 @@
 #include "src/logger/project_context.h"
 #include "src/logger/test_registries/cobalt1.1_test_registry.cb.h"
 #include "src/logger/testing_constants.h"
-#include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
 #include "src/public/lib/status.h"
 #include "src/registry/packed_event_codes.h"
@@ -105,10 +104,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         *observation_store_, update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_, validated_clock_.get(),
-                                                          system_data_cache_path(), fs());
-    metadata_builder_->SnapshotSystemData();
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), *metadata_builder_);
+    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -119,9 +115,9 @@ class EventLoggersTest : public util::testing::TestWithFiles {
 
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
         cfg, fs(), *encoder_, *observation_writer_, *metadata_builder_);
-    local_aggregation_ = std::make_unique<LocalAggregation>(
-        cfg, *project_context_factory_, system_data_, *metadata_builder_, fs(),
-        *observation_writer_, *civil_time_converter_);
+    local_aggregation_ =
+        std::make_unique<LocalAggregation>(cfg, *project_context_factory_, system_data_, fs(),
+                                           *observation_writer_, *civil_time_converter_);
     project_context_ = GetTestProject(registry_base64);
     event_aggregator_mgr_->GetEventAggregator().UpdateAggregationConfigs(*project_context_);
     logger_ = std::make_unique<EventLoggerClass>(
@@ -291,7 +287,6 @@ class EventLoggersTest : public util::testing::TestWithFiles {
   ExpectedAggregationParams expected_aggregation_params_;
 
  private:
-  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;
@@ -1488,8 +1483,6 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         *observation_store_, update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ =
-        std::make_unique<MetadataBuilder>(system_data_, system_data_cache_path(), fs());
     encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), *metadata_builder_);
     project_context_factory_ =
         GetTestProjectContextFactory(testing::per_device_histogram::kCobaltRegistryBase64);

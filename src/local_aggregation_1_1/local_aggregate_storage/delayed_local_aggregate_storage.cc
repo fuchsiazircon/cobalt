@@ -15,7 +15,6 @@
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
-#include "src/pb/metadata_builder.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/status.h"
 #include "src/public/lib/statusor/statusor.h"
@@ -29,12 +28,10 @@ constexpr std::chrono::milliseconds kMaxShutdownDelay = std::chrono::seconds(4);
 DelayedLocalAggregateStorage::DelayedLocalAggregateStorage(
     std::string filename, util::FileSystem& fs,
     const logger::ProjectContextFactory& global_project_context_factory,
-    MetadataBuilder& metadata_builder, int64_t per_project_reserved_bytes,
-    std::chrono::milliseconds writeback_frequency)
+    int64_t per_project_reserved_bytes, std::chrono::milliseconds writeback_frequency)
     : LocalAggregateStorage(per_project_reserved_bytes),
       proto_store_(std::move(filename), fs),
       global_project_context_factory_(global_project_context_factory),
-      metadata_builder_(metadata_builder),
       writeback_frequency_(writeback_frequency) {
   ReadPersistentStore();
   DeleteOutdatedMetrics();
@@ -145,7 +142,7 @@ void DelayedLocalAggregateStorage::MigrateStoredData() {
           continue;
         }
 
-        if (LocalAggregateStorage::MigrateStoredData(metric, *metric_def, metadata_builder_)) {
+        if (LocalAggregateStorage::MigrateStoredData(metric, *metric_def)) {
           changed = true;
           LOG(INFO) << "Migrated some local aggregate data for metric: " << customer_id << "-"
                     << project_id << "-" << metric_id;

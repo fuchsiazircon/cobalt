@@ -15,7 +15,6 @@
 #include "src/lib/util/status_builder.h"
 #include "src/logger/project_context.h"
 #include "src/logging.h"
-#include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
 #include "src/registry/packed_event_codes.h"
 #include "src/tracing.h"
@@ -49,8 +48,7 @@ Status EncoderError(util::StatusBuilder builder, MetricRef metric, const ReportD
 
 }  // namespace
 
-Encoder::Encoder(ClientSecret client_secret, MetadataBuilder& metadata_builder)
-    : client_secret_(std::move(client_secret)), metadata_builder_(metadata_builder) {}
+Encoder::Encoder(ClientSecret client_secret) : client_secret_(std::move(client_secret)) {}
 
 Encoder::Result Encoder::EncodeBasicRapporObservation(
     MetricRef metric, const ReportDefinition* report,
@@ -332,8 +330,8 @@ Encoder::Result Encoder::NewObservationWithMetadata(MetricRef metric,
   Result result;
   result.status = Status::OK;
   result.observation = std::make_unique<Observation>();
-  result.metadata =
-      metadata_builder_.Build(metric, *report, util::TimeInfo::FromDayIndex(day_index));
+  // result.metadata =
+  //     metadata_builder_.Build(metric, *report, util::TimeInfo::FromDayIndex(day_index));
 
   return result;
 }
