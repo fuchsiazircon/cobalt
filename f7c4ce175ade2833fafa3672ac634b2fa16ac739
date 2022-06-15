@@ -16,6 +16,24 @@
       "message": "nit: whats the use of this?  In codesearch, I only see the single reference to this on line 59, I never see it set to any value anywhere.  Should the reference just be removed on line 59 instead?",
       "revId": "f7c4ce175ade2833fafa3672ac634b2fa16ac739",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64828fb_b4d6c054",
+        "filename": "tools/lint_gn_rules_present.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-06-15T17:03:47Z",
+      "side": 1,
+      "message": "This is used when moving files into/out of src/public. I think it was accidentally removed after the StatusOr migration into src/public.",
+      "parentUuid": "42ad25a5_e4ad9de4",
+      "revId": "f7c4ce175ade2833fafa3672ac634b2fa16ac739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
