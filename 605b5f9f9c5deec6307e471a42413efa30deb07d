@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfb4c20_bcb5105a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2022-06-15T23:51:17Z",
+      "side": 1,
+      "message": "I think we should anti-recommend this setting for reports with privacy, since the server-side processing is quite different and we don\u0027t inject zero rows in the same way. How about adding that to the comment and adding some validation to the registry parser?",
+      "range": {
+        "startLine": 1105,
+        "startChar": 2,
+        "endLine": 1108,
+        "endChar": 27
+      },
+      "revId": "605b5f9f9c5deec6307e471a42413efa30deb07d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
