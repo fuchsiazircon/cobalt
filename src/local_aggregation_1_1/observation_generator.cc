@@ -16,7 +16,6 @@
 #include "src/local_aggregation_1_1/backfill_manager.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/logger/observation_writer.h"
-#include "src/pb/metadata_builder.h"
 #include "src/pb/observation_batch.pb.h"
 #include "src/public/lib/status_codes.h"
 #include "src/public/lib/statusor/status_macros.h"
@@ -176,8 +175,7 @@ Status ObservationGenerator::GenerateObservationsForReportAggregate(
     const MetricDefinition& metric, const logger::MetricRef& metric_ref,
     const ReportDefinition& report) {
   SystemProfile current_filtered_system_profile;
-  MetadataBuilder::FilteredSystemProfile(report, system_data_.system_profile(),
-                                         &current_filtered_system_profile);
+  FilteredSystemProfile(report, system_data_.system_profile(), &current_filtered_system_profile);
   std::map<uint64_t, SystemProfile> system_profile_cache;
 
   CB_ASSIGN_OR_RETURN(std::vector<util::TimeInfo> to_generate,
@@ -230,7 +228,7 @@ Status ObservationGenerator::WriteObservations(
     }
     CB_RETURN_IF_ERROR(observation_writer_.WriteObservation(
         private_observation,
-        MetadataBuilder::BuildFromProfile(metric_ref, report, time_info.day_index, system_profile),
+        BuildFromProfile(metric_ref, report, time_info.day_index, system_profile),
         is_contribution));
     is_contribution = false;
   }

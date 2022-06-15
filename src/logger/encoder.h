@@ -15,7 +15,6 @@
 #include "src/logger/project_context.h"
 #include "src/logger/types.h"
 #include "src/pb/event.pb.h"
-#include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
 #include "src/public/lib/status.h"
 #include "src/registry/aggregation_window.pb.h"
@@ -70,10 +69,7 @@ class Encoder {
   //
   // client_secret: A random secret that is generated once on the client and then persisted by the
   //     client and used repeatedly. It is used as an input by some of the encodings.
-  //
-  // metadata_builder: Used to construct ObservationMetadata. The Encoder does not take ownership of
-  //     metadata_builder.
-  Encoder(system_data::ClientSecret client_secret, MetadataBuilder& metadata_builder);
+  Encoder(system_data::ClientSecret client_secret);
 
   // Encoder should be move-only.
   Encoder(Encoder const&) = delete;
@@ -380,7 +376,6 @@ class Encoder {
                                     uint32_t day_index) const;
 
   const system_data::ClientSecret client_secret_;
-  MetadataBuilder& metadata_builder_;
 };
 
 }  // namespace cobalt::logger
