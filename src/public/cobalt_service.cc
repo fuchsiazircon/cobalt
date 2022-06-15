@@ -16,7 +16,6 @@
 #include "src/observation_store/file_observation_store.h"
 #include "src/observation_store/memory_observation_store.h"
 #include "src/observation_store/observation_store.h"
-#include "src/pb/metadata_builder.h"
 #include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/statusor/status_macros.h"
@@ -112,12 +111,11 @@ CobaltService::CobaltService(CobaltConfig cfg,
       encrypt_to_shuffler_(GetEncryptToShuffler(cfg.target_pipeline.get())),
       shipping_manager_(NewShippingManager(&cfg, *fs_, *observation_store_, diagnostics_.get(),
                                            encrypt_to_analyzer_.get(), encrypt_to_shuffler_)),
-      metadata_builder_(system_data_, cfg.validated_clock, cfg.system_data_cache_path, *fs_),
-      logger_encoder_(cfg.client_secret, metadata_builder_),
+      logger_encoder_(cfg.client_secret),
       observation_writer_(*observation_store_, shipping_manager_.get(), encrypt_to_analyzer_.get()),
       civil_time_converter_(util::WrapNotNullUniquePtrOrDefault<util::UtcTimeConverter>(
           std::move(cfg.civil_time_converter))),
-      local_aggregation_(cfg, global_project_context_factory_, system_data_, metadata_builder_,
+      local_aggregation_(cfg, global_project_context_factory_, system_data_,
                          *fs_, observation_writer_, *civil_time_converter_),
       undated_event_manager_(new logger::UndatedEventManager(logger_encoder_, local_aggregation_,
                                                              observation_writer_, system_data_,
@@ -189,11 +187,6 @@ std::unique_ptr<logger::Logger> CobaltService::NewLogger(
 
 void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInterface> system_clock,
                                           bool start_event_aggregator_worker) {
-  // Now that validated_clock is accurate, snapshot the system data before flushing cached events or
-  // starting the aggregators that can generate observations, so that a system profile is available
-  // for observation generation.
-  metadata_builder_.SnapshotSystemData();
-
   if (undated_event_manager_) {
     undated_event_manager_->Flush(system_clock.get(), internal_metrics_.get());
     undated_event_manager_.reset();

@@ -97,7 +97,6 @@ source_set("encoder") {
     "$cobalt_root/src/algorithms/rappor:rappor_encoder",
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/lib/util:status_builder",
-    "$cobalt_root/src/pb:metadata_builder",
   ]
   public_deps = [
     ":logger_interface",
@@ -105,7 +104,6 @@ source_set("encoder") {
     "$cobalt_root/src:logging",
     "$cobalt_root/src/algorithms/rappor:rappor_config_helper",
     "$cobalt_root/src/lib/client/cpp:buckets_config",
-    "$cobalt_root/src/pb:metadata_builder",
     "$cobalt_root/src/public/lib:status",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/registry:packed_event_codes",
@@ -326,7 +324,6 @@ source_set("event_loggers_test") {
     ":testing_constants",
     "$cobalt_root/src/lib/util/testing:test_with_files",
     "$cobalt_root/src/local_aggregation_1_1:local_aggregation",
-    "$cobalt_root/src/pb:metadata_builder",
     "$cobalt_root/src/system_data:fake_system_data",
     "//third_party/googletest:gtest",
     "//third_party/protobuf:protobuf_lite",
@@ -349,7 +346,6 @@ source_set("logger_test") {
     ":logger_test_utils",
     ":testing_constants",
     "$cobalt_root/src/lib/util/testing:test_with_files",
-    "$cobalt_root/src/pb:metadata_builder",
     "$cobalt_root/src/system_data:fake_system_data",
     "//third_party/googletest:gtest",
   ]
@@ -372,7 +368,6 @@ source_set("undated_event_manager_test") {
     ":testing_constants",
     ":undated_event_manager",
     "$cobalt_root/src/lib/util/testing:test_with_files",
-    "$cobalt_root/src/pb:metadata_builder",
     "//third_party/googletest:gtest",
   ]
 }

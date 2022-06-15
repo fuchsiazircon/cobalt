@@ -12,25 +12,87 @@
 #include "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.h"
 #include "src/logging.h"
-#include "src/pb/metadata_builder.h"
 #include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::local_aggregation {
 
+void FilteredSystemProfile(const ReportDefinition& report, const SystemProfile& profile_in,
+                           SystemProfile* profile_out) {
+  for (const int field : report.system_profile_field()) {
+    switch (field) {
+      case SystemProfileField::OS:
+        profile_out->set_os(profile_in.os());
+        break;
+      case SystemProfileField::ARCH:
+        profile_out->set_arch(profile_in.arch());
+        break;
+      case SystemProfileField::BOARD_NAME:
+        profile_out->set_board_name(profile_in.board_name());
+        break;
+      case SystemProfileField::PRODUCT_NAME:
+        profile_out->set_product_name(profile_in.product_name());
+        break;
+      case SystemProfileField::SYSTEM_VERSION:
+        profile_out->set_system_version(profile_in.system_version());
+        break;
+      case SystemProfileField::CHANNEL:
+        profile_out->set_channel(profile_in.channel());
+        break;
+      case SystemProfileField::REALM:
+        profile_out->set_realm(profile_in.realm());
+        break;
+      case SystemProfileField::BUILD_TYPE:
+        profile_out->set_build_type(profile_in.build_type());
+        break;
+      case SystemProfileField::EXPERIMENT_TOKENS:
+        for (const ExperimentToken& experiment_token : profile_in.experiment_tokens()) {
+          profile_out->add_experiment_tokens()->CopyFrom(experiment_token);
+        }
+        break;
+      case SystemProfileField::EXPERIMENT_IDS:
+        std::set<int64_t> report_experiment_ids(report.experiment_id().begin(),
+                                                report.experiment_id().end());
+        for (const int64_t experiment_id : profile_in.experiment_ids()) {
+          if (report_experiment_ids.count(experiment_id) > 0) {
+            profile_out->add_experiment_ids(experiment_id);
+          }
+        }
+        break;
+    }
+  }
+}
+
+std::unique_ptr<ObservationMetadata> BuildFromProfile(const logger::MetricRef& metric,
+                                                      const ReportDefinition& report,
+                                                      uint32_t day_index,
+                                                      const SystemProfile& profile) {
+  auto metadata = std::make_unique<ObservationMetadata>();
+
+  metadata->set_customer_id(metric.project().customer_id());
+  metadata->set_project_id(metric.project().project_id());
+  metadata->set_metric_id(metric.metric_id());
+  metadata->set_report_id(report.id());
+  metadata->set_day_index(day_index);
+
+  FilteredSystemProfile(report, profile, metadata->mutable_system_profile());
+
+  return metadata;
+}
+
 std::unique_ptr<LocalAggregateStorage> LocalAggregateStorage::New(
     StorageStrategy strategy, std::string base_directory, util::FileSystem& fs,
     const logger::ProjectContextFactory& global_project_context_factory,
-    MetadataBuilder& metadata_builder, int64_t per_project_reserved_bytes) {
+    int64_t per_project_reserved_bytes) {
   switch (strategy) {
     case StorageStrategy::Immediate:
-      return std::make_unique<ImmediateLocalAggregateStorage>(
-          std::move(base_directory), fs, global_project_context_factory, metadata_builder,
-          per_project_reserved_bytes);
+      return std::make_unique<ImmediateLocalAggregateStorage>(std::move(base_directory), fs,
+                                                              global_project_context_factory,
+                                                              per_project_reserved_bytes);
 
     case StorageStrategy::Delayed:
-      return std::make_unique<DelayedLocalAggregateStorage>(
-          std::move(base_directory), fs, global_project_context_factory, metadata_builder,
-          per_project_reserved_bytes);
+      return std::make_unique<DelayedLocalAggregateStorage>(std::move(base_directory), fs,
+                                                            global_project_context_factory,
+                                                            per_project_reserved_bytes);
   }
 }
 
@@ -50,15 +112,14 @@ const ReportDefinition* FindReportDefinition(const MetricDefinition& metric_defi
 
 void LocalAggregateStorage::MigrateAggregationPeriodBucket(
     AggregationPeriodBucket& bucket, util::TimeInfo time_info, int64_t timestamp,
-    const MetricDefinition& metric_definition, const ReportDefinition& report_def,
-    const MetadataBuilder& metadata_builder) {
+    const MetricDefinition& metric_definition, const ReportDefinition& report_def) {
   // Get the system profile that was active at the time of the aggregated events.
-  SystemProfile system_profile =
-      metadata_builder.GetSystemProfile(metric_definition, report_def, time_info);
+  // SystemProfile system_profile =
+  //    metadata_builder.GetSystemProfile(metric_definition, report_def, time_info);
 
   // Build the filtered system profile for this report.
   SystemProfile filtered_system_profile;
-  MetadataBuilder::FilteredSystemProfile(report_def, system_profile, &filtered_system_profile);
+  // MetadataBuilder::FilteredSystemProfile(report_def, system_profile, &filtered_system_profile);
   uint64_t system_profile_hash = util::Farmhash64(filtered_system_profile.SerializeAsString());
 
   // Add the new SystemProfileAggregate for this filtered system profile.
@@ -113,8 +174,7 @@ bool LocalAggregateStorage::MigrateReportAllData(AggregationPeriodBucket& bucket
 }
 
 bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
-                                              const MetricDefinition& metric_definition,
-                                              const MetadataBuilder& metadata_builder) {
+                                              const MetricDefinition& metric_definition) {
   bool changed = false;
 
   if (metric.deprecated_by_system_profile_size() > 0) {
@@ -152,7 +212,7 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
             changed = true;
             MigrateAggregationPeriodBucket(bucket, util::TimeInfo::FromHourId(hour_id),
                                            util::HourIdToUnixSeconds(hour_id), metric_definition,
-                                           *report_def, metadata_builder);
+                                           *report_def);
             LOG(INFO) << "Migrated the local aggregate data to store SystemProfiles "
                          "for report: "
                       << report_id << " hour id: " << hour_id;
@@ -174,7 +234,7 @@ bool LocalAggregateStorage::MigrateStoredData(MetricAggregate& metric,
             changed = true;
             MigrateAggregationPeriodBucket(bucket, util::TimeInfo::FromDayIndex(day_index),
                                            util::DayIndexToUnixSeconds(day_index),
-                                           metric_definition, *report_def, metadata_builder);
+                                           metric_definition, *report_def);
             LOG(INFO) << "Migrated the local aggregate data to store SystemProfiles "
                          "for report: "
                       << report_id << " day index: " << day_index;
