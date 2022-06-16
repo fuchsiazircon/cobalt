@@ -8,8 +8,6 @@ source_set("shipping_manager") {
   sources = [
     "shipping_manager.cc",
     "shipping_manager.h",
-    "upload_scheduler.cc",
-    "upload_scheduler.h",
   ]
   deps = [
     "$cobalt_root/src/lib/util:posix_file_system",
@@ -26,8 +24,6 @@ source_set("shipping_manager") {
   public_deps = [
     "$cobalt_root/src/lib/clearcut",
     "$cobalt_root/src/logger:logger_interface",
-    "$cobalt_root/src/observation_store",
-    "$cobalt_root/src/observation_store:observation_store_update_recipient",
   ]
 }
 
@@ -36,7 +32,6 @@ source_set("tests") {
 
   sources = [
     "shipping_manager_test.cc",
-    "upload_scheduler_test.cc",
   ]
 
   deps = [

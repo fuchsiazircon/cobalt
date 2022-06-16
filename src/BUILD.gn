@@ -12,7 +12,6 @@ group("tests") {
     "lib:tests",
     "local_aggregation_1_1:tests",
     "logger:tests",
-    "observation_store:tests",
     "public:tests",
     "registry:tests",
     "system_data:unittests",

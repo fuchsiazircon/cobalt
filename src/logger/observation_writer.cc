@@ -8,9 +8,9 @@
 #include <utility>
 
 #include "src/logging.h"
-#include "src/observation_store/observation_store.h"
 #include "src/pb/observation.pb.h"
 #include "src/tracing.h"
+#include "src/uploader/shipping_manager.h"
 
 namespace cobalt::logger {
 
@@ -27,28 +27,22 @@ Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& o
 
   AddRandomId(observation.get());
 
-  Status store_status;
+  Envelope envelope;
+  ObservationBatch* batch = envelope.add_batch();
+  *batch->mutable_meta_data() = *metadata;
   if (observation_encrypter_) {
-    auto encrypted_observation = std::make_unique<EncryptedMessage>();
-    if (!observation_encrypter_->Encrypt(*observation, encrypted_observation.get())) {
+    auto encrypted_observation = batch->add_encrypted_observation();
+    if (!observation_encrypter_->Encrypt(*observation, encrypted_observation)) {
       Status result(StatusCode::INTERNAL, "Encryption of an Observation failed.");
       LOG(ERROR) << result;
       return result;
     }
-    store_status = observation_store_.StoreObservation(std::move(encrypted_observation),
-                                                       std::move(metadata), is_contribution);
-  } else {
-    // Make a copy of |observation| to add to the store.
-    store_status = observation_store_.StoreObservation(std::make_unique<Observation>(*observation),
-                                                       std::move(metadata), is_contribution);
   }
+  Status store_status = shipping_manager_->SendEnvelopeToBackend(envelope);
   if (!store_status.ok()) {
     LOG_FIRST_N(ERROR, 10) << "ObservationStore::StoreObservation() failed with status: "
                            << store_status;
     return store_status;
-  }
-  if (update_recipient_) {
-    update_recipient_->NotifyObservationsAdded();
   }
   return Status::OkStatus();
 }

@@ -126,8 +126,6 @@ source_set("observation_writer") {
     "$cobalt_root/src:tracing",
     "$cobalt_root/src/lib/crypto_util",
     "$cobalt_root/src/lib/util:encrypted_message_util",
-    "$cobalt_root/src/observation_store",
-    "$cobalt_root/src/observation_store:observation_store_update_recipient",
     "$cobalt_root/src/pb",
   ]
 }
@@ -298,8 +296,6 @@ source_set("logger_test_utils") {
     "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/lib/util:encrypted_message_util",
     "$cobalt_root/src/lib/util:posix_file_system",
-    "$cobalt_root/src/observation_store",
-    "$cobalt_root/src/observation_store:observation_store_update_recipient",
     "$cobalt_root/src/public/lib:status",
     "$cobalt_root/src/registry:project_configs",
     "$cobalt_root/src/system_data:client_secret",
