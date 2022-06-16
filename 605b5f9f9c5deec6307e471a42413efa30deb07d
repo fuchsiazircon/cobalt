@@ -46,6 +46,30 @@
       },
       "revId": "605b5f9f9c5deec6307e471a42413efa30deb07d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d56bd7_87ead323",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-06-16T17:45:59Z",
+      "side": 1,
+      "message": "I added a check to the registry validator, and also mentioned this requirement in the comments.",
+      "parentUuid": "dcbc5c93_7a6506c1",
+      "range": {
+        "startLine": 1105,
+        "startChar": 2,
+        "endLine": 1108,
+        "endChar": 27
+      },
+      "revId": "605b5f9f9c5deec6307e471a42413efa30deb07d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
