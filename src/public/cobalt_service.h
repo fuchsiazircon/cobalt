@@ -22,7 +22,6 @@
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logger/undated_event_manager.h"
-#include "src/observation_store/observation_store.h"
 #include "src/pb/metadata_builder.h"
 #include "src/public/cobalt_config.h"
 #include "src/public/cobalt_service_interface.h"
@@ -119,31 +118,21 @@ class CobaltService : public CobaltServiceInterface {
     return event_aggregator_manager_.num_runs();
   }
 
-  [[nodiscard]] uint64_t num_observations_added() const override {
-    return observation_store_->num_observations_added();
-  }
+  [[nodiscard]] uint64_t num_observations_added() const override { return 0; }
 
   [[nodiscard]] std::vector<uint64_t> num_observations_added_for_reports(
       const std::vector<lib::ReportIdentifier> &report_specs) const override {
-    return observation_store_->num_observations_added_for_reports(report_specs);
+    return std::vector<uint64_t>();
   }
 
-  void ShippingRequestSendSoon(const SendCallback &send_callback) override {
-    shipping_manager_->RequestSendSoon(send_callback);
-  }
+  void ShippingRequestSendSoon(const SendCallback &send_callback) override {}
 
-  void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {
-    shipping_manager_->WaitUntilIdle(max_wait);
-  }
+  void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {}
 
   void ShutDown() override { local_aggregation_.ShutDown(); }
 
-  [[nodiscard]] size_t num_shipping_send_attempts() const override {
-    return shipping_manager_->num_send_attempts();
-  }
-  [[nodiscard]] size_t num_shipping_failed_attempts() const override {
-    return shipping_manager_->num_failed_attempts();
-  }
+  [[nodiscard]] size_t num_shipping_send_attempts() const override { return 0; }
+  [[nodiscard]] size_t num_shipping_failed_attempts() const override { return 0; }
 
   bool has_internal_logger() const { return internal_logger_ != nullptr; }
 
@@ -154,7 +143,6 @@ class CobaltService : public CobaltServiceInterface {
   // These three methods are used by TestApp (internal::RealLoggerFactory) and shouldn't be used
   // elsewhere.
   friend class internal::RealLoggerFactory;
-  observation_store::ObservationStore &observation_store() { return *observation_store_; }
   local_aggregation::EventAggregatorManager *event_aggregator_manager() {
     return &event_aggregator_manager_;
   }
@@ -166,7 +154,6 @@ class CobaltService : public CobaltServiceInterface {
   system_data::SystemData system_data_;
   logger::ProjectContextFactory global_project_context_factory_;
   std::unique_ptr<DiagnosticsInterface> diagnostics_;
-  std::unique_ptr<observation_store::ObservationStore> observation_store_;
   std::unique_ptr<util::EncryptedMessageMaker> encrypt_to_analyzer_;
   std::unique_ptr<util::EncryptedMessageMaker> encrypt_to_shuffler_;
   std::unique_ptr<uploader::ShippingManager> shipping_manager_;

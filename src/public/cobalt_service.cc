@@ -13,9 +13,6 @@
 #include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
-#include "src/observation_store/file_observation_store.h"
-#include "src/observation_store/memory_observation_store.h"
-#include "src/observation_store/observation_store.h"
 #include "src/pb/metadata_builder.h"
 #include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/registry_identifiers.h"
@@ -27,17 +24,6 @@
 namespace cobalt {
 
 namespace {
-
-std::unique_ptr<observation_store::ObservationStore> NewObservationStore(
-    const CobaltConfig &cfg, util::FileSystem &fs, DiagnosticsInterface *diagnostics) {
-  if (cfg.use_memory_observation_store) {
-    return std::make_unique<observation_store::MemoryObservationStore>(
-        cfg.max_bytes_per_event, cfg.max_bytes_per_envelope, cfg.max_bytes_total);
-  }
-  return std::make_unique<observation_store::FileObservationStore>(
-      cfg.max_bytes_per_event, cfg.max_bytes_per_envelope, cfg.max_bytes_total, fs, diagnostics,
-      cfg.observation_store_directory, "V1 FileObservationStore");
-}
 
 std::unique_ptr<util::EncryptedMessageMaker> GetEncryptToAnalyzer(CobaltConfig *cfg) {
   if (cfg->target_pipeline->analyzer_encryption_key()) {
@@ -60,11 +46,11 @@ std::unique_ptr<util::EncryptedMessageMaker> GetEncryptToShuffler(
 }
 
 std::unique_ptr<uploader::ShippingManager> NewShippingManager(
-    CobaltConfig *cfg, util::FileSystem &fs, observation_store::ObservationStore &observation_store,
-    DiagnosticsInterface *diagnostics, util::EncryptedMessageMaker *encrypt_to_analyzer,
+    CobaltConfig *cfg, util::FileSystem &fs, DiagnosticsInterface *diagnostics,
+    util::EncryptedMessageMaker *encrypt_to_analyzer,
     const std::unique_ptr<util::EncryptedMessageMaker> &encrypt_to_shuffler) {
   if (cfg->target_pipeline->environment() == system_data::Environment::LOCAL) {
-    return std::make_unique<uploader::LocalShippingManager>(observation_store, encrypt_to_analyzer,
+    return std::make_unique<uploader::LocalShippingManager>(encrypt_to_analyzer,
                                                             cfg->local_shipping_manager_path, fs);
   }
 
@@ -78,9 +64,7 @@ std::unique_ptr<uploader::ShippingManager> NewShippingManager(
   }
 
   auto shipping_manager = std::make_unique<uploader::ClearcutV1ShippingManager>(
-      uploader::UploadScheduler(cfg->upload_schedule_cfg), observation_store,
-      encrypt_to_shuffler.get(), encrypt_to_analyzer, std::move(clearcut_uploader),
-      std::move(cfg->activity_listener), diagnostics,
+      encrypt_to_shuffler.get(), encrypt_to_analyzer, std::move(clearcut_uploader), diagnostics,
       system_data::ConfigurationData(cfg->target_pipeline->environment()).GetLogSourceId(),
       cfg->target_pipeline->clearcut_max_retries(), cfg->api_key);
 
@@ -107,14 +91,13 @@ CobaltService::CobaltService(CobaltConfig cfg,
                    cfg.build_type, cfg.experiment_tokens, cfg.experiment_ids),
       global_project_context_factory_(std::move(global_project_context_factory)),
       diagnostics_(std::move(cfg.diagnostics)),
-      observation_store_(NewObservationStore(cfg, *fs_, diagnostics_.get())),
       encrypt_to_analyzer_(GetEncryptToAnalyzer(&cfg)),
       encrypt_to_shuffler_(GetEncryptToShuffler(cfg.target_pipeline.get())),
-      shipping_manager_(NewShippingManager(&cfg, *fs_, *observation_store_, diagnostics_.get(),
+      shipping_manager_(NewShippingManager(&cfg, *fs_, diagnostics_.get(),
                                            encrypt_to_analyzer_.get(), encrypt_to_shuffler_)),
       metadata_builder_(system_data_, cfg.validated_clock, cfg.system_data_cache_path, *fs_),
       logger_encoder_(cfg.client_secret, metadata_builder_),
-      observation_writer_(*observation_store_, shipping_manager_.get(), encrypt_to_analyzer_.get()),
+      observation_writer_(shipping_manager_.get(), encrypt_to_analyzer_.get()),
       civil_time_converter_(util::WrapNotNullUniquePtrOrDefault<util::UtcTimeConverter>(
           std::move(cfg.civil_time_converter))),
       event_aggregator_manager_(cfg, *fs_, logger_encoder_, observation_writer_, metadata_builder_),
@@ -135,13 +118,9 @@ CobaltService::CobaltService(CobaltConfig cfg,
   } else {
     // Set up internal metrics for various components.
     shipping_manager_->ResetInternalMetrics(internal_metrics_.get());
-    observation_store_->ResetInternalMetrics(internal_metrics_.get());
     system_data_.ResetInternalMetrics(internal_metrics_.get());
     event_aggregator_manager_.ResetInternalMetrics(internal_metrics_.get());
     local_aggregation_.ResetInternalMetrics(internal_metrics_.get());
-  }
-  if (start_worker_threads_) {
-    shipping_manager_->Start();
   }
 }
 
@@ -214,30 +193,22 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
   switch (policy) {
     case CobaltService::DataCollectionPolicy::COLLECT_AND_UPLOAD:
       LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy COLLECT_AND_UPLOAD";
-      observation_store_->Disable(false);
       event_aggregator_manager_.Disable(false);
       local_aggregation_.Disable(false);
-      shipping_manager_->Disable(false);
       break;
     case CobaltService::DataCollectionPolicy::DO_NOT_UPLOAD:
       LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy DO_NOT_UPLOAD";
-      observation_store_->Disable(false);
       event_aggregator_manager_.Disable(false);
       local_aggregation_.Disable(false);
-      shipping_manager_->Disable(true);
       break;
     case CobaltService::DataCollectionPolicy::DO_NOT_COLLECT:
       LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy DO_NOT_COLLECT";
-      observation_store_->Disable(true);
-      observation_store_->DeleteData();
-
       event_aggregator_manager_.Disable(true);
       event_aggregator_manager_.DeleteData();
 
       local_aggregation_.Disable(true);
       local_aggregation_.DeleteData();
 
-      shipping_manager_->Disable(true);
       break;
   }
 }

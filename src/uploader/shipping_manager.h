@@ -21,12 +21,9 @@
 #include "src/lib/util/protected_fields.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logging.h"
-#include "src/observation_store/observation_store.h"
-#include "src/observation_store/observation_store_update_recipient.h"
-#include "src/public/activity_listener_interface.h"
+#include "src/pb/envelope.pb.h"
 #include "src/public/diagnostics_interface.h"
 #include "src/system_data/configuration_data.h"
-#include "src/uploader/upload_scheduler.h"
 
 namespace cobalt::uploader {
 
@@ -51,91 +48,12 @@ namespace cobalt::uploader {
 // expedite a send operation.
 //
 // Usually a single ShippingManager will be constructed for a device.
-class ShippingManager : public observation_store::ObservationStoreUpdateRecipient {
+class ShippingManager {
  public:
   // Constructor
-  //
-  // upload_scheduler: This controls the ShippingManager's behavior with
-  // respect to scheduling sends.
-  //
-  // observation_store: The ObservationStore from which Envelopes will be
-  // retrieved.
-  //
-  // encrypt_to_analyzer: An EncryptedMessageMaker that will be used to encrypt the observations in
-  // an envelope before sending. TODO(fxbug.dev/3842): add nullptr check once storing
-  // unencrypted observations is enabled.
-  //
-  // activity_listener: An interface that provides access to the device activity state. If this
-  // value is set the ShippingManager will try to avoid upload and encryption while the device
-  // is active. Defaults to null.
-  ShippingManager(const UploadScheduler& upload_scheduler,
-                  observation_store::ObservationStore& observation_store,
-                  util::EncryptedMessageMaker* encrypt_to_analyzer,
-                  std::unique_ptr<ActivityListenerInterface> activity_listener = nullptr);
+  ShippingManager();
 
-  // The destructor will stop the worker thread and wait for it to stop
-  // before exiting.
-  ~ShippingManager() override;
-
-  // Starts the worker thread. Destruct this instance to stop the worker thread.
-  // This method must be invoked exactly once.
-  void Start();
-
-  // Invoke this each time an Observation is added to the ObservationStore.
-  void NotifyObservationsAdded() override;
-
-  // Register a request with the ShippingManager for an expedited send. The
-  // ShippingManager's worker thread will try to send all of the accumulated,
-  // unsent Observations as soon as possible but not sooner than |min_interval|
-  // seconds after the previous send operation has completed.
-  void RequestSendSoon();
-
-  using SendCallback = std::function<void(bool)>;
-
-  // A version of RequestSendSoon() that provides feedback about the send.
-  // |send_callback| will be invoked with the result of the requested send
-  // attempt. More precisely, send_callback will be invoked after the
-  // ShippingManager has attempted to send all of the Observations that were
-  // added to the ObservationStore. It will be invoked with true if all such
-  // Observations were succesfully sent. It will be invoked with false if some
-  // Observations were not able to be sent, but the status of any particular
-  // Observation may not be determined. This is useful mainly in tests.
-  void RequestSendSoon(const SendCallback& send_callback);
-
-  // Blocks for |max_wait| seconds or until the worker thread has successfully
-  // sent all previously added Observations and is idle, waiting for more
-  // Observations to be added. This method is most useful if it can be arranged
-  // that there are no concurrent invocations of NotifyObservationsAdded() (for
-  // example in a test) because such concurrent invocations may cause the idle
-  // state to never be entered.
-  void WaitUntilIdle(std::chrono::seconds max_wait);
-
-  // Blocks for |max_wait| seconds or until the worker thread is in the state
-  // where there are Observations to be sent but it is waiting for the
-  // next scheduled send time. This method is most useful if it can be
-  // arranged that there are no concurrent invocations of RequestSendSoon()
-  // (for example in a test) because such concurrent invocations might cause
-  // that state to never be entered.
-  void WaitUntilWorkerWaiting(std::chrono::seconds max_wait);
-
-  // Blocks for |max_wait| seconds or until the worker thread is in the state
-  // where there are Observations to be sent, but have not been sent because the
-  // device is in an ACTIVE state. This method is most useful if it can be
-  // arranged that there are no concurrent invocations of RequestSendSoon()
-  // (for example in a test) because such concurrent invocations might cause
-  // that state to never be entered.
-  void WaitUntilWorkerWaitingIdleDevice(std::chrono::seconds max_wait);
-
-  // These diagnostic stats are mostly useful in a testing environment but
-  // may possibly prove useful in production also.
-  size_t num_send_attempts() const;
-  size_t num_failed_attempts() const;
-  size_t num_delayed_sends() const;
-  cobalt::Status last_send_status() const;
-
-  // Disable allows enabling/disabling the ShippingManager. When the ShippingManager is disabled,
-  // all calls to SendAllEnvelopes will return immediately without uploading any data.
-  void Disable(bool is_disabled);
+  virtual ~ShippingManager() = default;
 
   // Resets the internal metrics for the ShippingManager and the ClearcutUploader to use the
   // provided logger.
@@ -152,45 +70,14 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // this is an instance of.
   virtual Impl impl() const { return OTHER; }
 
+  // Invoked by SendAllEnvelopes() to actually perform the send..
+  virtual Status SendEnvelopeToBackend(Envelope&) = 0;
+
  private:
   friend class ClearcutV1ShippingManager;
   friend class LocalShippingManager;
 
-  util::EncryptedMessageMaker* encrypt_to_analyzer_;
   logger::InternalMetricsPtr internal_metrics_;
-
-  // Has the ShippingManager been shut down?
-  bool shut_down() const;
-
-  // True if the device state is known and currently ACTIVE.
-  bool device_active();
-
-  // Causes the ShippingManager to shut down. Any active sends will be canceled.
-  // All condition variables will be notified in order to wake up any waiting
-  // threads. The worker thread will exit as soon as it can.
-  //
-  // It then waits for the background thread to end.
-  void ShutDownAndJoin();
-
-  // Causes the ShippingManager to shut down. Any active sends will be canceled.
-  // All condition variables will be notified in order to wake up any waiting
-  // threads. The worker thread will exit as soon as it can.
-  void ShutDown();
-
-  // The main method run by the worker thread. Executes a loop that
-  // exits when ShutDown() is invoked.
-  void Run();
-
-  // Helper method used by Run(). Does not assume mutex_ lock is held.
-  //
-  // N.B. If the ShippingManager has been disabled (protected_fields_.is_disabled == true), this
-  // method will do nothing, and will return immediately.
-  void SendAllEnvelopes();
-
-  // Invoked by SendAllEnvelopes() to actually perform the send..
-  virtual std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder>
-  SendEnvelopeToBackend(
-      std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> envelope_to_send) = 0;
 
   // Returns a name for this ShippingManager. Useful for log messages in cases
   // where the system is working with more than one.
@@ -200,77 +87,6 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // C++ runtime error indicated by a crash printing the message
   // "Pure virtual function called!"
   [[nodiscard]] virtual std::string name() const { return "ShippingManager"; }
-
-  UploadScheduler upload_scheduler_;
-
-  // Variables accessed only by the worker thread. These are not
-  // protected by a mutex.
-  std::chrono::system_clock::time_point next_scheduled_send_time_;
-
-  // The background worker thread that runs the method "Run()."
-  std::thread worker_thread_;
-
-  // The activity listener provides information on the device state to avoid uploading while the
-  // device is active. If the activity listener is unset, we upload regardless of the state.
-  std::unique_ptr<ActivityListenerInterface> activity_listener_;
-
-  // A struct that contains all the fields we want protected by a mutex.
-  struct UnprotectedFields {
-    explicit UnprotectedFields(observation_store::ObservationStore& store)
-        : observation_store(store) {}
-
-    bool expedited_send_requested = false;
-
-    // The queue of callbacks that will be invoked when the next send
-    // attempt completes.
-    std::vector<SendCallback> send_callback_queue;
-
-    // Set shut_down to true in order to stop "Run()".
-    bool shut_down = false;
-
-    // We initialize idle and waiting_for_schedule to true because initially the worker thread isn't
-    // even started so WaitUntilIdle() and WaitUntilWorkerWaiting() should return immediately if
-    // invoked. We will set them to false in Start().
-    bool idle = true;
-    bool waiting_for_schedule = true;
-
-    // If true, the ShippingManager tried to send envelopes while the device
-    // was ACTIVE and is waiting for device to switch states before sending. The
-    // ShippingManager will only delay one consecutive upload at a time.
-    bool waiting_for_idle_device = false;
-
-    // These diagnostic stats are mostly useful in a testing environment but
-    // may possibly prove useful in production also.
-    size_t num_send_attempts = 0;
-    size_t num_failed_attempts = 0;
-    size_t num_delayed_sends = 0;
-    cobalt::Status last_send_status;
-
-    bool is_disabled = false;
-    observation_store::ObservationStore& observation_store;
-
-    std::condition_variable_any add_observation_notifier;
-    std::condition_variable_any expedited_send_notifier;
-    std::condition_variable_any shutdown_notifier;
-    std::condition_variable_any idle_notifier;
-    std::condition_variable_any waiting_for_schedule_notifier;
-    std::condition_variable_any waiting_for_idle_device_notifier;
-
-    [[nodiscard]] bool ObservationsAvailable() const {
-      return !observation_store.Empty() && !is_disabled;
-    }
-  };
-  using Fields = util::ProtectedFields<UnprotectedFields>;
-
-  Fields protected_fields_;
-
-  // Does the work of RequestSendSoon() and assumes that the fields->mutex lock
-  // is held.
-  void RequestSendSoonLockHeld(Fields::LockedFieldsPtr* fields);
-
-  // InvokeSendCallbacksLockHeld invokes all SendCallbacks in
-  // send_callback_queue, and also clears the send_callback_queue list.
-  void InvokeSendCallbacksLockHeld(Fields::LockedFieldsPtr* fields, bool success);
 };
 
 // A concrete subclass of ShippingManager for sending data to Clearcut, which
@@ -281,20 +97,13 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
 class ClearcutV1ShippingManager : public ShippingManager {
  public:
   ClearcutV1ShippingManager(
-      const UploadScheduler& upload_scheduler,
-      observation_store::ObservationStore& observation_store,
       util::EncryptedMessageMaker* encrypt_to_shuffler,
       util::EncryptedMessageMaker* encrypt_to_analyzer,
       std::unique_ptr<lib::clearcut::ClearcutUploaderInterface> clearcut,
-      std::unique_ptr<ActivityListenerInterface> activity_listener,
       DiagnosticsInterface* diagnostics,
       int32_t log_source_id = system_data::defaultConfigurationData.GetLogSourceId(),
       size_t max_attempts_per_upload = lib::clearcut::kMaxRetries,
       std::string api_key = "cobalt-default-api-key");
-
-  // The destructor will stop the worker thread and wait for it to stop
-  // before exiting.
-  ~ClearcutV1ShippingManager() override { ShutDownAndJoin(); }
 
   // Resets the internal metrics for the ShippingManager and the ClearcutUploader to use the
   // provided logger.
@@ -308,9 +117,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
   }
 
  private:
-  std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> SendEnvelopeToBackend(
-      std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> envelope_to_send)
-      override;
+  Status SendEnvelopeToBackend(Envelope& envelope_to_send) override;
 
   Status SendEnvelopeToClearcutDestination(const Envelope& envelope, size_t envelope_size);
 
@@ -333,21 +140,14 @@ class ClearcutV1ShippingManager : public ShippingManager {
 // A concrete subclass of ShippingManager for capturing data locally to a file.
 class LocalShippingManager : public ShippingManager {
  public:
-  LocalShippingManager(observation_store::ObservationStore& observation_store,
-                       util::EncryptedMessageMaker* encrypt_to_analyzer,
+  LocalShippingManager(util::EncryptedMessageMaker* encrypt_to_analyzer,
                        std::string output_file_path, util::FileSystem& fs);
-
-  // The destructor will stop the worker thread and wait for it to stop
-  // before exiting.
-  ~LocalShippingManager() override { ShutDownAndJoin(); }
 
   // We don't want to track internal metrics for LocalShippingManager
   void ResetInternalMetrics(logger::InternalMetrics* internal_metrics) override {}
 
  private:
-  std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> SendEnvelopeToBackend(
-      std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> envelope_to_send)
-      override;
+  Status SendEnvelopeToBackend(Envelope& envelope_to_send) override;
 
   [[nodiscard]] std::string name() const override { return "LocalShippingManager"; }
 
