@@ -22,6 +22,30 @@
       },
       "revId": "605b5f9f9c5deec6307e471a42413efa30deb07d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbc5c93_7a6506c1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-06-16T00:49:43Z",
+      "side": 1,
+      "message": "Thanks for reminding me. I had meant to add some registry checks that the sparse_output is not set on privacy enabled reports. I\u0027ll do that and then resolve this comment.",
+      "parentUuid": "2dfb4c20_bcb5105a",
+      "range": {
+        "startLine": 1105,
+        "startChar": 2,
+        "endLine": 1108,
+        "endChar": 27
+      },
+      "revId": "605b5f9f9c5deec6307e471a42413efa30deb07d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
