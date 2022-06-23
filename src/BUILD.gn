@@ -28,7 +28,6 @@ source_set("logging") {
   if (is_fuchsia_tree) {
     public_deps = [
       "//sdk/lib/syslog/cpp",
-      "//sdk/lib/syslog/cpp:backend_legacy",
     ]
   } else {
     public_deps = [ "//third_party/glog" ]
