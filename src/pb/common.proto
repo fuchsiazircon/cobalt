@@ -2,10 +2,15 @@ syntax = "proto3";
 
 package cobalt;
 
-
+import "storage/datapol/annotations/proto/semantic_annotations.proto";
 
 option java_multiple_files = true;
 option java_package = "com.google.cobalt";
+option (datapol.file_vetting_status) = "latest";
+
+// BEGIN_GOOGLE_INTERNAL
+option go_api_flag = "OPEN_TO_OPAQUE_HYBRID";
+// END_GOOGLE_INTERNAL
 
 ////////////////////////////////////////////////////////////////////////////////
 // NOTE: This file is used by the Cobalt client and the Cobalt servers.
@@ -21,12 +26,18 @@ message ExperimentToken {
   // The experiments namespace is the namespace containing the experiment ids to
   // fetch.
 
+  // BEGIN_GOOGLE_INTERNAL
+  // For Android clients, this field contains a Phenotype config package.
+  // END_GOOGLE_INTERNAL
   string ns = 1;
 
   // An experiments token that can be decoded to a list of experiment ids and
   // experiment states.
 
-  bytes token = 2;
+  // BEGIN_GOOGLE_INTERNAL
+  // For Android clients, this field contains a Phenotype experiments token.
+  // END_GOOGLE_INTERNAL
+  bytes token = 2 [(datapol.semantic_type) = ST_EXPERIMENT_ID];
 }
 
 // A SystemProfile describes the client system on which an Observation is
@@ -78,7 +89,13 @@ message SystemProfile {
   // The use of this field is system-specific. For example on Fuchsia it is the
   // build version (aka OS version) with a value that looks like
   // "0.20200114.1.1".
-  string system_version = 8;
+  string system_version = 8 [(datapol.semantic_type) = ST_SOFTWARE_ID];
+
+  // This is a string representing the version of the app sending information.
+  // The use and format is application-specific. The main anticipated use of
+  // this field is for experiments and debugging. I.e. to figure out if an
+  // issue is version-specific or not.
+  string app_version = 14;
 
   // This is a string representation of the current channel. It is an arbitrary
   // string that depends on the system. For example on Fuchsia some possible
@@ -89,8 +106,7 @@ message SystemProfile {
   //
   // The value '<unknown>' means the system explicitly notified Cobalt it did
   // not know the channel.
-
-  string channel = 9;
+  string channel = 9 [(datapol.semantic_type) = ST_SOFTWARE_ID];
 
   // This is a string representation of the current realm. Realm is a software-
   // distribution identifier that is more general than |channel|. A realm
@@ -104,7 +120,11 @@ message SystemProfile {
   // The value '<unknown>' means the system explicitly notified Cobalt it did
   // not know the channel.
   //
-  string realm = 10;
+  // BEGIN_GOOGLE_INTERNAL
+  // In the current embedding of Cobalt into Fuchsia we plan to use this field
+  // for an Omaha AppID.
+  // END_GOOGLE_INTERNAL
+  string realm = 10 [(datapol.semantic_type) = ST_SOFTWARE_ID];
 
   // An enumerated representation of the current build type.
   //
@@ -122,7 +142,7 @@ message SystemProfile {
   // This field should only contain experiments specified in the report
   // definition associated with this system profile.
   repeated int64 experiment_ids = 13
-     ;
+      [(datapol.semantic_type) = ST_EXPERIMENT_ID];
 
   reserved 6, 7;
   reserved "build_level", "experiments";

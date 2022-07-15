@@ -96,6 +96,7 @@ void PopulateBoardName(SystemProfile* profile) {}
 // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 SystemData::SystemData(const std::string& product_name, const std::string& board_name_suggestion,
                        ReleaseStage release_stage, const std::string& version,
+                       const std::string& app_version,
                        SystemProfile::BuildType build_type,
                        const std::vector<ExperimentToken>& experiment_tokens,
                        const std::vector<int64_t>& experiment_ids)
@@ -103,6 +104,7 @@ SystemData::SystemData(const std::string& product_name, const std::string& board
   system_profile_.set_product_name(product_name);
   system_profile_.set_board_name(board_name_suggestion);
   system_profile_.set_system_version(version);
+  system_profile_.set_app_version(app_version);
   system_profile_.set_build_type(build_type);
   system_profile_.set_realm("<unset>");
   system_profile_.set_channel("<unset>");
