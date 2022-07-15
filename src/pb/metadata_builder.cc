@@ -231,6 +231,9 @@ void MetadataBuilder::FilteredSystemProfile(const ReportDefinition& report,
       case SystemProfileField::SYSTEM_VERSION:
         profile_out->set_system_version(profile_in.system_version());
         break;
+      case SystemProfileField::APP_VERSION:
+        profile_out->set_app_version(profile_in.app_version());
+        break;
       case SystemProfileField::CHANNEL:
         profile_out->set_channel(profile_in.channel());
         break;
@@ -308,7 +311,7 @@ void MetadataBuilder::CleanupBefore(std::chrono::hours hours_ago) {
   std::chrono::system_clock::time_point delete_before = *now - hours_ago;
   uint32_t delete_before_timestamp = util::ToUnixSeconds(delete_before);
 
-  google::protobuf::RepeatedPtrField<SystemProfileSnapshot> kept_snapshots;
+  proto2::RepeatedPtrField<SystemProfileSnapshot> kept_snapshots;
   auto history = system_profile_history_.lock();
   for (SystemProfileSnapshot& snapshot : *history->mutable_snapshots()) {
     if (snapshot.timestamp() >= delete_before_timestamp) {
