@@ -22,6 +22,7 @@ class FakeSystemData : public SystemDataInterface {
     system_profile_.set_arch(SystemProfile::ARM_64);
     system_profile_.set_board_name("Testing Board");
     system_profile_.set_product_name("Testing Product");
+    system_profile_.set_app_version("Testing App Version");
     system_profile_.set_realm("Testing Realm");
     system_profile_.set_channel("Testing Channel");
     system_profile_.add_experiment_ids(1);

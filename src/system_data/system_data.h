@@ -75,7 +75,7 @@ class SystemData : public SystemDataInterface {
   //
   // |board_name_suggestion|: A suggestion for the value to use for the
   // |board_name| field of the embedded SystemProfile. This may be ignored if
-  // SystemData is able to determine the boardh name directly. A value of ""
+  // SystemData is able to determine the board name directly. A value of ""
   // indicates that the caller has no information about board name, so one
   // should be guessed.
   //
@@ -91,11 +91,16 @@ class SystemData : public SystemDataInterface {
   // ids.
   //
   // |experiment_ids|: A list of experiments that are active on the device.
+  //
+  // |app_version|: The version of the running app. The use and format is application-specific.
+  // The main anticipated use of this field is for experiments and debugging. I.e. to figure out
+  // if an issue is version-specific or not.
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "",
              SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE,
              const std::vector<ExperimentToken>& experiment_tokens = {},
-             const std::vector<int64_t>& experiment_ids = {});
+             const std::vector<int64_t>& experiment_ids = {},
+             const std::string& app_version = "");
 
   ~SystemData() override = default;
 
