@@ -93,6 +93,7 @@ class SystemData : public SystemDataInterface {
   // |experiment_ids|: A list of experiments that are active on the device.
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "",
+             const std::string& app_version = "",
              SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE,
              const std::vector<ExperimentToken>& experiment_tokens = {},
              const std::vector<int64_t>& experiment_ids = {});
