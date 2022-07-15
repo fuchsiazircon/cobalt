@@ -98,12 +98,14 @@ SystemData::SystemData(const std::string& product_name, const std::string& board
                        ReleaseStage release_stage, const std::string& version,
                        SystemProfile::BuildType build_type,
                        const std::vector<ExperimentToken>& experiment_tokens,
-                       const std::vector<int64_t>& experiment_ids)
+                       const std::vector<int64_t>& experiment_ids,
+                       const std::string& app_version)
     : release_stage_(release_stage) {
   system_profile_.set_product_name(product_name);
   system_profile_.set_board_name(board_name_suggestion);
   system_profile_.set_system_version(version);
   system_profile_.set_build_type(build_type);
+  system_profile_.set_app_version(app_version);
   system_profile_.set_realm("<unset>");
   system_profile_.set_channel("<unset>");
 
