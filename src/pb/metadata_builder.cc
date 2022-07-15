@@ -2,24 +2,24 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/pb/metadata_builder.h"
+#include "third_party/tq_cobalt/src/pb/metadata_builder.h"
 
 #include <stdint.h>
 
 #include <chrono>
 #include <set>
 
-#include "google/protobuf/repeated_field.h"
-#include "src/lib/util/clock.h"
-#include "src/lib/util/consistent_proto_store.h"
-#include "src/lib/util/datetime_util.h"
-#include "src/logging.h"
-#include "src/pb/common.pb.h"
-#include "src/pb/system_data_history.pb.h"
-#include "src/registry/metric_definition.pb.h"
-#include "src/registry/report_definition.pb.h"
-#include "src/registry/window_size.pb.h"
-#include "src/system_data/system_data.h"
+#include "net/proto2/public/repeated_field.h"
+#include "third_party/tq_cobalt/src/lib/util/clock.h"
+#include "third_party/tq_cobalt/src/lib/util/consistent_proto_store.h"
+#include "third_party/tq_cobalt/src/lib/util/datetime_util.h"
+#include "base/logging.h"
+#include "logs/proto/googleclient/turquoise/cobalt/common.proto.h"
+#include "third_party/tq_cobalt/src/pb/system_data_history.proto.h"
+#include "third_party/tq_cobalt/src/registry/metric_definition.proto.h"
+#include "third_party/tq_cobalt/src/registry/report_definition.proto.h"
+#include "third_party/tq_cobalt/src/registry/window_size.proto.h"
+#include "third_party/tq_cobalt/src/system_data/system_data.h"
 
 namespace cobalt {
 
@@ -231,6 +231,9 @@ void MetadataBuilder::FilteredSystemProfile(const ReportDefinition& report,
       case SystemProfileField::SYSTEM_VERSION:
         profile_out->set_system_version(profile_in.system_version());
         break;
+      case SystemProfileField::APP_VERSION:
+        profile_out->set_app_version(profile_in.app_version());
+        break;
       case SystemProfileField::CHANNEL:
         profile_out->set_channel(profile_in.channel());
         break;
@@ -308,7 +311,7 @@ void MetadataBuilder::CleanupBefore(std::chrono::hours hours_ago) {
   std::chrono::system_clock::time_point delete_before = *now - hours_ago;
   uint32_t delete_before_timestamp = util::ToUnixSeconds(delete_before);
 
-  google::protobuf::RepeatedPtrField<SystemProfileSnapshot> kept_snapshots;
+  proto2::RepeatedPtrField<SystemProfileSnapshot> kept_snapshots;
   auto history = system_profile_history_.lock();
   for (SystemProfileSnapshot& snapshot : *history->mutable_snapshots()) {
     if (snapshot.timestamp() >= delete_before_timestamp) {

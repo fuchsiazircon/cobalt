@@ -2,24 +2,24 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/pb/metadata_builder.h"
+#include "third_party/tq_cobalt/src/pb/metadata_builder.h"
 
 #include <chrono>
 #include <memory>
 
-#include <gtest/gtest.h>
+#include "testing/base/public/gunit.h"
 
-#include "absl/strings/str_cat.h"
-#include "src/lib/util/clock.h"
-#include "src/lib/util/datetime_util.h"
-#include "src/lib/util/posix_file_system.h"
-#include "src/lib/util/testing/test_posix_file_system.h"
-#include "src/lib/util/testing/test_with_files.h"
-#include "src/logger/project_context.h"
-#include "src/logging.h"
-#include "src/registry/metric_definition.pb.h"
-#include "src/registry/report_definition.pb.h"
-#include "src/system_data/fake_system_data.h"
+#include "third_party/absl/strings/str_cat.h"
+#include "third_party/tq_cobalt/src/lib/util/clock.h"
+#include "third_party/tq_cobalt/src/lib/util/datetime_util.h"
+#include "third_party/tq_cobalt/src/lib/util/posix_file_system.h"
+#include "third_party/tq_cobalt/src/lib/util/testing/test_posix_file_system.h"
+#include "third_party/tq_cobalt/src/lib/util/testing/test_with_files.h"
+#include "third_party/tq_cobalt/src/logger/project_context.h"
+#include "base/logging.h"
+#include "third_party/tq_cobalt/src/registry/metric_definition.proto.h"
+#include "third_party/tq_cobalt/src/registry/report_definition.proto.h"
+#include "third_party/tq_cobalt/src/system_data/fake_system_data.h"
 
 namespace cobalt {
 
@@ -94,6 +94,7 @@ TEST_F(MetadataBuilderTest, FiltersAsExpected) {
   report.add_experiment_id(2);
   report.add_system_profile_field(SystemProfileField::BOARD_NAME);
   report.add_system_profile_field(SystemProfileField::PRODUCT_NAME);
+  report.add_system_profile_field(SystemProfileField::APP_VERSION);
   report.add_system_profile_field(SystemProfileField::CHANNEL);
   report.add_system_profile_field(SystemProfileField::EXPERIMENT_IDS);
   report.add_system_profile_field(SystemProfileField::EXPERIMENT_TOKENS);
@@ -109,6 +110,8 @@ TEST_F(MetadataBuilderTest, FiltersAsExpected) {
   EXPECT_EQ(metadata->system_profile().board_name(), system_data_->system_profile().board_name());
   EXPECT_EQ(metadata->system_profile().product_name(),
             system_data_->system_profile().product_name());
+  EXPECT_EQ(metadata->system_profile().app_version(),
+            system_data_->system_profile().app_version());
   EXPECT_EQ(metadata->system_profile().channel(), system_data_->channel());
 
   // Only the one experiment ID listed in the report should be included.

@@ -11,11 +11,11 @@
 #include <utility>
 #include <vector>
 
-#include "src/lib/util/protected_fields.h"
-#include "src/logger/internal_metrics.h"
-#include "src/pb/common.pb.h"
-#include "src/pb/observation_batch.pb.h"
-#include "src/registry/metric_definition.pb.h"
+#include "third_party/tq_cobalt/src/lib/util/protected_fields.h"
+#include "third_party/tq_cobalt/src/logger/internal_metrics.h"
+#include "logs/proto/googleclient/turquoise/cobalt/common.proto.h"
+#include "logs/proto/googleclient/turquoise/cobalt/observation_batch.proto.h"
+#include "third_party/tq_cobalt/src/registry/metric_definition.proto.h"
 
 namespace cobalt::system_data {
 
@@ -93,6 +93,7 @@ class SystemData : public SystemDataInterface {
   // |experiment_ids|: A list of experiments that are active on the device.
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "",
+             const std::string& app_version = "",
              SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE,
              const std::vector<ExperimentToken>& experiment_tokens = {},
              const std::vector<int64_t>& experiment_ids = {});

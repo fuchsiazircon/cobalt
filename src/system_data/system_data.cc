@@ -2,17 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/system_data/system_data.h"
+#include "third_party/tq_cobalt/src/system_data/system_data.h"
 
 #include <cstring>
 #include <map>
 #include <string>
 #include <utility>
 
-#include "src/logger/internal_metrics_config.cb.h"
-#include "src/logging.h"
-#include "src/pb/common.pb.h"
-#include "src/pb/observation_batch.pb.h"
+#include "third_party/tq_cobalt/internal_metrics_config.cb.h"
+#include "base/logging.h"
+#include "logs/proto/googleclient/turquoise/cobalt/common.proto.h"
+#include "logs/proto/googleclient/turquoise/cobalt/observation_batch.proto.h"
 
 namespace cobalt::system_data {
 
@@ -96,6 +96,7 @@ void PopulateBoardName(SystemProfile* profile) {}
 // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 SystemData::SystemData(const std::string& product_name, const std::string& board_name_suggestion,
                        ReleaseStage release_stage, const std::string& version,
+                       const std::string& app_version,
                        SystemProfile::BuildType build_type,
                        const std::vector<ExperimentToken>& experiment_tokens,
                        const std::vector<int64_t>& experiment_ids)
@@ -103,6 +104,7 @@ SystemData::SystemData(const std::string& product_name, const std::string& board
   system_profile_.set_product_name(product_name);
   system_profile_.set_board_name(board_name_suggestion);
   system_profile_.set_system_version(version);
+  system_profile_.set_app_version(app_version);
   system_profile_.set_build_type(build_type);
   system_profile_.set_realm("<unset>");
   system_profile_.set_channel("<unset>");

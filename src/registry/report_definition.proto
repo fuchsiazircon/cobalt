@@ -3,11 +3,14 @@
 // found in the LICENSE file.
 syntax = "proto3";
 
+option java_multiple_files = true;
+option java_package = "com.google.cobalt";
+
 package cobalt;
 
-import "src/registry/aggregation_window.proto";
-import "src/registry/annotations.proto";
-import "src/registry/window_size.proto";
+import "third_party/tq_cobalt/src/registry/aggregation_window.proto";
+import "third_party/tq_cobalt/src/registry/annotations.proto";
+import "third_party/tq_cobalt/src/registry/window_size.proto";
 
 option go_package = "src/registry;config";
 
@@ -1011,6 +1014,7 @@ enum SystemProfileField {
   BUILD_TYPE = 7;
   EXPERIMENT_TOKENS = 8;
   EXPERIMENT_IDS = 9;
+  APP_VERSION = 10;
 }
 
 // ExponentialIntegerBuckets is used to define a partition of the integers into

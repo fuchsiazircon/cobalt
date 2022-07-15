@@ -2,30 +2,30 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/local_aggregation_1_1/local_aggregation.h"
+#include "third_party/tq_cobalt/src/local_aggregation_1_1/local_aggregation.h"
 
 #include <time.h>
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "testing/base/public/gmock.h"
+#include "testing/base/public/gunit.h"
 
-#include "absl/strings/escaping.h"
-#include "absl/strings/str_cat.h"
-#include "src/lib/util/clock.h"
-#include "src/lib/util/testing/test_with_files.h"
-#include "src/local_aggregation_1_1/testing/report_all_test_registry_with_report_all_set.cb.h"
-#include "src/local_aggregation_1_1/testing/report_all_test_registry_with_select_last_set.cb.h"
-#include "src/local_aggregation_1_1/testing/test_registry.cb.h"
-#include "src/logger/event_record.h"
-#include "src/logger/logger_test_utils.h"
-#include "src/logger/observation_writer.h"
-#include "src/logger/project_context_factory.h"
-#include "src/observation_store/observation_store_internal.pb.h"
-#include "src/pb/metadata_builder.h"
-#include "src/public/lib/registry_identifiers.h"
-#include "src/public/lib/statusor/status_macros.h"
-#include "src/system_data/client_secret.h"
-#include "src/system_data/fake_system_data.h"
+#include "third_party/absl/strings/escaping.h"
+#include "third_party/absl/strings/str_cat.h"
+#include "third_party/tq_cobalt/src/lib/util/clock.h"
+#include "third_party/tq_cobalt/src/lib/util/testing/test_with_files.h"
+#include "third_party/tq_cobalt/src/local_aggregation_1_1/testing/report_all_test_registry_with_report_all_set.cb.h"
+#include "third_party/tq_cobalt/src/local_aggregation_1_1/testing/report_all_test_registry_with_select_last_set.cb.h"
+#include "third_party/tq_cobalt/src/local_aggregation_1_1/testing/test_registry.cb.h"
+#include "third_party/tq_cobalt/src/logger/event_record.h"
+#include "third_party/tq_cobalt/src/logger/logger_test_utils.h"
+#include "third_party/tq_cobalt/src/logger/observation_writer.h"
+#include "third_party/tq_cobalt/src/logger/project_context_factory.h"
+#include "third_party/tq_cobalt/src/observation_store/observation_store_internal.proto.h"
+#include "third_party/tq_cobalt/src/pb/metadata_builder.h"
+#include "third_party/tq_cobalt/src/public/lib/registry_identifiers.h"
+#include "third_party/tq_cobalt/src/public/lib/statusor/status_macros.h"
+#include "third_party/tq_cobalt/src/system_data/client_secret.h"
+#include "third_party/tq_cobalt/src/system_data/fake_system_data.h"
 
 namespace cobalt::local_aggregation {
 using ::testing::Contains;
@@ -123,6 +123,8 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
     EXPECT_EQ(metadata->report_id(), report.report_id()) << " for observation: " << observation_num;
     EXPECT_EQ(metadata->day_index(), day_index) << " for observation: " << observation_num;
     EXPECT_EQ(metadata->system_profile().system_version(), system_version)
+        << " for observation: " << observation_num;
+    EXPECT_EQ(metadata->system_profile().app_version(), "")
         << " for observation: " << observation_num;
     EXPECT_EQ(metadata->system_profile().product_name(), "")
         << " for observation: " << observation_num;

@@ -2,27 +2,27 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/public/cobalt_service.h"
+#include "third_party/tq_cobalt/src/public/cobalt_service.h"
 
 #include <memory>
 
-#include "src/lib/util/clock.h"
-#include "src/lib/util/datetime_util.h"
-#include "src/lib/util/encrypted_message_util.h"
-#include "src/lib/util/not_null.h"
-#include "src/logger/internal_metrics_config.cb.h"
-#include "src/logger/project_context.h"
-#include "src/logger/project_context_factory.h"
-#include "src/observation_store/file_observation_store.h"
-#include "src/observation_store/memory_observation_store.h"
-#include "src/observation_store/observation_store.h"
-#include "src/pb/metadata_builder.h"
-#include "src/public/lib/clock_interfaces.h"
-#include "src/public/lib/registry_identifiers.h"
-#include "src/public/lib/statusor/status_macros.h"
-#include "src/public/lib/statusor/statusor.h"
-#include "src/system_data/configuration_data.h"
-#include "src/uploader/shipping_manager.h"
+#include "third_party/tq_cobalt/src/lib/util/clock.h"
+#include "third_party/tq_cobalt/src/lib/util/datetime_util.h"
+#include "third_party/tq_cobalt/src/lib/util/encrypted_message_util.h"
+#include "third_party/tq_cobalt/src/lib/util/not_null.h"
+#include "third_party/tq_cobalt/internal_metrics_config.cb.h"
+#include "third_party/tq_cobalt/src/logger/project_context.h"
+#include "third_party/tq_cobalt/src/logger/project_context_factory.h"
+#include "third_party/tq_cobalt/src/observation_store/file_observation_store.h"
+#include "third_party/tq_cobalt/src/observation_store/memory_observation_store.h"
+#include "third_party/tq_cobalt/src/observation_store/observation_store.h"
+#include "third_party/tq_cobalt/src/pb/metadata_builder.h"
+#include "third_party/tq_cobalt/src/public/lib/clock_interfaces.h"
+#include "third_party/tq_cobalt/src/public/lib/registry_identifiers.h"
+#include "third_party/tq_cobalt/src/public/lib/statusor/status_macros.h"
+#include "third_party/tq_cobalt/src/public/lib/statusor/statusor.h"
+#include "third_party/tq_cobalt/src/system_data/configuration_data.h"
+#include "third_party/tq_cobalt/src/uploader/shipping_manager.h"
 
 namespace cobalt {
 
@@ -104,7 +104,7 @@ CobaltService::CobaltService(CobaltConfig cfg,
     : enable_replacement_metrics_(cfg.enable_replacement_metrics),
       fs_(std::move(cfg.file_system)),
       system_data_(cfg.product_name, cfg.board_name_suggestion, cfg.release_stage, cfg.version,
-                   cfg.build_type, cfg.experiment_tokens, cfg.experiment_ids),
+                   cfg.app_version, cfg.build_type, cfg.experiment_tokens, cfg.experiment_ids),
       global_project_context_factory_(std::move(global_project_context_factory)),
       diagnostics_(std::move(cfg.diagnostics)),
       observation_store_(NewObservationStore(cfg, *fs_, diagnostics_.get())),

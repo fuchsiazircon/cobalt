@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/system_data/system_data.h"
+#include "third_party/tq_cobalt/src/system_data/system_data.h"
 
 #include <stdio.h>
 
@@ -10,13 +10,13 @@
 #include <string>
 #include <utility>
 
-#include <gtest/gtest.h>
+#include "testing/base/public/gunit.h"
 
-#include "src/logger/fake_logger.h"
-#include "src/logger/internal_metrics.h"
-#include "src/logging.h"
-#include "src/pb/common.pb.h"
-#include "src/pb/observation_batch.pb.h"
+#include "third_party/tq_cobalt/src/logger/fake_logger.h"
+#include "third_party/tq_cobalt/src/logger/internal_metrics.h"
+#include "base/logging.h"
+#include "logs/proto/googleclient/turquoise/cobalt/common.proto.h"
+#include "logs/proto/googleclient/turquoise/cobalt/observation_batch.proto.h"
 
 namespace cobalt::system_data {
 
@@ -33,7 +33,8 @@ TEST(SystemDataTest, BasicTest) {
   std::vector<ExperimentToken> experiment_tokens;
   experiment_tokens.push_back(test_experiment_token);
 
-  SystemData system_data("test_product", "", GA, "test_version", SystemProfile::ENG,
+  SystemData system_data("test_product", "", GA, "test_version", "test_app_version",
+                         SystemProfile::ENG,
                          experiment_tokens, experiment_ids);
   EXPECT_NE(SystemProfile::UNKNOWN_OS, system_data.system_profile().os());
   EXPECT_NE(SystemProfile::UNKNOWN_ARCH, system_data.system_profile().arch());
@@ -41,6 +42,7 @@ TEST(SystemDataTest, BasicTest) {
   EXPECT_NE(system_data.system_profile().board_name(), "");
   EXPECT_EQ(system_data.system_profile().product_name(), "test_product");
   EXPECT_EQ(system_data.system_profile().system_version(), "test_version");
+  EXPECT_EQ(system_data.system_profile().app_version(), "test_app_version");
   EXPECT_EQ(system_data.system_profile().build_type(), SystemProfile::ENG);
 
   ASSERT_EQ(system_data.system_profile().experiment_ids_size(), 2);
@@ -78,7 +80,7 @@ TEST(SystemDataTest, BasicTest) {
 }
 
 TEST(SystemDataTest, SetChannelTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version", "test_app_version");
   EXPECT_EQ(system_data.channel(), "<unset>");
   EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
   system_data.SetChannel("Channel");
@@ -87,7 +89,7 @@ TEST(SystemDataTest, SetChannelTest) {
 }
 
 TEST(SystemDataTest, SetRealmTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version", "test_app_version");
   EXPECT_EQ(system_data.realm(), "<unset>");
   EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
   system_data.SetRealm("Dogfood");
@@ -96,7 +98,7 @@ TEST(SystemDataTest, SetRealmTest) {
 }
 
 TEST(SystemDataTest, SetSoftwareDistributionInfoTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version", "test_app_version");
   logger::testing::FakeLogger logger;
   logger::InternalMetricsImpl internal_metrics(logger, nullptr);
   system_data.ResetInternalMetrics(&internal_metrics);
