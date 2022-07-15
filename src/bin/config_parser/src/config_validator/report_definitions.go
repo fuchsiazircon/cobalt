@@ -156,6 +156,18 @@ func validateReportDefinitionForMetric(m config.MetricDefinition, r config.Repor
 		}
 	}
 
+	// If the customer is using Fuchsia, then there mustn't be an app_version in
+	// the SystemProfileField. Currently the customers using Fuchsia are
+	// fuchsia: 1, cobalt_internal: 2147483647 and turquoise: 100000.
+	fuchsiaCustomerIds := []uint32{1, 2147483647, 100000}
+	for _, id := range fuchsiaCustomerIds {
+		if m.CustomerId == id {
+			if err := validateReportHasNoAppVersionField(r); err != nil {
+				return err
+			}
+		}
+	}
+
 	if err := validateReportType(m.MetricType, r.ReportType); err != nil {
 		return err
 	}
@@ -168,6 +180,17 @@ func validateReportDefinitionForMetric(m config.MetricDefinition, r config.Repor
 		return err
 	}
 
+	return nil
+}
+
+// Validate that the system profile field does not have and app_version.
+func validateReportHasNoAppVersionField(r config.ReportDefinition) error {
+	for _, spf := range r.GetSystemProfileField() {
+		if spf == config.SystemProfileField_APP_VERSION {
+			return fmt.Errorf("app_version must not be part of the" +
+				"system_profile_field")
+		}
+	}
 	return nil
 }
 
