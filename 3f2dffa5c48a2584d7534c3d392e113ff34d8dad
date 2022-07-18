@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1f695d_d0d9b3da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-18T17:59:50Z",
+      "side": 1,
+      "message": "I think there should be some way to make sure that on Fuchsia, the APP_VERSION SystemProfileField is not used. Perhaps the config validator should throw an error by default if the APP_VERSION is used, and there is a flag to allow it\u0027s use (which we would set for non-Fuchsia platforms).\n\nAdded zmbush@ for thoughts on that.",
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6771790f_f6a8405b",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-18T17:59:50Z",
+      "side": 1,
+      "message": "A lot of the changed lines are more than 100 chars, please adjust them to fit in the 100 char limit.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 101
+      },
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42516b49_ff29088c",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-18T17:59:50Z",
+      "side": 1,
+      "message": "I think there should be a comment that this value should only be provided in the CobaltConfig if the Cobalt library is compiled into the app, and thus the app version cannot change. On systems where Cobalt runs as a service, like Fuchsia, the app version will have to be provided on a per-logger or per-log-call basis, as the app in question can be different.",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 25
+      },
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1992d8cd_baeadf4d",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-18T17:59:50Z",
+      "side": 1,
+      "message": "100 character limit",
+      "range": {
+        "startLine": 195,
+        "startChar": 94,
+        "endLine": 195,
+        "endChar": 101
+      },
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458613c3_bb381285",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-18T17:59:50Z",
+      "side": 1,
+      "message": "Move this up, below the SYSTEM_VERSION, to match the ordering of the fields in the SystemProfile message.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 2,
+        "endLine": 1014,
+        "endChar": 13
+      },
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efd956a_04d0d9fc",
+        "filename": "src/system_data/system_data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-18T17:59:50Z",
+      "side": 1,
+      "message": "I think this should be \"\u003cunset\u003e\" if the app_version is not provided, like the realm and channel.",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
