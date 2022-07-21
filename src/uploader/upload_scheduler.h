@@ -9,6 +9,7 @@
 
 #include "src/logging.h"
 #include "src/public/cobalt_config.h"
+#include "src/public/lib/statusor/statusor.h"
 
 namespace cobalt::uploader {
 
@@ -47,10 +48,18 @@ class UploadScheduler {
   // REQUIRED:
   // 0 <= min_interval <= target_interval <= kMaxSeconds
   // 0 <= jitter < 1
+  static lib::statusor::StatusOr<UploadScheduler> Create(UploadScheduleConfig cfg);
+
+  static UploadScheduler ZeroInterval() {
+    return UploadScheduler::Create({std::chrono::seconds::zero(), std::chrono::seconds::zero(),
+                                    std::chrono::seconds::zero(), 0.0})
+        .value();
+  }
+
+ private:
   explicit UploadScheduler(UploadScheduleConfig config);
 
-  UploadScheduler(std::chrono::seconds target_interval, std::chrono::seconds min_interval);
-
+ public:
   [[nodiscard]] std::chrono::seconds MinInterval() const { return min_interval_; }
   std::chrono::seconds Interval();
 
