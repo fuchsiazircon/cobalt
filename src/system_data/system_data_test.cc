@@ -34,14 +34,22 @@ TEST(SystemDataTest, BasicTest) {
   experiment_tokens.push_back(test_experiment_token);
 
   SystemData system_data("test_product", "", GA, "test_version", SystemProfile::ENG,
-                         experiment_tokens, experiment_ids, "test_app_version");
+                         experiment_tokens, experiment_ids);
   EXPECT_NE(SystemProfile::UNKNOWN_OS, system_data.system_profile().os());
   EXPECT_NE(SystemProfile::UNKNOWN_ARCH, system_data.system_profile().arch());
   EXPECT_EQ(ReleaseStage::GA, system_data.release_stage());
   EXPECT_NE(system_data.system_profile().board_name(), "");
   EXPECT_EQ(system_data.system_profile().product_name(), "test_product");
   EXPECT_EQ(system_data.system_profile().system_version(), "test_version");
-  EXPECT_EQ(system_data.system_profile().app_version(), "test_app_version");
+
+  EXPECT_EQ(system_data.system_profile().app_version(), "<unset>");
+  EXPECT_EQ(system_data.system_profile().channel(), "<unset>");
+  EXPECT_EQ(system_data.system_profile().realm(), "<unset>");
+
+  EXPECT_EQ(system_data.app_version(), "<unset>");
+  EXPECT_EQ(system_data.channel(), "<unset>");
+  EXPECT_EQ(system_data.realm(), "<unset>");
+
   EXPECT_EQ(system_data.system_profile().build_type(), SystemProfile::ENG);
 
   ASSERT_EQ(system_data.system_profile().experiment_ids_size(), 2);
@@ -78,8 +86,17 @@ TEST(SystemDataTest, BasicTest) {
   }
 }
 
+TEST(SystemDataTest, SetAppVersionTest) {
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG);
+  EXPECT_EQ(system_data.app_version(), "<unset>");
+  EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
+  system_data.SetAppVersion("App version");
+  EXPECT_EQ(system_data.app_version(), "App version");
+  EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
+}
+
 TEST(SystemDataTest, SetChannelTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG);
   EXPECT_EQ(system_data.channel(), "<unset>");
   EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
   system_data.SetChannel("Channel");
@@ -88,7 +105,7 @@ TEST(SystemDataTest, SetChannelTest) {
 }
 
 TEST(SystemDataTest, SetRealmTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG);
   EXPECT_EQ(system_data.realm(), "<unset>");
   EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
   system_data.SetRealm("Dogfood");
@@ -97,7 +114,7 @@ TEST(SystemDataTest, SetRealmTest) {
 }
 
 TEST(SystemDataTest, SetSoftwareDistributionInfoTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::DEBUG);
   logger::testing::FakeLogger logger;
   logger::InternalMetricsImpl internal_metrics(logger, nullptr);
   system_data.ResetInternalMetrics(&internal_metrics);
