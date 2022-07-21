@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d6085d2_7cb8bb50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-07-21T16:57:08Z",
+      "side": 1,
+      "message": "The flag solution seems reasonable to me.",
+      "parentUuid": "d568e1f0_1808b0e0",
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6771790f_f6a8405b",
         "filename": "src/logger/encoder_test.cc",
         "patchSetId": 12
