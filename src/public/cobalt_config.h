@@ -174,12 +174,6 @@ struct CobaltConfig {
   // example on Fuchsia a possible value for |version| is "20190220_01_RC00".
   std::string version;
 
-  // |app_version|: The version of the app sending information. The use and
-  // format is application-specific. The main anticipated use of this field is
-  // for experiments and debugging. I.e. to figure out if an issue is
-  // version-specific or not.
-  std::string app_version;
-
   // |build_type|: The build type of the running system. The use of this field
   // is system-specific. Fuchsia can have possible values of "eng", "user", and
   // "user_debug".
@@ -192,8 +186,8 @@ struct CobaltConfig {
   // Cobalt.
   std::unique_ptr<util::FileSystem> file_system;
 
-  // |use_memory_observation_store|: If true, the ObservationStore used will be memory backed instead
-  // of file backed.
+  // |use_memory_observation_store|: If true, the ObservationStore used will be memory backed
+  // instead of file backed.
   bool use_memory_observation_store = false;
 
   // These three values are provided to the ObservationStore.
@@ -208,7 +202,7 @@ struct CobaltConfig {
   // |max_bytes_total|: This is the maximum size of the Observations in the ObservationStore. If the
   // size of the accumulated Observation data reaches this value, then ObservationStore will not
   // accept any more Observations, resulting in an error code of kStoreFull. (See
-  // observaiton_store.h)
+  // observation_store.h)
   //
   // REQUIRED:
   // 0 <= max_bytes_per_event <= max_bytes_per_envelope <= max_bytes_total

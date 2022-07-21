@@ -40,6 +40,11 @@ class FakeSystemData : public SystemDataInterface {
     NotifyChange();
   }
 
+  void SetAppVersion(const std::string& app_version) override {
+    system_profile_.set_app_version(app_version);
+    NotifyChange();
+  }
+
   void SetRealm(const std::string& realm) override {
     system_profile_.set_realm(realm);
     NotifyChange();
@@ -59,6 +64,8 @@ class FakeSystemData : public SystemDataInterface {
     }
     NotifyChange();
   }
+
+  const std::string& app_version() const override { return system_profile_.app_version(); }
 
   const std::string& channel() const override { return system_profile_.channel(); }
 
