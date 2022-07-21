@@ -38,6 +38,9 @@ class SystemDataInterface {
   // Returns the SystemProfile for the current system.
   [[nodiscard]] virtual const SystemProfile& system_profile() const = 0;
 
+  // Resets the current app version. Do not set this field if Cobalt runs as a service.
+  virtual void SetAppVersion(const std::string& app_version) = 0;
+
   // Resets the current channel value.
   virtual void SetChannel(const std::string& channel) = 0;
 
@@ -47,10 +50,13 @@ class SystemDataInterface {
   // Resets the current software distribution info.
   virtual void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) = 0;
 
-  // Returns the current channel.
+  // Returns the current app_version. Should return "<unset>" if the app_version has never been set.
+  [[nodiscard]] virtual const std::string& app_version() const = 0;
+
+  // Returns the current channel. Should return "<unset>" if the channel has never been set.
   [[nodiscard]] virtual const std::string& channel() const = 0;
 
-  // Returns the current realm.
+  // Returns the current realm. Should return "<unset>" if the realm has never been set.
   [[nodiscard]] virtual const std::string& realm() const = 0;
 
   // Returns the current ReleaseStage.
@@ -92,15 +98,11 @@ class SystemData : public SystemDataInterface {
   //
   // |experiment_ids|: A list of experiments that are active on the device.
   //
-  // |app_version|: The version of the running app. The use and format is application-specific.
-  // The main anticipated use of this field is for experiments and debugging. I.e. to figure out
-  // if an issue is version-specific or not.
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "",
              SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE,
              const std::vector<ExperimentToken>& experiment_tokens = {},
-             const std::vector<int64_t>& experiment_ids = {},
-             const std::string& app_version = "");
+             const std::vector<int64_t>& experiment_ids = {});
 
   ~SystemData() override = default;
 
@@ -110,6 +112,11 @@ class SystemData : public SystemDataInterface {
 
   // Returns the SystemProfile for the current system.
   const SystemProfile& system_profile() const override { return system_profile_; }
+
+  // Resets the current app version. Do not set this field if Cobalt runs as a service.
+  void SetAppVersion(const std::string& app_version) override;
+
+  const std::string& app_version() const override { return system_profile_.app_version(); }
 
   // Resets the current channel value.
   void SetChannel(const std::string& channel) override;
