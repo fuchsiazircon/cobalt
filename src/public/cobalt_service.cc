@@ -62,7 +62,8 @@ std::unique_ptr<util::EncryptedMessageMaker> GetEncryptToShuffler(
 std::unique_ptr<uploader::ShippingManager> NewShippingManager(
     CobaltConfig *cfg, util::FileSystem &fs, observation_store::ObservationStore &observation_store,
     DiagnosticsInterface *diagnostics, util::EncryptedMessageMaker *encrypt_to_analyzer,
-    const std::unique_ptr<util::EncryptedMessageMaker> &encrypt_to_shuffler) {
+    const std::unique_ptr<util::EncryptedMessageMaker> &encrypt_to_shuffler,
+    uploader::UploadScheduler &&upload_scheduler) {
   if (cfg->target_pipeline->environment() == system_data::Environment::LOCAL) {
     return std::make_unique<uploader::LocalShippingManager>(observation_store, encrypt_to_analyzer,
                                                             cfg->local_shipping_manager_path, fs);
@@ -78,9 +79,8 @@ std::unique_ptr<uploader::ShippingManager> NewShippingManager(
   }
 
   auto shipping_manager = std::make_unique<uploader::ClearcutV1ShippingManager>(
-      uploader::UploadScheduler(cfg->upload_schedule_cfg), observation_store,
-      encrypt_to_shuffler.get(), encrypt_to_analyzer, std::move(clearcut_uploader),
-      std::move(cfg->activity_listener), diagnostics,
+      upload_scheduler, observation_store, encrypt_to_shuffler.get(), encrypt_to_analyzer,
+      std::move(clearcut_uploader), std::move(cfg->activity_listener), diagnostics,
       system_data::ConfigurationData(cfg->target_pipeline->environment()).GetLogSourceId(),
       cfg->target_pipeline->clearcut_max_retries(), cfg->api_key);
 
@@ -94,13 +94,17 @@ lib::statusor::StatusOr<std::unique_ptr<CobaltService>> CobaltService::Create(Co
     return Status(StatusCode::INVALID_ARGUMENT, "CobaltService requires a global registry");
   }
 
+  CB_ASSIGN_OR_RETURN(auto upload_scheduler,
+                      uploader::UploadScheduler::Create(cfg.upload_schedule_cfg));
+
   logger::ProjectContextFactory global_project_context_factory(std::move(cfg.global_registry));
-  return std::unique_ptr<CobaltService>(
-      new CobaltService(std::move(cfg), std::move(global_project_context_factory)));
+  return std::unique_ptr<CobaltService>(new CobaltService(
+      std::move(cfg), std::move(global_project_context_factory), std::move(upload_scheduler)));
 }
 
 CobaltService::CobaltService(CobaltConfig cfg,
-                             logger::ProjectContextFactory &&global_project_context_factory)
+                             logger::ProjectContextFactory &&global_project_context_factory,
+                             uploader::UploadScheduler &&upload_scheduler)
     : enable_replacement_metrics_(cfg.enable_replacement_metrics),
       fs_(std::move(cfg.file_system)),
       system_data_(cfg.product_name, cfg.board_name_suggestion, cfg.release_stage, cfg.version,
@@ -111,7 +115,8 @@ CobaltService::CobaltService(CobaltConfig cfg,
       encrypt_to_analyzer_(GetEncryptToAnalyzer(&cfg)),
       encrypt_to_shuffler_(GetEncryptToShuffler(cfg.target_pipeline.get())),
       shipping_manager_(NewShippingManager(&cfg, *fs_, *observation_store_, diagnostics_.get(),
-                                           encrypt_to_analyzer_.get(), encrypt_to_shuffler_)),
+                                           encrypt_to_analyzer_.get(), encrypt_to_shuffler_,
+                                           std::move(upload_scheduler))),
       metadata_builder_(system_data_, cfg.validated_clock, cfg.system_data_cache_path, *fs_),
       logger_encoder_(cfg.client_secret, metadata_builder_),
       observation_writer_(*observation_store_, shipping_manager_.get(), encrypt_to_analyzer_.get()),
