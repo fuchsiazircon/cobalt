@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f889f27f_91f5f51f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-26T17:03:23Z",
+      "side": 1,
+      "message": "There are 3 customers on Fuchsia:\nfuchsia (1)\ncobalt_internal (2147483647)\nturquoise (100000)",
+      "parentUuid": "0214dd01_3eafd84b",
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6771790f_f6a8405b",
         "filename": "src/logger/encoder_test.cc",
         "patchSetId": 12
