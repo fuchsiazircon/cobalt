@@ -90,6 +90,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2588c3_d1e80383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2022-07-27T07:30:46Z",
+      "side": 1,
+      "message": "Very good point. I added those customers.",
+      "parentUuid": "f889f27f_91f5f51f",
+      "revId": "3f2dffa5c48a2584d7534c3d392e113ff34d8dad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6771790f_f6a8405b",
