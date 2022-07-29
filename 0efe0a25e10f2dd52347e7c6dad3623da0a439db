@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0091d20a_87190170",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-29T22:51:58Z",
+      "side": 1,
+      "message": "don\u0027t use auto.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "0efe0a25e10f2dd52347e7c6dad3623da0a439db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5657bd9_5d374f4e",
+        "filename": "src/registry/project_configs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-07-29T22:51:58Z",
+      "side": 1,
+      "message": "don\u0027t use auto.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "0efe0a25e10f2dd52347e7c6dad3623da0a439db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
