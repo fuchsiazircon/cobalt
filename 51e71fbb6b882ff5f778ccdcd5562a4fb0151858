@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb1bb26_5abf9c98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2022-07-31T17:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33d7ec5_7cdb1516",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 108
+      },
+      "revId": "51e71fbb6b882ff5f778ccdcd5562a4fb0151858",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f51187ef_3f34b7bd",
@@ -41,6 +65,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27f6c69_a12af774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2022-07-31T17:02:17Z",
+      "side": 1,
+      "message": "Should be fixed.",
+      "parentUuid": "f51187ef_3f34b7bd",
+      "revId": "51e71fbb6b882ff5f778ccdcd5562a4fb0151858",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ef734e_0cf1129b",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-07-29T21:47:41Z",
       "side": 1,
       "message": "This should be `math.MaxInt32` since that is semantically what this value is.",
+      "range": {
+        "startLine": 162,
+        "startChar": 35,
+        "endLine": 162,
+        "endChar": 45
+      },
+      "revId": "51e71fbb6b882ff5f778ccdcd5562a4fb0151858",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06912a99_589ba943",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2022-07-31T17:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ef734e_0cf1129b",
       "range": {
         "startLine": 162,
         "startChar": 35,
