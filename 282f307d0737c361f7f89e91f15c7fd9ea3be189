@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb3971b_6c02fb18",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-01T20:19:19Z",
+      "side": 1,
+      "message": "MaxInt32",
+      "range": {
+        "startLine": 162,
+        "startChar": 45,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "282f307d0737c361f7f89e91f15c7fd9ea3be189",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
