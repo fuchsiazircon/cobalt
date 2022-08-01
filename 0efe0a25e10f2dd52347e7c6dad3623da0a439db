@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5300cc5a_fa881d21",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-01T19:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0091d20a_87190170",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "0efe0a25e10f2dd52347e7c6dad3623da0a439db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5657bd9_5d374f4e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-29T22:51:58Z",
       "side": 1,
       "message": "don\u0027t use auto.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "0efe0a25e10f2dd52347e7c6dad3623da0a439db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c3f725_a974bc50",
+        "filename": "src/registry/project_configs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-01T19:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5657bd9_5d374f4e",
       "range": {
         "startLine": 36,
         "startChar": 2,
