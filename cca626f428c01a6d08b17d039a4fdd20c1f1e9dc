@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b8a33b_22d7c777",
+        "filename": "keys/keys_tests.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-04T19:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9e4ce2_bfe7650e",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "cca626f428c01a6d08b17d039a4fdd20c1f1e9dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863ba6ff_137c3c74",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-03T23:03:25Z",
       "side": 1,
       "message": "I think this needs comments about when and how to use this. Can I continue to use the object after calling this? What happens if I call this twice?\n\nOn that note, what will prevent someone from continuing to use the object after calling Unwrap? I think I get a compiler error (or maybe just IDE error) if I use an object after I std::move it. Will this behave similarly?",
+      "range": {
+        "startLine": 76,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "cca626f428c01a6d08b17d039a4fdd20c1f1e9dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84934bf_1b3a5f37",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-04T19:20:28Z",
+      "side": 1,
+      "message": "I\u0027ve made this method require an rvalue, so you have to \u0027move\u0027 the the `NotNullUniquePtr` (or convert it to rvalue some other way) before calling Unwrap.",
+      "parentUuid": "863ba6ff_137c3c74",
       "range": {
         "startLine": 76,
         "startChar": 21,
