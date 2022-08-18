@@ -33,6 +33,7 @@ source_set("tests") {
     ":local_aggregation",
     ":observation_generator",
     ":proto",
+    "$cobalt_root/src/algorithms/random:random",
     "$cobalt_root/src/algorithms/random:test_secure_random",
     "$cobalt_root/src/lib/util:clock",
     "$cobalt_root/src/lib/util:datetime_util",
