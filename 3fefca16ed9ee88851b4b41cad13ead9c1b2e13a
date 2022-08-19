@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae0a956_42d603a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-19T20:26:06Z",
+      "side": 1,
+      "message": "LGTM with one style nit about std::optional",
+      "revId": "3fefca16ed9ee88851b4b41cad13ead9c1b2e13a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583a6fac_fba05f7f",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-19T20:26:06Z",
+      "side": 1,
+      "message": "I would rather use `if (system_profile_hash)` or `if (system_profile_hash.has_value())`",
+      "revId": "3fefca16ed9ee88851b4b41cad13ead9c1b2e13a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684eba12_5b50dd9e",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-19T20:26:06Z",
+      "side": 1,
+      "message": "I would rather use `if (system_profile_hash)` or `if (system_profile_hash.has_value())`",
+      "revId": "3fefca16ed9ee88851b4b41cad13ead9c1b2e13a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e1dec6_b269c647",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/select_first_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-19T20:26:06Z",
+      "side": 1,
+      "message": "I would rather use `if (system_profile_hash)` or `if (system_profile_hash.has_value())`",
+      "revId": "3fefca16ed9ee88851b4b41cad13ead9c1b2e13a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
