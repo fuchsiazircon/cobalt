@@ -1,6 +1,8 @@
 package config_parser
 
 import (
+	"reflect"
+	"regexp"
 	"testing"
 
 	"config"
@@ -161,5 +163,236 @@ func TestFilterCobalt10FromCustomerConfig(t *testing.T) {
 
 	if !proto.Equal(&customer, &expected) {
 		t.Errorf("%v\n!=\n%v", prototext.Format(&customer), prototext.Format(&expected))
+	}
+}
+
+var filterProjectsTests = []struct {
+	name              string
+	before            []ProjectConfigData
+	filterProjects    []string
+	after             []ProjectConfigData
+	wantErrorMatching *regexp.Regexp
+}{
+	{
+		name: "empty",
+		before: []ProjectConfigData{
+			ProjectConfigData{},
+		},
+		after: []ProjectConfigData{
+			ProjectConfigData{},
+		},
+	},
+	{
+		name: "filter only project",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  456,
+			},
+		},
+		filterProjects: []string{"456"},
+		after:          []ProjectConfigData{},
+	},
+	{
+		name: "filter one project",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  456,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  789,
+			},
+		},
+		filterProjects: []string{"456"},
+		after: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  789,
+			},
+		},
+	},
+	{
+		name: "filter multiple projects",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  456,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  789,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  890,
+			},
+		},
+		filterProjects: []string{"890", "456"},
+		after: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  789,
+			},
+		},
+	},
+	{
+		name: "filter no matching projects",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  789,
+			},
+		},
+		filterProjects: []string{"654"},
+		after: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 1,
+				ProjectId:  789,
+			},
+		},
+	},
+	{
+		name: "filter non-default customer",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  456,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  789,
+			},
+		},
+		filterProjects: []string{"123:456"},
+		after: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  789,
+			},
+		},
+	},
+	{
+		name: "error too many separators",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  456,
+			},
+		},
+		filterProjects:    []string{"123:456:789"},
+		after:             []ProjectConfigData{},
+		wantErrorMatching: regexp.MustCompile("filter_project value contained too many ':' separators"),
+	},
+	{
+		name: "error empty string",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  456,
+			},
+		},
+		filterProjects:    []string{""},
+		after:             []ProjectConfigData{},
+		wantErrorMatching: regexp.MustCompile("invalid syntax"),
+	},
+	{
+		name: "error not numeric customer",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  456,
+			},
+		},
+		filterProjects:    []string{"a:456"},
+		after:             []ProjectConfigData{},
+		wantErrorMatching: regexp.MustCompile("invalid syntax"),
+	},
+	{
+		name: "error not numeric project",
+		before: []ProjectConfigData{
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  234,
+			},
+			ProjectConfigData{
+				CustomerId: 123,
+				ProjectId:  456,
+			},
+		},
+		filterProjects:    []string{"123:a"},
+		after:             []ProjectConfigData{},
+		wantErrorMatching: regexp.MustCompile("invalid syntax"),
+	},
+}
+
+func TestFilterProjects(t *testing.T) {
+	for _, tt := range filterProjectsTests {
+		result, err := RemoveFilteredProjects(tt.filterProjects, tt.before)
+
+		if tt.wantErrorMatching != nil {
+			if err == nil {
+				t.Errorf("%s succeeded unexpectedly: wanted error matching: %v",
+					tt.name, tt.wantErrorMatching.String())
+			} else if !tt.wantErrorMatching.MatchString(err.Error()) {
+				t.Errorf("%s got error %v wanted error matching: %v",
+					tt.name, err.Error(), tt.wantErrorMatching.String())
+			}
+			continue
+		}
+		if err != nil {
+			t.Errorf("%s failed unexpectedly; got error: %v wanted: %v",
+				tt.name, err, tt.after)
+			continue
+		}
+		if !reflect.DeepEqual(result, tt.after) {
+			t.Errorf("%s was not as expected.\n Got: %v\n Expected: %v\n",
+				tt.name, result, tt.after)
+		}
 	}
 }

@@ -12,6 +12,7 @@ import (
 	"config_parser"
 	"config_validator"
 	"flag"
+	"fmt"
 	"os"
 	"source_generator"
 
@@ -24,7 +25,24 @@ var (
 	depFile        = flag.String("dep_file", "", "Generate a depfile (see gn documentation) that lists all the project configuration files. Requires -output_file and -config_dir.")
 	forClient      = flag.Bool("for_client", false, "Filters out the hide_on_client tagged fields")
 	filterCobalt10 = flag.Bool("filter_1_0_metrics", false, "Filters out Cobalt 1.0 metrics.")
+	filterProjects flagList
 )
+
+type flagList []string
+
+func (f *flagList) String() string {
+	return fmt.Sprintf("%q", *f)
+}
+
+func (f *flagList) Set(value string) error {
+	*f = append(*f, value)
+	return nil
+}
+
+// Initialization function that is run before any main().
+func init() {
+	flag.Var(&filterProjects, "filter_project", "Projects to exclude from the config directories, can be specified multiple times. Can not be set if project_id is set. Listed projects can either be a project ID in the default customer (1), or a colon separated customer_id:project_id.")
+}
 
 func fail(step string, err error) {
 	glog.Errorf("\n\nFailed to %s:\n%v\n\n", step, err)
@@ -49,6 +67,13 @@ func main() {
 	config_datas, err := config_parser.ParseProjectConfigDataFromFlags()
 	if err != nil {
 		fail("parse registry", err)
+	}
+
+	// Filter out the projects that should not be included.
+	if len(filterProjects) > 0 {
+		if config_datas, err = config_parser.RemoveFilteredProjects(filterProjects, config_datas); err != nil {
+			fail("remove filtered projects", err)
+		}
 	}
 
 	config_parser.ExpandDefaults(config_datas)

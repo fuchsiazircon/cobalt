@@ -2,6 +2,9 @@ package config_parser
 
 import (
 	"config"
+	"fmt"
+	"strconv"
+	"strings"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -72,4 +75,54 @@ func FilterCobalt10FromCobaltRegistry(r *config.CobaltRegistry) {
 	}
 
 	r.Customers = customers
+}
+
+// parseCustomerAndProject parses a customer ID and project ID from a filter_project string.
+func parseCustomerAndProject(filterProject string) (uint32, uint32, error) {
+	customerId := uint64(1)
+	var err error
+	filterProjectStrings := strings.Split(filterProject, ":")
+	if len(filterProjectStrings) > 2 {
+		return 0, 0, fmt.Errorf("filter_project value contained too many ':' separators: %v", filterProject)
+	}
+	if len(filterProjectStrings) == 2 {
+		customerId, err = strconv.ParseUint(filterProjectStrings[0], 10, 32)
+		if err != nil {
+			return 0, 0, err
+		}
+		filterProjectStrings = filterProjectStrings[1:]
+	}
+	projectId, err := strconv.ParseUint(filterProjectStrings[0], 10, 32)
+	if err != nil {
+		return 0, 0, err
+	}
+	return uint32(customerId), uint32(projectId), err
+}
+
+// removeFilteredProjects removes filtered projects from the configs.
+func RemoveFilteredProjects(filterProjects []string, configs []ProjectConfigData) ([]ProjectConfigData, error) {
+	// Build a map of customer IDs to a set of the project IDs to filter.
+	customersToFilter := make(map[uint32]map[uint32]bool)
+	for _, filterProject := range filterProjects {
+		customerId, projectId, err := parseCustomerAndProject(filterProject)
+		if err != nil {
+			return nil, err
+		}
+		customer, ok := customersToFilter[customerId]
+		if !ok {
+			customersToFilter[customerId] = make(map[uint32]bool)
+			customer = customersToFilter[customerId]
+		}
+		customer[projectId] = true
+	}
+	filteredConfigs := configs[:0]
+	for _, config := range configs {
+		if customer, ok := customersToFilter[config.CustomerId]; ok {
+			if _, ok = customer[config.ProjectId]; ok {
+				continue
+			}
+		}
+		filteredConfigs = append(filteredConfigs, config)
+	}
+	return filteredConfigs, nil
 }
