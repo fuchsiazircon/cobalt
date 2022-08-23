@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b7a8cb_09fb4359",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-23T18:30:33Z",
+      "side": 1,
+      "message": "I think this could easily be misinterpreted to be the list of projects to *include* in the output. I think `exclude_projects` might be a better name.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "0eb825a1569e5632ebbbdbed9f549fd5602b0cf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a4d7b7_87b4f729",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-23T18:30:33Z",
+      "side": 1,
+      "message": "I don\u0027t think having two different formats for these numbers is necessary. I\u0027d rather it just always specify the customer_id.",
+      "revId": "0eb825a1569e5632ebbbdbed9f549fd5602b0cf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
