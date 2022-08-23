@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b0e1f5_ebab589a",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-08-23T18:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b7a8cb_09fb4359",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "0eb825a1569e5632ebbbdbed9f549fd5602b0cf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2a4d7b7_87b4f729",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-08-23T18:30:33Z",
       "side": 1,
       "message": "I don\u0027t think having two different formats for these numbers is necessary. I\u0027d rather it just always specify the customer_id.",
+      "revId": "0eb825a1569e5632ebbbdbed9f549fd5602b0cf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4bce16_50faceca",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-08-23T18:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a4d7b7_87b4f729",
       "revId": "0eb825a1569e5632ebbbdbed9f549fd5602b0cf6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
