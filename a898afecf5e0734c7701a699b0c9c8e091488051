@@ -16,6 +16,29 @@
       "message": "Removing myself as I am not sure what would break.",
       "revId": "a898afecf5e0734c7701a699b0c9c8e091488051",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6478bc_16ef3c2a",
+        "filename": "src/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-08-29T18:04:33Z",
+      "side": 1,
+      "message": "Will this conflict with calling fxl::SetLogSettingsFromCommandLine? See: https://fuchsia.googlesource.com/fuchsia/+/main/src/cobalt/bin/app/cobalt_main.cc#145",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "a898afecf5e0734c7701a699b0c9c8e091488051",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
