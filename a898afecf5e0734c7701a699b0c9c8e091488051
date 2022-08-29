@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abc121d_567dae48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29352
+      },
+      "writtenOn": "2022-08-29T17:04:45Z",
+      "side": 1,
+      "message": "Removing myself as I am not sure what would break.",
+      "revId": "a898afecf5e0734c7701a699b0c9c8e091488051",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
