@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "21ae96cc_41a519dd",
         "filename": "src/local_aggregation/event_aggregator.cc",
@@ -20,10 +21,10 @@
         "endChar": 50
       },
       "revId": "4d442347384f1716cffb575dcf49314094b6fd92",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": true
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "84fa2cb1_34b1fc66",
         "filename": "src/local_aggregation/local_aggregation.proto",
@@ -43,8 +44,40 @@
         "endChar": 13
       },
       "revId": "4d442347384f1716cffb575dcf49314094b6fd92",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": true
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "4d442347384f1716cffb575dcf49314094b6fd92",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
