@@ -93,7 +93,6 @@ group("default") {
 # repo's build to ensure that all source files are built by some target.
 group("force_build_for_lint_gn_rules_present") {
   deps = [
-    "$cobalt_root/src/lib/lossmin/minimizers",
     "$cobalt_root/src/public/testing:fake_cobalt_service",
   ]
 }
