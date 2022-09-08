@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3818d3f3_2f1ab6e8",
+        "filename": "third_party/eigen",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-09-08T17:35:52Z",
+      "side": 0,
+      "message": "Shouldn\u0027t there also be a removal of a file like this for lossmin?",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "4d6c45e7ab19edd75545a4e27f18c6ead8ab4c6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

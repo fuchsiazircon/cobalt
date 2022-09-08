@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe1b518_7abf1d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-09-08T17:35:52Z",
+      "side": 1,
+      "message": "I think you should try a copybara run to make sure this will pass when it rolls internally: go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl\n\nI see there are some mentions of both lossmin and eigen internally, that should be cleaned up after this rolls:\n\nhttps://source.corp.google.com/piper///depot/google3/third_party/tq_cobalt/copy.bara.sky;rcl\u003d446296400;l\u003d57\nhttps://source.corp.google.com/piper///depot/google3/third_party/tq_cobalt/BUILD;rcl\u003d442088944;l\u003d117",
+      "revId": "6d643a653a7a41fd86510155bde912d7fcada11b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
