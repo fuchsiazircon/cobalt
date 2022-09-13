@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73ceed6_699a9597",
+        "filename": "build/go/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-09-13T16:37:18Z",
+      "side": 1,
+      "message": "do we need a comment here?",
+      "revId": "9e39dfec915cd50574c408fae5bcd81133eafc91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
