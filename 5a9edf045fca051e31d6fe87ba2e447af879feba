@@ -16,6 +16,24 @@
       "message": "cobalt-x64-linux seems to be using some old go toolchain?",
       "revId": "5a9edf045fca051e31d6fe87ba2e447af879feba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7323b8be_147323fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-09-13T14:18:33Z",
+      "side": 1,
+      "message": "You\u0027re right, I didn\u0027t realize cobalt maintained its own pin of Go. I\u0027ll update it simultaneously.",
+      "parentUuid": "303c4318_5fafa67b",
+      "revId": "5a9edf045fca051e31d6fe87ba2e447af879feba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
