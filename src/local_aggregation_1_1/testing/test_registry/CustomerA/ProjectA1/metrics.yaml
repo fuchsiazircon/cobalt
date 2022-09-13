@@ -43,7 +43,7 @@ metric_definitions:
         local_aggregation_procedure: SELECT_FIRST
         local_aggregation_period: WINDOW_1_DAY
         privacy_level: NO_ADDED_PRIVACY
-        system_profile_field: [OS, SYSTEM_VERSION, EXPERIMENT_TOKENS]
+        system_profile_field: [OS, SYSTEM_VERSION, EXPERIMENT_IDS]
         system_profile_selection: SELECT_FIRST
       - id: 5
         report_name: "unique_device_counts_select_first_report_7_days"
@@ -60,7 +60,7 @@ metric_definitions:
         local_aggregation_period: WINDOW_1_DAY
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
-        system_profile_field: [OS, SYSTEM_VERSION, EXPERIMENT_TOKENS]
+        system_profile_field: [OS, SYSTEM_VERSION, EXPERIMENT_IDS]
         system_profile_selection: REPORT_ALL
       - id: 7
         report_name: "unique_device_counts_report_all_report_7_days"
@@ -438,5 +438,5 @@ metric_definitions:
         local_aggregation_period: WINDOW_1_DAY
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 1
-        system_profile_field: [OS, SYSTEM_VERSION, EXPERIMENT_TOKENS]
+        system_profile_field: [OS, SYSTEM_VERSION, EXPERIMENT_IDS]
         system_profile_selection: SELECT_FIRST
