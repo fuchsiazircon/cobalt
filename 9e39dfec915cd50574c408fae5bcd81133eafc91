@@ -16,6 +16,24 @@
       "message": "do we need a comment here?",
       "revId": "9e39dfec915cd50574c408fae5bcd81133eafc91",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04bcc01_47eab7d1",
+        "filename": "build/go/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-09-13T18:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73ceed6_699a9597",
+      "revId": "9e39dfec915cd50574c408fae5bcd81133eafc91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
