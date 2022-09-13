@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303c4318_5fafa67b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-09-13T14:05:40Z",
+      "side": 1,
+      "message": "cobalt-x64-linux seems to be using some old go toolchain?",
+      "revId": "5a9edf045fca051e31d6fe87ba2e447af879feba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
