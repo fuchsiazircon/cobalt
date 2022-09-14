@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd82f43_a73c9c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-09-14T18:10:22Z",
+      "side": 1,
+      "message": "You can see this works internally as well, at: cl/474087981",
+      "revId": "07c96ea1f8cc968e599ac01fe36443feb72a44ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
