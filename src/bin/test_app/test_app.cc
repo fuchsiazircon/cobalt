@@ -37,7 +37,6 @@
 namespace cobalt {
 
 using google::protobuf::RepeatedPtrField;
-using logger::EventValuesPtr;
 using logger::HistogramPtr;
 using logger::LoggerInterface;
 using logger::ProjectContext;
@@ -192,14 +191,6 @@ void PrintHelp(std::ostream* ostream) {
            << std::endl
            << "                         \t- The <count> specifies the count "
               "for this specific bucket."
-           << std::endl;
-  *ostream << "log <num> custom <part>:<val> <part>:<val>..." << std::endl;
-  *ostream << "                         \tLog <num> independent copies of a "
-           << "custom event." << std::endl;
-  *ostream << "                         \t- Each <part> is an event dimension "
-           << "name." << std::endl;
-  *ostream << "                         \t- Each <val> is an int or string "
-              "value or an index <n> if <val>='index=<n>'."
            << std::endl;
   *ostream << "generate <day>                 \tGenerate and send observations "
               "for <day> for all locally aggregated reports. <day> may be a "
@@ -621,11 +612,6 @@ void TestApp::Log(const std::vector<std::string>& command) {
     return;
   }
 
-  if (command[2] == "custom") {
-    LogCustomEvent(num_clients, command);
-    return;
-  }
-
   *ostream_ << "Unrecognized log method specified: " << command[2] << std::endl;
 }
 
@@ -965,53 +951,6 @@ void TestApp::LogIntHistogram(uint64_t num_clients, uint32_t event_code,
   *ostream_ << "Done." << std::endl;
 }
 
-// We know that command[0] = "log", command[1] = <num_clients>,
-// command[2] = "custom"
-void TestApp::LogCustomEvent(uint64_t num_clients, const std::vector<std::string>& command) {
-  if (command.size() <= 3) {
-    *ostream_ << "Malformed log custom event command. Expected a list of "
-                 "<part>:<value>."
-              << std::endl;
-    return;
-  }
-
-  std::vector<std::string> part_names;
-  std::vector<std::string> values;
-  for (size_t i = 3; i < command.size(); i++) {
-    part_names.emplace_back();
-    values.emplace_back();
-    if (!ParsePartValuePair(command[i], &part_names.back(), &values.back())) {
-      *ostream_ << "Malformed <part>:<value> in log command: " << command[i] << std::endl;
-      return;
-    }
-  }
-
-  LogCustomEvent(num_clients, part_names, values);
-}
-
-void TestApp::LogCustomEvent(uint64_t num_clients, const std::vector<std::string>& metric_parts,
-                             const std::vector<std::string>& values) {
-  CHECK_EQ(metric_parts.size(), values.size());
-
-  if (!current_metric_) {
-    *ostream_ << "Cannot LogCustomEvent. There is no current metric set." << std::endl;
-    return;
-  }
-
-  VLOG(6) << "TestApp::LogCustomEvent(" << num_clients << ", custom_event).";
-  for (size_t i = 0; i < num_clients; i++) {
-    auto logger = logger_factory_->NewLogger();
-    EventValuesPtr event_values = NewCustomEvent(metric_parts, values);
-    auto status = logger->LogCustomEvent(current_metric_->id(), std::move(event_values));
-    if (!status.ok()) {
-      LOG(ERROR) << "LogCustomEvent() failed with status " << status
-                 << ". metric=" << current_metric_->metric_name();
-      break;
-    }
-  }
-  *ostream_ << "Done." << std::endl;
-}
-
 // We know that command[0] = "generate"
 void TestApp::GenerateAggregatedObservations(const std::vector<std::string>& command) {
   if (command.size() > 2) {
@@ -1127,8 +1066,6 @@ std::string PrintMetricType(MetricDefinition_MetricType type) {
       return "MEMORY_USAGE";
     case MetricDefinition::INT_HISTOGRAM:
       return "INT_HISTOGRAM";
-    case MetricDefinition::CUSTOM:
-      return "CUSTOM";
     default:
       LOG(FATAL) << "Invalid metric type encountered";
       std::exit(-1);
@@ -1153,8 +1090,6 @@ std::string PrintReportType(ReportDefinition_ReportType type) {
       return "PER_DEVICE_NUMERIC_STATS";
     case ReportDefinition::PER_DEVICE_HISTOGRAM:
       return "PER_DEVICE_HISTOGRAM";
-    case ReportDefinition::CUSTOM_RAW_DUMP:
-      return "CUSTOM_RAW_DUMP";
     default:
       LOG(FATAL) << "Invalid report type encountered";
       std::exit(-1);
@@ -1355,32 +1290,6 @@ bool TestApp::ParsePartValuePair(const std::string& pair, std::string* part_name
   *value = std::string(pair, index1 + 1);
 
   return true;
-}
-
-CustomDimensionValue TestApp::ParseCustomDimensionValue(const std::string& value_string) {
-  CustomDimensionValue value;
-  int64_t int_val;
-  uint32_t index;
-
-  if (ParseInt(value_string, false, &int_val)) {
-    value.set_int_value(int_val);
-  } else if (ParseIndex(value_string, &index)) {
-    value.set_index_value(index);
-  } else {
-    value.set_string_value(value_string);
-  }
-  return value;
-}
-
-EventValuesPtr TestApp::NewCustomEvent(std::vector<std::string> dimension_names,
-                                       std::vector<std::string> values) {
-  CHECK(dimension_names.size() == values.size());
-  EventValuesPtr custom_event =
-      std::make_unique<google::protobuf::Map<std::string, CustomDimensionValue>>();
-  for (auto i = 0u; i < values.size(); i++) {
-    (*custom_event)[dimension_names[i]] = ParseCustomDimensionValue(values[i]);
-  }
-  return custom_event;
 }
 
 }  // namespace cobalt

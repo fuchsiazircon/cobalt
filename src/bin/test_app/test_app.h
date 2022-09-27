@@ -120,9 +120,6 @@ class TestApp {
   void LogIntHistogram(uint64_t num_clients, const std::vector<std::string>& command);
   void LogIntHistogram(uint64_t num_clients, uint32_t event_code, const std::string& component,
                        int64_t bucket, int64_t count);
-  void LogCustomEvent(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogCustomEvent(uint64_t num_clients, const std::vector<std::string>& metric_parts,
-                      const std::vector<std::string>& values);
 
   // Generates all aggregated observations for a day index specified by
   // |command|.
@@ -168,11 +165,6 @@ class TestApp {
   // Returns true if and only if this succeeds.
   static bool ParsePartValuePair(const std::string& pair, std::string* part_name,
                                  std::string* value);
-
-  CustomDimensionValue ParseCustomDimensionValue(const std::string& value_string);
-
-  logger::EventValuesPtr NewCustomEvent(std::vector<std::string> dimension_names,
-                                        std::vector<std::string> values);
 
   void GenerateAggregatedObservationsAndSend(uint32_t day_index);
 
