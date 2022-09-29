@@ -62,3 +62,8 @@ metrics_registry("report_all_test_registry_with_report_all_set") {
 
   generate_cc = true
 }
+
+source_set("test_local_aggregation") {
+  sources = [ "test_local_aggregation.h" ]
+  deps = [ "..:local_aggregation" ]
+}
