@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3220d0_aa73330b",
+        "filename": "src/pb/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-09-29T21:34:52Z",
+      "side": 1,
+      "message": "We should probably add 999 to this reserved line?",
+      "revId": "d754619b6093dfb064850550108ea978de71af5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
