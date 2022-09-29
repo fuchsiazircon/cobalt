@@ -103,23 +103,6 @@ class TestApp {
   bool ProcessCommand(const std::vector<std::string>& command);
 
   void Log(const std::vector<std::string>& command);
-  void LogEvent(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogEvent(size_t num_clients, uint32_t event_code, uint32_t day_index = 0u);
-  void LogEventCount(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogEventCount(size_t num_clients, uint32_t event_code, const std::string& component,
-                     int64_t duration, int64_t count, uint32_t day_index = 0u);
-  void LogElapsedTime(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogElapsedTime(uint64_t num_clients, uint32_t event_code, const std::string& component,
-                      int64_t elapsed_micros);
-  void LogFrameRate(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogFrameRate(uint64_t num_clients, uint32_t event_code, const std::string& component,
-                    float fps);
-  void LogMemoryUsage(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogMemoryUsage(uint64_t num_clients, uint32_t event_code, const std::string& component,
-                      int64_t bytes);
-  void LogIntHistogram(uint64_t num_clients, const std::vector<std::string>& command);
-  void LogIntHistogram(uint64_t num_clients, uint32_t event_code, const std::string& component,
-                       int64_t bucket, int64_t count);
   void LogCustomEvent(uint64_t num_clients, const std::vector<std::string>& command);
   void LogCustomEvent(uint64_t num_clients, const std::vector<std::string>& metric_parts,
                       const std::vector<std::string>& values);
