@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677350ce_74a82641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-09-30T19:55:33Z",
+      "side": 1,
+      "message": "Need to remove TestValidateReplacement* tests for config_validator_test. https://source.corp.google.com/fuchsia/third_party/cobalt/src/bin/config_parser/src/config_validator/metric_definitions_test.go?q\u003dTestValidateReplacement\u0026ss\u003dpiper%2FGoogle%2Ffuchsia#:~:text\u003d603-,604,-605\n\nTestValidateReplacementMetricIdForEventOccurredAndEventCount\nTestValidateReplacementMetricIdForEventCountToStringWithComponent\nTestValidateReplacementMetricIdForIntHistogramWithComponent\nTestValidateReplacementMetricIdForFrameRateMemoryUsageElapsedTime",
+      "revId": "fa9c3363f7024651a6873ae93a39c1490f15808f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8397ac0_731b06f4",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-09-30T19:55:33Z",
+      "side": 1,
+      "message": "Test is failing assertion.\n\n```[ RUN      ] LoggerTest.AccurateClockEventsLogged\nF0930 19:15:30.884510 29445 logger_test.cc:424] Check failed: 1 \u003d\u003d observation_store_-\u003enum_observations_added() (1 vs. 0) ```",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 61
+      },
+      "revId": "fa9c3363f7024651a6873ae93a39c1490f15808f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
