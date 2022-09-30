@@ -16,6 +16,24 @@
       "message": "We should probably add 999 to this reserved line?",
       "revId": "d754619b6093dfb064850550108ea978de71af5a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0ee06d_86f04d28",
+        "filename": "src/pb/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-09-30T17:36:58Z",
+      "side": 1,
+      "message": "It shouldn\u0027t matter, because this proto is only used in-memory at runtime, and never written to disk. But I did it anyway.",
+      "parentUuid": "5f3220d0_aa73330b",
+      "revId": "d754619b6093dfb064850550108ea978de71af5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
