@@ -11,12 +11,9 @@
 #include <google/protobuf/util/message_differencer.h>
 #include <gtest/gtest.h>
 
-#include "src/algorithms/rappor/rappor_encoder.h"
 #include "src/lib/util/clock.h"
-#include "src/lib/util/datetime_util.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/lib/util/testing/test_with_files.h"
-#include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
 #include "src/logger/encoder.h"
 #include "src/logger/fake_logger.h"
@@ -25,16 +22,16 @@
 #include "src/logger/logger_interface.h"
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/project_context.h"
-#include "src/logger/testing_constants.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
-#include "src/registry/packed_event_codes.h"
 #include "src/system_data/client_secret.h"
 #include "src/system_data/fake_system_data.h"
+// Generated from all_reports_test_registry.yaml
+// Namespace: cobalt::logger::testing::all_report_types
+#include "src/logger/test_registries/all_report_types_test_registry.cb.h"
 
 namespace cobalt::logger {
 
-using local_aggregation::EventAggregatorManager;
 using local_aggregation::LocalAggregation;
 using system_data::ClientSecret;
 using testing::FakeObservationStore;
@@ -93,8 +90,6 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
     project_context_factory_ =
         GetTestProjectContextFactory(testing::all_report_types::kCobaltRegistryBase64);
 
-    event_aggregator_mgr_ = std::make_unique<EventAggregatorManager>(
-        cfg, fs(), *encoder_, *observation_writer_, *metadata_builder_);
     local_aggregation_ = std::make_unique<LocalAggregation>(
         cfg, *project_context_factory_, system_data_, *metadata_builder_, fs(),
         *observation_writer_, *civil_time_converter_);
@@ -104,15 +99,12 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
         logger::InternalMetrics::NewWithLogger(internal_logger_.get(), nullptr).Unwrap();
 
     undated_event_manager_ = std::make_unique<UndatedEventManager>(
-        *encoder_, event_aggregator_mgr_->GetEventAggregator(), *local_aggregation_,
-        *observation_writer_, system_data_, *civil_time_converter_, kMaxSavedEvents);
+        *encoder_, *local_aggregation_, *observation_writer_, system_data_, *civil_time_converter_,
+        kMaxSavedEvents);
     undated_event_manager_->SetSteadyClock(mock_steady_clock_);
   }
 
-  void TearDown() override {
-    event_aggregator_mgr_.reset();
-    undated_event_manager_.reset();
-  }
+  void TearDown() override { undated_event_manager_.reset(); }
 
   std::unique_ptr<UndatedEventManager> undated_event_manager_;
   std::unique_ptr<testing::FakeLogger> internal_logger_;
@@ -129,7 +121,6 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
   std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
-  std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<LocalAggregation> local_aggregation_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   system_data::FakeSystemData system_data_;

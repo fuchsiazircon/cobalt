@@ -10,19 +10,15 @@
 #include <utility>
 #include <vector>
 
-#include "src/local_aggregation/event_aggregator.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
 #include "src/logger/encoder.h"
 #include "src/logger/event_record.h"
 #include "src/logger/observation_writer.h"
-#include "src/logger/project_context.h"
-#include "src/logging.h"
 #include "src/pb/event.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/public/lib/status.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
-#include "src/tracing.h"
 
 namespace cobalt::logger::internal {
 
@@ -33,13 +29,11 @@ using ::google::protobuf::RepeatedField;
 // of EventLogger for each of several Metric types.
 class EventLogger {
  public:
-  EventLogger(const Encoder& encoder, local_aggregation::EventAggregator& event_aggregator,
-              local_aggregation::LocalAggregation& local_aggregation,
+  EventLogger(const Encoder& encoder, local_aggregation::LocalAggregation& local_aggregation,
               const ObservationWriter& observation_writer,
               const system_data::SystemDataInterface& system_data,
               util::CivilTimeConverterInterface& civil_time_converter)
       : encoder_(encoder),
-        event_aggregator_(event_aggregator),
         local_aggregation_(local_aggregation),
         observation_writer_(observation_writer),
         system_data_(system_data),
@@ -54,7 +48,6 @@ class EventLogger {
   // The remaining parameters are passed to the EventLogger constructor.
   static std::unique_ptr<EventLogger> Create(
       MetricDefinition::MetricType metric_type, const Encoder& encoder,
-      local_aggregation::EventAggregator& event_aggregator,
       local_aggregation::LocalAggregation& local_aggregation,
       const ObservationWriter& observation_writer,
       const system_data::SystemDataInterface& system_data,
@@ -73,7 +66,6 @@ class EventLogger {
 
  protected:
   const Encoder& encoder() { return encoder_; }
-  local_aggregation::EventAggregator& event_aggregator() { return event_aggregator_; }
   local_aggregation::LocalAggregation& local_aggregation() { return local_aggregation_; }
 
   static Encoder::Result BadReportType(const std::string& full_metric_name,
@@ -99,12 +91,6 @@ class EventLogger {
   // and then performs any final validation of the |event_record|.
   Status FinalizeEvent(EventRecord* event_record,
                        const std::chrono::system_clock::time_point& event_timestamp);
-
-  // Given an EventRecord and a ReportDefinition, determines whether or not
-  // the Event should be used to update a local aggregation and if so passes
-  // the Event to the Local Aggregator.
-  virtual Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                             const EventRecord& event_record);
 
   // Given an EventRecord and a ReportDefinition, determines whether or not
   // the Event should be used to generate an immediate Observation and if so
@@ -152,7 +138,6 @@ class EventLogger {
   static void TraceLogSuccess(const EventRecord& event_record, const std::string& trace);
 
   const Encoder& encoder_;
-  local_aggregation::EventAggregator& event_aggregator_;
   local_aggregation::LocalAggregation& local_aggregation_;
   const ObservationWriter& observation_writer_;
   const system_data::SystemDataInterface& system_data_;
@@ -170,8 +155,6 @@ class EventOccurredEventLogger : public EventLogger {
   Encoder::Result MaybeEncodeImmediateObservation(const ReportDefinition& report,
                                                   bool may_invalidate,
                                                   EventRecord* event_record) override;
-  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                     const EventRecord& event_record) override;
 };
 
 // Implementation of EventLogger for metrics of type EVENT_COUNT.
@@ -185,8 +168,6 @@ class EventCountEventLogger : public EventLogger {
   Encoder::Result MaybeEncodeImmediateObservation(const ReportDefinition& report,
                                                   bool may_invalidate,
                                                   EventRecord* event_record) override;
-  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                     const EventRecord& event_record) override;
 };
 
 // Implementation of EventLogger for all of the numerical performance metric
@@ -217,8 +198,6 @@ class ElapsedTimeEventLogger : public IntegerPerformanceEventLogger {
   std::string Component(const Event& event) override;
   int64_t IntValue(const Event& event) override;
   Status ValidateEvent(const EventRecord& event_record) override;
-  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                     const EventRecord& event_record) override;
 };
 
 // Implementation of EventLogger for metrics of type FRAME_RATE.
@@ -232,8 +211,6 @@ class FrameRateEventLogger : public IntegerPerformanceEventLogger {
   std::string Component(const Event& event) override;
   int64_t IntValue(const Event& event) override;
   Status ValidateEvent(const EventRecord& event_record) override;
-  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                     const EventRecord& event_record) override;
 };
 
 // Implementation of EventLogger for metrics of type MEMORY_USAGE.
@@ -247,8 +224,6 @@ class MemoryUsageEventLogger : public IntegerPerformanceEventLogger {
   std::string Component(const Event& event) override;
   int64_t IntValue(const Event& event) override;
   Status ValidateEvent(const EventRecord& event_record) override;
-  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                     const EventRecord& event_record) override;
 };
 
 // Implementation of EventLogger for metrics of type INT_HISTOGRAM.
