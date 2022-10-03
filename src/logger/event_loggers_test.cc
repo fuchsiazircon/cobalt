@@ -17,9 +17,6 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/lib/util/testing/test_with_files.h"
-#include "src/local_aggregation/event_aggregator_mgr.h"
-#include "src/local_aggregation/local_aggregation.pb.h"
-#include "src/local_aggregation/test_utils/test_event_aggregator_mgr.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregation.h"
@@ -31,7 +28,6 @@
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
 #include "src/public/lib/status.h"
-#include "src/registry/packed_event_codes.h"
 #include "src/system_data/client_secret.h"
 #include "src/system_data/fake_system_data.h"
 
@@ -42,23 +38,18 @@ using ::google::protobuf::util::MessageDifferencer;
 
 namespace cobalt::logger {
 
-using config::PackEventCodes;
 using internal::EventLogger;
 using local_aggregation::LocalAggregation;
-using local_aggregation::TestEventAggregatorManager;
 using system_data::ClientSecret;
 using testing::CheckNumericEventObservations;
-using testing::CheckUniqueActivesObservations;
 using testing::ExpectedAggregationParams;
 using testing::ExpectedPerDeviceNumericObservations;
 using testing::ExpectedReportParticipationObservations;
 using testing::ExpectedUniqueActivesObservations;
 using testing::FakeObservationStore;
-using testing::FetchObservations;
 using testing::FetchSingleObservation;
 using testing::GetTestProject;
 using testing::GetTestProjectContextFactory;
-using testing::MakeNullExpectedUniqueActivesObservations;
 using testing::TestUpdateRecipient;
 using util::EncryptedMessageMaker;
 using util::IncrementingSystemClock;
@@ -109,9 +100,6 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     cfg.obs_history_proto_store_path = obs_history_path();
     cfg.local_aggregate_store_dir = local_aggregation_store_path();
 
-    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        cfg, fs(), *encoder_, *observation_writer_, *metadata_builder_);
-    event_aggregator_mgr_->GetEventAggregator().UpdateAggregationConfigs(*project_context_);
     local_aggregation_ = std::make_unique<LocalAggregation>(
         cfg, *project_context_factory_, system_data_, *metadata_builder_, fs(),
         *observation_writer_, *civil_time_converter_);
@@ -134,9 +122,8 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<EventLogger> GetEventLoggerForMetricType(
       MetricDefinition::MetricType metric_type) {
-    auto logger = EventLogger::Create(
-        metric_type, *encoder_, event_aggregator_mgr_->GetEventAggregator(), *local_aggregation_,
-        *observation_writer_, system_data_, *civil_time_converter_);
+    auto logger = EventLogger::Create(metric_type, *encoder_, *local_aggregation_,
+                                      *observation_writer_, system_data_, *civil_time_converter_);
     return logger;
   }
 
@@ -194,7 +181,6 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
   std::unique_ptr<util::FakeCivilTimeConverter> civil_time_converter_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::shared_ptr<ProjectContext> project_context_;
-  std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<LocalAggregation> local_aggregation_;
 };
 
