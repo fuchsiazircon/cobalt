@@ -17,7 +17,6 @@
 
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/posix_file_system.h"
-#include "src/local_aggregation/local_aggregation.pb.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
 #include "src/public/lib/status.h"

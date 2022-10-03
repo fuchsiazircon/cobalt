@@ -15,7 +15,6 @@
 #include "src/algorithms/rappor/rappor_encoder.h"
 #include "src/lib/crypto_util/hash.h"
 #include "src/lib/util/encrypted_message_util.h"
-#include "src/local_aggregation/aggregation_utils.h"
 #include "src/logger/encoder.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
@@ -24,7 +23,6 @@
 
 namespace cobalt {
 
-using local_aggregation::MakeDayWindow;
 using rappor::BasicRapporEncoder;
 using system_data::ClientSecret;
 
@@ -61,54 +59,6 @@ std::unique_ptr<ProjectContext> GetTestProject(const std::string& registry_base6
   auto project_context_factory = GetTestProjectContextFactory(registry_base64);
   EXPECT_TRUE(project_context_factory->is_single_project());
   return project_context_factory->TakeSingleProjectContext();
-}
-
-ReportAggregationKey MakeAggregationKey(const ProjectContext& project_context,
-                                        const MetricReportId& metric_report_id) {
-  ReportAggregationKey key;
-  key.set_customer_id(project_context.project().customer_id());
-  key.set_project_id(project_context.project().project_id());
-  key.set_metric_id(metric_report_id.first);
-  key.set_report_id(metric_report_id.second);
-  return key;
-}
-
-AggregationConfig MakeAggregationConfig(const ProjectContext& project_context,
-                                        const MetricReportId& metric_report_id) {
-  AggregationConfig config;
-  const auto& metric = project_context.GetMetric(metric_report_id.first);
-  bool found_report_id;
-  for (const auto& report : metric->reports()) {
-    if (metric_report_id.second == report.id()) {
-      found_report_id = true;
-      *config.mutable_project() = project_context.project();
-      *config.mutable_metric() = *metric;
-      *config.mutable_report() = report;
-      std::vector<int32_t> aggregation_days;
-      for (const auto& window_size : report.window_size()) {
-        aggregation_days.push_back(window_size);
-      }
-      for (const auto& window : report.aggregation_window()) {
-        switch (window.units_case()) {
-          case OnDeviceAggregationWindow::kDays:
-            aggregation_days.push_back(window.days());
-            break;
-          case OnDeviceAggregationWindow::kHours:
-          default:
-            continue;
-        }
-      }
-      std::sort(aggregation_days.begin(), aggregation_days.end());
-      for (const int32_t& num_days : aggregation_days) {
-        *config.add_aggregation_window() = MakeDayWindow(num_days);
-      }
-      break;
-    }
-  }
-  if (!found_report_id) {
-    LOG(ERROR) << "Report ID " << metric_report_id.second << " not found.\n";
-  }
-  return config;
 }
 
 HistogramPtr NewHistogram(std::vector<uint32_t> indices, std::vector<uint32_t> counts) {

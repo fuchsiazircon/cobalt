@@ -24,7 +24,6 @@
 
 namespace cobalt::logger::internal {
 
-using ::cobalt::local_aggregation::EventAggregator;
 using ::cobalt::rappor::RapporConfigHelper;
 using ::google::protobuf::RepeatedField;
 using ::google::protobuf::RepeatedPtrField;
@@ -33,60 +32,50 @@ constexpr char TRACE_PREFIX[] = "[COBALT_EVENT_TRACE] ";
 
 std::unique_ptr<EventLogger> EventLogger::Create(
     MetricDefinition::MetricType metric_type, const Encoder& encoder,
-    EventAggregator& event_aggregator, local_aggregation::LocalAggregation& local_aggregation,
+    local_aggregation::LocalAggregation& local_aggregation,
     const ObservationWriter& observation_writer,
     const system_data::SystemDataInterface& system_data,
     util::CivilTimeConverterInterface& civil_time_converter) {
   switch (metric_type) {
     case MetricDefinition::EVENT_OCCURRED: {
       return std::make_unique<internal::EventOccurredEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::EVENT_COUNT: {
       return std::make_unique<internal::EventCountEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::ELAPSED_TIME: {
       return std::make_unique<internal::ElapsedTimeEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::FRAME_RATE: {
-      return std::make_unique<internal::FrameRateEventLogger>(encoder, event_aggregator,
-                                                              local_aggregation, observation_writer,
-                                                              system_data, civil_time_converter);
+      return std::make_unique<internal::FrameRateEventLogger>(
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::MEMORY_USAGE: {
       return std::make_unique<internal::MemoryUsageEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::INT_HISTOGRAM: {
       return std::make_unique<internal::IntHistogramEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::OCCURRENCE: {
       return std::make_unique<internal::OccurrenceEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::INTEGER: {
-      return std::make_unique<internal::IntegerEventLogger>(encoder, event_aggregator,
-                                                            local_aggregation, observation_writer,
-                                                            system_data, civil_time_converter);
+      return std::make_unique<internal::IntegerEventLogger>(
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::INTEGER_HISTOGRAM: {
       return std::make_unique<internal::IntegerHistogramEventLogger>(
-          encoder, event_aggregator, local_aggregation, observation_writer, system_data,
-          civil_time_converter);
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     case MetricDefinition::STRING: {
-      return std::make_unique<internal::StringEventLogger>(encoder, event_aggregator,
-                                                           local_aggregation, observation_writer,
-                                                           system_data, civil_time_converter);
+      return std::make_unique<internal::StringEventLogger>(
+          encoder, local_aggregation, observation_writer, system_data, civil_time_converter);
     }
     default: {
       LOG(ERROR) << "Failed to process a metric type of " << metric_type;
@@ -256,12 +245,6 @@ Status EventLogger::Log(std::unique_ptr<EventRecord> event_record,
     }
   } else {
     for (const auto& report : event_record->metric()->reports()) {
-      status = MaybeUpdateLocalAggregation(report, *event_record);
-      if (!status.ok()) {
-        TraceLogFailure(status, *event_record, trace, report);
-        return status;
-      }
-
       // If we are processing the final report, then we set may_invalidate
       // to true in order to allow data to be moved out of |event_record|
       // instead of being copied. One example where this is useful is when
@@ -406,18 +389,6 @@ Status EventLogger::ValidateEventCodes(const MetricDefinition& metric,
   return Status::OkStatus();
 }
 
-// The default implementation of MaybeUpdateLocalAggregation does nothing
-// and returns OK.
-Status EventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& /*report*/,
-                                                const EventRecord& /*event_record*/) {
-  // In Cobalt 1.1 calling MaybeUpdateLocalAggregation is considered an error.
-  if (IsOnePointOne()) {
-    return Status(StatusCode::UNIMPLEMENTED,
-                  "MaybeUpdateLocalAggregation is not available in Cobalt 1.1");
-  }
-  return Status::OkStatus();
-}
-
 Status EventLogger::MaybeGenerateImmediateObservation(const ReportDefinition& report,
                                                       bool may_invalidate,
                                                       EventRecord* event_record) {
@@ -523,17 +494,6 @@ Encoder::Result EventOccurredEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-Status EventOccurredEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                                             const EventRecord& event_record) {
-  switch (report.report_type()) {
-    case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
-      return event_aggregator().AddUniqueActivesEvent(report.id(), event_record);
-    }
-    default:
-      return Status::OkStatus();
-  }
-}
-
 ///////////// EventCountEventLogger method implementations //////////////////////////
 
 Status EventCountEventLogger::ValidateEvent(const EventRecord& event_record) {
@@ -573,18 +533,6 @@ Encoder::Result EventCountEventLogger::MaybeEncodeImmediateObservation(
 
     default:
       return BadReportType(event_record->project_context()->FullMetricName(metric), report);
-  }
-}
-
-Status EventCountEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                                          const EventRecord& event_record) {
-  switch (report.report_type()) {
-    case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
-    case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator().AddEventCountEvent(report.id(), event_record);
-    }
-    default:
-      return Status::OkStatus();
   }
 }
 
@@ -644,18 +592,6 @@ Status ElapsedTimeEventLogger::ValidateEvent(const EventRecord& event_record) {
                             event_record.project_context()->FullMetricName(metric));
 }
 
-Status ElapsedTimeEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                                           const EventRecord& event_record) {
-  switch (report.report_type()) {
-    case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
-    case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator().AddElapsedTimeEvent(report.id(), event_record);
-    }
-    default:
-      return Status::OkStatus();
-  }
-}
-
 //////////////// FrameRateEventLogger method implementations ///////////////////
 
 const RepeatedField<uint32_t>& FrameRateEventLogger::EventCodes(const Event& event) {
@@ -680,18 +616,6 @@ Status FrameRateEventLogger::ValidateEvent(const EventRecord& event_record) {
                             event_record.project_context()->FullMetricName(metric));
 }
 
-Status FrameRateEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                                         const EventRecord& event_record) {
-  switch (report.report_type()) {
-    case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
-    case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator().AddFrameRateEvent(report.id(), event_record);
-    }
-    default:
-      return Status::OkStatus();
-  }
-}
-
 ////////////// MemoryUsageEventLogger method implementations ///////////////////
 const RepeatedField<uint32_t>& MemoryUsageEventLogger::EventCodes(const Event& event) {
   CHECK(event.has_memory_usage_event());
@@ -713,18 +637,6 @@ Status MemoryUsageEventLogger::ValidateEvent(const EventRecord& event_record) {
   const auto& metric = *(event_record.metric());
   return ValidateEventCodes(metric, event_record.event()->memory_usage_event().event_code(),
                             event_record.project_context()->FullMetricName(metric));
-}
-
-Status MemoryUsageEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                                           const EventRecord& event_record) {
-  switch (report.report_type()) {
-    case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
-    case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator().AddMemoryUsageEvent(report.id(), event_record);
-    }
-    default:
-      return Status::OkStatus();
-  }
 }
 
 ///////////// IntHistogramEventLogger method implementations ///////////////////
