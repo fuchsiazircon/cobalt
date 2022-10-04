@@ -109,9 +109,6 @@ class CobaltService : public CobaltServiceInterface {
   // less than or equal to final_day_index_utc (including hourly observations).
   Status GenerateAggregatedObservations(uint32_t final_day_index_utc) override;
 
-  // TODO(fxbug.dev/111165): Delete from interface
-  [[nodiscard]] uint64_t num_aggregator_runs() const override { return 0; }
-
   [[nodiscard]] uint64_t num_observations_added() const override {
     return observation_store_->num_observations_added();
   }
