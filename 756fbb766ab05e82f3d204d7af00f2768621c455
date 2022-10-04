@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcc675d_4b4378c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-04T20:54:46Z",
+      "side": 1,
+      "message": "This needs to be tested in Fuchsia (unit tests and with the testapp), and against a Copybara roll to our internal repo.",
+      "revId": "756fbb766ab05e82f3d204d7af00f2768621c455",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
