@@ -16,6 +16,29 @@
       "message": "This needs to be tested in Fuchsia (unit tests and with the testapp), and against a Copybara roll to our internal repo.",
       "revId": "756fbb766ab05e82f3d204d7af00f2768621c455",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98219ff7_7ebde18b",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-04T23:18:46Z",
+      "side": 1,
+      "message": "I was thinking the removal of Cobalt 1.0 would start at the top and work downwards. So start with the Fuchsia implementation, then the Cobalt Core Logger implementation, and so on, eventually removing the parts that are depended on by each of these. You already removed the Logger methods for the Cobalt 1.0 types. I would think the next step would be to remove these EventLogger implementations. And after that, then take out the things like the EventAggregator that they depended on.",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "756fbb766ab05e82f3d204d7af00f2768621c455",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

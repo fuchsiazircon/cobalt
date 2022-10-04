@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73abfcbb_dd3dca85",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-04T23:18:46Z",
+      "side": 0,
+      "message": "Removing all these event logger tests also suggests to me that the event loggers should have been removed before the event aggregator.",
+      "range": {
+        "startLine": 1068,
+        "startChar": 7,
+        "endLine": 1068,
+        "endChar": 48
+      },
+      "revId": "52663600e988bf53384f1f4e12fb98fc9cc4de7e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
