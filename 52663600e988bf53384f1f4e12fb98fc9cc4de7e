@@ -22,6 +22,30 @@
       },
       "revId": "52663600e988bf53384f1f4e12fb98fc9cc4de7e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ebb72d_6bd0f78d",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-05T17:19:25Z",
+      "side": 0,
+      "message": "When I first tried removing EventLoggers the change ended up really messy. I can\u0027t remember what I did, because on my second attempt it ended up much cleaner.",
+      "parentUuid": "73abfcbb_dd3dca85",
+      "range": {
+        "startLine": 1068,
+        "startChar": 7,
+        "endLine": 1068,
+        "endChar": 48
+      },
+      "revId": "52663600e988bf53384f1f4e12fb98fc9cc4de7e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
