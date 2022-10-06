@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8394a8_912620b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-06T17:21:26Z",
+      "side": 1,
+      "message": "I\u0027ve tested the copybara roll, the integration test is in progress.",
+      "revId": "66b0be59dbecf0aed51fd554c7ebb10772132201",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
