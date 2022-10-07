@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991b8199_19eb89a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-07T18:33:46Z",
+      "side": 1,
+      "message": "The copybara roll is going to have to be done manually because of the bazel files. The fuchsia roll test is in progress tqr/597029",
+      "parentUuid": "1dcc675d_4b4378c2",
+      "revId": "756fbb766ab05e82f3d204d7af00f2768621c455",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98219ff7_7ebde18b",
