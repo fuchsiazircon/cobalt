@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "426a1fd0_cc37bb11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-07T19:55:44Z",
+      "side": 1,
+      "message": "I don\u0027t think you should auto-submit this. I\u0027ll approve it. But before submitting, you should let Steve know about the pending breakage, and probably have an internal roll CL ready to submit.\n\ngo/tq-cobalt-copybara#my-gerrit-cl-breaks-google3",
+      "parentUuid": "991b8199_19eb89a5",
+      "revId": "756fbb766ab05e82f3d204d7af00f2768621c455",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98219ff7_7ebde18b",
         "filename": "src/logger/event_loggers.cc",
         "patchSetId": 2
