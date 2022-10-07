@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f421e11_304e0152",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-07T20:00:03Z",
+      "side": 0,
+      "message": "Something to consider: removing these file paths from the config won\u0027t delete them from the file system. They will take up valuable space indefinitely. Instead, perhaps you should continue to set these paths and have Cobalt Core clean up these files for a while. We can remove the paths and cleanup after that change rolls out to all our clients.",
+      "range": {
+        "startLine": 225,
+        "startChar": 14,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "db66dbaab34dcd4eafcc6644e351258154b29ff5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
