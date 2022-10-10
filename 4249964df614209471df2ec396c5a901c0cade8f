@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e95672_0703f639",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-10T20:49:02Z",
+      "side": 0,
+      "message": "Also remove this from the BUILD.gn deps.",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "4249964df614209471df2ec396c5a901c0cade8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
