@@ -22,6 +22,30 @@
       },
       "revId": "db66dbaab34dcd4eafcc6644e351258154b29ff5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb6e2d5_06ec1d3c",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-10T19:05:41Z",
+      "side": 0,
+      "message": "I was originally planning on having the file deletion logic in Fuchsia, but I think your solution might be cleaner.",
+      "parentUuid": "1f421e11_304e0152",
+      "range": {
+        "startLine": 225,
+        "startChar": 14,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "db66dbaab34dcd4eafcc6644e351258154b29ff5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
