@@ -25,11 +25,15 @@ func makeValidReportWithName(name string) config.ReportDefinition {
 }
 
 func makeValidReportWithNameAndType(name string, t config.ReportDefinition_ReportType) config.ReportDefinition {
-	return config.ReportDefinition{
+	rd := config.ReportDefinition{
 		Id:         10,
 		ReportName: name,
 		ReportType: t,
 	}
+	if t == config.ReportDefinition_FLEETWIDE_HISTOGRAMS {
+		rd.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
+	}
+	return rd
 }
 
 // Given a metric type |mt|, returns a valid report type for that metric type.
@@ -41,8 +45,6 @@ func getMatchingReportType(mt config.MetricDefinition_MetricType) config.ReportD
 		return config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT
 	case config.MetricDefinition_EVENT_COUNT:
 		return config.ReportDefinition_EVENT_COMPONENT_OCCURRENCE_COUNT
-	case config.MetricDefinition_INT_HISTOGRAM:
-		return config.ReportDefinition_INT_RANGE_HISTOGRAM
 	case config.MetricDefinition_OCCURRENCE:
 		return config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS
 	case config.MetricDefinition_INTEGER:
@@ -742,8 +744,8 @@ func TestHistogramReportsHaveIntBuckets(t *testing.T) {
 	// ================================================================================
 	// Test INT_RANGE_HISTOGRAM reports with int_buckets set in the metric definition.
 	// ================================================================================
-	m = makeValidCobalt10BaseMetric(config.MetricDefinition_INT_HISTOGRAM)
-	r = makeValidReportWithType(config.ReportDefinition_INT_RANGE_HISTOGRAM)
+	m = makeValidCobalt11BaseMetric(config.MetricDefinition_INTEGER_HISTOGRAM)
+	r = makeValidReportWithType(config.ReportDefinition_FLEETWIDE_HISTOGRAMS)
 
 	// Test that an IntBuckets without a linear or exponential bucket defined returns an error.
 	m.IntBuckets = &config.IntegerBuckets{}
