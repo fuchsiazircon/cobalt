@@ -264,8 +264,6 @@ class ContextFormatter<Event::TypeCase> {
         return "FRAME_RATE";
       case Event::kMemoryUsageEvent:
         return "MEMORY_USAGE";
-      case Event::kIntHistogramEvent:
-        return "INT_HISTOGRAM";
       case Event::kOccurrenceEvent:
         return "OCCURRENCE";
       case Event::kIntegerEvent:
