@@ -71,9 +71,6 @@ func TestFilterCobalt10FromProjectConfig(t *testing.T) {
 				MetricType: config.MetricDefinition_FRAME_RATE,
 			},
 			&config.MetricDefinition{
-				MetricType: config.MetricDefinition_MEMORY_USAGE,
-			},
-			&config.MetricDefinition{
 				MetricType: config.MetricDefinition_OCCURRENCE,
 			},
 			&config.MetricDefinition{
