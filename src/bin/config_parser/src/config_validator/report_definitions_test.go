@@ -30,7 +30,7 @@ func makeValidReportWithNameAndType(name string, t config.ReportDefinition_Repor
 		ReportName: name,
 		ReportType: t,
 	}
-	if t == config.ReportDefinition_INT_RANGE_HISTOGRAM || t == config.ReportDefinition_FLEETWIDE_HISTOGRAMS || t == config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS {
+	if t == config.ReportDefinition_FLEETWIDE_HISTOGRAMS || t == config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS {
 		rd.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
 	}
 	return rd
@@ -43,8 +43,6 @@ func getMatchingReportType(mt config.MetricDefinition_MetricType) config.ReportD
 	switch mt {
 	case config.MetricDefinition_EVENT_OCCURRED:
 		return config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT
-	case config.MetricDefinition_INT_HISTOGRAM:
-		return config.ReportDefinition_INT_RANGE_HISTOGRAM
 	case config.MetricDefinition_OCCURRENCE:
 		return config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS
 	case config.MetricDefinition_INTEGER:
@@ -522,154 +520,76 @@ func TestValidateReportDefitionForUniqueDeviceStringCounts(t *testing.T) {
 // Test that Histogram report types get properly validated for int_buckets in main validation functions.
 func TestHistogramReportsHaveIntBuckets(t *testing.T) {
 	// ================================================================================
-	// Test INT_RANGE_HISTOGRAM reports with int_buckets set in the report definition.
+	// Test INT_RANGE_HISTOGRAM reports with int_buckets set in the metric definition.
 	// ================================================================================
-	m := makeValidCobalt10BaseMetric(config.MetricDefinition_INT_HISTOGRAM)
-	r := makeValidReportWithType(config.ReportDefinition_INT_RANGE_HISTOGRAM)
-
-	// Test that no IntBuckets defined returns an error.
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with no int_bucket defined: %v", err)
-	}
+	m := makeValidCobalt11BaseMetric(config.MetricDefinition_INTEGER_HISTOGRAM)
+	r := makeValidReportWithType(config.ReportDefinition_FLEETWIDE_HISTOGRAMS)
 
 	// Test that an IntBuckets without a linear or exponential bucket defined returns an error.
 	m.IntBuckets = &config.IntegerBuckets{}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an uninitialized int_buckets set in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an uninitialized int_buckets set in the metric: %v", err)
 	}
 
 	// Test that an empty Linear bucket config returns an error.
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an empty linear bucket config in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an empty linear bucket config in the metric: %v", err)
 	}
 
 	// Test that a Linear bucket config with invalid num_buckets returns an error.
 	linear := &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 0, StepSize: 10}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid linear num_buckets in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an invalid linear num_buckets in the metric: %v", err)
 	}
 
 	// Test that a Linear bucket config with invalid step_size returns an error.
 	linear = &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 10, StepSize: 0}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid linear step_size in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an invalid linear step_size in the metric: %v", err)
 	}
 
 	// Test that a valid Linear bucket config passes.
 	linear = &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 20, StepSize: 10}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
 	if err := validateReportDefinitionForMetric(m, r); err != nil {
-		t.Errorf("Rejected INT_RANGE_HISTOGRAM report with a valid linear int_config in the report: %v", err)
+		t.Errorf("Rejected FLEETWIDE_HISTOGRAMS report with a valid linear int_config in the metric: %v", err)
 	}
 
 	// Test that an empty Exponential bucket config returns an error.
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an empty exponential bucket config in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an empty exponential bucket config in the metric: %v", err)
 	}
 
 	// Test that an Exponential bucket config with invalid num_buckets returns an error.
 	exponential := &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 0, InitialStep: 10, StepMultiplier: 2}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential num_buckets in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an invalid exponential num_buckets in the metric: %v", err)
 	}
 
 	// Test that an Exponential bucket config with invalid initial_step returns an error.
 	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 10, InitialStep: 0, StepMultiplier: 2}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential initial_step in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an invalid exponential initial_step in the metric: %v", err)
 	}
 
 	// Test that an Exponential bucket config with invalid step_multiplier returns an error.
 	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplier: 0}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential step_multiplier in the report: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an invalid exponential step_multiplier in the metric: %v", err)
 	}
 
 	// Test that a valid Exponential bucket config passes.
 	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 30, InitialStep: 2, StepMultiplier: 2}
 	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateReportDefinitionForMetric(m, r); err != nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential step_multiplier in the report: %v", err)
-	}
-
-	// ================================================================================
-	// Test INT_RANGE_HISTOGRAM reports with int_buckets set in the metric definition.
-	// ================================================================================
-	m = makeValidCobalt10BaseMetric(config.MetricDefinition_INT_HISTOGRAM)
-	r = makeValidReportWithType(config.ReportDefinition_INT_RANGE_HISTOGRAM)
-
-	// Test that an IntBuckets without a linear or exponential bucket defined returns an error.
-	m.IntBuckets = &config.IntegerBuckets{}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an uninitialized int_buckets set in the metric: %v", err)
-	}
-
-	// Test that an empty Linear bucket config returns an error.
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an empty linear bucket config in the metric: %v", err)
-	}
-
-	// Test that a Linear bucket config with invalid num_buckets returns an error.
-	linear = &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 0, StepSize: 10}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid linear num_buckets in the metric: %v", err)
-	}
-
-	// Test that a Linear bucket config with invalid step_size returns an error.
-	linear = &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 10, StepSize: 0}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid linear step_size in the metric: %v", err)
-	}
-
-	// Test that a valid Linear bucket config passes.
-	linear = &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 20, StepSize: 10}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
-	if err := validateReportDefinitionForMetric(m, r); err != nil {
-		t.Errorf("Rejected INT_RANGE_HISTOGRAM report with a valid linear int_config in the metric: %v", err)
-	}
-
-	// Test that an empty Exponential bucket config returns an error.
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an empty exponential bucket config in the metric: %v", err)
-	}
-
-	// Test that an Exponential bucket config with invalid num_buckets returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 0, InitialStep: 10, StepMultiplier: 2}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential num_buckets in the metric: %v", err)
-	}
-
-	// Test that an Exponential bucket config with invalid initial_step returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 10, InitialStep: 0, StepMultiplier: 2}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential initial_step in the metric: %v", err)
-	}
-
-	// Test that an Exponential bucket config with invalid step_multiplier returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplier: 0}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential step_multiplier in the metric: %v", err)
-	}
-
-	// Test that a valid Exponential bucket config passes.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 30, InitialStep: 2, StepMultiplier: 2}
-	m.IntBuckets.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateReportDefinitionForMetric(m, r); err != nil {
-		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential step_multiplier in the metric: %v", err)
+		t.Errorf("Accepted FLEETWIDE_HISTOGRAMS report with an invalid exponential step_multiplier in the metric: %v", err)
 	}
 }
 

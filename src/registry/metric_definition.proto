@@ -58,8 +58,9 @@ message MetricDefinition {
   // A Metric has one of the following types.
   // Next ID: 12
   enum MetricType {
-    reserved 2, 3, 4, 5, 7, 9999;
-    reserved "CUSTOM", "ELAPSED_TIME", "EVENT_COUNT", "FRAME_RATE", "MEMORY_USAGE", "STRING_USED";
+    reserved 2, 3, 4, 5, 6, 7, 9999;
+    reserved "CUSTOM", "ELAPSED_TIME", "EVENT_COUNT", "FRAME_RATE", "INT_HISTOGRAM", "MEMORY_USAGE",
+        "STRING_USED";
 
     UNSET = 0;
 
@@ -82,36 +83,6 @@ message MetricDefinition {
     //
     // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
     EVENT_OCCURRED = 1;
-
-    // Records a histogram over a set of integer buckets. The semantics of the
-    // Metric must be specified in comments near the Metric definition. The
-    // numerical values of the buckets is specified below in the |int_buckets|
-    // field.
-    //
-    // This Metric type is intended to be used in situations where the client
-    // wishes to aggregate a large number of integer-valued measurements
-    // *in-process*, prior to submitting the data to Cobalt.
-    //
-    // Event fields:
-    // - repeated uint32 event_code # The event codes for the event that
-    //                                occurred. There must be one event code
-    //                                given for each dimension specified in the
-    //                                metric definition.
-    // - string component # The associated system component
-    // - vector<HistogramBucket> histogram # The histogram being logged.
-    //
-    // MetricDefinition fields:
-    // - int_buckets # The definition of the buckets
-    // - event_codes  # Enumerated list of all possible event types
-    // - metric_dimensions # Extra user-defined dimensions for this metric. Each
-    //                       dimension consists of an enumerated set of event
-    //                       codes.
-    //
-    // Compatible report types:
-    // - INT_RANGE_HISTOGRAM
-    //
-    // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-    INT_HISTOGRAM = 6;
 
     // Records that an event has occurred one or many times.
     //
@@ -239,8 +210,7 @@ message MetricDefinition {
   string string_candidate_file = 22;
 
   // The set of buckets for the histograms for this metric. This field is used
-  // only with metrics of type INT_HISTOGRAM (in Cobalt 1.0) and
-  // INTEGER_HISTOGRAM (in Cobalt 1.1.)
+  // only with metrics of type INTEGER_HISTOGRAM
   IntegerBuckets int_buckets = 8;
 
   /////////// The rest of the fields are used with all Metric types ///////////
