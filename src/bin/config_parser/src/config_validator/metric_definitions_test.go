@@ -470,12 +470,12 @@ func TestValidateTimeZonePolicyOtherTimeZoneRequired(t *testing.T) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// Tests concerning INT_HISTOGRAM, INTEGER and INTEGER_HISTOGRAM metrics.
+// Tests concerning INTEGER and INTEGER_HISTOGRAM metrics.
 ////////////////////////////////////////////////////////////////////////////////
 
-// Test that int_buckets can only be set if the metric type is INT_HISTOGRAM or INTEGER_HISTOGRAM.
+// Test that int_buckets can only be set if the metric type is INTEGER_HISTOGRAM.
 func TestValidateIntBucketsRequiredForIntegerHistogramsOnly(t *testing.T) {
-	for _, mt := range metricTypesExcept(config.MetricDefinition_INT_HISTOGRAM, config.MetricDefinition_INTEGER_HISTOGRAM) {
+	for _, mt := range metricTypesExcept(config.MetricDefinition_INTEGER_HISTOGRAM) {
 		m := makeValidMetric(mt)
 		m.IntBuckets = &config.IntegerBuckets{}
 		if err := validateMetricDefinition(m); err == nil {
@@ -483,13 +483,7 @@ func TestValidateIntBucketsRequiredForIntegerHistogramsOnly(t *testing.T) {
 		}
 	}
 
-	m := makeValidIntHistogramMetric()
-	m.IntBuckets = nil
-	if err := validateMetricDefinition(m); err == nil {
-		t.Error("Accepted INT_HISTOGRAM metric definition with int_buckets not set.")
-	}
-
-	m = makeValidIntegerHistogramMetric()
+	m := makeValidIntegerHistogramMetric()
 	m.IntBuckets = nil
 	if err := validateMetricDefinition(m); err == nil {
 		t.Error("Accepted INTEGER_HISTOGRAM metric definition with int_buckets not set.")
@@ -523,11 +517,11 @@ func TestValidateEventOccurredNoMax(t *testing.T) {
 }
 
 func TestValidateIntHistogramNoBuckets(t *testing.T) {
-	m := makeValidIntHistogramMetric()
+	m := makeValidIntegerHistogramMetric()
 	m.IntBuckets = nil
 
-	if err := validateIntHistogram(m); err == nil {
-		t.Error("Accepted INT_HISTOGRAM metric with no int_buckets.")
+	if err := validateIntegerHistogram(m); err == nil {
+		t.Error("Accepted INTEGER_HISTOGRAM metric with no int_buckets.")
 	}
 }
 
@@ -625,12 +619,6 @@ func makeValidEventOccurredMetric() config.MetricDefinition {
 	return m
 }
 
-func makeValidIntHistogramMetric() config.MetricDefinition {
-	m := makeValidCobalt10BaseMetric(config.MetricDefinition_INT_HISTOGRAM)
-	m.IntBuckets = &config.IntegerBuckets{}
-	return m
-}
-
 func makeValidCobalt11BaseMetric(t config.MetricDefinition_MetricType) config.MetricDefinition {
 	m := makeValidCobalt10BaseMetric(t)
 	m.MetricSemantics = []config.MetricSemantics{
@@ -666,8 +654,6 @@ func makeValidMetric(t config.MetricDefinition_MetricType) config.MetricDefiniti
 	switch t {
 	case config.MetricDefinition_EVENT_OCCURRED:
 		return makeValidEventOccurredMetric()
-	case config.MetricDefinition_INT_HISTOGRAM:
-		return makeValidIntHistogramMetric()
 	case config.MetricDefinition_OCCURRENCE:
 		return makeValidOccurrenceMetric()
 	case config.MetricDefinition_INTEGER:
