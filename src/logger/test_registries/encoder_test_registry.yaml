@@ -14,7 +14,8 @@ metric_definitions:
       report_name: ErrorCountsByType
       id: 1
       report_type: SIMPLE_OCCURRENCE_COUNT
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, REALM, APP_VERSION]
+      system_profile_field:
+        [BOARD_NAME, PRODUCT_NAME, CHANNEL, REALM, APP_VERSION]
 
 - id: 2
   metric_name: ReadCacheHits
@@ -33,11 +34,11 @@ metric_definitions:
       num_buckets: 10
       step_size: 1
   metric_name: FileSystemWriteTimes
-  metric_type: INT_HISTOGRAM
+  metric_type: INTEGER_HISTOGRAM
   reports:
     - report_name: FileSystemWriteTimes_Histogram
       id: 2
-      report_type: INT_RANGE_HISTOGRAM
+      report_type: FLEETWIDE_HISTOGRAMS
       system_profile_field:
         - OS
         - ARCH
