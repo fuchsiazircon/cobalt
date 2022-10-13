@@ -25,9 +25,6 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 		config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:         true,
 		config.ReportDefinition_PER_DEVICE_HISTOGRAM:             true,
 	},
-	config.MetricDefinition_INT_HISTOGRAM: map[config.ReportDefinition_ReportType]bool{
-		config.ReportDefinition_INT_RANGE_HISTOGRAM: true,
-	},
 	config.MetricDefinition_OCCURRENCE: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: true,
 		config.ReportDefinition_UNIQUE_DEVICE_COUNTS:        true,
