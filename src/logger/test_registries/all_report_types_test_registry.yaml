@@ -22,44 +22,6 @@ metric_definitions:
     meta_data: &meta_data
       max_release_stage: GA
 
-  - id: 5
-    metric_name: "LedgerMemoryUsage"
-    metric_type: INTEGER
-    # Two metric dimensions defined
-    metric_dimensions:
-      # The first dimension has max_event_code set
-      - dimension: FirstDimension
-        event_codes:
-          45: CODE45
-        max_event_code: 100
-      # The second dimension does not have max_event_code set
-      - dimension: SecondDimension
-        event_codes:
-          46: CODE46
-          47: CODE47
-    reports:
-      - report_name: "LedgerMemoryUsage_Histogram"
-        id: 13
-        report_type: INT_RANGE_HISTOGRAM
-    meta_data: *meta_data
-
-  - id: 6
-    metric_name: "FileSystemWriteTimes"
-    metric_type: INT_HISTOGRAM
-    metric_dimensions:
-      - event_codes:
-          47: CODE
-    int_buckets:
-      linear:
-        floor: 0
-        num_buckets: 10
-        step_size: 1
-    reports:
-      - report_name: "FileSystemWriteTimes_Histogram"
-        id: 15
-        report_type: INT_RANGE_HISTOGRAM
-    meta_data: *meta_data
-
   - id: 9
     metric_name: "DeviceBoots"
     metric_type: EVENT_OCCURRED
@@ -72,41 +34,6 @@ metric_definitions:
         local_privacy_noise_level: SMALL
         window_size:
           - 1
-    meta_data: *meta_data
-
-  - id: 10
-    metric_name: "FeaturesActive"
-    metric_type: EVENT_OCCURRED
-    metric_dimensions:
-      - max_event_code: 4
-    reports:
-      - report_name: "FeaturesActive_UniqueDevices"
-        id: 20
-        report_type: UNIQUE_N_DAY_ACTIVES
-        local_privacy_noise_level: LARGE
-        window_size:
-          - 1
-          - 7
-          - 30
-    meta_data: *meta_data
-
-  - id: 11
-    metric_name: "EventsOccurred"
-    metric_type: EVENT_OCCURRED
-    metric_dimensions:
-      - max_event_code: 4
-    reports:
-      - report_name: "EventsOccurred_GlobalCount"
-        id: 21
-        report_type: SIMPLE_OCCURRENCE_COUNT
-        local_privacy_noise_level: SMALL
-      - report_name: "EventsOccurred_UniqueDevices"
-        id: 22
-        report_type: UNIQUE_N_DAY_ACTIVES
-        local_privacy_noise_level: MEDIUM
-        window_size:
-          - 1
-          - 7
     meta_data: *meta_data
 
   - id: 15
