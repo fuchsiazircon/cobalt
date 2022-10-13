@@ -127,16 +127,11 @@ message ReportDefinition {
     //   - Metric types: EVENT_COUNT
     //     Encoding, Observation type, Observation value field: Same as
     //         NUMERIC_AGGREGATION above.
-    //   - Metric type: INT_HISTOGRAM
-    //     Encoding: Component name is hashed, values are bucketed
-    //     Observation type: HistogramObservation
     //
     // ReportDefinition fields particular to this type:
     //   - candidate_list # All known component names
     //   - candidate_file # File with all known component names
     //   - int_buckets # Definition of integer-range buckets for histogram
-    //                 # Not used for Metric type INT_HISTOGRAM because the
-    //                 # Metric already contains this field.
     //
     // Report row type: IntRangeHistogramReportRow
     // (See report_row.proto)
@@ -712,9 +707,7 @@ message ReportDefinition {
   // A specification of integer-range buckets for a histogram.
   //
   // In Cobalt 1.0:
-  // This field is used only with the INT_RANGE_HISTOGRAM Report type, but
-  // not used when the Metric type is INT_HISTOGRAM because in that case the
-  // MetricDefinition already contains an instance of IntegerBuckets.
+  // This field is used only with the INT_RANGE_HISTOGRAM Report type.
   //
   // In Cobalt 1.1:
   // This field is for reports of type UNIQUE_DEVICE_HISTOGRAMS,
