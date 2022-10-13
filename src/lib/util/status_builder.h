@@ -256,8 +256,6 @@ class ContextFormatter<Event::TypeCase> {
     switch (v_) {
       case Event::kEventOccurredEvent:
         return "EVENT_OCCURRED";
-      case Event::kIntHistogramEvent:
-        return "INT_HISTOGRAM";
       case Event::kOccurrenceEvent:
         return "OCCURRENCE";
       case Event::kIntegerEvent:
