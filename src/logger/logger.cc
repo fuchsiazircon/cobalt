@@ -61,7 +61,6 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder& e
       civil_time_converter_(civil_time_converter),
       undated_event_manager_(std::move(undated_event_manager)),
       experiment_ids_(std::move(experiment_ids)),
-
       internal_metrics_(internal_metrics) {
   CHECK(project_context_);
   if (!validated_clock_) {
