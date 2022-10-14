@@ -260,8 +260,6 @@ class ContextFormatter<Event::TypeCase> {
         return "EVENT_COUNT";
       case Event::kElapsedTimeEvent:
         return "ELAPSED_TIME";
-      case Event::kFrameRateEvent:
-        return "FRAME_RATE";
       case Event::kOccurrenceEvent:
         return "OCCURRENCE";
       case Event::kIntegerEvent:

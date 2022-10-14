@@ -47,8 +47,6 @@ func getMatchingReportType(mt config.MetricDefinition_MetricType) config.ReportD
 		return config.ReportDefinition_EVENT_COMPONENT_OCCURRENCE_COUNT
 	case config.MetricDefinition_ELAPSED_TIME:
 		return config.ReportDefinition_NUMERIC_AGGREGATION
-	case config.MetricDefinition_FRAME_RATE:
-		return config.ReportDefinition_NUMERIC_AGGREGATION
 	case config.MetricDefinition_OCCURRENCE:
 		return config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS
 	case config.MetricDefinition_INTEGER:
