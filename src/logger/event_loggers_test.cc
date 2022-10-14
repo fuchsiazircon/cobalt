@@ -35,7 +35,6 @@ namespace cobalt::logger {
 using internal::EventLogger;
 using local_aggregation::LocalAggregation;
 using system_data::ClientSecret;
-using testing::ExpectedAggregationParams;
 using testing::ExpectedPerDeviceNumericObservations;
 using testing::ExpectedReportParticipationObservations;
 using testing::ExpectedUniqueActivesObservations;
