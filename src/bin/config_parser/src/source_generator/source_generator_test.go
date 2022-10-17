@@ -62,9 +62,6 @@ metric_definitions:
     id: 10
     report_type: SIMPLE_OCCURRENCE_COUNT
     experiment_id: [48954961, 48954962]
-  - report_name: the_other_report
-    id: 20
-    report_type: NUMERIC_AGGREGATION
 - metric_name: the_other_metric_name
   id: 200
   time_zone_policy: LOCAL
