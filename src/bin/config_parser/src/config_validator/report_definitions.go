@@ -18,13 +18,6 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 		config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT: true,
 		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:    true,
 	},
-	config.MetricDefinition_EVENT_COUNT: map[config.ReportDefinition_ReportType]bool{
-		config.ReportDefinition_EVENT_COMPONENT_OCCURRENCE_COUNT: true,
-		config.ReportDefinition_INT_RANGE_HISTOGRAM:              true,
-		config.ReportDefinition_NUMERIC_AGGREGATION:              true,
-		config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:         true,
-		config.ReportDefinition_PER_DEVICE_HISTOGRAM:             true,
-	},
 	config.MetricDefinition_OCCURRENCE: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: true,
 		config.ReportDefinition_UNIQUE_DEVICE_COUNTS:        true,
@@ -53,12 +46,7 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 func reportTypeDeprecatedInCobalt11(r config.ReportDefinition_ReportType) bool {
 	switch r {
 	case config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
-		config.ReportDefinition_EVENT_COMPONENT_OCCURRENCE_COUNT,
-		config.ReportDefinition_NUMERIC_AGGREGATION,
-		config.ReportDefinition_INT_RANGE_HISTOGRAM,
-		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES,
-		config.ReportDefinition_PER_DEVICE_NUMERIC_STATS,
-		config.ReportDefinition_PER_DEVICE_HISTOGRAM:
+		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:
 		return true
 	default:
 		return false
@@ -278,12 +266,6 @@ func validateReportsDeprecatedInCobalt11(r config.ReportDefinition) error {
 		return validateSimpleOccurrenceCountReportDef(r)
 	case config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:
 		return validateUniqueActivesReportDef(r)
-	case config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:
-		return validatePerDeviceNumericStatsReportDef(r)
-	case config.ReportDefinition_PER_DEVICE_HISTOGRAM:
-		return validatePerDeviceHistogramReportDef(r)
-	case config.ReportDefinition_NUMERIC_AGGREGATION:
-		return validateNumericAggregationReportDef(r)
 	}
 
 	return nil
@@ -407,34 +389,6 @@ func validateUniqueActivesReportDef(r config.ReportDefinition) error {
 	return nil
 }
 
-func validatePerDeviceNumericStatsReportDef(r config.ReportDefinition) error {
-	if err := validateWindowSize(r); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func validatePerDeviceHistogramReportDef(r config.ReportDefinition) error {
-	if r.IntBuckets == nil {
-		return fmt.Errorf("No int_buckets specified for report of type %s.", r.ReportType)
-	}
-
-	if err := validateWindowSize(r); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func validateNumericAggregationReportDef(r config.ReportDefinition) error {
-	if err := validatePercentiles(r); err != nil {
-		return err
-	}
-
-	return nil
-}
-
 func validateStringCountsReportDef(r config.ReportDefinition) error {
 	if r.IntBuckets != nil {
 		return fmt.Errorf("int_buckets can not be specified for report of type %s.", r.ReportType)
@@ -510,19 +464,6 @@ func validatePoissonFields(r config.ReportDefinition) error {
 	} else {
 		if r.PoissonMean != 0.0 {
 			return fmt.Errorf("poisson_mean should not be set when use_poisson_mechanism_for_privacy is not selected")
-		}
-	}
-
-	return nil
-}
-
-// Check that the percentiles are between 0 and 100.
-func validatePercentiles(r config.ReportDefinition) error {
-	for _, percentage := range r.Percentiles {
-		if percentage < 0 || percentage > 100 {
-			return fmt.Errorf(
-				"Percentiles must be in the range 0-100.  Received value %d for report of type %s.",
-				percentage, r.ReportType)
 		}
 	}
 

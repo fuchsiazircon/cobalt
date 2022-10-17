@@ -26,14 +26,14 @@ metric_definitions:
     report_type: SIMPLE_OCCURRENCE_COUNT
   - report_name: the_other_report
     id: 20
-    report_type: NUMERIC_AGGREGATION
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
 - metric_name: the_other_metric_name
   id: 2
   time_zone_policy: LOCAL
   reports:
   - report_name: the_report
     id: 10
-    report_type: NUMERIC_AGGREGATION
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
 `
 	c := ProjectConfigData{
 		CustomerId:    1,
@@ -66,7 +66,7 @@ metric_definitions:
 					{
 						ReportName: "the_other_report",
 						Id:         20,
-						ReportType: config.ReportDefinition_NUMERIC_AGGREGATION,
+						ReportType: config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
 					},
 				},
 			},
@@ -82,7 +82,7 @@ metric_definitions:
 					{
 						ReportName: "the_report",
 						Id:         10,
-						ReportType: config.ReportDefinition_NUMERIC_AGGREGATION,
+						ReportType: config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
 					},
 				},
 			},
