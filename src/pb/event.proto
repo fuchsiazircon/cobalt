@@ -40,7 +40,7 @@ message Event {
   // The hour id for this Event.
   uint32 hour_id = 1005;
 
-  reserved 4, 5, 7, 999;
+  reserved 3, 4, 5, 7, 999;
 }
 
 // Records that an event has occurred.
