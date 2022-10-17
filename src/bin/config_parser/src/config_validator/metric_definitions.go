@@ -46,11 +46,6 @@ func validateConfiguredMetricDefinitions(metrics []*config.MetricDefinition) (er
 
 		metricLookup[metric.Id] = metric
 
-		cobalt10MetricType := !(config_parser.Cobalt11MetricTypesSet[metric.MetricType])
-		if cobalt10MetricType {
-			metricErrors.addError(metric.MetricName, fmt.Errorf("Cobalt 1.0 is deprecated %v", metric.MetricType))
-		}
-
 		if err = validateMetricDefinition(*metric); err != nil {
 			metricErrors.addError(metric.MetricName, err)
 		}
@@ -163,8 +158,6 @@ func validateMetricDimensions(m config.MetricDefinition) error {
 		return nil
 	}
 
-	cobalt10MetricType := !(config_parser.Cobalt11MetricTypesSet[m.MetricType])
-
 	if len(m.MetricDimensions) > 5 {
 		return fmt.Errorf("there can be at most 5 dimensions in metric_dimensions")
 	}
@@ -216,18 +209,12 @@ func validateMetricDimensions(m config.MetricDefinition) error {
 			numOptions *= int(md.MaxEventCode + 1)
 		} else {
 			for j := range md.EventCodes {
-				if cobalt10MetricType && j >= 1024 && len(m.MetricDimensions) > 4 {
-					return fmt.Errorf("event index %v in metric_dimension %v is greater than 1023, which means that this metric cannot support more than 4 metric_dimensions", j, name)
-				}
 				if j >= 32768 {
 					return fmt.Errorf("event index %v in metric_dimension %v is is too large (greater than 32,767)", j, name)
 				}
 			}
 			numOptions *= len(md.EventCodes)
 		}
-	}
-	if cobalt10MetricType && numOptions >= 1024 {
-		return fmt.Errorf("metric_dimensions have too many possible representations: %v. May be no more than 1023", numOptions)
 	}
 
 	return nil
@@ -274,8 +261,6 @@ func validateMetricTimeZone(m config.MetricDefinition) error {
 
 func validateMetricDefinitionForType(m config.MetricDefinition) error {
 	switch m.MetricType {
-	case config.MetricDefinition_EVENT_OCCURRED:
-		return validateEventOccurred(m)
 	case config.MetricDefinition_OCCURRENCE:
 		return nil
 	case config.MetricDefinition_INTEGER:
@@ -287,24 +272,6 @@ func validateMetricDefinitionForType(m config.MetricDefinition) error {
 	}
 
 	return fmt.Errorf("Unknown MetricType: %v", m.MetricType)
-}
-
-func validateEventOccurred(m config.MetricDefinition) error {
-	if len(m.MetricDimensions) == 0 || m.MetricDimensions[0].MaxEventCode == 0 {
-		return fmt.Errorf("no max_event_code specified for metric of type EVENT_OCCURRED")
-	}
-
-	if len(m.MetricDimensions) > 1 {
-		return fmt.Errorf("too many metric dimensions specified for metric of type EVENT_OCCURRED")
-	}
-
-	for i, md := range m.MetricDimensions {
-		if md.MaxEventCode == 0 {
-			return fmt.Errorf("no max_event_code specified for metric_dimension %v", i)
-		}
-	}
-
-	return nil
 }
 
 func validateIntegerHistogram(m config.MetricDefinition) error {
