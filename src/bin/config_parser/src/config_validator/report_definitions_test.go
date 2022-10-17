@@ -41,8 +41,6 @@ func makeValidReportWithNameAndType(name string, t config.ReportDefinition_Repor
 // one, to aid in checking where int_buckets get set in tests.
 func getMatchingReportType(mt config.MetricDefinition_MetricType) config.ReportDefinition_ReportType {
 	switch mt {
-	case config.MetricDefinition_EVENT_OCCURRED:
-		return config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT
 	case config.MetricDefinition_OCCURRENCE:
 		return config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS
 	case config.MetricDefinition_INTEGER:
@@ -148,7 +146,7 @@ func TestValidateZeroReportId(t *testing.T) {
 }
 
 func TestValidateUnsetReportType(t *testing.T) {
-	if err := validateReportType(config.MetricDefinition_EVENT_OCCURRED, config.ReportDefinition_REPORT_TYPE_UNSET); err == nil {
+	if err := validateReportType(config.MetricDefinition_OCCURRENCE, config.ReportDefinition_REPORT_TYPE_UNSET); err == nil {
 		t.Error("Accepted report with no report type set.")
 	}
 }
@@ -440,43 +438,6 @@ func TestValidateMaxCountWithAddedPrivacy(t *testing.T) {
 					reportType, test.input.maxCount)
 			}
 		}
-	}
-}
-
-// Test that local_privacy_noise_level must be set if the report type is SIMPLE_OCCURRENCE_COUNT.
-func TestValidateReportDefinitionForSimpleOccurrenceCount(t *testing.T) {
-	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
-	r := makeValidReport()
-	r.ReportType = config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT
-
-	if err := validateReportDefinition(m, r); err == nil {
-		t.Error("Accepted report definition of type SIMPLE_OCCURRENCE_COUNT with local_privacy_noise_level unset.")
-	}
-}
-
-// Test that local_privacy_noise_level and window_size must be set if the report type is UNIQUE_N_DAY_ACTIVES.
-func TestValidateReportDefinitionForUniqueActives(t *testing.T) {
-	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
-	r := makeValidReport()
-	r.ReportType = config.ReportDefinition_UNIQUE_N_DAY_ACTIVES
-
-	// Add a valid window_size, but not a local_privacy_noise_level.
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
-	if err := validateReportDefinition(m, r); err == nil {
-		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with local_privacy_noise_level unset.")
-	}
-
-	// Remove window_size and add a local_privacy_noise_level.
-	r.WindowSize = []config.WindowSize{}
-	r.LocalPrivacyNoiseLevel = config.ReportDefinition_SMALL
-	if err := validateReportDefinition(m, r); err == nil {
-		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES without window_size field.")
-	}
-
-	// Add a valid window size to window_size, but also add an UNSET window size.
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
-	if err := validateReportDefinition(m, r); err == nil {
-		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with window_size field containing an UNSET window size.")
 	}
 }
 

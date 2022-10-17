@@ -108,7 +108,7 @@ func TestMakeJSONReport(t *testing.T) {
 	r := config.ReportDefinition{
 		ReportName:                           name,
 		Id:                                   id,
-		ReportType:                           config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
+		ReportType:                           config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 		LocalPrivacyNoiseLevel:               config.ReportDefinition_NOISE_LEVEL_UNSET,
 		PrivacyLevel:                         config.ReportDefinition_LOW_PRIVACY,
 		CandidateFile:                        candidateFile,
@@ -126,14 +126,14 @@ func TestMakeJSONReport(t *testing.T) {
 	m := config.MetricDefinition{
 		MetricName: name,
 		Id:         id,
-		MetricType: config.MetricDefinition_EVENT_OCCURRED,
+		MetricType: config.MetricDefinition_OCCURRENCE,
 	}
 
 	want := jsonReport{
 		Name:                                 name,
 		Id:                                   id,
-		ReportType:                           "SIMPLE_OCCURRENCE_COUNT",
-		ReportTypeId:                         int32(config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT),
+		ReportType:                           "FLEETWIDE_OCCURRENCE_COUNTS",
+		ReportTypeId:                         int32(config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS),
 		LocalPrivacyNoiseLevel:               "NOISE_LEVEL_UNSET",
 		PrivacyLevel:                         "LOW_PRIVACY",
 		ErrorEstimates:                       nil,
@@ -179,7 +179,7 @@ func TestMakeJSONMetric(t *testing.T) {
 	m := config.MetricDefinition{
 		MetricName:       name,
 		Id:               id,
-		MetricType:       config.MetricDefinition_EVENT_OCCURRED,
+		MetricType:       config.MetricDefinition_OCCURRENCE,
 		MetaData:         &meta,
 		MetricDimensions: dimension,
 		MetricSemantics: []config.MetricSemantics{
@@ -196,7 +196,7 @@ func TestMakeJSONMetric(t *testing.T) {
 	want := jsonMetric{
 		Name:                name,
 		Id:                  id,
-		MetricType:          "EVENT_OCCURRED",
+		MetricType:          "OCCURRENCE",
 		Owners:              owners,
 		ExpirationDate:      expirationDate,
 		Dimensions:          []string{"test_dimension"},
