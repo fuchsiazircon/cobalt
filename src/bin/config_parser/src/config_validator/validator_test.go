@@ -82,7 +82,7 @@ func TestValidateProjectConfigDatasVersion(t *testing.T) {
 					{
 						ReportName: "the_report",
 						Id:         10,
-						ReportType: config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
+						ReportType: config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 					},
 					{
 						ReportName: "the_other_report",
@@ -124,7 +124,7 @@ func TestValidateProjectConfigDatasDeletedProject(t *testing.T) {
 					{
 						ReportName: "the_report",
 						Id:         10,
-						ReportType: config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
+						ReportType: config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 					},
 					{
 						ReportName: "the_other_report",
@@ -177,7 +177,7 @@ func TestValidateProjectConfigDatasDeletedMetric(t *testing.T) {
 					{
 						ReportName: "the_report",
 						Id:         10,
-						ReportType: config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
+						ReportType: config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 					},
 					{
 						ReportName: "the_other_report",

@@ -58,31 +58,11 @@ message MetricDefinition {
   // A Metric has one of the following types.
   // Next ID: 12
   enum MetricType {
-    reserved 2, 3, 4, 5, 6, 7, 9999;
-    reserved "CUSTOM", "ELAPSED_TIME", "EVENT_COUNT", "FRAME_RATE", "INT_HISTOGRAM", "MEMORY_USAGE",
-        "STRING_USED";
+    reserved 1, 2, 3, 4, 5, 6, 7, 9999;
+    reserved "CUSTOM", "ELAPSED_TIME", "EVENT_COUNT", "EVENT_OCCURRED", "FRAME_RATE",
+        "INT_HISTOGRAM", "MEMORY_USAGE", "STRING_USED";
 
     UNSET = 0;
-
-    // Records that an event has occurred.
-    //
-    // Event fields:
-    // - uint32 event_code # The event_code for the event that occurred.
-    //
-    // MetricDefinition fields:
-    // - event_codes # Enumerated list of all possible event types
-    // - metric_dimensions # Extra user-defined dimensions for this metric. Each
-    //                       dimension consists of an enumerated set of event
-    //                       codes. (For metrics of type EVENT_OCCURRED there
-    //                       must be exactly one).
-    // - max_num_event_codes # Upper bound on future growth of event_codes
-    //
-    // Compatible report types:
-    // - SIMPLE_OCCURRENCE_COUNT
-    // - UNIQUE_N_DAY_ACTIVES
-    //
-    // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-    EVENT_OCCURRED = 1;
 
     // Records that an event has occurred one or many times.
     //
