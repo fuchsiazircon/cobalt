@@ -34,7 +34,6 @@ std::unique_ptr<EventLogger> EventLogger::Create(
     util::CivilTimeConverterInterface& civil_time_converter) {
   switch (metric_type) {
     case MetricDefinition::EVENT_OCCURRED:
-    case MetricDefinition::EVENT_COUNT:
     case MetricDefinition::INT_HISTOGRAM:
       LOG(ERROR) << "Cobalt 1.0 is deprecated (metric type of " << metric_type << ")";
       return nullptr;

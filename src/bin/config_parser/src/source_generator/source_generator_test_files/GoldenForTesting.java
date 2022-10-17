@@ -52,12 +52,9 @@ public final class GoldenForTesting {
   // Report ID Constants
   // the_metric_name the_report
   public static final long THE_METRIC_NAME_THE_REPORT_REPORT_ID = 10L;
-  // the_metric_name the_other_report
-  public static final long THE_METRIC_NAME_THE_OTHER_REPORT_REPORT_ID = 20L;
 
   // Index into the list of Reports. Used to look up Reports in the registry proto directly.
   public static final long THE_METRIC_NAME_THE_REPORT_REPORT_INDEX = 0L;
-  public static final long THE_METRIC_NAME_THE_OTHER_REPORT_REPORT_INDEX = 1L;
 
   // Report ID Constants
   // the_other_metric_name the_report
