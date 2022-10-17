@@ -51,12 +51,9 @@ inline constexpr uint32_t kSecondMetricMetricIndex = 6;
 // Report ID Constants
 // the_metric_name the_report
 inline constexpr uint32_t kTheMetricNameTheReportReportId = 10;
-// the_metric_name the_other_report
-inline constexpr uint32_t kTheMetricNameTheOtherReportReportId = 20;
 
 // Index into the list of Reports. Used to look up Reports in the registry proto directly.
 inline constexpr uint32_t kTheMetricNameTheReportReportIndex = 0;
-inline constexpr uint32_t kTheMetricNameTheOtherReportReportIndex = 1;
 
 // Report ID Constants
 // the_other_metric_name the_report
