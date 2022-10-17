@@ -100,11 +100,6 @@ func main() {
 		config_parser.FilterHideOnClient(filtered)
 	}
 
-	// Filter Cobalt 1.0 metrics.
-	if *filterCobalt10 {
-		config_parser.FilterCobalt10FromCobaltRegistry(filtered)
-	}
-
 	// Write the registry depending upon the specified flags.
 	if err := source_generator.WriteConfigFromFlags(&c, filtered); err != nil {
 		fail("write generated registry files", err)
