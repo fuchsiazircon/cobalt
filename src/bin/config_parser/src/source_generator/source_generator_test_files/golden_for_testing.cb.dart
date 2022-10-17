@@ -68,15 +68,10 @@ const int secondMetricMetricIndex = 6;
 // the_metric_name the_report
 // ignore: constant_identifier_names
 const int theMetricNameTheReportReportId = 10;
-// the_metric_name the_other_report
-// ignore: constant_identifier_names
-const int theMetricNameTheOtherReportReportId = 20;
 
 // Index into the list of Reports. Used to look up Reports in the registry proto directly.
 // ignore: constant_identifier_names
 const int theMetricNameTheReportReportIndex = 0;
-// ignore: constant_identifier_names
-const int theMetricNameTheOtherReportReportIndex = 1;
 
 // Report ID Constants
 // the_other_metric_name the_report

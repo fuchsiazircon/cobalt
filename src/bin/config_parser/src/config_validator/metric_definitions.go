@@ -276,8 +276,6 @@ func validateMetricDefinitionForType(m config.MetricDefinition) error {
 	switch m.MetricType {
 	case config.MetricDefinition_EVENT_OCCURRED:
 		return validateEventOccurred(m)
-	case config.MetricDefinition_EVENT_COUNT:
-		return nil
 	case config.MetricDefinition_OCCURRENCE:
 		return nil
 	case config.MetricDefinition_INTEGER:

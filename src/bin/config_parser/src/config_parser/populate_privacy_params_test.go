@@ -351,11 +351,11 @@ func TestPopulateStringSketchParams(t *testing.T) {
 func TestPopulateParamsForConfig(t *testing.T) {
 	cobalt10Report := config.ReportDefinition{
 		ReportName: "Cobalt1.0Report",
-		ReportType: config.ReportDefinition_EVENT_COMPONENT_OCCURRENCE_COUNT,
+		ReportType: config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
 	}
 	cobalt10Metric := config.MetricDefinition{
 		MetricName: "Cobalt1.0Metric",
-		MetricType: config.MetricDefinition_EVENT_COUNT,
+		MetricType: config.MetricDefinition_EVENT_OCCURRED,
 		Reports:    []*config.ReportDefinition{&cobalt10Report},
 	}
 	cobalt11Report := config.ReportDefinition{
