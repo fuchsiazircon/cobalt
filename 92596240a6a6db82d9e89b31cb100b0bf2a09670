@@ -34,6 +34,24 @@
       "parentUuid": "e85097e3_b3e944f0",
       "revId": "92596240a6a6db82d9e89b31cb100b0bf2a09670",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd099b3c_afbd35f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-17T18:23:33Z",
+      "side": 1,
+      "message": "Copybara test passed.",
+      "parentUuid": "3fb79454_c2365e51",
+      "revId": "92596240a6a6db82d9e89b31cb100b0bf2a09670",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
