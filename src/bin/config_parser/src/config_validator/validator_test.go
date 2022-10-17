@@ -87,7 +87,6 @@ func TestValidateProjectConfigDatasVersion(t *testing.T) {
 					{
 						ReportName: "the_other_report",
 						Id:         20,
-						ReportType: config.ReportDefinition_NUMERIC_AGGREGATION,
 					},
 				},
 			},
@@ -130,7 +129,6 @@ func TestValidateProjectConfigDatasDeletedProject(t *testing.T) {
 					{
 						ReportName: "the_other_report",
 						Id:         20,
-						ReportType: config.ReportDefinition_NUMERIC_AGGREGATION,
 					},
 				},
 			},
@@ -184,7 +182,6 @@ func TestValidateProjectConfigDatasDeletedMetric(t *testing.T) {
 					{
 						ReportName: "the_other_report",
 						Id:         20,
-						ReportType: config.ReportDefinition_NUMERIC_AGGREGATION,
 					},
 				},
 			},
@@ -200,7 +197,6 @@ func TestValidateProjectConfigDatasDeletedMetric(t *testing.T) {
 					{
 						ReportName: "the_report",
 						Id:         10,
-						ReportType: config.ReportDefinition_NUMERIC_AGGREGATION,
 					},
 				},
 			},
