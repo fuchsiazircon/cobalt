@@ -355,7 +355,7 @@ func TestPopulateParamsForConfig(t *testing.T) {
 	}
 	cobalt10Metric := config.MetricDefinition{
 		MetricName: "Cobalt1.0Metric",
-		MetricType: config.MetricDefinition_EVENT_COUNT,
+		MetricType: config.MetricDefinition_EVENT_OCCURRED,
 		Reports:    []*config.ReportDefinition{&cobalt10Report},
 	}
 	cobalt11Report := config.ReportDefinition{

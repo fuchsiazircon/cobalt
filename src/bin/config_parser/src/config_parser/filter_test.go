@@ -62,9 +62,6 @@ func TestFilterCobalt10FromProjectConfig(t *testing.T) {
 				MetricType: config.MetricDefinition_EVENT_OCCURRED,
 			},
 			&config.MetricDefinition{
-				MetricType: config.MetricDefinition_EVENT_COUNT,
-			},
-			&config.MetricDefinition{
 				MetricType: config.MetricDefinition_OCCURRENCE,
 			},
 			&config.MetricDefinition{
