@@ -171,19 +171,6 @@ func TestValidateMetadataReleaseStageNotSet(t *testing.T) {
 ////////////////////////////////////////////////////////////////////////////////
 
 func TestValidateEventCodesMaxEventCodeTooBig(t *testing.T) {
-	for _, mt := range cobalt10MetricTypes() {
-		m := makeValidMetric(mt)
-		addDimensions(&m, 1)
-		m.MetricDimensions[0].MaxEventCode = 1024
-		m.MetricDimensions[0].EventCodes = map[uint32]string{
-			1: "hello_world",
-		}
-
-		if err := validateMetricDimensions(m); err == nil {
-			t.Error("Accepted max_event_code with value no less than 1024 for Cobalt 1.0 metric.")
-		}
-	}
-
 	for _, mt := range cobalt11MetricTypes() {
 		m := makeValidMetric(mt)
 		addDimensions(&m, 1)
@@ -199,25 +186,6 @@ func TestValidateEventCodesMaxEventCodeTooBig(t *testing.T) {
 }
 
 func TestValidateMetricDimensionsTooManyVariants(t *testing.T) {
-	for _, mt := range cobalt10MetricTypes() {
-		m := makeValidMetric(mt)
-		tenCodes := map[uint32]string{1: "A", 2: "B", 3: "C", 4: "D", 5: "E", 6: "F", 7: "G", 8: "H", 9: "I", 10: "J"}
-		m.MetricDimensions = []*config.MetricDefinition_MetricDimension{
-			&config.MetricDefinition_MetricDimension{Dimension: "Dimension 1", EventCodes: tenCodes},
-			&config.MetricDefinition_MetricDimension{Dimension: "Dimension 2", EventCodes: tenCodes},
-			&config.MetricDefinition_MetricDimension{Dimension: "Dimension 3", EventCodes: tenCodes},
-		}
-
-		if err := validateMetricDimensions(m); err != nil {
-			t.Errorf("Rejected valid metric with 10^3 (1000) event codes: %v", err)
-		}
-
-		m.MetricDimensions[0].EventCodes[11] = "K"
-		if err := validateMetricDimensions(m); err == nil {
-			t.Error("Accepted invalid metric with 11*10*10 (1100) event codes")
-		}
-	}
-
 	for _, mt := range cobalt11MetricTypes() {
 		m := makeValidMetric(mt)
 		manyCodes := map[uint32]string{1: "A", 2: "B", 3: "C", 4: "D", 5: "E", 6: "F", 7: "G", 8: "H", 9: "I", 10: "J", 1055: "K"}
@@ -507,15 +475,6 @@ func TestStringMetrics(t *testing.T) {
 	}
 }
 
-func TestValidateEventOccurredNoMax(t *testing.T) {
-	m := makeValidEventOccurredMetric()
-	m.MetricDimensions[0].MaxEventCode = 0
-
-	if err := validateEventOccurred(m); err == nil {
-		t.Error("Accepted EVENT_OCCURRED metric with no max_event_code.")
-	}
-}
-
 func TestValidateIntHistogramNoBuckets(t *testing.T) {
 	m := makeValidIntegerHistogramMetric()
 	m.IntBuckets = nil
@@ -532,16 +491,6 @@ func TestValidateMetricDefinitionSemanticsForCobalt11MetricTypesOnly(t *testing.
 		m.MetricSemantics = nil
 		if err := validateMetricDefinition(m); err == nil {
 			t.Errorf("Accepted %v metric with no metric_semantics not set.", m.MetricType.String())
-		}
-	}
-
-	for _, mt := range cobalt10MetricTypes() {
-		m := makeValidMetric(mt)
-		m.MetricSemantics = []config.MetricSemantics{
-			config.MetricSemantics_METRIC_SEMANTICS_UNSPECIFIED,
-		}
-		if err := validateMetricDefinition(m); err == nil {
-			t.Errorf("Accepted %v metric with metric_semantics set.", m.MetricType.String())
 		}
 	}
 }
@@ -581,25 +530,11 @@ func cobalt11MetricTypes() (s []config.MetricDefinition_MetricType) {
 	return
 }
 
-func cobalt10MetricTypes() []config.MetricDefinition_MetricType {
-	return metricTypesExceptList(cobalt11MetricTypes())
-}
-
 func makeValidMetadata() config.MetricDefinition_Metadata {
 	return config.MetricDefinition_Metadata{
 		ExpirationDate:  time.Now().AddDate(1, 0, 0).Format(dateFormat),
 		Owner:           []string{"google@example.com"},
 		MaxReleaseStage: config.ReleaseStage_DEBUG,
-	}
-}
-
-func makeValidCobalt10BaseMetric(t config.MetricDefinition_MetricType) config.MetricDefinition {
-	metadata := makeValidMetadata()
-	return config.MetricDefinition{
-		Id:         1,
-		MetricName: "the_metric_name",
-		MetaData:   &metadata,
-		MetricType: t,
 	}
 }
 
@@ -612,17 +547,16 @@ func addDimensions(m *config.MetricDefinition, numDim int) {
 	}
 }
 
-func makeValidEventOccurredMetric() config.MetricDefinition {
-	m := makeValidCobalt10BaseMetric(config.MetricDefinition_EVENT_OCCURRED)
-	addDimensions(&m, 1)
-	m.MetricDimensions[0].MaxEventCode = 5
-	return m
-}
-
 func makeValidCobalt11BaseMetric(t config.MetricDefinition_MetricType) config.MetricDefinition {
-	m := makeValidCobalt10BaseMetric(t)
-	m.MetricSemantics = []config.MetricSemantics{
-		config.MetricSemantics_METRIC_SEMANTICS_UNSPECIFIED,
+	metadata := makeValidMetadata()
+	m := config.MetricDefinition{
+		Id:         1,
+		MetricName: "the_metric_name",
+		MetaData:   &metadata,
+		MetricType: t,
+		MetricSemantics: []config.MetricSemantics{
+			config.MetricSemantics_METRIC_SEMANTICS_UNSPECIFIED,
+		},
 	}
 	return m
 }
@@ -652,8 +586,6 @@ func makeValidStringMetric() config.MetricDefinition {
 
 func makeValidMetric(t config.MetricDefinition_MetricType) config.MetricDefinition {
 	switch t {
-	case config.MetricDefinition_EVENT_OCCURRED:
-		return makeValidEventOccurredMetric()
 	case config.MetricDefinition_OCCURRENCE:
 		return makeValidOccurrenceMetric()
 	case config.MetricDefinition_INTEGER:
@@ -664,7 +596,7 @@ func makeValidMetric(t config.MetricDefinition_MetricType) config.MetricDefiniti
 		return makeValidStringMetric()
 	}
 
-	return makeValidCobalt10BaseMetric(t)
+	return makeValidCobalt11BaseMetric(t)
 }
 
 func makeSomeValidMetric() config.MetricDefinition {
