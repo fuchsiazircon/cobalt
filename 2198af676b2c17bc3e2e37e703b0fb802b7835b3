@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f688c9_d47d8e4c",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-17T22:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a693247d_74d4080e",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "2198af676b2c17bc3e2e37e703b0fb802b7835b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef48c3a4_b32bd875",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-17T21:33:30Z",
       "side": 1,
       "message": "Remove this?",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "2198af676b2c17bc3e2e37e703b0fb802b7835b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb7a6a7_7ba3c22f",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-17T22:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef48c3a4_b32bd875",
       "range": {
         "startLine": 69,
         "startChar": 7,
