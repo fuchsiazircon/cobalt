@@ -254,8 +254,6 @@ class ContextFormatter<Event::TypeCase> {
   inline static std::string default_key() { return "Event::TypeCase"; }
   std::string v() {
     switch (v_) {
-      case Event::kEventOccurredEvent:
-        return "EVENT_OCCURRED";
       case Event::kOccurrenceEvent:
         return "OCCURRENCE";
       case Event::kIntegerEvent:
