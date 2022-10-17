@@ -25,8 +25,8 @@
                 {
                   "name": "the_report",
                   "id": 10,
-                  "report_type": "SIMPLE_OCCURRENCE_COUNT",
-                  "report_type_id": 1,
+                  "report_type": "FLEETWIDE_OCCURRENCE_COUNTS",
+                  "report_type_id": 11,
                   "local_privacy_noise_level": "NOISE_LEVEL_UNSET",
                   "privacy_level": "PRIVACY_LEVEL_UNKNOWN",
                   "error_estimates": null,
@@ -50,7 +50,7 @@
             {
               "name": "the_other_metric_name",
               "id": 200,
-              "metric_type": "EVENT_OCCURRED",
+              "metric_type": "OCCURRENCE",
               "owners": null,
               "expiration_date": "",
               "dimensions": [
@@ -67,8 +67,8 @@
                 {
                   "name": "the_report",
                   "id": 10,
-                  "report_type": "SIMPLE_OCCURRENCE_COUNT",
-                  "report_type_id": 1,
+                  "report_type": "FLEETWIDE_OCCURRENCE_COUNTS",
+                  "report_type_id": 11,
                   "local_privacy_noise_level": "NOISE_LEVEL_UNSET",
                   "privacy_level": "PRIVACY_LEVEL_UNKNOWN",
                   "error_estimates": null,
@@ -89,7 +89,7 @@
             {
               "name": "event groups",
               "id": 300,
-              "metric_type": "EVENT_OCCURRED",
+              "metric_type": "OCCURRENCE",
               "owners": null,
               "expiration_date": "",
               "dimensions": [
@@ -110,8 +110,8 @@
                 {
                   "name": "the_report",
                   "id": 30,
-                  "report_type": "SIMPLE_OCCURRENCE_COUNT",
-                  "report_type_id": 1,
+                  "report_type": "FLEETWIDE_OCCURRENCE_COUNTS",
+                  "report_type_id": 11,
                   "local_privacy_noise_level": "NOISE_LEVEL_UNSET",
                   "privacy_level": "LOW_PRIVACY",
                   "error_estimates": null,

@@ -14,10 +14,6 @@ import (
 
 // Maps MetricTypes to valid ReportTypes.
 var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.ReportDefinition_ReportType]bool{
-	config.MetricDefinition_EVENT_OCCURRED: map[config.ReportDefinition_ReportType]bool{
-		config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT: true,
-		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:    true,
-	},
 	config.MetricDefinition_OCCURRENCE: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: true,
 		config.ReportDefinition_UNIQUE_DEVICE_COUNTS:        true,
@@ -41,16 +37,6 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 		config.ReportDefinition_STRING_COUNTS:               true,
 		config.ReportDefinition_UNIQUE_DEVICE_STRING_COUNTS: true,
 	},
-}
-
-func reportTypeDeprecatedInCobalt11(r config.ReportDefinition_ReportType) bool {
-	switch r {
-	case config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
-		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:
-		return true
-	default:
-		return false
-	}
 }
 
 // For reports that must specify a policy, this is the suggestion we will give.
@@ -196,16 +182,6 @@ func validateReportType(mt config.MetricDefinition_MetricType, rt config.ReportD
 
 // Validates ReportDefinitions of some types.
 func validateReportDefinitionForType(m config.MetricDefinition, r config.ReportDefinition) error {
-	if reportTypeDeprecatedInCobalt11(r.ReportType) {
-		return validateReportsDeprecatedInCobalt11(r)
-	}
-
-	// All remaining report types are newly added in Cobalt 1.1.
-	return validateReportsAddedInCobalt11(m, r)
-}
-
-// Validate reports with a type added in Cobalt 1.1.
-func validateReportsAddedInCobalt11(m config.MetricDefinition, r config.ReportDefinition) error {
 	reportErrors := newValidationErrors("field")
 
 	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err != nil {
@@ -253,22 +229,6 @@ func validateReportsAddedInCobalt11(m config.MetricDefinition, r config.ReportDe
 	}
 
 	return reportErrors.err()
-}
-
-// Validate reports with a type deprecated in Cobalt 1.1.
-func validateReportsDeprecatedInCobalt11(r config.ReportDefinition) error {
-	if err := validateHasNoCobalt11OnlyFields(r); err != nil {
-		return err
-	}
-
-	switch r.ReportType {
-	case config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT:
-		return validateSimpleOccurrenceCountReportDef(r)
-	case config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:
-		return validateUniqueActivesReportDef(r)
-	}
-
-	return nil
 }
 
 func validateLocalAggregationPeriod(r config.ReportDefinition) error {
@@ -369,25 +329,6 @@ func validateExpeditedSending(m config.MetricDefinition, r config.ReportDefiniti
 /////////////////////////////////////////////////////////////////
 // Validation for specific report types:
 /////////////////////////////////////////////////////////////////
-
-func validateSimpleOccurrenceCountReportDef(r config.ReportDefinition) error {
-	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func validateUniqueActivesReportDef(r config.ReportDefinition) error {
-	if err := validateWindowSize(r); err != nil {
-		return err
-	}
-	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
-		return err
-	}
-
-	return nil
-}
 
 func validateStringCountsReportDef(r config.ReportDefinition) error {
 	if r.IntBuckets != nil {
