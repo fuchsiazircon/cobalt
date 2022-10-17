@@ -23,7 +23,7 @@ metric_definitions:
   reports:
   - report_name: the_report
     id: 10
-    report_type: SIMPLE_OCCURRENCE_COUNT
+    report_type: FLEETWIDE_OCCURRENCE_COUNTS
   - report_name: the_other_report
     id: 20
     report_type: UNIQUE_DEVICE_NUMERIC_STATS
@@ -61,7 +61,7 @@ metric_definitions:
 					{
 						ReportName: "the_report",
 						Id:         10,
-						ReportType: config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT,
+						ReportType: config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 					},
 					{
 						ReportName: "the_other_report",

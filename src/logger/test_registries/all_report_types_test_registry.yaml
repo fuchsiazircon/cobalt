@@ -9,69 +9,6 @@
 
 metric_definitions:
 
-- id: 1
-  metric_name: "ErrorOccurred"
-  metric_type: EVENT_OCCURRED
-  metric_dimensions:
-    - dimension: FirstDimension
-      max_event_code: 100
-  reports:
-    - report_name: "ErrorCountsByCode"
-      id: 1
-      report_type: SIMPLE_OCCURRENCE_COUNT
-      local_privacy_noise_level: SMALL
-  meta_data: &meta_data
-    max_release_stage: GA
-
-- id: 9
-  metric_name: "DeviceBoots"
-  metric_type: EVENT_OCCURRED
-  metric_dimensions:
-    - max_event_code: 1
-  reports:
-    - report_name: "DeviceBoots_UniqueDevices"
-      id: 19
-      report_type: UNIQUE_N_DAY_ACTIVES
-      local_privacy_noise_level: SMALL
-      window_size:
-        - 1
-  meta_data: *meta_data
-
-- id: 10
-  metric_name: "FeaturesActive"
-  metric_type: EVENT_OCCURRED
-  metric_dimensions:
-    - max_event_code: 4
-  reports:
-    - report_name: "FeaturesActive_UniqueDevices"
-      id: 20
-      report_type: UNIQUE_N_DAY_ACTIVES
-      local_privacy_noise_level: LARGE
-      window_size:
-        - 1
-        - 7
-        - 30
-  meta_data: *meta_data
-
-- id: 11
-  metric_name: "EventsOccurred"
-  metric_type: EVENT_OCCURRED
-  metric_dimensions:
-    - max_event_code: 4
-  reports:
-    - report_name: "EventsOccurred_GlobalCount"
-      id: 21
-      report_type: SIMPLE_OCCURRENCE_COUNT
-      local_privacy_noise_level: SMALL
-    - report_name: "EventsOccurred_UniqueDevices"
-      id: 22
-      report_type: UNIQUE_N_DAY_ACTIVES
-      local_privacy_noise_level: MEDIUM
-      window_size:
-        - 1
-        - 7
-  meta_data: *meta_data
-
 - id: 15
   metric_name: "NewReadCacheHits"
   metric_type: OCCURRENCE
@@ -89,7 +26,8 @@ metric_definitions:
     - report_name: "NewReadCacheHitStats"
       id: 3
       report_type: HOURLY_VALUE_NUMERIC_STATS
-  meta_data: *meta_data
+  meta_data: &meta_data
+    max_release_stage: GA
 
 - id: 16
   metric_name: "NewStreamingTime"

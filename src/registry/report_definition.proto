@@ -56,71 +56,13 @@ message ReportDefinition {
   // A Report has one of the following types.
   // Next standard report type ID: 22
   enum ReportType {
-    reserved 2, 3, 4, 5, 6, 7, 9, 10, 19, 9999;
+    reserved 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 19, 9999;
     reserved "CUSTOM_RAW_DUMP", "EVENT_COMPONENT_OCCURRENCE_COUNT", "HIGH_FREQUENCY_STRING_COUNTS",
         "INT_RANGE_HISTOGRAM", "NUMERIC_AGGREGATION", "NUMERIC_PERF_RAW_DUMP",
-        "PER_DEVICE_HISTOGRAM", "PER_DEVICE_NUMERIC_STATS", "STRING_COUNTS_WITH_THRESHOLD",
-        "STRING_HISTOGRAMS";
+        "PER_DEVICE_HISTOGRAM", "PER_DEVICE_NUMERIC_STATS", "SIMPLE_OCCURRENCE_COUNT",
+        "STRING_COUNTS_WITH_THRESHOLD", "STRING_HISTOGRAMS", "UNIQUE_N_DAY_ACTIVES";
 
     REPORT_TYPE_UNSET = 0;
-
-    // Gives the total, daily, fleet-wide count of the number of occurrences of
-    // each of a set of event types. Supports the use of local differential
-    // privacy.
-    //
-    // Supported Input Types:
-    //   - Metric type: EVENT_OCCURRED
-    //     Encoding: Basic RAPPOR
-    //     Observation type: BasicRapporObservation
-    //
-    // ReportDefinition fields particular to this type:
-    //   - local_privacy_noise_level # Gives Basic RAPPOR parameters
-    //
-    // Report row type: SimpleOccurrenceCountReportRow. (See report_row.proto)
-    //
-    // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-    SIMPLE_OCCURRENCE_COUNT = 1;
-
-    ////////////////////// Locally aggregated ReportTypes //////////////////////
-    //
-    // Report types for which logged Events are aggregated on each device over a
-    // specified number of days. Each day, each device sends an Observation of
-    // the aggregate of the Events over the rolling window ending on that day.
-    //
-    ////////////////////////////////////////////////////////////////////////////
-
-    // For each of a set of events, gives an estimate of the number of unique
-    // devices on which that event occurred at least once during a rolling
-    // window. Supports the use of local differential privacy with Basic RAPPOR.
-    //
-    // Each device sends an observation each day for each window size registered
-    // in a ReportDefinition of this type, whether or not any of the associated
-    // events occurred in the window ending on that day.
-    //
-    // Supported Input Types:
-    //   - Metric type: EVENT_OCCURRED
-    //   - Encoding: Basic RAPPOR. In the decoding step one should not assume
-    //               that the true bit vector has exactly 1 bit set, but rather
-    //               can have any number of bits set. This encoding/decoding
-    //               scheme is the same as the Instantanous Randomized Response
-    //               in the RAPPOR paper (https://arxiv.org/pdf/1407.6981.pdf).
-    //   - Observation type: UniqueActivesObservation
-    //
-    // ReportDefinition fields particular to this type:
-    //   - local_privacy_noise_level # Gives Basic RAPPOR parameters.
-    //   - window_size # A list of window sizes in days.
-    //
-    // Report row type: UniqueActivesReportRow.
-    // (see report_row.proto)
-    //
-    // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-    UNIQUE_N_DAY_ACTIVES = 8;
-
-    ///////////////////////////////////////////////////////////////////////////
-    //
-    // Cobalt 1.1 report types are below this line.
-    //
-    ////////////////////////////////////////////////////////////////////////////
 
     // For each system_profile SP and each event_vector EV, produces the total
     // count of all occurrences on all devices in the fleet with system profile
