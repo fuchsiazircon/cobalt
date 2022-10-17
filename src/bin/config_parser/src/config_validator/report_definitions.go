@@ -18,13 +18,6 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 		config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT: true,
 		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:    true,
 	},
-	config.MetricDefinition_EVENT_COUNT: map[config.ReportDefinition_ReportType]bool{
-		config.ReportDefinition_EVENT_COMPONENT_OCCURRENCE_COUNT: true,
-		config.ReportDefinition_INT_RANGE_HISTOGRAM:              true,
-		config.ReportDefinition_NUMERIC_AGGREGATION:              true,
-		config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:         true,
-		config.ReportDefinition_PER_DEVICE_HISTOGRAM:             true,
-	},
 	config.MetricDefinition_OCCURRENCE: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: true,
 		config.ReportDefinition_UNIQUE_DEVICE_COUNTS:        true,
@@ -57,8 +50,7 @@ func reportTypeDeprecatedInCobalt11(r config.ReportDefinition_ReportType) bool {
 		config.ReportDefinition_NUMERIC_AGGREGATION,
 		config.ReportDefinition_INT_RANGE_HISTOGRAM,
 		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES,
-		config.ReportDefinition_PER_DEVICE_NUMERIC_STATS,
-		config.ReportDefinition_PER_DEVICE_HISTOGRAM:
+		config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:
 		return true
 	default:
 		return false
@@ -280,8 +272,6 @@ func validateReportsDeprecatedInCobalt11(r config.ReportDefinition) error {
 		return validateUniqueActivesReportDef(r)
 	case config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:
 		return validatePerDeviceNumericStatsReportDef(r)
-	case config.ReportDefinition_PER_DEVICE_HISTOGRAM:
-		return validatePerDeviceHistogramReportDef(r)
 	case config.ReportDefinition_NUMERIC_AGGREGATION:
 		return validateNumericAggregationReportDef(r)
 	}
@@ -408,18 +398,6 @@ func validateUniqueActivesReportDef(r config.ReportDefinition) error {
 }
 
 func validatePerDeviceNumericStatsReportDef(r config.ReportDefinition) error {
-	if err := validateWindowSize(r); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func validatePerDeviceHistogramReportDef(r config.ReportDefinition) error {
-	if r.IntBuckets == nil {
-		return fmt.Errorf("No int_buckets specified for report of type %s.", r.ReportType)
-	}
-
 	if err := validateWindowSize(r); err != nil {
 		return err
 	}

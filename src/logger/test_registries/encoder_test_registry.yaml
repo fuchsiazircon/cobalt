@@ -16,15 +16,15 @@ metric_definitions:
       report_type: SIMPLE_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, REALM, APP_VERSION]
 
-- id: 2
-  metric_name: ReadCacheHits
-  metric_type: EVENT_COUNT
-  reports:
-    - report_name: ReadCacheHitCounts
-      id: 1
-      report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
-      system_profile_field:
-        - OS
+# - id: 2
+#   metric_name: ReadCacheHits
+#   metric_type: EVENT_COUNT
+#   reports:
+#     - report_name: ReadCacheHitCounts
+#       id: 1
+#       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+#       system_profile_field:
+#         - OS
 
 - id: 6
   int_buckets:
@@ -58,41 +58,41 @@ metric_definitions:
       window_size:
         - 1
 
-- id: 10
-  metric_name: ConnectionFailures
-  metric_type: EVENT_COUNT
-  reports:
-    - report_name: ConnectionFailures_PerDeviceCount
-      id: 6
-      report_type: PER_DEVICE_NUMERIC_STATS
-      system_profile_field:
-        - OS
-        - ARCH
-      window_size:
-        - 30
-    - report_name: ConnectionFailures_PerDeviceHistogram
-      id: 7
-      report_type: PER_DEVICE_HISTOGRAM
-      int_buckets:
-        linear:
-          floor: 0
-          num_buckets: 10
-          step_size: 10
-      system_profile_field:
-        - OS
-        - ARCH
-      window_size:
-        - 7
+# - id: 10
+#   metric_name: ConnectionFailures
+#   metric_type: EVENT_COUNT
+#   reports:
+#     - report_name: ConnectionFailures_PerDeviceCount
+#       id: 6
+#       report_type: PER_DEVICE_NUMERIC_STATS
+#       system_profile_field:
+#         - OS
+#         - ARCH
+#       window_size:
+#         - 30
+#     - report_name: ConnectionFailures_PerDeviceHistogram
+#       id: 7
+#       report_type: PER_DEVICE_HISTOGRAM
+#       int_buckets:
+#         linear:
+#           floor: 0
+#           num_buckets: 10
+#           step_size: 10
+#       system_profile_field:
+#         - OS
+#         - ARCH
+#       window_size:
+#         - 7
 
-- id: 11
-  metric_dimensions:
-    - max_event_code: 10
-    - max_event_code: 10
-  metric_name: MultiEventCodeTest
-  metric_type: EVENT_COUNT
-  reports:
-    - report_name: MultiEventCodeCounts
-      id: 8
-      report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
-      system_profile_field:
-        - OS
+# - id: 11
+#   metric_dimensions:
+#     - max_event_code: 10
+#     - max_event_code: 10
+#   metric_name: MultiEventCodeTest
+#   metric_type: EVENT_COUNT
+#   reports:
+#     - report_name: MultiEventCodeCounts
+#       id: 8
+#       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+#       system_profile_field:
+#         - OS
