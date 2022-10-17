@@ -45,12 +45,9 @@ const SecondMetricMetricIndex uint32 = 6;
 // Report ID Constants
 // the_metric_name the_report
 const TheMetricNameTheReportReportId uint32 = 10;
-// the_metric_name the_other_report
-const TheMetricNameTheOtherReportReportId uint32 = 20;
 
 // Index into the list of Reports. Used to look up Reports in the registry proto directly.
 const TheMetricNameTheReportReportIndex uint32 = 0;
-const TheMetricNameTheOtherReportReportIndex uint32 = 1;
 
 // Report ID Constants
 // the_other_metric_name the_report
