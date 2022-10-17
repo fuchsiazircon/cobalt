@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71123ce1_a39df752",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-17T23:44:21Z",
+      "side": 0,
+      "message": "nit: removed period.",
+      "range": {
+        "startLine": 36,
+        "startChar": 49,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "59108fc80e6b5216db52dfae206f2c98e88b6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
