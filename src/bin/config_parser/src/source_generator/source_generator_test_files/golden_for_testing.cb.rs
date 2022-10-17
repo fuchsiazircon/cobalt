@@ -44,12 +44,9 @@ pub const SECOND_METRIC_METRIC_INDEX: u32 = 6;
 // Report ID Constants
 // the_metric_name the_report
 pub const THE_METRIC_NAME_THE_REPORT_REPORT_ID: u32 = 10;
-// the_metric_name the_other_report
-pub const THE_METRIC_NAME_THE_OTHER_REPORT_REPORT_ID: u32 = 20;
 
 // Index into the list of Reports. Used to look up Reports in the registry proto directly.
 pub const THE_METRIC_NAME_THE_REPORT_REPORT_INDEX: u32 = 0;
-pub const THE_METRIC_NAME_THE_OTHER_REPORT_REPORT_INDEX: u32 = 1;
 
 // Report ID Constants
 // the_other_metric_name the_report
