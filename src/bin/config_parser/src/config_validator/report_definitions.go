@@ -184,10 +184,6 @@ func validateReportType(mt config.MetricDefinition_MetricType, rt config.ReportD
 func validateReportDefinitionForType(m config.MetricDefinition, r config.ReportDefinition) error {
 	reportErrors := newValidationErrors("field")
 
-	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err != nil {
-		reportErrors.addError("deprecated", err)
-	}
-
 	if r.PrivacyLevel == config.ReportDefinition_PRIVACY_LEVEL_UNKNOWN {
 		reportErrors.addError("privacy_level", fmt.Errorf("The privacy_level field is required for reports of type %s", r.ReportType))
 	}
@@ -359,30 +355,6 @@ func validateUniqueDeviceStringCountsReportDef(r config.ReportDefinition) error 
 // only be called with reports for which that field is required.
 /////////////////////////////////////////////////////////////////
 
-// Check that the report definition has a nonempty window_size field, and that none of the window sizes
-// are UNSET.
-func validateWindowSize(r config.ReportDefinition) error {
-	if len(r.WindowSize) == 0 {
-		return fmt.Errorf("No window_size specified for report of type %s.", r.ReportType)
-	}
-	for _, ws := range r.WindowSize {
-		if ws == config.WindowSize_UNSET {
-			return fmt.Errorf("Unset window size found for report of type %s.", r.ReportType)
-		}
-	}
-
-	return nil
-}
-
-// Check that the local_privacy_noise_level field is set.
-func validateLocalPrivacyNoiseLevel(r config.ReportDefinition) error {
-	if r.LocalPrivacyNoiseLevel == config.ReportDefinition_NOISE_LEVEL_UNSET {
-		return fmt.Errorf("No local_privacy_noise_level specified for report of type %s.", r.ReportType)
-	}
-
-	return nil
-}
-
 func validatePoissonFields(r config.ReportDefinition) error {
 	if r.UsePoissonMechanismForPrivacy {
 		if r.PrivacyLevel == config.ReportDefinition_NO_ADDED_PRIVACY {
@@ -520,27 +492,6 @@ func validateHasNoCobalt11OnlyFields(r config.ReportDefinition) error {
 
 	if r.ReportingThreshold != 0 {
 		return fmt.Errorf("the reporting_threshold filed cannot be set for reports of type %s", rt)
-	}
-
-	return nil
-}
-
-func validateHasNoFieldsDeprecatedInCobalt11(r config.ReportDefinition) error {
-	rt := r.ReportType
-	if r.LocalPrivacyNoiseLevel != config.ReportDefinition_NOISE_LEVEL_UNSET {
-		return fmt.Errorf("The local_privacy_noise_level field cannot be set for reports of type %s", rt)
-	}
-
-	if r.CandidateList != nil && len(r.CandidateList) != 0 {
-		return fmt.Errorf("The candidate_list field cannot be set for reports of type %s", rt)
-	}
-
-	if len(r.WindowSize) != 0 {
-		return fmt.Errorf("The window_size field cannot be set for reports of type %s", rt)
-	}
-
-	if len(r.AggregationWindow) != 0 {
-		return fmt.Errorf("The aggregation_window field cannot be set for reports of type %s", rt)
 	}
 
 	return nil
