@@ -391,33 +391,6 @@ message ReportDefinition {
 
   ////////////////  Fields specific to some report types /////////////////
 
-  // A level of random noise to use when encoding observations for local
-  // differential privacy.
-  enum LocalPrivacyNoiseLevel {
-    // local_privacy_noise_level must be explicitly set when using
-    // Basic RAPPOR.
-    NOISE_LEVEL_UNSET = 0;
-
-    // p = 0.0, q = 1.0
-    NONE = 1;
-
-    // p = 0.01, q = 0.99
-    SMALL = 2;
-
-    // p = 0.1, q = 0.9
-    MEDIUM = 3;
-
-    // p = 0.25, q = 0.75
-    LARGE = 4;
-  }
-
-  // This field is used with all report types that use local differential
-  // privacy in Cobalt 1.0:
-  //
-  // SIMPLE_OCCURRENCE_COUNT
-  // UNIQUE_N_DAY_ACTIVES.
-  LocalPrivacyNoiseLevel local_privacy_noise_level = 4;
-
   // The level of differential privacy applied to the report. Each level
   // corresponds to an epsilon value in the shuffled model. The mapping
   // from enum values to epsilon values is hard-coded in makePrivacyConstants()
@@ -536,18 +509,11 @@ message ReportDefinition {
 
   // Simple name or full path to file containing known string values.
   //
-  // In Cobalt 1.0 this field is used for |component_names|. Either this or
-  // |candidate_list| should be used, not both.
-  //
-  // In Cobalt 1.1 this field is used only for reports of type STRING.
+  // This field is used only for reports of type STRING.
   string candidate_file = 9;
 
   // A specification of integer-range buckets for a histogram.
   //
-  // In Cobalt 1.0:
-  // This field is used only with the INT_RANGE_HISTOGRAM Report type.
-  //
-  // In Cobalt 1.1:
   // This field is for reports of type UNIQUE_DEVICE_HISTOGRAMS,
   // HOURLY_VALUE_HISTOGRAMS, and FLEETWIDE_HISTOGRAMS--but for
   // FLEETWIDE_HISTOGRAMS only with metrics of type INTEGER, not with metrics of
@@ -555,74 +521,11 @@ message ReportDefinition {
   // contains an instance of IntegerBuckets.
   IntegerBuckets int_buckets = 10;
 
-  // This field is required for the UNIQUE_N_DAY_ACTIVES and
-  // PER_DEVICE_NUMERIC_STATS Report types. It is not used with any other
-  // report types.
-  //
-  // Used to specify the length in days of the rolling window for that
-  // report type. Cobalt will send a separate Observation for each
-  // WindowSize specified.
-  //
-  // TODO(fxbug.dev/87151): make this a reserved name and ID once support for
-  // |aggregation_window| is done and existing reports are updated.
-  //
-  // This field will be deleted in Cobalt 1.1 and replaced with
-  // |local_aggregation_period|.
-  // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-  repeated WindowSize window_size = 11;
-
-  // A time window in units of days or hours over which to aggregate events
-  // on-device. Cobalt will send a separate Observation for each
-  // OnDeviceAggregationWindow specified.
-  //
-  // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-  repeated OnDeviceAggregationWindow aggregation_window = 16;
-
   // This field can be used with all Report types. When set, the generated
   // report will exclude an Observation if there are not at least
   // |reporting_threshold| number of distinct devices reporting Observations
   // with the same ObservationMetadata.
   uint32 reporting_threshold = 13;
-
-  // How to aggregate numeric values on a device.
-  //
-  // This enum will be deleted in Cobalt 1.1 and replaced with
-  // the LocalAggregationProcedure enum.
-  // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-  enum OnDeviceAggregationType {
-    // Sum the values.
-    SUM = 0;
-
-    // Take the minimum value.
-    MIN = 1;
-
-    // Take the maximum value.
-    MAX = 2;
-  }
-
-  // This field is required for the PER_DEVICE_NUMERIC_STATS report type.
-  // It is not used with any other report type.
-  //
-  // Used to specify how numeric values should be aggregated on-device.
-  // If SUM is chosen, each device will generate an Observation containing
-  // the sum of logged numeric values over a specified aggregation window.
-  // If MIN (resp., MAX) is chosen, an Observation for this report will
-  // contain the minimum (resp., maximum) numeric value logged during the
-  // aggregation window.
-  //
-  // This field will be deleted in Cobalt 1.1 and replaced with the
-  // field |local_aggregation_procedure|.
-  // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-  OnDeviceAggregationType aggregation_type = 14;
-
-  // This field is optional for the NUMERIC_AGGREGATION report type.  It is not
-  // used with any other report type.
-  //
-  // Used to specify which additional percentiles to include in the report
-  // output.  Each value should be between 0 and 100.
-  //
-  // TODO(fxbug.dev/45463): Delete when all users move to Cobalt 1.1.
-  repeated uint32 percentiles = 15;
 
   // The on-device function computed on the metric during the aggregation
   // window.
@@ -749,8 +652,6 @@ message ReportDefinition {
   // If the system profile value changed during the aggregation window specified
   // for this report, system_profile_selection specifies which system profile to
   // report for each device.
-  //
-  // Note: This field should not be set for Cobalt 1.0 report types, as it will do nothing.
   SystemProfileSelectionPolicy system_profile_selection = 103;
 }
 

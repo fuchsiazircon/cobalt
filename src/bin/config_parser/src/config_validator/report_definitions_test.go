@@ -151,40 +151,6 @@ func TestValidateUnsetReportType(t *testing.T) {
 	}
 }
 
-// Test that validateLocalPrivacyNoiseLevel accepts a ReportDefinition if and only if it has a local_privacy_noise_level field.
-func TestValidateLocalPrivacyNoiseLevel(t *testing.T) {
-	r := makeValidReport()
-
-	if err := validateLocalPrivacyNoiseLevel(r); err == nil {
-		t.Error("Accepted report definition with local_privacy_noise_level unset.")
-	}
-
-	r.LocalPrivacyNoiseLevel = config.ReportDefinition_SMALL
-	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
-		t.Errorf("Rejected report definition with local_privacy_noise_level set: %v", err)
-	}
-}
-
-// Test that validateWindowSize rejects a ReportDefinition with no window_size field, and a ReportDefinition with a
-// window_size field where one of the window sizes is UNSET.
-func TestValidateWindowSize(t *testing.T) {
-	r := makeValidReport()
-
-	if err := validateWindowSize(r); err == nil {
-		t.Error("Accepted report definition without window_size field.")
-	}
-
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
-	if err := validateWindowSize(r); err == nil {
-		t.Error("Accepted report definition with an UNSET window size.")
-	}
-
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_WINDOW_7_DAYS}
-	if err := validateWindowSize(r); err != nil {
-		t.Errorf("Rejected report definition with valid window_size field: %v", err)
-	}
-}
-
 func TestValidatePoissonFields(t *testing.T) {
 	r := makeValidReport()
 	r.ReportType = config.ReportDefinition_UNIQUE_DEVICE_COUNTS
@@ -541,42 +507,6 @@ func TestValidateHasNoCobalt11OnlyFields(t *testing.T) {
 
 	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
 		t.Error("Accepted non-Cobalt 1.1 report with reporting_threshold set.")
-	}
-}
-
-func TestValidateHasNoFieldsDeprecatedInCobalt11(t *testing.T) {
-	r := config.ReportDefinition{
-		LocalPrivacyNoiseLevel: config.ReportDefinition_NONE,
-	}
-
-	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err == nil {
-		t.Error("Accepted non-Cobalt 1.1 report with local_privacy_noise_level set.")
-	}
-
-	r = config.ReportDefinition{
-		CandidateList: []string{"hello"},
-	}
-
-	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err == nil {
-		t.Error("Accepted non-Cobalt 1.1 report with candidate_list set.")
-	}
-
-	r = config.ReportDefinition{
-		WindowSize: []config.WindowSize{config.WindowSize_WINDOW_1_DAY},
-	}
-
-	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err == nil {
-		t.Error("Accepted non-Cobalt 1.1 report with window_size set.")
-	}
-
-	r = config.ReportDefinition{
-		AggregationWindow: []*config.OnDeviceAggregationWindow{
-			&config.OnDeviceAggregationWindow{},
-		},
-	}
-
-	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err == nil {
-		t.Error("Accepted non-Cobalt 1.1 report with aggregation_window set.")
 	}
 }
 
