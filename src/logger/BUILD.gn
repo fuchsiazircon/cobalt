@@ -149,7 +149,6 @@ source_set("internal_metrics") {
   public_deps = [
     ":internal_metrics_config_cc",
     ":logger_interface",
-    "$cobalt_root/src:logging",
     "$cobalt_root/src/lib/util:not_null",
     "$cobalt_root/src/lib/util:protected_fields",
     "$cobalt_root/src/public:diagnostics_interface",
