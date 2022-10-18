@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f99007_873d241f",
+        "filename": "src/logger/test_registries/mixed_time_zone_test_registry.yaml",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-18T23:55:26Z",
+      "side": 0,
+      "message": "I\u0027m a little bit concerned that we may have lost some testing. I suspect the test that used this file was removed, and now we perhaps have no tests for different time zone policies. Perhaps a deleted test should have been migrated to use 1.1 metrics instead?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "953277d5fd3042b4a3a3b88d47f91578382a906a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

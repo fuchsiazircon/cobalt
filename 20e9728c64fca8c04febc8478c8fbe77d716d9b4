@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600e3a64_c9a5ed38",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-18T23:55:26Z",
+      "side": 1,
+      "message": "At some point, I think these should be combined. They don\u0027t really make sense any more.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "20e9728c64fca8c04febc8478c8fbe77d716d9b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
