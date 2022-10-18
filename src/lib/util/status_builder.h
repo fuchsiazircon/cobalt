@@ -11,6 +11,7 @@
 #include "src/pb/event.pb.h"
 #include "src/public/lib/status.h"
 #include "src/public/lib/status_codes.h"
+#include "src/registry/aggregation_window.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
