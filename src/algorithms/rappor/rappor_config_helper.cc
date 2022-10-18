@@ -18,48 +18,6 @@ constexpr float RapporConfigHelper::kInvalidProbability = -1.0f;
 // We do not support RAPPOR's PRR in Cobalt.
 constexpr ProbRR RapporConfigHelper::kProbRR(0.0f);
 
-////////////////////////////    p, q and f    //////////////////////////////////
-// This is relevant to Basic RAPPOR (via the SIMPLE_OCCURRENCE_COUNT
-// and UNIQUE_N_DAY_ACTIVES Report types).
-//
-// The mapping from different values of LocalPrivacyNoiseLevel to
-// RAPPOR parameters p and q. The user sets LocalPrivacyNoiseLevel on
-// a per-report basis. We always use q = 1 - p and so we don't need to
-// configure two values, only a single value we call ProbBitFlip. We
-// set p = ProbBitFlip, q = 1 - ProbBitFlip.
-
-// NONE
-static const float kLocalPrivacyNoneProbBitFlip = 0.0f;
-
-// SMALL
-static const float kLocalPrivacySmallProbBitFlip = 0.01f;
-
-// MEDIUM
-static const float kLocalPrivacyMediumProbBitFlip = 0.1f;
-
-// LARGE
-static const float kLocalPrivacyLargeProbBitFlip = 0.25f;
-
-float RapporConfigHelper::ProbBitFlip(const ReportDefinition& report_definition,
-                                      const std::string& metric_debug_name) {
-  switch (report_definition.local_privacy_noise_level()) {
-    case ReportDefinition::NONE:
-      return kLocalPrivacyNoneProbBitFlip;
-    case ReportDefinition::SMALL:
-      return kLocalPrivacySmallProbBitFlip;
-    case ReportDefinition::MEDIUM:
-      return kLocalPrivacyMediumProbBitFlip;
-    case ReportDefinition::LARGE:
-      return kLocalPrivacyLargeProbBitFlip;
-    default:
-      LOG(ERROR) << "Invalid Cobalt config: Report " << report_definition.report_name()
-                 << " from metric " << metric_debug_name
-                 << " does not have local_privacy_noise_level set to a "
-                    "recognized value.";
-      return kInvalidProbability;
-  }
-}
-
 // Calculates the number of categories based on the metric_definition.
 //
 // - If there is exactly 1 metric_dimensions, return

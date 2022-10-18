@@ -165,26 +165,6 @@ func TestValidateLocalPrivacyNoiseLevel(t *testing.T) {
 	}
 }
 
-// Test that validateWindowSize rejects a ReportDefinition with no window_size field, and a ReportDefinition with a
-// window_size field where one of the window sizes is UNSET.
-func TestValidateWindowSize(t *testing.T) {
-	r := makeValidReport()
-
-	if err := validateWindowSize(r); err == nil {
-		t.Error("Accepted report definition without window_size field.")
-	}
-
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
-	if err := validateWindowSize(r); err == nil {
-		t.Error("Accepted report definition with an UNSET window size.")
-	}
-
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_WINDOW_7_DAYS}
-	if err := validateWindowSize(r); err != nil {
-		t.Errorf("Rejected report definition with valid window_size field: %v", err)
-	}
-}
-
 func TestValidatePoissonFields(t *testing.T) {
 	r := makeValidReport()
 	r.ReportType = config.ReportDefinition_UNIQUE_DEVICE_COUNTS
