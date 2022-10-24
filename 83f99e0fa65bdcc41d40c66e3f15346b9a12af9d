@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d214f13_8533b625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-24T19:53:57Z",
+      "side": 1,
+      "message": "I\u0027ve opened bugs for the issues you\u0027ve brought up so they can be handled later.",
+      "revId": "83f99e0fa65bdcc41d40c66e3f15346b9a12af9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "20e9728c64fca8c04febc8478c8fbe77d716d9b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd32a69_a02c534d",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-24T19:53:57Z",
+      "side": 1,
+      "message": "https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d113042",
+      "parentUuid": "600e3a64_c9a5ed38",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "20e9728c64fca8c04febc8478c8fbe77d716d9b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

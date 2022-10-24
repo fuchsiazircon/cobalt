@@ -22,6 +22,30 @@
       },
       "revId": "953277d5fd3042b4a3a3b88d47f91578382a906a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4da3d8c_ffa9e9d4",
+        "filename": "src/logger/test_registries/mixed_time_zone_test_registry.yaml",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-10-24T19:53:57Z",
+      "side": 0,
+      "message": "https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d113041",
+      "parentUuid": "72f99007_873d241f",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "953277d5fd3042b4a3a3b88d47f91578382a906a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
