@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c4a17b_9131c9f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-25T23:25:39Z",
+      "side": 1,
+      "message": "Have you tried the Copybara roll? I suspect this will break a lot, as we have not removed the INT_RANGE_HISTOGRAM report generator yet. You might be better off starting with a different type, as all the other 1.0 report generators have been removed.",
+      "revId": "f2af408143a31e287a3bdac2070a36621d72454e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
