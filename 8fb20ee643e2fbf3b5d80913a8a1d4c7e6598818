@@ -16,6 +16,23 @@
       "message": "Copybara test passed.",
       "revId": "8fb20ee643e2fbf3b5d80913a8a1d4c7e6598818",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9b2aac_63df1a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-10-27T23:51:27Z",
+      "side": 1,
+      "message": "What about removing these event messages?\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/pb/event.proto;drc\u003de6c865b3b6022d5de351d0a2cb188f9995a09eed;l\u003d25",
+      "revId": "8fb20ee643e2fbf3b5d80913a8a1d4c7e6598818",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
