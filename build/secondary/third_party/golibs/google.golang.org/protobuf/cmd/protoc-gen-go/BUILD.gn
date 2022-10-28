@@ -8,7 +8,7 @@ import("//build/host.gni")
 assert(current_toolchain == host_toolchain)
 
 go_binary("protoc-gen-go") {
-  gopackage = "google.golang.org/protobuf/cmd/protoc-gen-go"
+  gopackages = [ "google.golang.org/protobuf/cmd/protoc-gen-go" ]
   deps = [ "//third_party/golibs:google.golang.org/protobuf" ]
 }
 
