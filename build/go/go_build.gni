@@ -23,8 +23,13 @@ declare_args() {
 #
 # Parameters
 #
-#   gopackages (required)
-#     List of packages to build.
+#   gopackages (optional)
+#     List of packages to build. Exactly one of gopackages or library must be
+#     set.
+#
+#   library (optional)
+#     Alternative to gopackages, a library GN label corresponding to the
+#     package to build.
 #
 #   deps (optional)
 #     List of labels representing go_library targets this target depends on.
@@ -44,9 +49,6 @@ declare_args() {
 template("go_build") {
   forward_variables_from(invoker, [ "visibility" ])
 
-  assert(defined(invoker.gopackages),
-         "gopackages must be defined for $target_name")
-
   main_target_name = target_name
 
   output_name = target_name
@@ -60,6 +62,36 @@ template("go_build") {
     unstripped_output_path = "${root_out_dir}/exe.unstripped/${output_name}"
   }
 
+  go_deps = []
+  if (defined(invoker.deps)) {
+    go_deps += invoker.deps
+  }
+
+  # TODO(fxbug.dev/58755): Delete `gopackages` in favor of `library`.
+  if (defined(invoker.gopackages) == defined(invoker.library)) {
+    assert(false, "Exactly one of gopackages or library must be set")
+  } else if (defined(invoker.gopackages)) {
+    gopackages = invoker.gopackages
+
+    # Multi-package support was never implemented and is no longer planned as
+    # `gopackages` is slated for deletion as part of https://fxbug.dev/58755.
+    assert(gopackages == [ gopackages[0] ],
+           "gopackages only supports one package")
+    foreach(gopackage, gopackages) {
+      args += [
+        "--package",
+        gopackage,
+      ]
+    }
+  } else if (defined(invoker.library)) {
+    _gen_dir = get_label_info(invoker.library, "target_gen_dir")
+    _name = get_label_info(invoker.library, "name")
+    args += [
+      "--library-metadata",
+      rebase_path("${_gen_dir}/${_name}.go_deps", root_build_dir),
+    ]
+  }
+
   action(main_target_name) {
     deps = []
     if (defined(invoker.non_go_deps)) {
@@ -68,9 +100,7 @@ template("go_build") {
 
     pool = "//build/go:pool($default_toolchain)"
 
-    outputs = [
-      output_path,
-    ]
+    outputs = [ output_path ]
 
     if (use_strip) {
       outputs += [ unstripped_output_path ]
@@ -79,14 +109,10 @@ template("go_build") {
     script = "//build/go/build.py"
     depfile = "${output_path}.d"
 
-    sources = [
-      "//build/go/gen_library_metadata.py",
-    ]
+    sources = [ "//build/go/gen_library_metadata.py" ]
 
     godepfile = "//sysroot/golang/bin/godepfile"
-    inputs = [
-      godepfile,
-    ]
+    inputs = [ godepfile ]
 
     args = [
       "--godepfile",
@@ -121,8 +147,8 @@ template("go_build") {
 
     if (is_fuchsia) {
       deps += [
-        "//third_party/go:go_runtime",
         "//sdk/lib/fdio",
+        "//third_party/go:go_runtime",
       ]
 
       args += [
@@ -191,21 +217,21 @@ template("go_build") {
       args += [ "--is-test=true" ]
     }
 
-    if (defined(invoker.deps)) {
-      deps += invoker.deps
+    if (go_deps != []) {
+      deps += go_deps
       args += [ "--go-dep-files" ]
-      foreach(dep, invoker.deps) {
+      foreach(dep, go_deps) {
         gen_dir = get_label_info(dep, "target_gen_dir")
         name = get_label_info(dep, "name")
         args += [ rebase_path("$gen_dir/$name.go_deps") ]
       }
     }
 
-    foreach(gopackage, invoker.gopackages) {
-      args += [
-        "--package",
-        gopackage,
-      ]
-    }
+    _gen_dir = get_label_info(invoker.library, "target_gen_dir")
+    _name = get_label_info(invoker.library, "name")
+    args += [
+      "--library-metadata",
+      rebase_path("${_gen_dir}/${_name}.go_deps", root_build_dir),
+    ]
   }
 }
