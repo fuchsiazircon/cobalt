@@ -58,12 +58,8 @@ go_library("config_parser") {
 }
 
 go_test("config_parser_test") {
-  gopackages = [ "config_parser" ]
-
-  deps = [
-    ":config_parser",
-    "//third_party/golibs:github.com/google/go-cmp",
-  ]
+  library = ":config_parser"
+  deps = [ "//third_party/golibs:github.com/google/go-cmp" ]
 }
 
 go_library("config_validator") {
@@ -87,10 +83,9 @@ go_library("config_validator") {
   deps = [ ":config_parser" ]
 }
 go_test("config_validator_test") {
-  gopackages = [ "config_validator" ]
+  library = ":config_validator"
 
   deps = [
-    ":config_validator",
     "//third_party/golibs:github.com/golang/glog",
     "//third_party/golibs:github.com/google/go-cmp",
   ]
@@ -122,10 +117,9 @@ go_library("privacy") {
 }
 
 go_test("privacy_test") {
-  gopackages = [ "privacy" ]
+  library = ":privacy"
 
   deps = [
-    ":privacy",
     "$cobalt_root/src/registry:cobalt_registry_proto_go",
     "//third_party/golibs:github.com/golang/glog",
   ]
@@ -147,10 +141,9 @@ go_library("registry_util") {
 }
 
 go_test("registry_util_test") {
-  gopackages = [ "registry_util" ]
+  library = ":registry_util"
 
   deps = [
-    ":registry_util",
     "$cobalt_root/src/registry:cobalt_registry_proto_go",
     "//third_party/golibs:github.com/golang/glog",
   ]
@@ -219,11 +212,10 @@ go_library("source_generator") {
 }
 
 go_test("source_generator_test") {
-  gopackages = [ "source_generator" ]
+  library = ":source_generator"
 
   deps = [
     ":config_parser",
-    ":source_generator",
     "//third_party/golibs:github.com/golang/glog",
     "//third_party/golibs:github.com/google/go-cmp",
   ]
@@ -244,10 +236,9 @@ go_library("yamlpb") {
 }
 
 go_test("yamlpb_test") {
-  gopackages = [ "yamlpb" ]
+  library = ":yamlpb"
 
   deps = [
-    ":yamlpb",
     ":yamlpb_test_lib",
     "//third_party/golibs:github.com/golang/glog",
   ]
@@ -273,10 +264,8 @@ go_library("main") {
 }
 
 go_binary("bin") {
-  gopackage = "main"
+  library = ":main"
   output_name = "config_parser"
-
-  deps = [ ":main" ]
 }
 
 group("tests") {
