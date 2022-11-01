@@ -105,10 +105,15 @@ func (Java) writeConstMap(so *sourceOutputter, value map[uint32]string, name ...
 	}
 	sort.Slice(keys, func(i, j int) bool { return keys[i] < keys[j] })
 
-	so.writeLineFmt("  public static Map<String, long> %s = Map.ofEntries(", toUpperSnakeCase(name...))
-	for _, id := range keys {
+	so.writeLineFmt("  @SuppressWarnings(\"JdkImmutableCollections\")")
+	so.writeLineFmt("  public static Map<String, Integer> %s = Map.ofEntries(", toUpperSnakeCase(name...))
+	for i, id := range keys {
 		dimensionValue := value[id]
-		so.writeLineFmt("    entry(\"%s\", %d),", dimensionValue, id)
+		suffix := ","
+		if i == len(keys)-1 {
+			suffix = ""
+		}
+		so.writeLineFmt("    entry(\"%s\", %d)%s", dimensionValue, id, suffix)
 	}
 	so.writeLineFmt("  );")
 }

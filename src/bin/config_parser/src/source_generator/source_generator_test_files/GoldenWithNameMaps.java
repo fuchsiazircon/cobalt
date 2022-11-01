@@ -43,10 +43,11 @@ public final class GoldenWithNameMaps {
   public static final long SECOND_METRIC_METRIC_ID = 601L;
 
   // String map for the_other_metric_name (Metric Dimension 0)
-  public static Map<String, long> THE_OTHER_METRIC_NAME_METRIC_DIMENSION_0_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> THE_OTHER_METRIC_NAME_METRIC_DIMENSION_0_NAME_MAP = Map.ofEntries(
     entry("AnEvent", 0),
     entry("AnotherEvent", 1),
-    entry("A third event", 2),
+    entry("A third event", 2)
   );
 
   // Enum for the_other_metric_name (Metric Dimension 0)
@@ -71,10 +72,11 @@ public final class GoldenWithNameMaps {
   public static final int THE_OTHER_METRIC_NAME_METRIC_DIMENSION_0_A_THIRD_EVENT = TheOtherMetricNameMetricDimension0.A_THIRD_EVENT.code;
 
   // String map for event groups (Metric Dimension The First Group)
-  public static Map<String, long> EVENT_GROUPS_METRIC_DIMENSION_THE_FIRST_GROUP_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> EVENT_GROUPS_METRIC_DIMENSION_THE_FIRST_GROUP_NAME_MAP = Map.ofEntries(
     entry("AnEvent", 0),
     entry("AnotherEvent", 1),
-    entry("A third event", 2),
+    entry("A third event", 2)
   );
 
   // Enum for event groups (Metric Dimension The First Group)
@@ -99,11 +101,12 @@ public final class GoldenWithNameMaps {
   public static final int EVENT_GROUPS_METRIC_DIMENSION_THE_FIRST_GROUP_A_THIRD_EVENT = EventGroupsMetricDimensionTheFirstGroup.A_THIRD_EVENT.code;
 
   // String map for event groups (Metric Dimension A second group)
-  public static Map<String, long> EVENT_GROUPS_METRIC_DIMENSION_A_SECOND_GROUP_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> EVENT_GROUPS_METRIC_DIMENSION_A_SECOND_GROUP_NAME_MAP = Map.ofEntries(
     entry("This", 1),
     entry("Is", 2),
     entry("another", 3),
-    entry("Test", 4),
+    entry("Test", 4)
   );
 
   // Enum for event groups (Metric Dimension A second group)
@@ -130,10 +133,11 @@ public final class GoldenWithNameMaps {
   public static final int EVENT_GROUPS_METRIC_DIMENSION_A_SECOND_GROUP_TEST = EventGroupsMetricDimensionASecondGroup.TEST.code;
 
   // String map for event groups (Metric Dimension 2)
-  public static Map<String, long> EVENT_GROUPS_METRIC_DIMENSION_2_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> EVENT_GROUPS_METRIC_DIMENSION_2_NAME_MAP = Map.ofEntries(
     entry("ThisMetric", 0),
     entry("HasNo", 2),
-    entry("Name", 4),
+    entry("Name", 4)
   );
 
   // Enum for event groups (Metric Dimension 2)
@@ -160,11 +164,12 @@ public final class GoldenWithNameMaps {
   public static final int EVENT_GROUPS_METRIC_DIMENSION_2_ALIAS = EventGroupsMetricDimension2.ALIAS.code;
 
   // String map for metric (Metric Dimension First)
-  public static Map<String, long> METRIC_METRIC_DIMENSION_FIRST_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> METRIC_METRIC_DIMENSION_FIRST_NAME_MAP = Map.ofEntries(
     entry("A", 1),
     entry("Set", 2),
     entry("OfEvent", 3),
-    entry("Codes", 4),
+    entry("Codes", 4)
   );
 
   // Enum for metric (Metric Dimension First)
@@ -191,11 +196,12 @@ public final class GoldenWithNameMaps {
   public static final int METRIC_METRIC_DIMENSION_FIRST_CODES = MetricMetricDimensionFirst.CODES.code;
 
   // String map for second metric (Metric Dimension First)
-  public static Map<String, long> SECOND_METRIC_METRIC_DIMENSION_FIRST_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> SECOND_METRIC_METRIC_DIMENSION_FIRST_NAME_MAP = Map.ofEntries(
     entry("A", 1),
     entry("Set", 2),
     entry("OfEvent", 3),
-    entry("Codes", 4),
+    entry("Codes", 4)
   );
 
   // Enum for second metric (Metric Dimension First)
@@ -222,11 +228,12 @@ public final class GoldenWithNameMaps {
   public static final int SECOND_METRIC_METRIC_DIMENSION_FIRST_CODES = SecondMetricMetricDimensionFirst.CODES.code;
 
   // String map for metric (Metric Dimension Second)
-  public static Map<String, long> METRIC_METRIC_DIMENSION_SECOND_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> METRIC_METRIC_DIMENSION_SECOND_NAME_MAP = Map.ofEntries(
     entry("Some", 0),
     entry("More", 4),
     entry("Event", 8),
-    entry("Codes", 16),
+    entry("Codes", 16)
   );
 
   // Enum for metric (Metric Dimension Second)
@@ -253,11 +260,12 @@ public final class GoldenWithNameMaps {
   public static final int METRIC_METRIC_DIMENSION_SECOND_CODES = MetricMetricDimensionSecond.CODES.code;
 
   // String map for second metric (Metric Dimension Second)
-  public static Map<String, long> SECOND_METRIC_METRIC_DIMENSION_SECOND_NAME_MAP = Map.ofEntries(
+  @SuppressWarnings("JdkImmutableCollections")
+  public static Map<String, Integer> SECOND_METRIC_METRIC_DIMENSION_SECOND_NAME_MAP = Map.ofEntries(
     entry("Some", 0),
     entry("More", 4),
     entry("Event", 8),
-    entry("Codes", 16),
+    entry("Codes", 16)
   );
 
   // Enum for second metric (Metric Dimension Second)
