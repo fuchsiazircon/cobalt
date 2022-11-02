@@ -62,7 +62,7 @@ SelectMostCommonAggregationProcedure::GenerateSingleObservation(
     }
   }
 
-  data.emplace_back(std::make_tuple(selected_event_vector, 1));
+  data.emplace_back(selected_event_vector, 1);
 
   return logger::encoder::EncodeIntegerObservation(data);
 }

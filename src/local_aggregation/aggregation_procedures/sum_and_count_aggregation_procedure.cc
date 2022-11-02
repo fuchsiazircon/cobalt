@@ -37,8 +37,8 @@ SumAndCountAggregationProcedure::GenerateHourlyObservation(const AggregateDataTo
   for (const EventCodesAggregateData &aggregate_data : bucket.aggregate_data) {
     std::vector<uint32_t> event_codes(aggregate_data.event_codes().begin(),
                                       aggregate_data.event_codes().end());
-    data.emplace_back(std::make_tuple(event_codes, aggregate_data.data().sum_and_count().sum(),
-                                      aggregate_data.data().sum_and_count().count()));
+    data.emplace_back(event_codes, aggregate_data.data().sum_and_count().sum(),
+                      aggregate_data.data().sum_and_count().count());
   }
 
   if (data.empty()) {
