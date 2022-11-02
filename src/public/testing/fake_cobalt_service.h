@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_PUBLIC_TESTING_FAKE_COBALT_SERVICE_H_
-#define COBALT_SRC_PUBLIC_TESTING_FAKE_COBALT_SERVICE_H_
+#ifndef THIRD_PARTY_COBALT_SRC_PUBLIC_TESTING_FAKE_COBALT_SERVICE_H_
+#define THIRD_PARTY_COBALT_SRC_PUBLIC_TESTING_FAKE_COBALT_SERVICE_H_
 
 #include <chrono>
 #include <cstddef>
@@ -17,6 +17,7 @@
 #include "src/public/cobalt_config.h"
 #include "src/public/cobalt_service_interface.h"
 #include "src/public/lib/report_spec.h"
+#include "src/public/lib/status_codes.h"
 #include "src/system_data/fake_system_data.h"
 #include "src/system_data/system_data.h"
 
@@ -83,7 +84,7 @@ class FakeCobaltService : public CobaltServiceInterface {
   //
 
   Status GenerateAggregatedObservations(uint32_t final_day_index_utc) override {
-    return Status::OkStatus();
+    return Status(observation_generation_code_, "");
   }
 
   Status GenerateAggregatedObservations() override { return Status::OkStatus(); }
@@ -95,7 +96,9 @@ class FakeCobaltService : public CobaltServiceInterface {
     return {};
   }
 
-  void ShippingRequestSendSoon(const SendCallback& send_callback) override {}
+  void ShippingRequestSendSoon(const SendCallback& send_callback) override {
+    send_callback(send_soon_succeeds_);
+  }
 
   void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {}
 
@@ -116,6 +119,10 @@ class FakeCobaltService : public CobaltServiceInterface {
 
   bool is_shut_down() { return shut_down_; }
 
+  void set_observation_error_code(StatusCode code) { observation_generation_code_ = code; }
+
+  void set_send_soon_succeeds(bool success) { send_soon_succeeds_ = success; }
+
  private:
   cobalt::system_data::FakeSystemData system_data_;
   DataCollectionPolicy data_collection_policy_;
@@ -123,8 +130,10 @@ class FakeCobaltService : public CobaltServiceInterface {
   bool system_clock_is_accurate_ = false;
   bool fail_next_new_logger_ = false;
   bool shut_down_ = false;
+  StatusCode observation_generation_code_ = StatusCode::OK;
+  bool send_soon_succeeds_ = true;
 };
 
 }  // namespace cobalt::testing
 
-#endif  // COBALT_SRC_PUBLIC_TESTING_FAKE_COBALT_SERVICE_H_
+#endif  // THIRD_PARTY_COBALT_SRC_PUBLIC_TESTING_FAKE_COBALT_SERVICE_H_
