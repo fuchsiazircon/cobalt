@@ -68,7 +68,7 @@ CountAggregationProcedure::GenerateSingleObservation(
     for (const AggregateData *aggregate : aggregates) {
       count += aggregate->count();
     }
-    data.emplace_back(std::make_tuple(event_codes, count));
+    data.emplace_back(event_codes, count);
   }
 
   if (data.empty()) {

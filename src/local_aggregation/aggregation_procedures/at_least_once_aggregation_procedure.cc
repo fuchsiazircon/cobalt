@@ -61,7 +61,7 @@ AtLeastOnceAggregationProcedure::GenerateSingleObservation(
   data.reserve(event_vectors_to_send.size());
 
   for (const std::vector<uint32_t> &event_vector : event_vectors_to_send) {
-    data.emplace_back(std::make_tuple(event_vector, 1));
+    data.emplace_back(event_vector, 1);
   }
 
   if (data.empty()) {
