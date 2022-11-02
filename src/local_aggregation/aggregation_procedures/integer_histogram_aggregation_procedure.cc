@@ -69,11 +69,11 @@ IntegerHistogramAggregationProcedure::GenerateHourlyObservation(
   for (const EventCodesAggregateData &aggregate_data : bucket.aggregate_data) {
     std::vector<std::tuple<uint32_t, int64_t>> histogram;
     for (const auto &[key, value] : aggregate_data.data().integer_histogram().histogram()) {
-      histogram.emplace_back(std::make_tuple(key, value));
+      histogram.emplace_back(key, value);
     }
     std::vector<uint32_t> event_codes(aggregate_data.event_codes().begin(),
                                       aggregate_data.event_codes().end());
-    data.emplace_back(std::make_tuple(event_codes, histogram));
+    data.emplace_back(event_codes, histogram);
   }
 
   if (data.empty()) {

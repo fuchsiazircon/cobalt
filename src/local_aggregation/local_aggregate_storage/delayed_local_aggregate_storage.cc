@@ -91,7 +91,7 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
       if (!ctx) {
         LOG(WARNING) << "Found customer/project that is not present in the registry: ("
                      << customer_id << ", " << project_id << "): Deleting it.";
-        projects_to_delete.emplace_back(std::make_tuple(customer_id, project_id));
+        projects_to_delete.emplace_back(customer_id, project_id);
         continue;
       }
 
@@ -99,7 +99,7 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
         if (!ctx->GetMetric(metric_id)) {
           LOG(WARNING) << "Found metric that is not present in the registry: (" << customer_id
                        << ", " << project_id << ", " << metric_id << "): Deleting it.";
-          metrics_to_delete.emplace_back(std::make_tuple(customer_id, project_id, metric_id));
+          metrics_to_delete.emplace_back(customer_id, project_id, metric_id);
         }
       }
     }
