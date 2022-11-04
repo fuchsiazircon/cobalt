@@ -16,6 +16,29 @@
       "message": "I\u0027ll defer to Zach on this.",
       "revId": "3366f27b86b298362d3f036a24651e7ad4943e1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23165c91_36dfc190",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-11-04T20:29:10Z",
+      "side": 1,
+      "message": "Most code expects that this callback will be called in a different thread than the caller. So we may want to do this in a thread.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "3366f27b86b298362d3f036a24651e7ad4943e1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
