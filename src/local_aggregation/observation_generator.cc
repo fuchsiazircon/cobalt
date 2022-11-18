@@ -139,6 +139,8 @@ Status ObservationGenerator::GenerateObservationsOnce(
             continue;
           }
 
+          LOG(INFO) << "Found the aggregation procedure.";
+
           ReportAggregate& report_aggregate =
               (*aggregate.aggregate()->mutable_by_report_id())[report.id()];
 
@@ -147,6 +149,7 @@ Status ObservationGenerator::GenerateObservationsOnce(
                                                      &civil_time_mgr, *metric, metric_ref, report);
 
           if (!status.ok()) {
+            LOG(ERROR) << "Failed to generate observation for report aggregate.";
             generation_errors.push_back(status);
           }
         }
@@ -240,6 +243,7 @@ Status ObservationGenerator::WriteObservations(
   }
   // Mark the aggregated data as having been sent.
   procedure.ObservationsCommitted(report_aggregate, time_info, commit_system_profile_hash);
+  LOG(INFO) << "Observation has been commited.";
   return Status::OkStatus();
 }
 

@@ -325,11 +325,13 @@ void ShippingManager::SendAllEnvelopes() {
     if (failed_holder == nullptr) {
       // The send succeeded.
       failures_without_success = 0;
+      LOG(INFO) << name() << ": The send succeeded.";
     } else {
       // The send failed. Increment failures_without_success and return the
       // failed EnvelopeHolder to the store.
       success = false;
       failures_without_success++;
+      LOG(ERROR) << name() << ": The send failed.";
       protected_fields_.lock()->observation_store.ReturnEnvelopeHolder(std::move(failed_holder));
     }
 
@@ -392,6 +394,8 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
     diagnostics_->SentObservationResult(status);
   }
   if (!status.ok()) {
+    LOG(ERROR) << name() << ": Cobalt send to Shuffler failed: (" << status.error_code() << ") "
+            << status.error_message() << ". Observations have been re-enqueued for later.";
     VLOG(4) << name() << ": Cobalt send to Shuffler failed: (" << status.error_code() << ") "
             << status.error_message() << ". Observations have been re-enqueued for later.";
     return envelope_to_send;
