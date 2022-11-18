@@ -325,11 +325,13 @@ void ShippingManager::SendAllEnvelopes() {
     if (failed_holder == nullptr) {
       // The send succeeded.
       failures_without_success = 0;
+      LOG(INFO) << name() << ": The send succeeded.";
     } else {
       // The send failed. Increment failures_without_success and return the
       // failed EnvelopeHolder to the store.
       success = false;
       failures_without_success++;
+      LOG(ERROR) << name() << ": The send failed.";
       protected_fields_.lock()->observation_store.ReturnEnvelopeHolder(std::move(failed_holder));
     }
 
@@ -355,6 +357,7 @@ void ShippingManager::InvokeSendCallbacksLockHeld(ShippingManager::Fields::Locke
   callbacks_to_invoke.swap(f->send_callback_queue);
   for (SendCallback& callback : callbacks_to_invoke) {
     VLOG(5) << name() << ": Invoking send callback(" << success << ") now.";
+    LOG(INFO) << name() << ": Invoking send callback(" << success << ") now.";
     callback(success);
   }
 }
@@ -392,6 +395,8 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
     diagnostics_->SentObservationResult(status);
   }
   if (!status.ok()) {
+    LOG(ERROR) << name() << ": Cobalt send to Shuffler failed: (" << status.error_code() << ") "
+            << status.error_message() << ". Observations have been re-enqueued for later.";
     VLOG(4) << name() << ": Cobalt send to Shuffler failed: (" << status.error_code() << ") "
             << status.error_message() << ". Observations have been re-enqueued for later.";
     return envelope_to_send;
@@ -420,6 +425,8 @@ Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const Envelo
 
   VLOG(5) << name() << " worker: Sending Envelope of size " << envelope_size
           << " bytes to clearcut.";
+  LOG(INFO) << name() << " worker: Sending Envelope of size " << envelope_size
+          << " bytes to clearcut.";
 
   lib::clearcut::LogRequest request;
   request.set_log_source(log_source_id_);
@@ -440,6 +447,7 @@ Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const Envelo
   }
   if (status.ok()) {
     VLOG(4) << name() << "::SendEnvelopeToBackend: OK";
+    LOG(INFO) << name() << "::SendEnvelopeToBackend: OK";
 
     for (const auto& observation_batch : envelope.batch()) {
       const auto& metadata = observation_batch.meta_data();
