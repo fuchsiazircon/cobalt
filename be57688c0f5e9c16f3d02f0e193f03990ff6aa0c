@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817353f8_3938584a",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-11-29T19:45:33Z",
+      "side": 1,
+      "message": "I haven\u0027t used Java in years, but it seems a little odd to make the type \"nullable\" rather than just setting it to 0 as a default.\n\nI guess it\u0027s fine either way, it just strikes me as odd.",
+      "revId": "be57688c0f5e9c16f3d02f0e193f03990ff6aa0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
