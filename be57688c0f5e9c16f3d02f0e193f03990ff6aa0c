@@ -34,6 +34,24 @@
       "parentUuid": "817353f8_3938584a",
       "revId": "be57688c0f5e9c16f3d02f0e193f03990ff6aa0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49de354_229e607b",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-11-29T21:05:09Z",
+      "side": 1,
+      "message": "Right, that makes sense. LGTM",
+      "parentUuid": "b21e36e3_1dfcb903",
+      "revId": "be57688c0f5e9c16f3d02f0e193f03990ff6aa0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
