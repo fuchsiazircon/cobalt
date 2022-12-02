@@ -1239,44 +1239,46 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
                                                     test_folder() + "/obs_store");
   BasicLogger logger(this);
   logger::InternalMetricsImpl internal_metrics(logger, nullptr);
-  obs_store.ResetInternalMetrics(&internal_metrics);
+  internal_metrics.FlushContext<void>([&]() {
+    obs_store.ResetInternalMetrics(&internal_metrics);
 
-  const MetricDefinition* metric = project_context_->GetMetric(kOccurrenceMetricMetricId);
-  std::unique_ptr<util::UtcTimeConverter> converter = std::make_unique<util::UtcTimeConverter>();
-  CB_ASSERT_OK_AND_ASSIGN(TimeInfo starting_time_info,
-                          TimeInfo::FromTimePoint(starting_time_, *converter, *metric));
+    const MetricDefinition* metric = project_context_->GetMetric(kOccurrenceMetricMetricId);
+    std::unique_ptr<util::UtcTimeConverter> converter = std::make_unique<util::UtcTimeConverter>();
+    CB_ASSERT_OK_AND_ASSIGN(TimeInfo starting_time_info,
+                            TimeInfo::FromTimePoint(starting_time_, *converter, *metric));
 
-  const uint32_t kMaxHourOffset = 101;
-  SystemProfile system_profile;
-  system_profile.set_os(SystemProfile::FUCHSIA);
-  system_profile.set_system_version("100");
-  uint64_t system_profile_hash = util::Farmhash64(system_profile.SerializeAsString());
+    const uint32_t kMaxHourOffset = 101;
+    SystemProfile system_profile;
+    system_profile.set_os(SystemProfile::FUCHSIA);
+    system_profile.set_system_version("100");
+    uint64_t system_profile_hash = util::Farmhash64(system_profile.SerializeAsString());
 
-  {
-    MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    ReportAggregate* report =
-        &(*aggregate.aggregate()
+    {
+      MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+      ReportAggregate* report = &(
+          *aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
-    for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
-         i += 2) {
-      SystemProfileAggregate* system_profile_agg =
-          (*report->mutable_hourly()->mutable_by_hour_id())[i].add_system_profile_aggregates();
-      system_profile_agg->set_system_profile_hash(system_profile_hash);
-      system_profile_agg->add_by_event_code()->mutable_data()->set_count(
-          (i - starting_time_info.hour_id + 1) * 100);
+      for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
+           i += 2) {
+        SystemProfileAggregate* system_profile_agg =
+            (*report->mutable_hourly()->mutable_by_hour_id())[i].add_system_profile_aggregates();
+        system_profile_agg->set_system_profile_hash(system_profile_hash);
+        system_profile_agg->add_by_event_code()->mutable_data()->set_count(
+            (i - starting_time_info.hour_id + 1) * 100);
+      }
+      aggregate.StoreFilteredSystemProfile(system_profile_hash, system_profile);
+      ASSERT_TRUE(aggregate.Save().ok());
     }
-    aggregate.StoreFilteredSystemProfile(system_profile_hash, system_profile);
-    ASSERT_TRUE(aggregate.Save().ok());
-  }
 
-  logger::ObservationWriter observation_writer(obs_store, nullptr);
-  ConstructObservationGenerator(observation_writer, std::make_unique<FakePrivacyEncoder>(false),
-                                *converter);
+    logger::ObservationWriter observation_writer(obs_store, nullptr);
+    ConstructObservationGenerator(observation_writer, std::make_unique<FakePrivacyEncoder>(false),
+                                  *converter);
 
-  for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
-       i += 4) {
-    GenerateObservationsOnce(util::FromUnixSeconds(util::HourIdToUnixSeconds(i + 1)));
-  }
+    for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
+         i += 4) {
+      GenerateObservationsOnce(util::FromUnixSeconds(util::HourIdToUnixSeconds(i + 1)));
+    }
+  });
 }
 
 // Test class for tests that use the real privacy generator.

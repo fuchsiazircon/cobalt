@@ -91,9 +91,32 @@ class InternalMetrics {
   virtual void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                           int event_type) = 0;
 
-  // Flush queued internal metrics.
-  virtual void Flush() = 0;
+  // Used to wrap around a context where internal metrics will be collected. Makes sure that the
+  // metrics will be flushed once the provided |inner| lambda completes.
+  //
+  // |inner|: A lambda that should do internal metrics logging in addition to other things. Must
+  //          return a cobalt::Status.
+  template <typename T>
+  T FlushContext(std::function<T()> inner) {
+    T result = inner();
+    Flush();
+    return result;
+  }
 
+  // Specialization of FlushContext for void return value.
+  template <>
+  void FlushContext<void>(std::function<void()> inner) {
+    FlushContextEntered();
+    inner();
+    Flush();
+  }
+
+ protected:
+  friend class InternalMetricsPauseWrapper;
+  virtual void Flush() = 0;
+  virtual void FlushContextEntered() {}
+
+ public:
   // Returns true if this is an instance of the real implementation of
   // InternalMetrics that will really do internal logging and false if this
   // is a fake or no-op implementation.
@@ -171,13 +194,17 @@ class InternalMetricsImpl : public InternalMetrics {
                                   int event_type) override;
 
   void Flush() override;
+  void FlushContextEntered() override;
 
   [[nodiscard]] bool IsRealImpl() const override { return true; }
 
   ~InternalMetricsImpl() override = default;
 
  private:
+  void Queue(std::function<void()> lambda);
+
   struct Protected {
+    bool in_flush_context = false;
     std::vector<std::function<void()>> queued_lambdas;
   };
   util::ProtectedFields<Protected> fields_;
@@ -284,6 +311,7 @@ class InternalMetricsPauseWrapper : public InternalMetrics {
   void ResumeLogging() { paused_ = false; }
 
   void Flush() override { wrapped_internal_metrics_->Flush(); }
+  void FlushContextEntered() override { wrapped_internal_metrics_->FlushContextEntered(); }
 
   [[nodiscard]] bool IsRealImpl() const override { return wrapped_internal_metrics_->IsRealImpl(); }
 
