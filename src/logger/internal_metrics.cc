@@ -192,13 +192,19 @@ void InternalMetricsImpl::LocalAggregationQuotaEvent(
   });
 }
 
-void InternalMetricsImpl::Flush() {
+Status InternalMetricsImpl::Frame(std::function<Status()> inner) {
+  Status result = inner();
   std::vector<std::function<void()>> queued;
   fields_.lock()->queued_lambdas.swap(queued);
+
+  if (queued.size() > 20) {
+    LOG(INFO) << "FLUSHING " << queued.size() << " INTERNAL EVENTS";
+  }
 
   for (const auto& task : queued) {
     task();
   }
+  return result;
 }
 
 }  // namespace cobalt::logger

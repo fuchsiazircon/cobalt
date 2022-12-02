@@ -91,8 +91,12 @@ class InternalMetrics {
   virtual void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                           int event_type) = 0;
 
-  // Flush queued internal metrics.
-  virtual void Flush() = 0;
+  // Used to wrap around a context where internal metrics will be collected. Makes sure that the
+  // metrics will be flushed once the provided |inner| lambda completes.
+  //
+  // |inner|: A lambda that should do internal metrics logging in addition to other things. Must
+  //          return a cobalt::Status.
+  virtual Status Frame(std::function<Status()> inner);
 
   // Returns true if this is an instance of the real implementation of
   // InternalMetrics that will really do internal logging and false if this
@@ -134,7 +138,7 @@ class NoOpInternalMetrics : public InternalMetrics {
   void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                   int event_type) override {}
 
-  void Flush() override {}
+  Status Frame(std::function<Status()> inner) override { return inner(); }
 
   [[nodiscard]] bool IsRealImpl() const override { return false; }
 
@@ -170,7 +174,7 @@ class InternalMetricsImpl : public InternalMetrics {
   void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                   int event_type) override;
 
-  void Flush() override;
+  Status Frame(std::function<Status()> inner) override;
 
   [[nodiscard]] bool IsRealImpl() const override { return true; }
 
@@ -283,7 +287,9 @@ class InternalMetricsPauseWrapper : public InternalMetrics {
   // longer be ignored.
   void ResumeLogging() { paused_ = false; }
 
-  void Flush() override { wrapped_internal_metrics_->Flush(); }
+  Status Frame(std::function<Status()> inner) override {
+    return wrapped_internal_metrics_->Frame(std::move(inner));
+  }
 
   [[nodiscard]] bool IsRealImpl() const override { return wrapped_internal_metrics_->IsRealImpl(); }
 
