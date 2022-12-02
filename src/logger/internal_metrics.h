@@ -91,9 +91,37 @@ class InternalMetrics {
   virtual void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                           int event_type) = 0;
 
-  // Flush queued internal metrics.
+  // Used to wrap around a context where internal metrics will be collected. Makes sure that the
+  // metrics will be flushed once the provided |inner| lambda completes.
+  //
+  // |inner|: A lambda that should do internal metrics logging in addition to other things. Must
+  //          return a cobalt::Status.
+  template <typename T>
+  T FlushContext(std::function<T()>&& inner) {
+    FlushContextEntered();
+    T result = inner();
+    Flush();
+    return result;
+  }
+
+  // Specialization of FlushContext for void return value.
+  template <>
+  void FlushContext<void>(std::function<void()>&& inner) {
+    FlushContextEntered();
+    inner();
+    Flush();
+  }
+
+ protected:
+  friend class InternalMetricsPauseWrapper;
+  // Flushes queued internal metrics.
   virtual void Flush() = 0;
 
+  // Notifies the underlying implementation that a FlushContext has been entered.
+  // Can be used to log warnings when an internal metric is logged outside of a FlushContext.
+  virtual void FlushContextEntered() {}
+
+ public:
   // Returns true if this is an instance of the real implementation of
   // InternalMetrics that will really do internal logging and false if this
   // is a fake or no-op implementation.
@@ -134,8 +162,10 @@ class NoOpInternalMetrics : public InternalMetrics {
   void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                   int event_type) override {}
 
+ protected:
   void Flush() override {}
 
+ public:
   [[nodiscard]] bool IsRealImpl() const override { return false; }
 
   ~NoOpInternalMetrics() override = default;
@@ -170,14 +200,20 @@ class InternalMetricsImpl : public InternalMetrics {
   void LocalAggregationQuotaEvent(const lib::ProjectIdentifier& project_identifier,
                                   int event_type) override;
 
+ protected:
   void Flush() override;
+  void FlushContextEntered() override;
 
+ public:
   [[nodiscard]] bool IsRealImpl() const override { return true; }
 
   ~InternalMetricsImpl() override = default;
 
  private:
+  void Queue(std::function<void()> lambda);
+
   struct Protected {
+    int32_t flush_context_depth = 0;
     std::vector<std::function<void()>> queued_lambdas;
   };
   util::ProtectedFields<Protected> fields_;
@@ -284,6 +320,7 @@ class InternalMetricsPauseWrapper : public InternalMetrics {
   void ResumeLogging() { paused_ = false; }
 
   void Flush() override { wrapped_internal_metrics_->Flush(); }
+  void FlushContextEntered() override { wrapped_internal_metrics_->FlushContextEntered(); }
 
   [[nodiscard]] bool IsRealImpl() const override { return wrapped_internal_metrics_->IsRealImpl(); }
 
