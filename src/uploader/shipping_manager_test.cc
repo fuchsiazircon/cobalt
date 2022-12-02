@@ -267,7 +267,6 @@ TEST_F(ShippingManagerTest, SendOneLoggedMetrics) {
   EXPECT_EQ(StatusCode::OK, shipping_manager_->last_send_status().error_code());
   CheckCallCount(1, 1);
 
-  metrics->Flush();
   // Attempt and Succeed in the Shipping Manager for a project (2), Attempt and Succeed in Clearcut
   // Uploader with 1.1 metrics (2).
   EXPECT_EQ(4, logger.call_count());
@@ -315,20 +314,20 @@ TEST_F(ShippingManagerTest, SendTwoLoggedMetrics) {
   auto metrics = logger::InternalMetrics::NewWithLogger(&logger, nullptr).Unwrap();
   shipping_manager_->ResetInternalMetrics(metrics.get());
 
-  EXPECT_EQ(StatusCode::OK, AddObservation(40).error_code());
-  EXPECT_EQ(StatusCode::OK, AddObservation(40).error_code());
+  metrics->FlushContext<void>([&]() {
+    EXPECT_EQ(StatusCode::OK, AddObservation(40).error_code());
+    EXPECT_EQ(StatusCode::OK, AddObservation(40).error_code());
 
-  CheckCallCount(0, 0);
-  shipping_manager_->RequestSendSoon();
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+    CheckCallCount(0, 0);
+    shipping_manager_->RequestSendSoon();
+    shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
-  // Same checks as the previous test.
-  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(StatusCode::OK, shipping_manager_->last_send_status().error_code());
-  CheckCallCount(1, 2);
-
-  metrics->Flush();
+    // Same checks as the previous test.
+    EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
+    EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
+    EXPECT_EQ(StatusCode::OK, shipping_manager_->last_send_status().error_code());
+    CheckCallCount(1, 2);
+  });
   // Attempt and Succeed in the Shipping Manager (2), Attempt and Succeed in Clearcut Uploader for
   // the envelope with 1.1 metrics (2).
   EXPECT_EQ(4, logger.call_count());
