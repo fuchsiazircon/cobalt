@@ -171,7 +171,8 @@ void SystemData::SetSoftwareDistributionInfo(SoftwareDistributionInfo info) {
     }
   }
 
-  internal_metrics_->SetSoftwareDistributionInfoCalled(event_codes);
+  internal_metrics_->FlushContext<void>(
+      [&]() { internal_metrics_->SetSoftwareDistributionInfoCalled(event_codes); });
   NotifyChange();
 }
 
