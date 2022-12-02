@@ -111,70 +111,73 @@ Status ObservationGenerator::GenerateObservations(
 
 Status ObservationGenerator::GenerateObservationsOnce(
     std::chrono::system_clock::time_point system_time) {
-  CivilTimeManager civil_time_mgr(system_time, civil_time_converter_);
-  util::TimeInfo utc_time_info = civil_time_mgr.GetInitialUtc();
-  LOG(INFO) << "Generating aggregated observations for periods ending before system time: "
-            << std::chrono::system_clock::to_time_t(system_time) << " (day index "
-            << utc_time_info.day_index << ", hour ID " << utc_time_info.hour_id << " in UTC)";
-  std::vector<Status> generation_errors;
-  for (lib::ProjectIdentifier project_identifier : global_project_context_factory_.ListProjects()) {
-    std::unique_ptr<logger::ProjectContext> project =
-        global_project_context_factory_.NewProjectContext(project_identifier);
+  return internal_metrics_->FlushContext<Status>([&]() {
+    CivilTimeManager civil_time_mgr(system_time, civil_time_converter_);
+    util::TimeInfo utc_time_info = civil_time_mgr.GetInitialUtc();
+    LOG(INFO) << "Generating aggregated observations for periods ending before system time: "
+              << std::chrono::system_clock::to_time_t(system_time) << " (day index "
+              << utc_time_info.day_index << ", hour ID " << utc_time_info.hour_id << " in UTC)";
+    std::vector<Status> generation_errors;
+    for (lib::ProjectIdentifier project_identifier :
+         global_project_context_factory_.ListProjects()) {
+      std::unique_ptr<logger::ProjectContext> project =
+          global_project_context_factory_.NewProjectContext(project_identifier);
 
-    for (lib::MetricIdentifier metric_identifier : project->ListMetrics()) {
-      const MetricDefinition* metric = project->GetMetric(metric_identifier);
-      lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> aggregate_or =
-          aggregate_storage_.GetMetricAggregate(metric_identifier);
-      if (!aggregate_or.ok()) {
-        generation_errors.push_back(aggregate_or.status());
-        continue;
-      }
-      LocalAggregateStorage::MetricAggregateRef aggregate = std::move(aggregate_or.value());
-      logger::MetricRef metric_ref = project->RefMetric(metric);
+      for (lib::MetricIdentifier metric_identifier : project->ListMetrics()) {
+        const MetricDefinition* metric = project->GetMetric(metric_identifier);
+        lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> aggregate_or =
+            aggregate_storage_.GetMetricAggregate(metric_identifier);
+        if (!aggregate_or.ok()) {
+          generation_errors.push_back(aggregate_or.status());
+          continue;
+        }
+        LocalAggregateStorage::MetricAggregateRef aggregate = std::move(aggregate_or.value());
+        logger::MetricRef metric_ref = project->RefMetric(metric);
 
-      for (const ReportDefinition& report : metric->reports()) {
-        CB_ASSIGN_OR_RETURN(std::unique_ptr<AggregationProcedure> procedure,
-                            AggregationProcedure::Get(*metric, report));
+        for (const ReportDefinition& report : metric->reports()) {
+          CB_ASSIGN_OR_RETURN(std::unique_ptr<AggregationProcedure> procedure,
+                              AggregationProcedure::Get(*metric, report));
 
-        if (procedure) {
-          if (test_dont_backfill_empty_reports_ &&
-              aggregate.aggregate()->mutable_by_report_id()->count(report.id()) == 0) {
-            continue;
-          }
+          if (procedure) {
+            if (test_dont_backfill_empty_reports_ &&
+                aggregate.aggregate()->mutable_by_report_id()->count(report.id()) == 0) {
+              continue;
+            }
 
-          ReportAggregate& report_aggregate =
-              (*aggregate.aggregate()->mutable_by_report_id())[report.id()];
+            ReportAggregate& report_aggregate =
+                (*aggregate.aggregate()->mutable_by_report_id())[report.id()];
 
-          Status status =
-              GenerateObservationsForReportAggregate(aggregate, report_aggregate, *procedure,
-                                                     &civil_time_mgr, *metric, metric_ref, report);
+            Status status = GenerateObservationsForReportAggregate(aggregate, report_aggregate,
+                                                                   *procedure, &civil_time_mgr,
+                                                                   *metric, metric_ref, report);
 
-          if (!status.ok()) {
-            generation_errors.push_back(status);
+            if (!status.ok()) {
+              generation_errors.push_back(status);
+            }
           }
         }
+
+        aggregate.Save();
       }
-
-      aggregate.Save();
     }
-  }
 
-  Status status = aggregate_storage_.GarbageCollection();
-  if (!status.ok()) {
-    generation_errors.push_back(status);
-  }
-
-  if (!generation_errors.empty()) {
-    // Set the status code to the error that first occurred during the generation of observations.
-    util::StatusBuilder sb(generation_errors.at(0).error_code(), "Encountered ");
-    sb.AppendMsg(generation_errors.size()).AppendMsg(" errors while generating observations");
-    for (const Status& error : generation_errors) {
-      sb.WithContext("error", error);
+    Status status = aggregate_storage_.GarbageCollection();
+    if (!status.ok()) {
+      generation_errors.push_back(status);
     }
-    return sb.Build();
-  }
 
-  return Status::OkStatus();
+    if (!generation_errors.empty()) {
+      // Set the status code to the error that first occurred during the generation of observations.
+      util::StatusBuilder sb(generation_errors.at(0).error_code(), "Encountered ");
+      sb.AppendMsg(generation_errors.size()).AppendMsg(" errors while generating observations");
+      for (const Status& error : generation_errors) {
+        sb.WithContext("error", error);
+      }
+      return sb.Build();
+    }
+
+    return Status::OkStatus();
+  });
 }
 
 Status ObservationGenerator::GenerateObservationsForReportAggregate(

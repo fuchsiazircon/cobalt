@@ -87,19 +87,21 @@ Status UndatedEventManager::Flush(util::SystemClockInterface* system_clock,
     internal_metrics = &noop_internal_metrics;
   }
 
-  // Record that we saved records due to clock inaccuracy.
-  for (auto cached_events : lock->num_events_cached_) {
-    internal_metrics->InaccurateClockEventsCached(cached_events.second);
-  }
-  lock->num_events_cached_.clear();
+  internal_metrics->FlushContext<void>([&]() {
+    // Record that we saved records due to clock inaccuracy.
+    for (auto cached_events : lock->num_events_cached_) {
+      internal_metrics->InaccurateClockEventsCached(cached_events.second);
+    }
+    lock->num_events_cached_.clear();
 
-  // Record that we dropped events due to memory constraints.
-  for (auto dropped_events : lock->num_events_dropped_) {
-    internal_metrics->InaccurateClockEventsDropped(dropped_events.second);
-  }
-  lock->num_events_dropped_.clear();
+    // Record that we dropped events due to memory constraints.
+    for (auto dropped_events : lock->num_events_dropped_) {
+      internal_metrics->InaccurateClockEventsDropped(dropped_events.second);
+    }
+    lock->num_events_dropped_.clear();
 
-  lock->flushed = true;
+    lock->flushed = true;
+  });
 
   return Status::OkStatus();
 }
