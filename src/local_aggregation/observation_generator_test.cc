@@ -1272,6 +1272,8 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
   logger::ObservationWriter observation_writer(obs_store, nullptr);
   ConstructObservationGenerator(observation_writer, std::make_unique<FakePrivacyEncoder>(false),
                                 *converter);
+  observation_generator_->ResetInternalMetrics(&internal_metrics);
+  LOG(INFO) << "Doing GOO";
 
   for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
        i += 4) {
