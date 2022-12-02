@@ -1273,10 +1273,12 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
   ConstructObservationGenerator(observation_writer, std::make_unique<FakePrivacyEncoder>(false),
                                 *converter);
 
-  for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
-       i += 4) {
-    GenerateObservationsOnce(util::FromUnixSeconds(util::HourIdToUnixSeconds(i + 1)));
-  }
+  internal_metrics.FlushContext<void>([&]() {
+    for (uint32_t i = starting_time_info.hour_id; i < starting_time_info.hour_id + kMaxHourOffset;
+         i += 4) {
+      GenerateObservationsOnce(util::FromUnixSeconds(util::HourIdToUnixSeconds(i + 1)));
+    }
+  });
 }
 
 // Test class for tests that use the real privacy generator.
