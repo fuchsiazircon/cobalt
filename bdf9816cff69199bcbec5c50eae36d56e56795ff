@@ -39,6 +39,30 @@
       },
       "revId": "bdf9816cff69199bcbec5c50eae36d56e56795ff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8470173_e3d3c3e3",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-02T18:48:23Z",
+      "side": 1,
+      "message": "This comment will only exist long enough for me to submit and roll the change in Fuchsia to stop using this field.",
+      "parentUuid": "fad23d7a_8a7080fe",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "bdf9816cff69199bcbec5c50eae36d56e56795ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
