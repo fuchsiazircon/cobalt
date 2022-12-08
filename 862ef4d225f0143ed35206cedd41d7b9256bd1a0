@@ -163,6 +163,30 @@
       },
       "revId": "862ef4d225f0143ed35206cedd41d7b9256bd1a0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822aaa05_c0b18273",
+        "filename": "src/logging.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-12-08T22:20:35Z",
+      "side": 1,
+      "message": "Copybara roll passed.",
+      "parentUuid": "52288394_898dc40d",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "862ef4d225f0143ed35206cedd41d7b9256bd1a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
