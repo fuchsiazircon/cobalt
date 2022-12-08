@@ -26,6 +26,7 @@ var (
 	forClient       = flag.Bool("for_client", false, "Filters out the hide_on_client tagged fields")
 	filterCobalt10  = flag.Bool("filter_1_0_metrics", false, "Filters out Cobalt 1.0 metrics.")
 	excludeProjects flagList
+	includeProjects flagList
 )
 
 type flagList []string
@@ -42,6 +43,7 @@ func (f *flagList) Set(value string) error {
 // Initialization function that is run before any main().
 func init() {
 	flag.Var(&excludeProjects, "exclude_project", "Projects to exclude from the config directories, can be specified multiple times. Projects are identified by a colon separated 'customer_id:project_id'.")
+	flag.Var(&includeProjects, "include_project", "Projects to include from the config directories, can be specified multiple times. Projects are identified by a colon separated 'customer_id:project_id'.")
 }
 
 func fail(step string, err error) {
@@ -73,6 +75,13 @@ func main() {
 	if len(excludeProjects) > 0 {
 		if config_datas, err = config_parser.RemoveExcludedProjects(excludeProjects, config_datas); err != nil {
 			fail("remove excluded projects", err)
+		}
+	}
+
+	// Filter to only the projects that should be included.
+	if len(includeProjects) > 0 {
+		if config_datas, err = config_parser.RemoveProjectsNotIncluded(includeProjects, config_datas); err != nil {
+			fail("remove projects not included", err)
 		}
 	}
 
