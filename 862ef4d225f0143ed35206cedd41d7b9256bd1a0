@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b595cc7_307f2a8d",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-12-08T22:04:17Z",
+      "side": 1,
+      "message": "I was on the fence about doing this or doing an RAII flusher object. I\u0027ve switched the code to use the latter. Should make the diffs less scary.",
+      "parentUuid": "9fc846dc_f9fc1553",
+      "range": {
+        "startLine": 114,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "862ef4d225f0143ed35206cedd41d7b9256bd1a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "834a9bac_91adcd28",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fd9ca2_de16ce28",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-12-08T22:04:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "834a9bac_91adcd28",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 16
+      },
+      "revId": "862ef4d225f0143ed35206cedd41d7b9256bd1a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e3c448_b6662ba5",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-08T19:10:27Z",
       "side": 1,
       "message": "I can\u0027t remember why we needed to change the InternalMetrics to log asynchronously. Does the reason still apply now that Cobalt 1.0 is gone? Can you document somewhere in the code the reasons for this async, perhaps on this method?",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "862ef4d225f0143ed35206cedd41d7b9256bd1a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fff958_2d2bce58",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2022-12-08T22:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e3c448_b6662ba5",
       "range": {
         "startLine": 118,
         "startChar": 15,
