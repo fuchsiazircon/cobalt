@@ -52,9 +52,6 @@ class FakeSystemData : public SystemDataInterface {
   }
 
   void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) override {
-    if (info.realm) {
-      system_profile_.set_realm(info.realm.value());
-    }
     if (info.channel) {
       system_profile_.set_channel(info.channel.value());
     }
