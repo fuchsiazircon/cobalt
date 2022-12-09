@@ -23,7 +23,6 @@ class FakeSystemData : public SystemDataInterface {
     system_profile_.set_board_name("Testing Board");
     system_profile_.set_product_name("Testing Product");
     system_profile_.set_app_version("Testing App Version");
-    system_profile_.set_realm("Testing Realm");
     system_profile_.set_channel("Testing Channel");
     system_profile_.add_experiment_ids(1);
     system_profile_.add_experiment_ids(2);
@@ -41,20 +40,12 @@ class FakeSystemData : public SystemDataInterface {
     NotifyChange();
   }
 
-  void SetRealm(const std::string& realm) override {
-    system_profile_.set_realm(realm);
-    NotifyChange();
-  }
-
   void SetChannel(const std::string& channel) override {
     system_profile_.set_channel(channel);
     NotifyChange();
   }
 
   void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) override {
-    if (info.realm) {
-      system_profile_.set_realm(info.realm.value());
-    }
     if (info.channel) {
       system_profile_.set_channel(info.channel.value());
     }
@@ -64,8 +55,6 @@ class FakeSystemData : public SystemDataInterface {
   const std::string& app_version() const override { return system_profile_.app_version(); }
 
   const std::string& channel() const override { return system_profile_.channel(); }
-
-  const std::string& realm() const override { return system_profile_.realm(); }
 
   const ReleaseStage& release_stage() const override { return release_stage_; }
 

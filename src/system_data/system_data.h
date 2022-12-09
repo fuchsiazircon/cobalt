@@ -20,7 +20,6 @@
 namespace cobalt::system_data {
 
 struct SoftwareDistributionInfo {
-  std::optional<std::string> realm;
   std::optional<std::string> channel;
 };
 
@@ -44,9 +43,6 @@ class SystemDataInterface {
   // Resets the current channel value.
   virtual void SetChannel(const std::string& channel) = 0;
 
-  // Resets the current realm value.
-  virtual void SetRealm(const std::string& realm) = 0;
-
   // Resets the current software distribution info.
   virtual void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) = 0;
 
@@ -55,9 +51,6 @@ class SystemDataInterface {
 
   // Returns the current channel. Should return "<unset>" if the channel has never been set.
   [[nodiscard]] virtual const std::string& channel() const = 0;
-
-  // Returns the current realm. Should return "<unset>" if the realm has never been set.
-  [[nodiscard]] virtual const std::string& realm() const = 0;
 
   // Returns the current ReleaseStage.
   [[nodiscard]] virtual const ReleaseStage& release_stage() const = 0;
@@ -118,11 +111,6 @@ class SystemData : public SystemDataInterface {
   void SetChannel(const std::string& channel) override;
 
   const std::string& channel() const override { return system_profile_.channel(); }
-
-  // Resets the current realm value.
-  void SetRealm(const std::string& realm) override;
-
-  const std::string& realm() const override { return system_profile_.realm(); }
 
   void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) override;
 
