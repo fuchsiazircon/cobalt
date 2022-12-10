@@ -171,7 +171,6 @@ void SystemData::SetSoftwareDistributionInfo(SoftwareDistributionInfo info) {
     }
   }
 
-  logger::InternalMetrics::InternalMetricsFlusher flusher = internal_metrics_->Flusher();
   internal_metrics_->SetSoftwareDistributionInfoCalled(event_codes);
   NotifyChange();
 }

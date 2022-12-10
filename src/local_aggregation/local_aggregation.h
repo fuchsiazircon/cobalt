@@ -78,7 +78,6 @@ class LocalAggregation {
   void DeleteData() { aggregate_storage_->DeleteData(); }
 
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) {
-    observation_generator_.ResetInternalMetrics(internal_metrics);
     aggregate_storage_->ResetInternalMetrics(internal_metrics);
   }
 
