@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923aeabc_a70d36c1",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-13T01:13:13Z",
+      "side": 1,
+      "message": "Need to TODO here to remove the case condition after the proto definition is removed.",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 14
+      },
+      "revId": "e47f98d9d588ed26b03e1ac32cf4b610ddeef43f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
