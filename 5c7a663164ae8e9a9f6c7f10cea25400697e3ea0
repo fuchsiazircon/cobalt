@@ -16,6 +16,24 @@
       "message": "Is this something that could be covered by regression tests?",
       "revId": "5c7a663164ae8e9a9f6c7f10cea25400697e3ea0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3273096_e82df927",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-14T20:31:39Z",
+      "side": 1,
+      "message": "The purpose of the crash is to identify (in debug builds) an issue that we didn\u0027t find through our other tests. Probably we just need to cover this call with a test.",
+      "parentUuid": "bca6480a_78f54462",
+      "revId": "5c7a663164ae8e9a9f6c7f10cea25400697e3ea0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
