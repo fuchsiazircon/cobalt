@@ -22,6 +22,30 @@
       },
       "revId": "41d06d9554db858bfcdac51a7b857d44f9f37b39",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3ff50c_0b7844df",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-14T22:04:32Z",
+      "side": 1,
+      "message": "Thanks for catching that.",
+      "parentUuid": "aa7470c1_3ac35903",
+      "range": {
+        "startLine": 57,
+        "startChar": 112,
+        "endLine": 57,
+        "endChar": 169
+      },
+      "revId": "41d06d9554db858bfcdac51a7b857d44f9f37b39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
