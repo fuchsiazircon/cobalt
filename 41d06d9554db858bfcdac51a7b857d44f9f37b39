@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7470c1_3ac35903",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-12-14T20:09:35Z",
+      "side": 1,
+      "message": "nit: I think this should be \"Monorail Issues\" and \"Buganizer Issues\" instead of \"Gerrit CLs\" and \"Buganizer CLs\" since monorail is the bug tracker and gerrit is the code review site.",
+      "range": {
+        "startLine": 57,
+        "startChar": 112,
+        "endLine": 57,
+        "endChar": 169
+      },
+      "revId": "41d06d9554db858bfcdac51a7b857d44f9f37b39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
