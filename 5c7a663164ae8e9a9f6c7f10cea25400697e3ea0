@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca6480a_78f54462",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 37003
+      },
+      "writtenOn": "2022-12-14T20:14:41Z",
+      "side": 1,
+      "message": "Is this something that could be covered by regression tests?",
+      "revId": "5c7a663164ae8e9a9f6c7f10cea25400697e3ea0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
