@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0830b0c_b213c2ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-15T22:57:51Z",
+      "side": 1,
+      "message": "Indicate in the CL description that this depends on fxr/774822 being submitted first.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "923790dfb408c93bedc1d1b6c37b45b011c28bb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44cb749_79893ccb",
+        "filename": "src/system_data/system_data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-15T22:57:51Z",
+      "side": 1,
+      "message": "If fxr/774822 is submitted first, can\u0027t this be removed? Same for the other TODO comments in the system data files.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "923790dfb408c93bedc1d1b6c37b45b011c28bb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
