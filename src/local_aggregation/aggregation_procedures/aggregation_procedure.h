@@ -20,9 +20,9 @@
 #include "src/pb/event.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/public/lib/statusor/statusor.h"
-#include "src/registry/aggregation_window.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
+#include "src/registry/window_size.pb.h"
 
 namespace cobalt::local_aggregation {
 
@@ -246,7 +246,7 @@ class AggregationProcedure {
   util::TimeInfo GetStartTimeInfo(const util::TimeInfo &current_time_info) const;
 
   const MetricDefinition &metric_;
-  OnDeviceAggregationWindow window_;
+  WindowSize window_;
   MetricDefinition::MetricType metric_type_;
   ReportDefinition::ReportType report_type_;
   SystemProfileSelectionPolicy system_profile_selection_policy_;
