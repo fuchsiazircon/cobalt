@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb300260_4d4988cd",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-15T18:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c540ccf_c2149899",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "cd9fc53ef092def5ef8eb1ecdf37895bfaf426f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9355e59c_83d8d8e5",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db123ce2_57ca6ce4",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-15T18:46:14Z",
+      "side": 1,
+      "message": "Thanks for the catch! It works, but your example also works.",
+      "parentUuid": "9355e59c_83d8d8e5",
+      "range": {
+        "startLine": 27,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "cd9fc53ef092def5ef8eb1ecdf37895bfaf426f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd3eeb99_7ade5551",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-15T18:36:12Z",
       "side": 1,
       "message": "VALID_FORMATS no longer exists",
+      "range": {
+        "startLine": 66,
+        "startChar": 107,
+        "endLine": 66,
+        "endChar": 120
+      },
+      "revId": "cd9fc53ef092def5ef8eb1ecdf37895bfaf426f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f002b577_0fac331d",
+        "filename": "tools/lint_todos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-15T18:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3eeb99_7ade5551",
       "range": {
         "startLine": 66,
         "startChar": 107,
