@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70845188_7160c372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-15T19:57:44Z",
+      "side": 1,
+      "message": "Internal roll should succeed once cl/495653872 is submitted.",
+      "revId": "f9353486b23a2fc29e11114071835ebd8b939986",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
