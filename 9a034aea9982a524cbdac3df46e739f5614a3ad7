@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49f57a2_6e52dabc",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-12-15T01:46:26Z",
+      "side": 1,
+      "message": "nit: can remove the `INT_HISTOGRAM` from the error string",
+      "range": {
+        "startLine": 87,
+        "startChar": 111,
+        "endLine": 87,
+        "endChar": 124
+      },
+      "revId": "9a034aea9982a524cbdac3df46e739f5614a3ad7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
