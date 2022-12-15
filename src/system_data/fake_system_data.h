@@ -40,11 +40,6 @@ class FakeSystemData : public SystemDataInterface {
     NotifyChange();
   }
 
-  void SetRealm(const std::string& realm) override {
-    // No implementation
-    // TODO(b/261918388): Will be removed once this method is no longer called.
-  }
-
   void SetChannel(const std::string& channel) override {
     system_profile_.set_channel(channel);
     NotifyChange();
@@ -60,11 +55,6 @@ class FakeSystemData : public SystemDataInterface {
   const std::string& app_version() const override { return system_profile_.app_version(); }
 
   const std::string& channel() const override { return system_profile_.channel(); }
-
-  const std::string& realm() const override {
-    // TODO(b/261918388): Will be removed once this method is no longer called.
-    return system_profile_.realm();
-  }
 
   const ReleaseStage& release_stage() const override { return release_stage_; }
 
