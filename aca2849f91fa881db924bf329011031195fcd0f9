@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd4d700_c651a9d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-12-16T00:45:01Z",
+      "side": 1,
+      "message": "nit: this bug is marked as obsolete, and also says to do the opposite of what this CL is doing.  If keeping this CL tied to that issue, should re-open that issue and update it to reflect the current work",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
