@@ -190,8 +190,7 @@ message MetricDefinition {
   string string_candidate_file = 22;
 
   // The set of buckets for the histograms for this metric. This field is used
-  // only with metrics of type INT_HISTOGRAM (in Cobalt 1.0) and
-  // INTEGER_HISTOGRAM (in Cobalt 1.1.)
+  // only with metrics of type INTEGER_HISTOGRAM.
   IntegerBuckets int_buckets = 8;
 
   /////////// The rest of the fields are used with all Metric types ///////////
