@@ -70,6 +70,30 @@
       },
       "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9814876c_64ec2757",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-16T18:11:25Z",
+      "side": 1,
+      "message": "Commented on the bug.",
+      "parentUuid": "8ac79f92_980d4dfa",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
