@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badd581a_13d60f3f",
+        "filename": "src/system_data/fake_system_data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-16T01:11:08Z",
+      "side": 1,
+      "message": "I think, without any setters of this field, this always returns the empty string. Perhaps just return that to make it clear?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "e4122910a4d58a35ae54c2f7d5d43bf584327004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
