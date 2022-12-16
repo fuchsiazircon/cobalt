@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb9dd32_57ee79ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-16T16:48:25Z",
+      "side": 1,
+      "message": "Copybara Test succeeded",
+      "revId": "fe767007df3a98c0e0d4f6fb60f0dfc4d6933813",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
