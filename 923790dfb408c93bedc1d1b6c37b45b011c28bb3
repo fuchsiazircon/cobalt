@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dc72ba_8600407f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-16T00:50:33Z",
+      "side": 1,
+      "message": "Resolved with an update to the commit description explaining the order of the changes to submit.",
+      "parentUuid": "f0830b0c_b213c2ff",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "923790dfb408c93bedc1d1b6c37b45b011c28bb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f44cb749_79893ccb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-15T22:57:51Z",
       "side": 1,
       "message": "If fxr/774822 is submitted first, can\u0027t this be removed? Same for the other TODO comments in the system data files.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "923790dfb408c93bedc1d1b6c37b45b011c28bb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38f2eaf_5becfecb",
+        "filename": "src/system_data/system_data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-16T00:50:33Z",
+      "side": 1,
+      "message": "Resolved with an update to the commit description explaining the order of the changes to submit.",
+      "parentUuid": "f44cb749_79893ccb",
       "range": {
         "startLine": 49,
         "startChar": 2,
