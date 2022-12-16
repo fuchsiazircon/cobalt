@@ -46,6 +46,30 @@
       },
       "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac79f92_980d4dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2022-12-16T01:48:25Z",
+      "side": 1,
+      "message": "Reading through the bug was just a little confusing, as to me Mitch\u0027s comment wasn\u0027t that declarative, especially with the context that it wasn\u0027t obsoleted until 2 years later and was marked as obsolete without any comment on why.  I personally don\u0027t find monorail\u0027s status code coverage as good as buganizer, since there isn\u0027t any status for working as intended (so in this case, its unclear whether the bug was closed due to working as intended, or marked as obsolete because the bug\u0027s proposed work was replaced by something else).  At the least, I think there should be a comment on that bug on why it was obsoleted, especially since it will get a CL posted to it when this CL is submitted.",
+      "parentUuid": "9bd0b152_b1d8179e",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
