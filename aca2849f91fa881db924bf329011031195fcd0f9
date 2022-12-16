@@ -22,6 +22,30 @@
       },
       "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd0b152_b1d8179e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-16T01:04:45Z",
+      "side": 1,
+      "message": "That\u0027s why I mentioned it, because we are reversing what was written in the code when that bug was initially filed. I think the obsoleting of that bug and this change reversing the plan in that bug are in sync. I thought if someone found that bug they might be interested to see this change that reflects the obsoleting of that plan.",
+      "parentUuid": "2cd4d700_c651a9d5",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "aca2849f91fa881db924bf329011031195fcd0f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
