@@ -16,6 +16,24 @@
       "message": "Must wait for the submission of fxr/774822.",
       "revId": "75ec3368df9e8d2e2c980beaf41d63c904699dd4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7c9adb_1e116f54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61804
+      },
+      "writtenOn": "2022-12-20T00:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b0a2af3_94ae4c02",
+      "revId": "75ec3368df9e8d2e2c980beaf41d63c904699dd4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
