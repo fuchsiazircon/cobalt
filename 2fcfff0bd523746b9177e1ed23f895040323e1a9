@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee1d60b_ee754535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2022-12-20T19:52:39Z",
+      "side": 1,
+      "message": "Tested in the Fuchsia tree and the build succeeded.\nTested the internal roll which also succeeded: cl/496713018",
+      "revId": "2fcfff0bd523746b9177e1ed23f895040323e1a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
