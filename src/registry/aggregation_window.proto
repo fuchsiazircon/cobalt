@@ -5,6 +5,4 @@ syntax = "proto3";
 
 package cobalt;
 
-option go_package = "src/registry;config";
-
 // TODO(b/247019647): remove this file when the internal build files are updated.

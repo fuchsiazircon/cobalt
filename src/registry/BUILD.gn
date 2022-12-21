@@ -12,7 +12,6 @@ config("proto_config") {
 }
 
 _registry_protos = [
-  "aggregation_window",
   "annotations",
   "cobalt_registry",
   "metric_definition",
@@ -20,6 +19,22 @@ _registry_protos = [
   "report_definition",
   "window_size",
 ]
+
+proto_library("aggregation_window_proto") {
+  proto_in_dir = "$cobalt_root"
+
+  sources = ["aggregation_window.proto"]
+
+  import_protobuf_full = true
+  generate_python = false
+  generate_go = false
+  cc_generator_options = "lite"
+
+  extra_configs = [
+    ":proto_config",
+    "$cobalt_root:cobalt_config",
+  ]
+}
 
 proto_library("cobalt_registry_proto") {
   proto_in_dir = "$cobalt_root"
@@ -95,6 +110,7 @@ source_set("packed_event_codes") {
 
   configs += [ "$cobalt_root:cobalt_config" ]
 }
+
 source_set("packed_event_codes_test") {
   testonly = true
 
