@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bc7d01_d53a2c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2022-12-22T10:59:07Z",
+      "side": 1,
+      "message": "This is more or less the draft code form google3 transfered here. PTAL.",
+      "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
