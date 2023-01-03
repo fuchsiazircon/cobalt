@@ -5,9 +5,13 @@
 template("fuzzer_package") {
   not_needed([ "target_name" ])
   not_needed(invoker, "*")
+  source_set(target_name) {
+  }
 }
 
 template("fuzzers_package") {
   not_needed([ "target_name" ])
   not_needed(invoker, "*")
+  source_set(target_name) {
+  }
 }
