@@ -16,6 +16,46 @@
       "message": "This is more or less the draft code form google3 transfered here. PTAL.",
       "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834898e6_12819437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-03T22:24:09Z",
+      "side": 1,
+      "message": "This looks reasonable to me (Other than one naming nit).\n\nI don\u0027t love the almost repeated code in the logger.cc, but I\u0027m not sure of a cleaner solution at the moment.",
+      "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3344aa0_dce58d59",
+        "filename": "src/public/clockless_cobalt_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-03T22:24:09Z",
+      "side": 1,
+      "message": "This should probably be ClocklessCobaltServiceInterface",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
