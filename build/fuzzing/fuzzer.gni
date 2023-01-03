@@ -7,6 +7,8 @@
 template("fuzzer") {
   not_needed([ "target_name" ])
   not_needed(invoker, "*")
+  source_set(target_name) {
+  }
 }
 
 set_defaults("fuzzer") {
