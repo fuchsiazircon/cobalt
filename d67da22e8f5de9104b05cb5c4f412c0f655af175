@@ -56,6 +56,30 @@
       },
       "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a393e6b_b55ba145",
+        "filename": "src/public/clockless_cobalt_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-01-04T00:26:15Z",
+      "side": 1,
+      "message": "Copying a comment I made on cl/491889468:\n\nOne thing I think zmbush@ should consider, is that perhaps this new interface for logging should be the only one that exists, and we should transition the Fuchsia code to also call it. I think there\u0027s no reason we can\u0027t call it from Fuchsia, though we might need to consider the undated event manager a little. And it could be good to generate the time an event occurs as soon as possible after it occurs, in the FIDL handling code in Fuchsia, rather than in Cobalt Core, even though this code is currently synchronous and so should have little delay.\n\nI mention this because it may impact the way this change is made. If we are planning to use these new methods in Fuchsia (i.e. everywhere) then perhaps they should be added in the main interface and not this special interface.",
+      "parentUuid": "e3344aa0_dce58d59",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
