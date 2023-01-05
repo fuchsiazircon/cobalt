@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "268ac25f_f5d02b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-01-05T00:44:21Z",
+      "side": 1,
+      "message": "Tested internal roll: cl/499621125",
+      "revId": "e88c4f970a63701a7fa6f01dfbe2ab04ceadc326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
