@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1a8f98_90f91d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-01-05T22:56:31Z",
+      "side": 1,
+      "message": "I can\u0027t tell if any of these changes were made manually, or if they are all automatically generated? Will users running sync_with_fuchsia in the future have to redo any of these changes after the automation completes?",
+      "revId": "d7e5dddc0578d1a0694048fe7509ed44196f9ea5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
