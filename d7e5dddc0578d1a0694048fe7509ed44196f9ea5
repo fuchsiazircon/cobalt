@@ -34,6 +34,24 @@
       "parentUuid": "7c1a8f98_90f91d90",
       "revId": "d7e5dddc0578d1a0694048fe7509ed44196f9ea5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f42f5b_f34c2957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-01-06T21:52:26Z",
+      "side": 1,
+      "message": "All the places where manual work is required needs to be marked with a comment, like was done for that other place where a manual change was needed. (I can\u0027t find it, please link it here so I can see where it is.)",
+      "parentUuid": "6ce74ae4_19f21f82",
+      "revId": "d7e5dddc0578d1a0694048fe7509ed44196f9ea5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
