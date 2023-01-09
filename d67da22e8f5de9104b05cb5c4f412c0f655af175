@@ -104,6 +104,30 @@
       },
       "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58014c60_eeedd288",
+        "filename": "src/public/clockless_cobalt_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-09T18:26:17Z",
+      "side": 1,
+      "message": "I think this CL seems reasonable as-is. I don\u0027t feel like requiring all implementations to use a more complicated and more error-prone interface is a good change, so restricting this change to only android seems prudent.",
+      "parentUuid": "24b7cbdb_d2bfa4a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
