@@ -80,6 +80,30 @@
       },
       "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b7cbdb_d2bfa4a4",
+        "filename": "src/public/clockless_cobalt_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2023-01-09T13:27:42Z",
+      "side": 1,
+      "message": "I have no string opinions on whether or not this should be done. Let me nonetheless suggest to submit this CL now for the following reason: Since operating with time is a core functionality, using the ClocklessCobaltServiceInterface is not completely risk-free. So, on Android, I would guard this change by a flag. To do so, both the old and the new version need to be available simultaneously. So even if we decide to use the \"clockless\" version everywhere, it would be convenient to keep the original version around for some time. \nGiven this and the fact that deleting/changing the interface seems unproblematic, I think we don\u0027t have to block on this decission. \nDoes this sound acceptable to both of you?",
+      "parentUuid": "2a393e6b_b55ba145",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d67da22e8f5de9104b05cb5c4f412c0f655af175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
