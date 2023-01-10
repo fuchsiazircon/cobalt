@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e490fa_e538b26c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-10T18:46:36Z",
+      "side": 1,
+      "message": "Change this to `Change-Id: Ifeb0d38757caca58eba4f956595e70a3271028de` and you will replace the old CL with this one, so we can keep the code review history.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "9f3af8de23cdf8e0c6708cbf2313b4bcead2af6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
