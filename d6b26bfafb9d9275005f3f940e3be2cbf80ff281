@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247d5c8b_8a5d1aad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-10T22:12:38Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this CL updates all these submodules.\n\nThis change should not require any submodule updates, and this is likely what\u0027s causing the build to fail.",
+      "revId": "d6b26bfafb9d9275005f3f940e3be2cbf80ff281",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
