@@ -22,6 +22,30 @@
       },
       "revId": "9f3af8de23cdf8e0c6708cbf2313b4bcead2af6d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66b7c77_a2968a7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2023-01-10T21:43:40Z",
+      "side": 1,
+      "message": "Seems like I don\u0027t understand how to do this: If I try to do this directly in Gerrit, it won\u0027t let me. Then I tried to change this in git (with git commit --amend), but it wouldn\u0027t let me upload it. Then I tried a few things and thereby destroyed the git repository that I newly created for this CL.\nSo I am back at the old CL (I can of course always create a new repository and copy the changes over -- which is what I did for this CL). \nDo you have an idea why the other CL fails to build - and what I would have to do to make it work?\nSorry if this is trivial, but I have now wasted several hours trying to make this work so it is time to ask for help.",
+      "parentUuid": "a3e490fa_e538b26c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "9f3af8de23cdf8e0c6708cbf2313b4bcead2af6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
