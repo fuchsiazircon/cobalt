@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand why this CL updates all these submodules.\n\nThis change should not require any submodule updates, and this is likely what\u0027s causing the build to fail.",
       "revId": "d6b26bfafb9d9275005f3f940e3be2cbf80ff281",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed73f0f9_6cd38b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2023-01-11T09:10:28Z",
+      "side": 1,
+      "message": "Hmmm. At some point they came about due to my tries with the \"sync_with_fuchsia\" commands. I removed them and it now works. Thank you so much, that was extremely helpful.",
+      "parentUuid": "247d5c8b_8a5d1aad",
+      "revId": "d6b26bfafb9d9275005f3f940e3be2cbf80ff281",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
