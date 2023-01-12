@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package cobalt.test.stuff;
+
+message MapA {
+    map<uint32, MapB> by_id_a = 1;
+}
+
+message MapB {
+    map<uint32, MapC> by_id_b = 1;
+}
+
+message MapC {
+    map<uint32, MapD> by_id_c = 1;
+}
+
+message MapD {
+    map<uint32, TheData> by_id_d = 1;
+}
+
+message RepeatedA {
+  repeated A a = 1;
+}
+
+message A {
+  uint32 id = 1;
+  RepeatedB b = 2;
+}
+
+message RepeatedB {
+  repeated B b = 1;
+}
+
+message B {
+  uint32 id = 1;
+  RepeatedC c = 2;
+}
+
+message RepeatedC {
+  repeated C c = 1;
+}
+
+message C {
+  uint32 id = 1;
+  RepeatedD D = 2;
+}
+
+message RepeatedD {
+  repeated D d = 1;
+}
+
+message D {
+  uint32 id = 1;
+  TheData data = 2;
+}
+
+message TheData {
+  repeated uint32 datum = 1;
+}
+
+message FlatRepeated {
+  repeated FlatMap m = 1;
+}
+
+message FlatMap {
+  uint32 a = 1;
+  uint32 b = 2;
+  uint32 c = 3;
+  uint32 d = 4;
+  TheData data = 5;
+}
