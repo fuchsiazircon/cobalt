@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2107cd_3445eb8b",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-19T16:49:30Z",
+      "side": 0,
+      "message": "We should probably log an error if this fails so that we can have some chance of understanding when this happens.",
+      "revId": "bc53130cb11f38f4163fec7f44a03fbb49fd2430",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

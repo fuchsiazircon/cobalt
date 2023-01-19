@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807a4c92_99ce49bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-01-19T16:49:30Z",
+      "side": 1,
+      "message": "One nit about logging, but otherwise LGTM",
+      "revId": "9de1054ad7ed9674e7d09a38df31997c5886d9f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
