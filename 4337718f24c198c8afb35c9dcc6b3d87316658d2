@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21268730_b1f0c0da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-01-20T20:27:58Z",
+      "side": 1,
+      "message": "I think this is the better path. It is easy to do, just adding one call to the flusher, as is done in the other methods. I think this was missed because the CL adding the new methods was in flight around the same time as the CL adding the flusher requirement.\n\nWe\u0027ve already addressed any privacy concerns with the internal metrics, so I think removing them would be a regression at this point.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 96
+      },
+      "revId": "4337718f24c198c8afb35c9dcc6b3d87316658d2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
