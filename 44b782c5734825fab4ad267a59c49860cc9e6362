@@ -16,6 +16,24 @@
       "message": "You can just add `InternalMetrics::InternalMetricsFlusher flusher \u003d internal_metrics_.Flusher();` above this line and it will fix the issue. No need to remove the logger call.",
       "revId": "44b782c5734825fab4ad267a59c49860cc9e6362",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02692996_a4c90ae5",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2023-01-20T21:27:43Z",
+      "side": 0,
+      "message": "Ok, done. Thanks",
+      "parentUuid": "43a4044f_97dab189",
+      "revId": "44b782c5734825fab4ad267a59c49860cc9e6362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

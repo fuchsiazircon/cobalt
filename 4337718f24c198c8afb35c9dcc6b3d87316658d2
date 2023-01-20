@@ -22,6 +22,30 @@
       },
       "revId": "4337718f24c198c8afb35c9dcc6b3d87316658d2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826689df_f7c7b716",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2023-01-20T21:27:43Z",
+      "side": 1,
+      "message": "Ok, then let\u0027s do it that way. Thanks.\nI am still not totally convinced, however, why this is unproblematic from a privacy perspective. Why would the whole process still be differentially private with the same epsilon and delta?\nBut this doesn\u0027t need to be of concern for this CL.",
+      "parentUuid": "21268730_b1f0c0da",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 96
+      },
+      "revId": "4337718f24c198c8afb35c9dcc6b3d87316658d2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
