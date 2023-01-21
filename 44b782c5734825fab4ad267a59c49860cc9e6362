@@ -34,6 +34,29 @@
       "parentUuid": "43a4044f_97dab189",
       "revId": "44b782c5734825fab4ad267a59c49860cc9e6362",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c687ba3_f4c3d839",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-01-21T00:20:45Z",
+      "side": 0,
+      "message": "You still need these calls, after the flusher is created.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 91
+      },
+      "revId": "44b782c5734825fab4ad267a59c49860cc9e6362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
