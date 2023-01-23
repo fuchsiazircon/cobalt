@@ -57,6 +57,30 @@
       },
       "revId": "44b782c5734825fab4ad267a59c49860cc9e6362",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58832768_4a94a9f0",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 63404
+      },
+      "writtenOn": "2023-01-23T10:16:43Z",
+      "side": 0,
+      "message": "Yeah, I was changing that too quickly. Thanks.",
+      "parentUuid": "2c687ba3_f4c3d839",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 91
+      },
+      "revId": "44b782c5734825fab4ad267a59c49860cc9e6362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
