@@ -61,11 +61,10 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // retrieved.
   //
   // encrypt_to_analyzer: An EncryptedMessageMaker that will be used to encrypt the observations in
-  // an envelope before sending. TODO(fxbug.dev/3842): add nullptr check once storing
-  // unencrypted observations is enabled.
+  // an envelope before sending.
   ShippingManager(const UploadScheduler& upload_scheduler,
                   observation_store::ObservationStore& observation_store,
-                  util::EncryptedMessageMaker* encrypt_to_analyzer);
+                  util::EncryptedMessageMaker& encrypt_to_analyzer);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -141,7 +140,7 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   friend class ClearcutV1ShippingManager;
   friend class LocalShippingManager;
 
-  util::EncryptedMessageMaker* encrypt_to_analyzer_;
+  util::EncryptedMessageMaker& encrypt_to_analyzer_;
   logger::InternalMetricsPtr internal_metrics_;
 
   // Has the ShippingManager been shut down?
@@ -254,8 +253,8 @@ class ClearcutV1ShippingManager : public ShippingManager {
   ClearcutV1ShippingManager(
       const UploadScheduler& upload_scheduler,
       observation_store::ObservationStore& observation_store,
-      util::EncryptedMessageMaker* encrypt_to_shuffler,
-      util::EncryptedMessageMaker* encrypt_to_analyzer,
+      util::EncryptedMessageMaker& encrypt_to_shuffler,
+      util::EncryptedMessageMaker& encrypt_to_analyzer,
       std::unique_ptr<lib::clearcut::ClearcutUploaderInterface> clearcut,
       DiagnosticsInterface* diagnostics,
       int32_t log_source_id = system_data::defaultConfigurationData.GetLogSourceId(),
@@ -296,7 +295,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
   DiagnosticsInterface* diagnostics_;
 
   const std::string api_key_;
-  util::EncryptedMessageMaker* encrypt_to_shuffler_;
+  util::EncryptedMessageMaker& encrypt_to_shuffler_;
   const int32_t log_source_id_;
 };
 
@@ -304,7 +303,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
 class LocalShippingManager : public ShippingManager {
  public:
   LocalShippingManager(observation_store::ObservationStore& observation_store,
-                       util::EncryptedMessageMaker* encrypt_to_analyzer,
+                       util::EncryptedMessageMaker& encrypt_to_analyzer,
                        std::string output_file_path, util::FileSystem& fs);
 
   // The destructor will stop the worker thread and wait for it to stop

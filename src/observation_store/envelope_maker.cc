@@ -53,7 +53,7 @@ Status EnvelopeMaker::StoreObservation(std::unique_ptr<StoredObservation> observ
   return Status::OkStatus();
 }
 
-const Envelope& EnvelopeMaker::GetEnvelope(util::EncryptedMessageMaker* encrypter) {
+const Envelope& EnvelopeMaker::GetEnvelope(util::EncryptedMessageMaker& encrypter) {
   envelope_.Clear();
 
   int num_batches = static_cast<int>(batch_map_.size());
@@ -71,7 +71,7 @@ const Envelope& EnvelopeMaker::GetEnvelope(util::EncryptedMessageMaker* encrypte
       if (obs.has_encrypted()) {
         *obs_out = obs.encrypted();
       } else if (obs.has_unencrypted()) {
-        if (!encrypter->Encrypt(obs.unencrypted(), obs_out)) {
+        if (!encrypter.Encrypt(obs.unencrypted(), obs_out)) {
           LOG_FIRST_N(ERROR, 10) << "ERROR: Unable to encrypt observation on read.";
         }
       }
