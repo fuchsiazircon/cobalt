@@ -49,7 +49,7 @@ class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
   Status StoreObservation(std::unique_ptr<StoredObservation> observation,
                           std::unique_ptr<ObservationMetadata> metadata);
 
-  const Envelope& GetEnvelope(util::EncryptedMessageMaker* encrypter) override;
+  const Envelope& GetEnvelope(util::EncryptedMessageMaker& encrypter) override;
 
   bool Empty() const { return batch_map_.empty(); }
 
