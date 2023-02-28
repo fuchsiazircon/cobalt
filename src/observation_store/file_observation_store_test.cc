@@ -167,7 +167,7 @@ TEST_F(FileObservationStoreTest, AddRetrieveFullEnvelope) {
 
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);
-  auto read_env = envelope->GetEnvelope(encrypt_.get());
+  auto read_env = envelope->GetEnvelope(*encrypt_);
   EXPECT_EQ(read_env.batch_size(), 1);
   EXPECT_EQ(read_env.batch(0).encrypted_observation_size(), 4);
 }
@@ -182,7 +182,7 @@ TEST_F(FileObservationStoreTest, AddRetrieveMultipleFullEnvelopes) {
   for (int i = 0; i < num_envelopes; i++) {
     auto envelope = store_->TakeNextEnvelopeHolder();
     ASSERT_NE(envelope, nullptr);
-    auto read_env = envelope->GetEnvelope(encrypt_.get());
+    auto read_env = envelope->GetEnvelope(*encrypt_);
     ASSERT_EQ(read_env.batch_size(), 1);
     EXPECT_EQ(read_env.batch(0).encrypted_observation_size(), envelope_size);
   }
@@ -367,7 +367,7 @@ TEST_F(FileObservationStoreTest, HandlesCorruptFiles) {
   auto env = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(env, nullptr);
 
-  auto read_env = env->GetEnvelope(encrypt_.get());
+  auto read_env = env->GetEnvelope(*encrypt_);
   EXPECT_EQ(read_env.batch_size(), 0);
 }
 
@@ -395,7 +395,7 @@ TEST_F(FileObservationStoreTest, StressTest) {
       if (should_return == 1) {
         store_->ReturnEnvelopeHolder(std::move(holder));
       } else {
-        auto env = holder->GetEnvelope(encrypt_.get());
+        auto env = holder->GetEnvelope(*encrypt_);
         ASSERT_GT(env.batch_size(), 0);
       }
     }
@@ -442,7 +442,7 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
 
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);
-  auto read_env = envelope->GetEnvelope(encrypt_.get());
+  auto read_env = envelope->GetEnvelope(*encrypt_);
   ASSERT_EQ(read_env.batch_size(), 1);
   ASSERT_EQ(read_env.batch(0).encrypted_observation_size(), 1);
 
@@ -483,7 +483,7 @@ TEST_F(FileObservationStoreTest, CanReadWriteUnencrypted) {
   ASSERT_EQ(store_->ListFinalizedFiles().size(), 1u);
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);
-  auto read_env = envelope->GetEnvelope(encrypt_.get());
+  auto read_env = envelope->GetEnvelope(*encrypt_);
   ASSERT_EQ(read_env.batch_size(), 1);
   ASSERT_EQ(read_env.batch(0).encrypted_observation_size(), 1);
 

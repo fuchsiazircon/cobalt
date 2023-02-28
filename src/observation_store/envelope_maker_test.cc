@@ -83,15 +83,14 @@ class EnvelopeMakerTest : public ::testing::Test {
     EXPECT_EQ(expected_size_change, size_after_add - size_before_add);
 
     // Check the number of batches currently in the envelope.
-    ASSERT_EQ(expected_num_batches, envelope_maker_->GetEnvelope(encrypt_.get()).batch_size());
+    ASSERT_EQ(expected_num_batches, envelope_maker_->GetEnvelope(*encrypt_).batch_size());
 
     if (expected_status_code != StatusCode::OK) {
       return;
     }
 
     // Check the ObservationMetadata of the expected batch.
-    const auto& batch =
-        envelope_maker_->GetEnvelope(encrypt_.get()).batch(expected_this_batch_index);
+    const auto& batch = envelope_maker_->GetEnvelope(*encrypt_).batch(expected_this_batch_index);
     EXPECT_EQ(kCustomerId, batch.meta_data().customer_id());
     EXPECT_EQ(kProjectId, batch.meta_data().project_id());
     EXPECT_EQ(metric_id, batch.meta_data().metric_id());
@@ -172,7 +171,7 @@ class EnvelopeMakerTest : public ::testing::Test {
                         expected_batch1_size);
     expected_batch1_size += 10;
 
-    const Envelope& envelope = envelope_maker_->GetEnvelope(encrypt_.get());
+    const Envelope& envelope = envelope_maker_->GetEnvelope(*encrypt_);
     EXPECT_EQ(2, envelope.batch_size());
     for (size_t i = 0; i < 2; i++) {
       EXPECT_EQ(i + 1, envelope.batch(i).meta_data().metric_id());
@@ -246,14 +245,14 @@ TEST_F(EnvelopeMakerTest, MergeWith) {
 
   // EnvelopeMaker 1 should have three batches for Metrics 1, 2, 3
   EXPECT_FALSE(envelope_maker1->Empty());
-  ASSERT_EQ(3, envelope_maker1->GetEnvelope(encrypt_.get()).batch_size());
+  ASSERT_EQ(3, envelope_maker1->GetEnvelope(*encrypt_).batch_size());
 
   // Iterate through each of the batches and check it.
   for (int index = 0; index < 3; index++) {
     // Batch 0 and 2 should have 10 encrypted observations and batch
     // 1 should have 20 because batch 1 from EnvelopeMaker 2 was merged
     // into batch 1 of EnvelopeMaker 1.
-    const ObservationBatch& batch = envelope_maker1->GetEnvelope(encrypt_.get()).batch(index);
+    const ObservationBatch& batch = envelope_maker1->GetEnvelope(*encrypt_).batch(index);
     EXPECT_EQ(index + 1, batch.meta_data().metric_id());
     auto expected_num_observations = (index == 1 ? 20 : 10);
     ASSERT_EQ(expected_num_observations, batch.encrypted_observation_size());
@@ -379,7 +378,7 @@ TEST_F(EnvelopeMakerTest, CanReadUnencrypted) {
 
   GetBatch(std::move(metadata))->add_observation()->mutable_unencrypted()->Swap(observation.get());
 
-  auto read_env = envelope_maker_->GetEnvelope(encrypt_.get());
+  auto read_env = envelope_maker_->GetEnvelope(*encrypt_);
   ASSERT_EQ(read_env.batch_size(), 1);
   ASSERT_EQ(read_env.batch(0).encrypted_observation_size(), 1);
 
@@ -409,7 +408,7 @@ TEST_F(EnvelopeMakerTest, CanReadWriteUnencrypted) {
       StatusCode::OK,
       envelope_maker_->StoreObservation(std::move(observation), std::move(metadata)).error_code());
 
-  auto read_env = envelope_maker_->GetEnvelope(encrypt_.get());
+  auto read_env = envelope_maker_->GetEnvelope(*encrypt_);
   ASSERT_EQ(read_env.batch_size(), 1);
   ASSERT_EQ(read_env.batch(0).encrypted_observation_size(), 1);
 

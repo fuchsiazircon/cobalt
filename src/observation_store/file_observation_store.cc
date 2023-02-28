@@ -376,7 +376,7 @@ void FileObservationStore::FileEnvelopeHolder::MergeWith(
 }
 
 const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
-    util::EncryptedMessageMaker *encrypter) {
+    util::EncryptedMessageMaker &encrypter) {
   if (envelope_read_) {
     return envelope_;
   }
@@ -416,7 +416,7 @@ const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
         current_batch->add_encrypted_observation()->Swap(stored.mutable_encrypted_observation());
       } else if (stored.has_unencrypted_observation()) {
         auto *encrypted = current_batch->add_encrypted_observation();
-        if (!encrypter->Encrypt(stored.unencrypted_observation(), encrypted)) {
+        if (!encrypter.Encrypt(stored.unencrypted_observation(), encrypted)) {
           LOG_FIRST_N(ERROR, 10) << "ERROR: Unable to encrypt observation on read.";
         }
         encrypted->set_contribution_id(stored.contribution_id());
