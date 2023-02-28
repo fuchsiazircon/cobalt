@@ -79,7 +79,7 @@ TEST_F(MemoryObservationStoreTest, Disable) {
 TEST_F(MemoryObservationStoreTest, SetsContributionId) {
   EXPECT_EQ(StatusCode::OK, AddObservation(50, kMetricId, true).error_code());
   auto envelope = store_->TakeNextEnvelopeHolder();
-  auto contents = envelope->GetEnvelope(encrypt_.get());
+  auto contents = envelope->GetEnvelope(*encrypt_);
   EXPECT_EQ(contents.batch(0).encrypted_observation(0).contribution_id().size(),
             kContributionIdSize);
 }
