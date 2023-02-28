@@ -57,11 +57,12 @@ util::NotNullUniquePtr<util::EncryptedMessageMaker> GetEncryptToShuffler(
 
 util::NotNullUniquePtr<uploader::ShippingManager> NewShippingManager(
     CobaltConfig *cfg, util::FileSystem &fs, observation_store::ObservationStore &observation_store,
-    DiagnosticsInterface *diagnostics, util::EncryptedMessageMaker *encrypt_to_analyzer,
+    DiagnosticsInterface *diagnostics,
+    const util::PinnedUniquePtr<util::EncryptedMessageMaker> &encrypt_to_analyzer,
     const util::PinnedUniquePtr<util::EncryptedMessageMaker> &encrypt_to_shuffler) {
   if (cfg->target_pipeline->environment() == system_data::Environment::LOCAL) {
     return util::MakeNotNullUniquePtr<uploader::LocalShippingManager>(
-        observation_store, encrypt_to_analyzer, cfg->local_shipping_manager_path, fs);
+        observation_store, *encrypt_to_analyzer, cfg->local_shipping_manager_path, fs);
   }
 
   std::unique_ptr<lib::clearcut::ClearcutUploaderInterface> clearcut_uploader =
@@ -74,8 +75,8 @@ util::NotNullUniquePtr<uploader::ShippingManager> NewShippingManager(
   }
 
   return {util::MakeNotNullUniquePtr<uploader::ClearcutV1ShippingManager>(
-      uploader::UploadScheduler(cfg->upload_schedule_cfg), observation_store,
-      encrypt_to_shuffler.get(), encrypt_to_analyzer, std::move(clearcut_uploader), diagnostics,
+      uploader::UploadScheduler(cfg->upload_schedule_cfg), observation_store, *encrypt_to_shuffler,
+      *encrypt_to_analyzer, std::move(clearcut_uploader), diagnostics,
       system_data::ConfigurationData(cfg->target_pipeline->environment()).GetLogSourceId(),
       cfg->target_pipeline->clearcut_max_retries(), cfg->api_key)};
 }
@@ -97,8 +98,8 @@ lib::statusor::StatusOr<std::unique_ptr<CobaltService>> CobaltService::Create(Co
       new CobaltService(std::move(cfg), std::move(global_project_context_factory)));
 }
 
-lib::statusor::StatusOr<std::unique_ptr<ClocklessCobaltServiceInterface>> CobaltService::CreateClockless(
-    CobaltConfig cfg) {
+lib::statusor::StatusOr<std::unique_ptr<ClocklessCobaltServiceInterface>>
+CobaltService::CreateClockless(CobaltConfig cfg) {
   return Create(std::move(cfg));
 }
 
@@ -121,7 +122,7 @@ CobaltService::CobaltService(CobaltConfig cfg,
       encrypt_to_analyzer_(GetEncryptToAnalyzer(&cfg)),
       encrypt_to_shuffler_(GetEncryptToShuffler(cfg.target_pipeline.get())),
       shipping_manager_(NewShippingManager(&cfg, *fs_, *observation_store_, diagnostics_.get(),
-                                           encrypt_to_analyzer_.get(), encrypt_to_shuffler_)),
+                                           encrypt_to_analyzer_, encrypt_to_shuffler_)),
       observation_writer_(*observation_store_, shipping_manager_.get(), encrypt_to_analyzer_.get()),
       civil_time_converter_(util::WrapNotNullUniquePtrOrDefault<util::UtcTimeConverter>(
           std::move(cfg.civil_time_converter))),

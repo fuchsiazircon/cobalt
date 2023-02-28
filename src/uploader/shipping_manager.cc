@@ -36,7 +36,7 @@ std::string ToString(const std::chrono::system_clock::time_point& t) {
 
 ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
                                  ObservationStore& observation_store,
-                                 util::EncryptedMessageMaker* encrypt_to_analyzer)
+                                 util::EncryptedMessageMaker& encrypt_to_analyzer)
     : encrypt_to_analyzer_(encrypt_to_analyzer),
       upload_scheduler_(upload_scheduler),
       next_scheduled_send_time_(std::chrono::system_clock::now() + upload_scheduler_.Interval()),
@@ -313,8 +313,8 @@ void ShippingManager::InvokeSendCallbacksLockHeld(ShippingManager::Fields::Locke
 ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     const UploadScheduler& upload_scheduler, ObservationStore& observation_store,
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    util::EncryptedMessageMaker* encrypt_to_shuffler,
-    util::EncryptedMessageMaker* encrypt_to_analyzer,
+    util::EncryptedMessageMaker& encrypt_to_shuffler,
+    util::EncryptedMessageMaker& encrypt_to_analyzer,
     std::unique_ptr<lib::clearcut::ClearcutUploaderInterface> clearcut,
     DiagnosticsInterface* diagnostics,
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
@@ -353,8 +353,7 @@ Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const Envelo
                                                                     size_t envelope_size) {
   auto log_extension = std::make_unique<LogEventExtension>();
 
-  if (!encrypt_to_shuffler_->Encrypt(envelope,
-                                     log_extension->mutable_cobalt_encrypted_envelope())) {
+  if (!encrypt_to_shuffler_.Encrypt(envelope, log_extension->mutable_cobalt_encrypted_envelope())) {
     LOG_FIRST_N(ERROR, 10) << "Failed to encrypt an envelope to the shuffler. Dropping envelope.";
     return Status::OkStatus();
   }
@@ -422,7 +421,7 @@ void ShippingManager::WaitUntilWorkerWaiting(std::chrono::seconds max_wait) {
 }
 
 LocalShippingManager::LocalShippingManager(observation_store::ObservationStore& observation_store,
-                                           util::EncryptedMessageMaker* encrypt_to_analyzer,
+                                           util::EncryptedMessageMaker& encrypt_to_analyzer,
                                            std::string output_file_path, util::FileSystem& fs)
     : ShippingManager({std::chrono::seconds::zero(), std::chrono::seconds::zero()},
                       observation_store, encrypt_to_analyzer),
