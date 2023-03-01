@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3882558_7721bbb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-03-01T00:38:02Z",
+      "side": 1,
+      "message": "Could you add some test for the migration logic? This feels a little risky given that a rollback would result in data loss. (How would you feel about backing up the old data during migration so we can roll back the migration.)",
+      "revId": "2537f7780c1f5b1d7225de43148e831d47895706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
