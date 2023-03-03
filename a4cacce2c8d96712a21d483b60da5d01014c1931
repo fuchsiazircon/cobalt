@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cab278b_238b228a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 29352
+      },
+      "writtenOn": "2023-03-03T02:36:37Z",
+      "side": 1,
+      "message": "Fixed: 120140\n\nand then we can close 116873 as I don\u0027t think we will look into something else.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "a4cacce2c8d96712a21d483b60da5d01014c1931",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
