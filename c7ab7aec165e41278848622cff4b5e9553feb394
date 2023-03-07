@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c27ad6b_11d775b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-03-07T22:37:35Z",
+      "side": 1,
+      "message": "FYI testing the internal cherry-pick passes presubmit, but with warnings: http://cl/514838543.  The warnings are due to the pattern of proto message passing-by-value that we use throughout the config validator functions, I\u0027ve filed http://b/272113760 to fix up all occurrences.",
+      "revId": "c7ab7aec165e41278848622cff4b5e9553feb394",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
