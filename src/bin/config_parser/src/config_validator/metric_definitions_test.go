@@ -53,16 +53,16 @@ func TestValidMetricWithNoDimensions(t *testing.T) {
 	for _, mt := range metricTypesExcept() {
 		m := makeValidMetric(mt)
 		m.MetricDimensions = nil
-		if err := validateMetricDefinition(makeValidMetric(mt)); err != nil {
-			t.Errorf("Rejected valid %v metric with no dimension: %v", mt.String(), err)
+		if err := validateMetricDefinition(&m); err != nil {
+			t.Errorf("Rejected valid %v metric with no dimension: %v", m.String(), err)
 		}
 	}
 
 	for _, mt := range metricTypesExcept() {
 		m := makeValidMetric(mt)
 		addDimensions(&m, 2)
-		if err := validateMetricDefinition(makeValidMetric(mt)); err != nil {
-			t.Errorf("Rejected valid %v metric with 2+ dimensions: %v", mt.String(), err)
+		if err := validateMetricDefinition(&m); err != nil {
+			t.Errorf("Rejected valid %v metric with 2+ dimensions: %v", m.String(), err)
 		}
 	}
 }
@@ -72,7 +72,7 @@ func TestValidateMetricInvalidMetricName(t *testing.T) {
 	m := makeSomeValidMetric()
 	m.MetricName = "_invalid_name"
 
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric definition with invalid name.")
 	}
 }
@@ -82,7 +82,7 @@ func TestValidateZeroMetricId(t *testing.T) {
 	m := makeSomeValidMetric()
 	m.Id = 0
 
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric definition with 0 id.")
 	}
 }
@@ -92,7 +92,7 @@ func TestValidateUnsetMetricType(t *testing.T) {
 	m := makeValidOccurrenceMetric()
 	m.MetricType = config.MetricDefinition_UNSET
 
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric definition with unset metric type.")
 	}
 }
@@ -106,7 +106,7 @@ func TestValidatePartsNoMetadata(t *testing.T) {
 	m := makeSomeValidMetric()
 	m.MetaData = nil
 
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric definition with no meta_data set.")
 	}
 }
@@ -115,7 +115,7 @@ func TestValidateMetadataNoExpirationDate(t *testing.T) {
 	m := makeValidMetadata()
 	m.ExpirationDate = ""
 
-	if err := validateMetadata(m); err == nil {
+	if err := validateMetadata(&m); err == nil {
 		t.Error("Accepted metadata with no expiration date.")
 	}
 }
@@ -124,7 +124,7 @@ func TestValidateMetadataInvalidExpirationDate(t *testing.T) {
 	m := makeValidMetadata()
 	m.ExpirationDate = "abcd"
 
-	if err := validateMetadata(m); err == nil {
+	if err := validateMetadata(&m); err == nil {
 		t.Error("Accepted invalid expiration date")
 	}
 }
@@ -133,7 +133,7 @@ func TestValidateMetadataExpirationDateTooFar(t *testing.T) {
 	m := makeValidMetadata()
 	m.ExpirationDate = time.Now().AddDate(1, 0, 2).Format(dateFormat)
 
-	if err := validateMetadata(m); err == nil {
+	if err := validateMetadata(&m); err == nil {
 		t.Errorf("Accepted expiration date more than 1 year out: %v", m.ExpirationDate)
 	}
 }
@@ -142,7 +142,7 @@ func TestValidateMetadataExpirationDateInPast(t *testing.T) {
 	m := makeValidMetadata()
 	m.ExpirationDate = "2010/01/01"
 
-	if err := validateMetadata(m); err != nil {
+	if err := validateMetadata(&m); err != nil {
 		t.Errorf("Rejected expiration date in the past: %v", err)
 	}
 }
@@ -151,7 +151,7 @@ func TestValidateMetadataInvalidOwner(t *testing.T) {
 	m := makeValidMetadata()
 	m.Owner = append(m.Owner, "not a valid email")
 
-	if err := validateMetadata(m); err == nil {
+	if err := validateMetadata(&m); err == nil {
 		t.Error("Accepted owner with invalid email address.")
 	}
 }
@@ -160,7 +160,7 @@ func TestValidateMetadataReleaseStageNotSet(t *testing.T) {
 	m := makeValidMetadata()
 	m.MaxReleaseStage = config.ReleaseStage_RELEASE_STAGE_NOT_SET
 
-	if err := validateMetadata(m); err == nil {
+	if err := validateMetadata(&m); err == nil {
 		t.Error("Accepted owner with no max_release_stage set.")
 	}
 }
@@ -178,7 +178,7 @@ func TestValidateEventCodesMaxEventCodeTooBig(t *testing.T) {
 			1: "hello_world",
 		}
 
-		if err := validateMetricDimensions(m); err != nil {
+		if err := validateMetricDimensions(&m); err != nil {
 			t.Errorf("Rejected max_event_code with value no less than 1024 for metric: %v", err)
 		}
 	}
@@ -195,7 +195,7 @@ func TestValidateMetricDimensionsTooManyVariants(t *testing.T) {
 			&config.MetricDefinition_MetricDimension{Dimension: "Dimension 4", EventCodes: manyCodes},
 		}
 
-		if err := validateMetricDimensions(m); err != nil {
+		if err := validateMetricDimensions(&m); err != nil {
 			t.Errorf("Rejected valid metric with many event codes: %v", err)
 		}
 	}
@@ -206,18 +206,18 @@ func TestValidateMetricDimensionsDimensionNames(t *testing.T) {
 	addDimensions(&m, 2)
 	m.MetricDimensions[1].Dimension = ""
 
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted invalid metric with an unnamed metric dimension")
 	}
 
 	m.MetricDimensions[1].Dimension = "Dimension 2"
-	if err := validateMetricDimensions(m); err != nil {
+	if err := validateMetricDimensions(&m); err != nil {
 		t.Error("Rejected valid metric with two distinctly named metric dimensions")
 	}
 
 	m.MetricDimensions[0].Dimension = "Dimension 1"
 	m.MetricDimensions[1].Dimension = "Dimension 1"
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted invalid metric with two identically named metric dimensions")
 	}
 }
@@ -230,7 +230,7 @@ func TestValidateMetricDimensionsEventCodeAlias(t *testing.T) {
 		1: "CodeName",
 	}
 
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted invalid metric with duplicate event code names")
 	}
 
@@ -241,21 +241,21 @@ func TestValidateMetricDimensionsEventCodeAlias(t *testing.T) {
 		"Metric": "Alias",
 	}
 
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted invalid metric with an invalid alias")
 	}
 
 	m.MetricDimensions[0].EventCodeAliases = map[string]string{
 		"Alias": "CodeName",
 	}
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted invalid metric with an alias in the wrong order")
 	}
 
 	m.MetricDimensions[0].EventCodeAliases = map[string]string{
 		"CodeName": "Alias",
 	}
-	if err := validateMetricDimensions(m); err != nil {
+	if err := validateMetricDimensions(&m); err != nil {
 		t.Errorf("Rejected valid metric: %v", err)
 	}
 
@@ -263,7 +263,7 @@ func TestValidateMetricDimensionsEventCodeAlias(t *testing.T) {
 	m.MetricDimensions[0].EventCodeAliases = map[string]string{
 		"CodeName": "CodeName2",
 	}
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted invalid metric that maps to an existing event code")
 	}
 }
@@ -277,7 +277,7 @@ func TestValidateEventCodesIndexLargerThanMax(t *testing.T) {
 		101: "blah",
 	}
 
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted event type with index larger than max_event_code.")
 	}
 }
@@ -287,13 +287,13 @@ func TestAllowNoEventCodesWhenMaxEventCodeIsSet(t *testing.T) {
 	addDimensions(&m, 1)
 	m.MetricDimensions[0].EventCodes = nil
 
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted metric without max_event_code and without any event_codes.")
 	}
 
 	m.MetricDimensions[0].MaxEventCode = 100
 
-	if err := validateMetricDimensions(m); err != nil {
+	if err := validateMetricDimensions(&m); err != nil {
 		t.Error("Did not accept metric with max_event_code set and no event codes defined.")
 	}
 }
@@ -303,7 +303,7 @@ func TestValidateEventCodesNoEventCodes(t *testing.T) {
 	addDimensions(&m, 1)
 	m.MetricDimensions[0].EventCodes = map[uint32]string{}
 
-	if err := validateMetricDimensions(m); err == nil {
+	if err := validateMetricDimensions(&m); err == nil {
 		t.Error("Accepted metric with no event types.")
 	}
 }
@@ -317,13 +317,13 @@ func TestMetricUnitsForIntegerAndIntegerHistogramOnly(t *testing.T) {
 		m := makeValidMetric(mt)
 		m.MetricUnits = config.MetricUnits_NANOSECONDS
 		m.MetricUnitsOther = ""
-		if err := validateMetricDefinition(m); err == nil {
+		if err := validateMetricDefinition(&m); err == nil {
 			t.Errorf("Accepted %v metric with metric_units set", mt.String())
 		}
 
 		m.MetricUnits = config.MetricUnits_METRIC_UNITS_OTHER
 		m.MetricUnitsOther = "hello"
-		if err := validateMetricDefinition(m); err == nil {
+		if err := validateMetricDefinition(&m); err == nil {
 			t.Errorf("Accepted %v metric with metric_units_other set", mt.String())
 		}
 	}
@@ -334,25 +334,25 @@ func TestMetricUnitsForIntegers(t *testing.T) {
 	m := makeValidIntegerMetric()
 	m.MetricUnits = config.MetricUnits_METRIC_UNITS_OTHER
 	m.MetricUnitsOther = "hello"
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Errorf("Rejected INTEGER metric with metric_units_other set: %v", err)
 	}
 
 	m.MetricUnits = config.MetricUnits_NANOSECONDS
 	m.MetricUnitsOther = ""
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Errorf("Rejected INTEGER metric with metric_units set: %v", err)
 	}
 
 	m.MetricUnits = config.MetricUnits_NANOSECONDS
 	m.MetricUnitsOther = "hello"
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted INTEGER metric with both metric_units and metric_units_other set.")
 	}
 
 	m.MetricUnits = config.MetricUnits_METRIC_UNITS_OTHER
 	m.MetricUnitsOther = ""
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted INTEGER metric with neither metric_units nor metric_units_other set.")
 	}
 }
@@ -361,25 +361,25 @@ func TestMetricUnitsForIntegerHistograms(t *testing.T) {
 	m := makeValidIntegerHistogramMetric()
 	m.MetricUnits = config.MetricUnits_METRIC_UNITS_OTHER
 	m.MetricUnitsOther = "hello"
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Errorf("Rejected INTEGER_HISTOGRAM metric with metric_units_other set: %v", err)
 	}
 
 	m.MetricUnits = config.MetricUnits_NANOSECONDS
 	m.MetricUnitsOther = ""
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Errorf("Rejected INTEGER_HISTOGRAM metric with metric_units set: %v", err)
 	}
 
 	m.MetricUnits = config.MetricUnits_NANOSECONDS
 	m.MetricUnitsOther = "hello"
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted INTEGER_HISTOGRAM metric with both metric_units and metric_units_other set.")
 	}
 
 	m.MetricUnits = config.MetricUnits_METRIC_UNITS_OTHER
 	m.MetricUnitsOther = ""
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted INTEGER_HISTOGRAM metric with neither metric_units nor metric_units_other set.")
 	}
 }
@@ -391,21 +391,21 @@ func TestMetricUnitsForIntegerHistograms(t *testing.T) {
 func TestValidateTimeZonePolicyOtherTimeZoneNotRequired(t *testing.T) {
 	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
 	m.TimeZonePolicy = config.MetricDefinition_UTC
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Error("Rejected metric with valid UTC TimeZonePolicy")
 	}
 	m.OtherTimeZone = "America/Los_Angeles"
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric with UTC TimeZonePolicy and with other_time_zone set")
 	}
 
 	m.TimeZonePolicy = config.MetricDefinition_LOCAL
 	m.OtherTimeZone = ""
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Error("Rejected metric with valid LOCAL TimeZonePolicy")
 	}
 	m.OtherTimeZone = "America/Los_Angeles"
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric with LOCAL TimeZonePolicy and with other_time_zone set")
 	}
 }
@@ -413,12 +413,12 @@ func TestValidateTimeZonePolicyOtherTimeZoneNotRequired(t *testing.T) {
 func TestValidateTimeZonePolicyOtherTimeZoneRequired(t *testing.T) {
 	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
 	m.TimeZonePolicy = config.MetricDefinition_OTHER_TIME_ZONE
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric with OTHER_TIME_ZONE TimeZonePolicy but no other_time_zone set")
 	}
 
 	m.OtherTimeZone = "PST"
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric with OTHER_TIME_ZONE TimeZone and invalid time zone identifier as other_time_zone")
 	}
 
@@ -426,12 +426,12 @@ func TestValidateTimeZonePolicyOtherTimeZoneRequired(t *testing.T) {
 	// and may not be accepted by all consumers of the `other_time_zone` field, so the config
 	// validator should reject it.
 	m.OtherTimeZone = "Local"
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted metric with OTHER_TIME_ZONE TimeZone and invalid time zone identifier `Local` as other_time_zone")
 	}
 
 	m.OtherTimeZone = "America/Los_Angeles"
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Error("Rejected metric with OTHER_TIME_ZONE TimeZonePolicy and valid other_time_zone time zone identifier")
 	}
 }
@@ -445,14 +445,14 @@ func TestValidateIntBucketsRequiredForIntegerHistogramsOnly(t *testing.T) {
 	for _, mt := range metricTypesExcept(config.MetricDefinition_INTEGER_HISTOGRAM) {
 		m := makeValidMetric(mt)
 		m.IntBuckets = &config.IntegerBuckets{}
-		if err := validateMetricDefinition(m); err == nil {
+		if err := validateMetricDefinition(&m); err == nil {
 			t.Errorf("Accepted metric definition with type %s with int_buckets set.", mt)
 		}
 	}
 
 	m := makeValidIntegerHistogramMetric()
 	m.IntBuckets = nil
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted INTEGER_HISTOGRAM metric definition with int_buckets not set.")
 	}
 }
@@ -463,13 +463,13 @@ func TestValidateIntBucketsRequiredForIntegerHistogramsOnly(t *testing.T) {
 
 func TestStringMetrics(t *testing.T) {
 	m := makeValidStringMetric()
-	if err := validateMetricDefinition(m); err != nil {
+	if err := validateMetricDefinition(&m); err != nil {
 		t.Errorf("Rejected valid STRING metric definition: %v", err)
 	}
 
 	m = makeValidStringMetric()
 	m.StringCandidateFile = ""
-	if err := validateMetricDefinition(m); err == nil {
+	if err := validateMetricDefinition(&m); err == nil {
 		t.Error("Accepted STRING metric definition with string_candidate_file not set.")
 	}
 }
@@ -479,7 +479,7 @@ func TestValidateMetricDefinitionSemantics(t *testing.T) {
 	for _, mt := range metricTypesExcept() {
 		m := makeValidMetric(mt)
 		m.MetricSemantics = nil
-		if err := validateMetricDefinition(m); err == nil {
+		if err := validateMetricDefinition(&m); err == nil {
 			t.Errorf("Accepted %v metric with no metric_semantics not set.", m.MetricType.String())
 		}
 	}
@@ -587,7 +587,8 @@ func makeSomeValidMetric() config.MetricDefinition {
 // Test the makeValidMetric functions return valid metrics.
 func TestMakeValidMetricsValid(t *testing.T) {
 	for _, mt := range metricTypesExcept() {
-		if err := validateMetricDefinition(makeValidMetric(mt)); err != nil {
+		m := makeValidMetric(mt)
+		if err := validateMetricDefinition(&m); err != nil {
 			t.Errorf("Rejected valid %v metric: %v", mt.String(), err)
 		}
 	}
@@ -596,7 +597,7 @@ func TestMakeValidMetricsValid(t *testing.T) {
 // Test the makeValidMetadata does return a valid metadata message.
 func TestValidateMakeValidMetadata(t *testing.T) {
 	m := makeValidMetadata()
-	if err := validateMetadata(m); err != nil {
+	if err := validateMetadata(&m); err != nil {
 		t.Errorf("Rejected valid metadata: %v", err)
 	}
 }

@@ -55,7 +55,7 @@ func getMatchingReportType(mt config.MetricDefinition_MetricType) config.ReportD
 func TestValidateMakeValidReport(t *testing.T) {
 	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
 	r := makeValidReport()
-	if err := validateReportDefinition(m, r); err != nil {
+	if err := validateReportDefinition(&m, &r); err != nil {
 		t.Errorf("Rejected valid report: %v", err)
 	}
 }
@@ -65,7 +65,7 @@ func TestDifferentReportId(t *testing.T) {
 	r := makeValidReport()
 	r.Id += 1
 
-	if err := validateReportDefinition(m, r); err != nil {
+	if err := validateReportDefinition(&m, &r); err != nil {
 		t.Error("Reject report with different report id.")
 	}
 }
@@ -75,13 +75,13 @@ func TestValidateReportHasNoAppVersionField(t *testing.T) {
 
 	r.SystemProfileField = []config.SystemProfileField{
 		config.SystemProfileField_CHANNEL, config.SystemProfileField_APP_VERSION}
-	if err := validateReportHasNoAppVersionField(r); err == nil {
+	if err := validateReportHasNoAppVersionField(&r); err == nil {
 		t.Error("Did not detect app_version field.")
 	}
 
 	r.SystemProfileField = []config.SystemProfileField{
 		config.SystemProfileField_CHANNEL}
-	if err := validateReportHasNoAppVersionField(r); err != nil {
+	if err := validateReportHasNoAppVersionField(&r); err != nil {
 		t.Error("Detected app_version field - although there was none.")
 	}
 }
@@ -93,7 +93,7 @@ func TestNoAppVersionFieldOnFuchsiaErrorCase(t *testing.T) {
 	m.CustomerId = math.MaxInt32
 	r.SystemProfileField = []config.SystemProfileField{
 		config.SystemProfileField_APP_VERSION}
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
+	if err := validateReportDefinitionForMetric(&m, &r); err == nil {
 		t.Error("Accepted report with set app_version field on Fuchsia.")
 	}
 }
@@ -105,7 +105,7 @@ func TestNoAppVersionFieldOnFuchsiaNoFuchsiaCase(t *testing.T) {
 	m.CustomerId = 3
 	r.SystemProfileField = []config.SystemProfileField{
 		config.SystemProfileField_APP_VERSION}
-	if err := validateReportDefinitionForMetric(m, r); err != nil {
+	if err := validateReportDefinitionForMetric(&m, &r); err != nil {
 		t.Error("Didn't accept app_version field, although it wasn't Fuchsia.")
 	}
 }
@@ -117,7 +117,7 @@ func TestNoAppVersionFieldOnFuchsiaNoAppVersionField(t *testing.T) {
 	m.CustomerId = 1
 	r.SystemProfileField = []config.SystemProfileField{
 		config.SystemProfileField_CHANNEL}
-	if err := validateReportDefinitionForMetric(m, r); err != nil {
+	if err := validateReportDefinitionForMetric(&m, &r); err != nil {
 		t.Error("Did not accept ordinary report.")
 	}
 }
@@ -126,7 +126,7 @@ func TestValidateInvalidName(t *testing.T) {
 	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
 	r := makeValidReportWithName("_invalid_name")
 
-	if err := validateReportDefinition(m, r); err == nil {
+	if err := validateReportDefinition(&m, &r); err == nil {
 		t.Error("Accepted report with invalid name.")
 	}
 }
@@ -136,7 +136,7 @@ func TestValidateZeroReportId(t *testing.T) {
 	r := makeValidReportWithName("NRaMinLNcqiYmgEypLLVGnXymNpxJzqabtbbjLycCMEohvVzZtAYpah")
 	r.Id = 0
 
-	if err := validateReportDefinition(m, r); err == nil {
+	if err := validateReportDefinition(&m, &r); err == nil {
 		t.Error("Accepted report with 0 id.")
 	}
 }
@@ -153,34 +153,34 @@ func TestValidatePoissonFields(t *testing.T) {
 
 	r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
 	r.UsePoissonMechanismForPrivacy = true
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted report definition with `use_poisson_mechanism_for_privacy` set but with NO_ADDED_PRIVACY privacy level")
 	}
 
 	r.PrivacyLevel = config.ReportDefinition_HIGH_PRIVACY
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted report definition with a nontrivial privacy level and `use_poisson_mechanism_for_privacy` set, but without `poisson_mean`")
 	}
 
 	r.UsePoissonMechanismForPrivacy = false
 	r.PoissonMean = 1.0
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted report definition with `poisson_mean` set while `use_poisson_mechanism_for_privacy` was not selected")
 	}
 
 	r.UsePoissonMechanismForPrivacy = true
 	r.PoissonMean = -1.0
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted report definition with negative `poisson_mean`")
 	}
 
 	r.PoissonMean = 1.0
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted report definition with `use_poisson_mechanism_for_privacy` set but `num_index_points` unset")
 	}
 
 	r.NumIndexPoints = 1
-	if err := validatePoissonFields(r); err != nil {
+	if err := validatePoissonFields(&r); err != nil {
 		t.Error("Rejected report definition with `use_poisson_mechanism_for_privacy` and valid privacy settings")
 	}
 
@@ -190,21 +190,21 @@ func TestValidatePoissonFields(t *testing.T) {
 	}
 
 	r.ReportType = config.ReportDefinition_STRING_COUNTS
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted STRING_COUNTS report definition with `use_poisson_mechanism_for_privacy` set but `string_sketch_params` unset")
 	}
 	r.ReportType = config.ReportDefinition_UNIQUE_DEVICE_STRING_COUNTS
-	if err := validatePoissonFields(r); err == nil {
+	if err := validatePoissonFields(&r); err == nil {
 		t.Error("Accepted UNIQUE_DEVICE_STRING_COUNTS report definition with `use_poisson_mechanism_for_privacy` set but `string_sketch_params` unset")
 	}
 
 	r.StringSketchParams = &stringSketchParams
 	r.ReportType = config.ReportDefinition_STRING_COUNTS
-	if err := validatePoissonFields(r); err != nil {
+	if err := validatePoissonFields(&r); err != nil {
 		t.Error("Rejected STRING_COUNTS report definition with `use_poisson_mechanism_for_privacy` and valid privacy settings")
 	}
 	r.ReportType = config.ReportDefinition_UNIQUE_DEVICE_STRING_COUNTS
-	if err := validatePoissonFields(r); err != nil {
+	if err := validatePoissonFields(&r); err != nil {
 		t.Error("Rejected UNIQUE_DEVICE_STRING_COUTNS report definition with `use_poisson_mechanism_for_privacy` and valid privacy settings")
 	}
 }
@@ -243,7 +243,7 @@ func TestValidateMinValueMaxValueNoAddedPrivacy(t *testing.T) {
 			r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
 			r.MinValue = test.input.minValue
 			r.MaxValue = test.input.maxValue
-			err := validateMinValueMaxValue(r)
+			err := validateMinValueMaxValue(&r)
 
 			if test.valid && err != nil {
 				t.Errorf("rejected valid report with type %v and (min_value, max_value) = %v error: %v",
@@ -300,7 +300,7 @@ func TestValidateMinValueMaxValueWithAddedPrivacy(t *testing.T) {
 			r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
 			r.MinValue = test.input.minValue
 			r.MaxValue = test.input.maxValue
-			err := validateMinValueMaxValue(r)
+			err := validateMinValueMaxValue(&r)
 
 			if test.valid && err != nil {
 				t.Errorf("rejected valid report of type %v with error: %v", reportType, err)
@@ -339,7 +339,7 @@ func TestValidateMaxCountNoAddedPrivacy(t *testing.T) {
 			r := makeValidReportWithType(reportType)
 			r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
 			r.MaxCount = test.maxCount
-			err := validateMaxCount(r)
+			err := validateMaxCount(&r)
 
 			if test.valid && err != nil {
 				t.Errorf("rejected valid report with type %v and max_count = %d error: %v",
@@ -391,7 +391,7 @@ func TestValidateMaxCountWithAddedPrivacy(t *testing.T) {
 			r := makeValidReportWithType(reportType)
 			r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
 			r.MaxCount = test.input.maxCount
-			err := validateMaxCount(r)
+			err := validateMaxCount(&r)
 
 			if test.valid && err != nil {
 				t.Errorf("rejected valid report of type %v with error: %v", reportType, err)
@@ -411,12 +411,12 @@ func TestValidateReportDefinitionForStringCounts(t *testing.T) {
 	r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
 	r.StringBufferMax = 10
 
-	if err := validateReportDefinition(m, r); err != nil {
+	if err := validateReportDefinition(&m, &r); err != nil {
 		t.Errorf("Failed validation for valid report of type STRING_COUNTS: %v", err)
 	}
 
 	r.IntBuckets = &config.IntegerBuckets{}
-	if err := validateReportDefinition(m, r); err == nil {
+	if err := validateReportDefinition(&m, &r); err == nil {
 		t.Error("Accepted report definition of type STRING_COUNTS with int_buckets specified.")
 	}
 }
@@ -430,12 +430,12 @@ func TestValidateReportDefitionForUniqueDeviceStringCounts(t *testing.T) {
 	r.LocalAggregationPeriod = config.WindowSize_WINDOW_1_DAY
 	r.StringBufferMax = 10
 
-	if err := validateReportDefinition(m, r); err != nil {
+	if err := validateReportDefinition(&m, &r); err != nil {
 		t.Errorf("Failed validation for valid report of type UNIQUE_DEVICE_STRING_COUNTS: %v", err)
 	}
 
 	r.IntBuckets = &config.IntegerBuckets{}
-	if err := validateReportDefinition(m, r); err == nil {
+	if err := validateReportDefinition(&m, &r); err == nil {
 		t.Errorf("Accepted report definition of type UNIQUE_DEVICE_STRING_COUNTS with int_buckets specified.")
 	}
 }
@@ -459,12 +459,12 @@ func TestValidateLocalAggregationPeriod(t *testing.T) {
 	for _, reportType := range dailyReportTypes {
 		r := makeValidReportWithType(reportType)
 
-		if err := validateLocalAggregationPeriod(r); err == nil {
+		if err := validateLocalAggregationPeriod(&r); err == nil {
 			t.Error("Accepted daily report with no local_aggregation_period")
 		}
 
 		r.LocalAggregationPeriod = config.WindowSize_WINDOW_1_DAY
-		if err := validateLocalAggregationPeriod(r); err != nil {
+		if err := validateLocalAggregationPeriod(&r); err != nil {
 			t.Errorf("Rejected daily report with valid local_aggregation_period: %v", err)
 		}
 	}
@@ -473,12 +473,12 @@ func TestValidateLocalAggregationPeriod(t *testing.T) {
 		r := makeValidReportWithType(reportType)
 
 		r.LocalAggregationPeriod = config.WindowSize_WINDOW_1_DAY
-		if err := validateLocalAggregationPeriod(r); err == nil {
+		if err := validateLocalAggregationPeriod(&r); err == nil {
 			t.Error("Accepted hourly report with local_aggregation_period")
 		}
 
 		r.LocalAggregationPeriod = config.WindowSize_UNSET
-		if err := validateLocalAggregationPeriod(r); err != nil {
+		if err := validateLocalAggregationPeriod(&r); err != nil {
 			t.Errorf("Rejected hourly report with no local_aggregation_period: %v", err)
 		}
 	}
@@ -496,72 +496,72 @@ func TestValidateLocalAggregationProcedure(t *testing.T) {
 		m := makeValidMetric(config.MetricDefinition_INTEGER)
 		r := makeValidReportWithType(reportType)
 
-		if err := validateLocalAggregationProcedure(m, r); err == nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 			t.Error("Accepted invalid report with no local_aggregation_procedure")
 		}
 
 		r.LocalAggregationProcedure = config.ReportDefinition_AT_LEAST_ONCE
-		if err := validateLocalAggregationProcedure(m, r); err == nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 			t.Error("Accepted report with invalid local_aggregation_procedure")
 		}
 
 		r.LocalAggregationProcedure = config.ReportDefinition_MEDIAN
-		if err := validateLocalAggregationProcedure(m, r); err != nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err != nil {
 			t.Errorf("Rejected report with valid local_aggregation_procedure: %v", err)
 		}
 
 		r.LocalAggregationProcedure = config.ReportDefinition_PERCENTILE_N
-		if err := validateLocalAggregationProcedure(m, r); err == nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 			t.Error("Accepted PERCENTILE_N report with no local_aggregation_procedure_percentile_n set")
 		}
 		r.LocalAggregationProcedurePercentileN = 110
-		if err := validateLocalAggregationProcedure(m, r); err == nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 			t.Error("Accepted PERCENTILE_N report with invalid local_aggregation_procedure_percentile_n set")
 		}
 		r.LocalAggregationProcedurePercentileN = 5
-		if err := validateLocalAggregationProcedure(m, r); err != nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err != nil {
 			t.Errorf("Rejected PERCENTILE_N report with valid local_aggregation_procedure_percentile_n: %v", err)
 		}
 
 		m = makeValidMetric(config.MetricDefinition_OCCURRENCE)
-		if err := validateLocalAggregationProcedure(m, r); err == nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 			t.Error("Accepted daily report with no local_aggregation_procedure")
 		}
 
 		r.LocalAggregationProcedure = config.ReportDefinition_LOCAL_AGGREGATION_PROCEDURE_UNSET
-		if err := validateLocalAggregationProcedure(m, r); err != nil {
+		if err := validateLocalAggregationProcedure(&m, &r); err != nil {
 			t.Errorf("Rejected daily report with valid local_aggregation_procedure: %v", err)
 		}
 	}
 
 	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
 	r := makeValidReportWithType(config.ReportDefinition_UNIQUE_DEVICE_COUNTS)
-	if err := validateLocalAggregationProcedure(m, r); err == nil {
+	if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 		t.Error("Accepted invalid report with no local_aggregation_procedure")
 	}
 	r.LocalAggregationProcedure = config.ReportDefinition_MEDIAN
-	if err := validateLocalAggregationProcedure(m, r); err == nil {
+	if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 		t.Error("Accepted report with invalid local_aggregation_procedure")
 	}
 	r.LocalAggregationProcedure = config.ReportDefinition_AT_LEAST_ONCE
-	if err := validateLocalAggregationProcedure(m, r); err != nil {
+	if err := validateLocalAggregationProcedure(&m, &r); err != nil {
 		t.Errorf("Rejected report with valid local_aggregation_procedure: %v", err)
 	}
 
 	r.LocalAggregationProcedure = config.ReportDefinition_SELECT_FIRST
 	r.EventVectorBufferMax = 1
-	if err := validateLocalAggregationProcedure(m, r); err != nil {
+	if err := validateLocalAggregationProcedure(&m, &r); err != nil {
 		t.Errorf("Rejected report with valid event_vector_buffer_max config: %v", err)
 	}
 
 	r.EventVectorBufferMax = 100
-	if err := validateLocalAggregationProcedure(m, r); err == nil {
+	if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 		t.Errorf("Accepted report with invalid event_vector_buffer_max config")
 	}
 
 	r = makeValidReportWithType(config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS)
 	r.LocalAggregationProcedure = config.ReportDefinition_AT_LEAST_ONCE
-	if err := validateLocalAggregationProcedure(m, r); err == nil {
+	if err := validateLocalAggregationProcedure(&m, &r); err == nil {
 		t.Error("Accepted report with unnecessary local_aggregation_procedure")
 	}
 }
@@ -572,31 +572,31 @@ func TestValidateExpeditedSending(t *testing.T) {
 	r.ExpeditedSending = true
 	r.LocalAggregationProcedure = config.ReportDefinition_SELECT_MOST_COMMON
 	r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
-	if err := validateExpeditedSending(m, r); err == nil {
+	if err := validateExpeditedSending(&m, &r); err == nil {
 		t.Error("Accepted report with invalid local_aggregation_procedure for expedited_sending")
 	}
 	r.LocalAggregationProcedure = config.ReportDefinition_AT_LEAST_ONCE
-	if err := validateExpeditedSending(m, r); err != nil {
+	if err := validateExpeditedSending(&m, &r); err != nil {
 		t.Errorf("Rejected report with expedited_sending and valid local_aggregation_procedure: %v", err)
 	}
 	r.LocalAggregationProcedure = config.ReportDefinition_SELECT_FIRST
-	if err := validateExpeditedSending(m, r); err != nil {
+	if err := validateExpeditedSending(&m, &r); err != nil {
 		t.Errorf("Rejected report with expedited_sending and valid local_aggregation_procedure: %v", err)
 	}
 	r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
-	if err := validateExpeditedSending(m, r); err == nil {
+	if err := validateExpeditedSending(&m, &r); err == nil {
 		t.Error("Accepted report with invalid privacy_level for expedited_sending")
 	}
 
 	r = makeValidReportWithType(config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS)
 	r.ExpeditedSending = true
 	r.LocalAggregationProcedure = config.ReportDefinition_AT_LEAST_ONCE
-	if err := validateExpeditedSending(m, r); err == nil {
+	if err := validateExpeditedSending(&m, &r); err == nil {
 		t.Error("Accepted report with invalid type for expedited_sending")
 	}
 	r.ExpeditedSending = false
 	r.LocalAggregationProcedure = config.ReportDefinition_SELECT_MOST_COMMON
-	if err := validateExpeditedSending(m, r); err != nil {
+	if err := validateExpeditedSending(&m, &r); err != nil {
 		t.Errorf("Rejected report with expedited_sending unset: %v", err)
 	}
 
@@ -605,7 +605,7 @@ func TestValidateExpeditedSending(t *testing.T) {
 	r.ExpeditedSending = true
 	r.LocalAggregationProcedure = config.ReportDefinition_LOCAL_AGGREGATION_PROCEDURE_UNSET
 	r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
-	if err := validateExpeditedSending(m, r); err != nil {
+	if err := validateExpeditedSending(&m, &r); err != nil {
 		t.Errorf("Rejected report with expedited_sending and valid report type: %v", err)
 	}
 }
@@ -629,14 +629,14 @@ func TestValidateNoHourlyReports(t *testing.T) {
 
 	for _, reportType := range dailyReportTypes {
 		r := makeValidReportWithType(reportType)
-		if err := validateNoHourlyReports(m, r); err != nil {
+		if err := validateNoHourlyReports(&m, &r); err != nil {
 			t.Errorf("Rejected daily report: %v", err)
 		}
 	}
 
 	for _, reportType := range hourlyReportTypes {
 		r := makeValidReportWithType(reportType)
-		if err := validateNoHourlyReports(m, r); err == nil {
+		if err := validateNoHourlyReports(&m, &r); err == nil {
 			t.Error("Accepted hourly report")
 		}
 	}
@@ -664,14 +664,14 @@ func TestValidateEnabledReportingInterval(t *testing.T) {
 	r := makeValidReportWithType(config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS)
 
 	// Unset reporting interval is valid.
-	if err := validateReportingInterval(r, true); err != nil {
+	if err := validateReportingInterval(&r, true); err != nil {
 		t.Errorf("Rejected report with no reporting interval set: %v", err)
 	}
 
 	// All reporting interval values are valid.
 	for _, reportingInterval := range reportingIntervalValues {
 		r.ReportingInterval = reportingInterval
-		if err := validateReportingInterval(r, true); err != nil {
+		if err := validateReportingInterval(&r, true); err != nil {
 			t.Errorf("Rejected report with valid %v reporting interval set: %v", reportingInterval, err)
 		}
 	}
@@ -681,14 +681,14 @@ func TestValidateEnabledReportingInterval(t *testing.T) {
 		r := makeValidReportWithType(reportType)
 
 		// Unset reporting interval is valid.
-		if err := validateReportingInterval(r, true); err != nil {
+		if err := validateReportingInterval(&r, true); err != nil {
 			t.Errorf("Rejected report with no reporting interval set: %v", err)
 		}
 
 		// Only the unset reporting interval is allowed on non-supported report types.
 		for _, reportingInterval := range reportingIntervalValues {
 			r.ReportingInterval = reportingInterval
-			if err := validateReportingInterval(r, true); err == nil {
+			if err := validateReportingInterval(&r, true); err == nil {
 				t.Errorf("No error returned for report type %v with reporting interval %v", r.ReportType, r.ReportingInterval)
 			}
 		}
@@ -718,14 +718,14 @@ func TestValidateDisabledReportingInterval(t *testing.T) {
 		r := makeValidReportWithType(reportType)
 
 		// Unset reporting interval is valid.
-		if err := validateReportingInterval(r, false); err != nil {
+		if err := validateReportingInterval(&r, false); err != nil {
 			t.Errorf("Rejected report with no reporting interval set: %v", err)
 		}
 
 		// Verify an error is returned when setting reporting interval when the feature is disabled.
 		for _, reportingInterval := range reportingIntervalValues {
 			r.ReportingInterval = reportingInterval
-			if err := validateReportingInterval(r, false); err == nil {
+			if err := validateReportingInterval(&r, false); err == nil {
 				t.Errorf("No error returned for report type %v with reporting interval %v", r.ReportType, r.ReportingInterval)
 			}
 		}
@@ -742,13 +742,13 @@ func TestDeletedReportIds(t *testing.T) {
 	m.DeletedReportIds = append(m.DeletedReportIds, r.Id+10)
 
 	// Test that using a new report ID returns no error.
-	if err := validateReportDefinitionForMetric(m, r); err != nil {
+	if err := validateReportDefinitionForMetric(&m, &r); err != nil {
 		t.Errorf("Rejected report with new report ID: %v", err)
 	}
 
 	// Test that reusing a previously deleted report ID returns an error.
 	m.DeletedReportIds = append(m.DeletedReportIds, r.Id)
-	if err := validateReportDefinitionForMetric(m, r); err == nil {
+	if err := validateReportDefinitionForMetric(&m, &r); err == nil {
 		t.Errorf("Accepted invalid report with reused deleted report ID")
 	}
 }
