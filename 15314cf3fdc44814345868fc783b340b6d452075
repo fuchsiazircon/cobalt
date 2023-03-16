@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfae8c4_b7e48315",
+        "filename": "src/local_aggregation/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2023-03-16T22:21:50Z",
+      "side": 1,
+      "message": "Add a test for this behavior?",
+      "revId": "15314cf3fdc44814345868fc783b340b6d452075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
