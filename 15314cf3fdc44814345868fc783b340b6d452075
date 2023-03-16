@@ -16,6 +16,24 @@
       "message": "Add a test for this behavior?",
       "revId": "15314cf3fdc44814345868fc783b340b6d452075",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b333649d_654b6d84",
+        "filename": "src/local_aggregation/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-03-16T22:27:15Z",
+      "side": 1,
+      "message": "It\u0027s a bit subtle, but this is tested by the local_aggregation_test, which logs the occurrence_metric from the test registry many times and looks at all of the generated observations. The new report not_collected_debug_report that I added to the occurrence_metric has a max_release_stage and is not found in any of those tests. That seems like the best way to test this, without having to try and load and parse the aggregate data stored by the local_aggregation, which is not part of its public API.",
+      "parentUuid": "abfae8c4_b7e48315",
+      "revId": "15314cf3fdc44814345868fc783b340b6d452075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
