@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2335e2e1_b1c54c99",
+        "filename": "src/lib/util/not_null.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-04T23:08:10Z",
+      "side": 1,
+      "message": "Update comments.",
+      "range": {
+        "startLine": 215,
+        "startChar": 19,
+        "endLine": 215,
+        "endChar": 34
+      },
+      "revId": "00a6fcbb97921bd5effecb4de76f5e1424a3b73a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
