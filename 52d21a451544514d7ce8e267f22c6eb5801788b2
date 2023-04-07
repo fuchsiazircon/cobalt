@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a500763a_1d6f6905",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-07T17:48:47Z",
+      "side": 1,
+      "message": "ClearcutV1ShippingManager takes this as const ref, so I think this method should too.",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "52d21a451544514d7ce8e267f22c6eb5801788b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f7018a_9da18920",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-07T17:48:47Z",
+      "side": 1,
+      "message": "Same here, const ref.",
+      "range": {
+        "startLine": 119,
+        "startChar": 56,
+        "endLine": 119,
+        "endChar": 72
+      },
+      "revId": "52d21a451544514d7ce8e267f22c6eb5801788b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f68ca21_0f9a2a0c",
+        "filename": "src/uploader/upload_scheduler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-07T17:48:47Z",
+      "side": 1,
+      "message": "Can\u0027t you just call the private constructor here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "52d21a451544514d7ce8e267f22c6eb5801788b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
