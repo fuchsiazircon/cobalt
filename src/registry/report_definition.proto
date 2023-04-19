@@ -428,7 +428,7 @@ message ReportDefinition {
   // user population size. For now, it should be set manually in the Cobalt
   // registry.
   //
-  // TODO(fxbug.dev/93951): update this comment once the field is populated by
+  // TODO(b/278932979): update this comment once the field is populated by
   // the registry parser.
   double poisson_mean = 30;
 
@@ -438,7 +438,7 @@ message ReportDefinition {
   // This field is temporary as we switch to the Poisson mechanism as the
   // default privacy scheme in Cobalt.
   //
-  // TODO(fxbug.dev/93951): update this comment once the switch to the Poisson
+  // TODO(b/278932979): update this comment once the switch to the Poisson
   // scheme is complete.
   bool use_poisson_mechanism_for_privacy = 31;
 
