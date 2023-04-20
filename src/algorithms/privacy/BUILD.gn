@@ -16,7 +16,7 @@ group("tests") {
   ]
 }
 
-source_set("rappor") {
+source_set("deprecated_rappor") {
   sources = [
     "rappor.cc",
     "rappor.h",
@@ -31,7 +31,7 @@ source_set("rappor") {
   public_configs = [ "$cobalt_root:cobalt_config" ]
 }
 
-source_set("rappor_test") {
+source_set("deprecated_rappor_test") {
   testonly = true
   sources = [ "rappor_test.cc" ]
 
