@@ -1,7 +1,5 @@
 #include "src/algorithms/privacy/rappor.h"
 
-#include <unordered_set>
-
 #include "src/algorithms/random/distributions.h"
 
 namespace cobalt {
