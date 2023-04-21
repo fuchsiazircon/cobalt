@@ -16,6 +16,24 @@
       "message": "Run the test migration using this command to make sure it won\u0027t break our internal code:\n\ngo/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
       "revId": "6189078bfa2e01d74b580892b4c11582dbd2ef4e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2b00cd_f9411059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2023-04-21T23:44:44Z",
+      "side": 1,
+      "message": "Following steps in go/tq-cobalt-copybara?cl\u003d526086176#chain, both copybara CL and google3 CL pass TAP presubmit",
+      "parentUuid": "975967ed_229d3e97",
+      "revId": "6189078bfa2e01d74b580892b4c11582dbd2ef4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
