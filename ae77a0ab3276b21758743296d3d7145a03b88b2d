@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b864eb0_20b93e02",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-21T17:36:46Z",
+      "side": 0,
+      "message": "I think you still need this validation, to make sure the PoissonMean is set.",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 3
+      },
+      "revId": "ae77a0ab3276b21758743296d3d7145a03b88b2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

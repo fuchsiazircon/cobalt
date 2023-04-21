@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975967ed_229d3e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-21T17:36:46Z",
+      "side": 1,
+      "message": "Run the test migration using this command to make sure it won\u0027t break our internal code:\n\ngo/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
+      "revId": "6189078bfa2e01d74b580892b4c11582dbd2ef4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
