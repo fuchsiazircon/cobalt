@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6502d6_0bf45d1a",
+        "filename": "src/algorithms/privacy/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-24T17:48:01Z",
+      "side": 1,
+      "message": "Rename these targets to make sure they aren\u0027t being used. Perhaps deprecated_rappor in this case.",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "669211eb96d68f90f093bb87e71d1be60a662fd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
