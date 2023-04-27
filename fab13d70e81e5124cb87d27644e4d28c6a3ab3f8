@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c69299_bb58bd04",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-04-27T21:41:17Z",
+      "side": 1,
+      "message": "Add to this \"... in consultation with the Cobalt team.\"\n\nSame below.",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 13
+      },
+      "revId": "fab13d70e81e5124cb87d27644e4d28c6a3ab3f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
