@@ -366,8 +366,12 @@ func validateNoHourlyReports(m *config.MetricDefinition, r *config.ReportDefinit
 		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
 		config.ReportDefinition_UNIQUE_DEVICE_STRING_COUNTS:
 		return nil
-	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
-		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
+	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS:
+		if r.ReportingInterval == config.ReportDefinition_DAYS_1 {
+			return nil
+		}
+		return fmt.Errorf("hourly reports are not allowed")
+	case config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
 		config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
 		config.ReportDefinition_FLEETWIDE_MEANS,
 		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
