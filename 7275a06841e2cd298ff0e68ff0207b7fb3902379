@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26ae963_b0347bf4",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-05-01T18:19:07Z",
+      "side": 1,
+      "message": "fxr/840422 is updating this to \"TODO(b/278932979)\". Please do the same here and below.",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7275a06841e2cd298ff0e68ff0207b7fb3902379",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
