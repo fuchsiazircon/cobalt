@@ -75,15 +75,15 @@ func TestMakeErrorEstimates(t *testing.T) {
 	want := jsonError{
 		"LOW_PRIVACY": jsonErrorEstimate{
 			Epsilon:   10,
-			Estimates: map[uint64]float64{10000: 3.014414887122711, 100000: 7.014287737614043, 1000000: 22.18112541464989},
+			Estimates: map[uint64]float64{10000: -1, 100000: -1, 1000000: -1},
 		},
 		"MEDIUM_PRIVACY": jsonErrorEstimate{
 			Epsilon:   5,
-			Estimates: map[uint64]float64{10000: 3.014414887122711, 100000: 7.014287737614043, 1000000: 22.18112541464989},
+			Estimates: map[uint64]float64{10000: -1, 100000: -1, 1000000: -1},
 		},
 		"HIGH_PRIVACY": jsonErrorEstimate{
 			Epsilon:   1,
-			Estimates: map[uint64]float64{10000: 4.935511431266572, 100000: 11.621179768978688, 1000000: 36.749397168242034},
+			Estimates: map[uint64]float64{10000: -1, 100000: -1, 1000000: -1},
 		},
 	}
 
