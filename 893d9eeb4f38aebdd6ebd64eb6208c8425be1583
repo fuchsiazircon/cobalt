@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e412b7d_a31285a2",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-05-02T22:39:45Z",
+      "side": 1,
+      "message": "I think you can replace this with just \"fallthrough\" so it falls through to the error for the case below.",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 53
+      },
+      "revId": "893d9eeb4f38aebdd6ebd64eb6208c8425be1583",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
