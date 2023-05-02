@@ -46,6 +46,30 @@
       },
       "revId": "7275a06841e2cd298ff0e68ff0207b7fb3902379",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9aeb1c_1e782add",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-05-02T22:38:24Z",
+      "side": 1,
+      "message": "No, we need to keep that one. I think it is still relevant.",
+      "parentUuid": "4c060eb0_240dcacf",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7275a06841e2cd298ff0e68ff0207b7fb3902379",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
