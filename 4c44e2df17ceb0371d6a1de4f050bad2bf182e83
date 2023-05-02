@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09643f4d_7270de00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2023-05-02T21:24:35Z",
+      "side": 1,
+      "message": "Hi Alex, since privacy_encoding_params functions is used in populate_privacy_params, I did not delete the file. I think it can be used as a skeleton for future poisson privacy params population. Instead, I made the PrivacyEncodingParams an empty struct for now.\n\nI am not sure about whether return -1 is a good no-op change for error estimation. Please let me know if there is a better approach.\n\nAlso, I will run copybara and test the google3 CL if the change looks good to you.",
+      "revId": "4c44e2df17ceb0371d6a1de4f050bad2bf182e83",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
