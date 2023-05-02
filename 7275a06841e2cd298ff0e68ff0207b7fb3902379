@@ -22,6 +22,30 @@
       },
       "revId": "7275a06841e2cd298ff0e68ff0207b7fb3902379",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c060eb0_240dcacf",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2023-05-02T21:31:47Z",
+      "side": 1,
+      "message": "Updated. There is another TODO with monorail link (fxbug.dev/87151). This one is marked as fixed, is it okay to remove this TODO?",
+      "parentUuid": "f26ae963_b0347bf4",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7275a06841e2cd298ff0e68ff0207b7fb3902379",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
