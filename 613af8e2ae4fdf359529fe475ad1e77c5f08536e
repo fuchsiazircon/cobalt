@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21df74c9_8f46cd96",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-05-03T21:17:54Z",
+      "side": 1,
+      "message": "Does this work? I think you need an actual (non-commented) \"fallthrough\": go/go-style/decisions#switch-break. Perhaps there should be a test to verify this. I think your tests of the FLEETWIDE_OCCURRENCE_COUNTS where reporting_interval is unset or hourly are passing because they are triggering the \"report of type %v is not expected\" error below, which is incorrect.",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 17
+      },
+      "revId": "613af8e2ae4fdf359529fe475ad1e77c5f08536e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
