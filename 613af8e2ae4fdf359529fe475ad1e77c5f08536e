@@ -22,6 +22,30 @@
       },
       "revId": "613af8e2ae4fdf359529fe475ad1e77c5f08536e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c4b60b_b390da32",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-05-03T23:17:08Z",
+      "side": 1,
+      "message": "Done.  Followed the tip in http://go/gotip/episodes/48 in order to test the different error return cases.",
+      "parentUuid": "21df74c9_8f46cd96",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 17
+      },
+      "revId": "613af8e2ae4fdf359529fe475ad1e77c5f08536e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
