@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286e1180_77be063d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-05-03T17:54:46Z",
+      "side": 1,
+      "message": "I\u0027d recommend you delete the functions which compute the RapporRMSE since they won\u0027t be used (new privacy scheme is not RAPPOR) and just use the current default case for everything.",
+      "revId": "cdc0340eed6923232740d1611dc8b04c6c9c7af7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
