@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffc04e2_4cc8cbd6",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-05-04T17:15:38Z",
+      "side": 1,
+      "message": "This should be errIllegalHourlyReport because it doesn\u0027t need to be exported from the package (the test is in the same package).",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "128d835128ca55247f0a54c1d3e25d37b206e474",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
