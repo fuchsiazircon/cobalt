@@ -16,6 +16,23 @@
       "message": "Copybara CL passed TAP presubmit test",
       "revId": "61910a029dd6a701293809bf4cc26a1caf1952c9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131a1bca_ec0bd185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-05-04T01:01:16Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "61910a029dd6a701293809bf4cc26a1caf1952c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
