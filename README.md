@@ -4,7 +4,7 @@
 
 ## Overview
 
-Cobalt is a pipeline for collecting metrics data from user-owned devices in the
+Cobalt is pipeline for collecting metrics data from user-owned devices in the
 field and producing aggregated reports.
 
 Cobalt includes a suite of features for preserving user privacy and anonymity
