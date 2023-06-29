@@ -7,9 +7,7 @@
         "inspect/client.shard.cml",
         "syslog/client.shard.cml",
     ],
-    program: {
-        binary: "test/cobalt_core_tests",
-    },
+    program: { binary: "test/cobalt_core_tests" },
     use: [
         {
             storage: "tmp",
