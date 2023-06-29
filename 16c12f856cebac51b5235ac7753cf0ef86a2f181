@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e42afaf_150b51e1",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2023-06-29T19:36:42Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused. Did you mean to modify the cobalt version of boringssl?\n\nAs an aside, Cobalt for Fuchsia should **really** be using Fuchsia\u0027s //third_party/boringssl. I know repo composition in GN is terrible (especially compared to Bazel), but I don\u0027t like this at all.\n\nAt a minimum, I don\u0027t believe this test is run. Understandably, Cobalt does not appear to include BoringSSL\u0027s tests in its own (https://fuchsia.googlesource.com/cobalt/+/main/BUILD.gn).\n\nI will note that I see this same file modified in the version of this CL for fuchsia.git (fxr/855845). But in both that CL and this one I don\u0027t understand why we\u0027re only modifying the `bio_test` and not any others (https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/third_party/boringssl/meta/).\n\nLastly, I\u0027ll fret for just the shortest moment about the idea of making it easy to publish a VMO from something that manages secret key, but I confess it\u0027s conceptually no different than logging in terms of security. 😊",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
