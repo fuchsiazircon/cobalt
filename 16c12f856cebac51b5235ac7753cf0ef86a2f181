@@ -34,6 +34,24 @@
       "parentUuid": "5e42afaf_150b51e1",
       "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81e5794_92b22d30",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60174
+      },
+      "writtenOn": "2023-06-29T21:03:27Z",
+      "side": 1,
+      "message": "Well to address why only this file: because I only added offers of InspectSink to manifests that include children or collections.",
+      "parentUuid": "694e0833_a8261ceb",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
