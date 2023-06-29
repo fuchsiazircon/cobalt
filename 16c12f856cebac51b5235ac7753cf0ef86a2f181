@@ -70,6 +70,24 @@
       "parentUuid": "b81e5794_92b22d30",
       "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41845f6_a8c8856f",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-06-29T21:20:55Z",
+      "side": 1,
+      "message": "There\u0027s a custom cobalt command to sync the Cobalt repo with Fuchsia\u0027s repo:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/main/cobaltb.py#579\n\nSo you would run it from the top-level directory in the Cobalt repo with: `./cobaltb.py sync_with_fuchsia`\n\nIt\u0027s only run by the Cobalt team, and is not very user friendly, so I\u0027m not sure I recommend you use it. If you make your change to the fuchsia.git repo, it will eventually get synced into the Cobalt repo by a Cobalt team member. If your change is needed so the Cobalt repo continues to build/test correctly, let me know, but it sounds from Aaron\u0027s comment that these tests are not run in the Cobalt repo.",
+      "parentUuid": "825c0e4f_51eaa2e5",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
