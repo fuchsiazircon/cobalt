@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit confused. Did you mean to modify the cobalt version of boringssl?\n\nAs an aside, Cobalt for Fuchsia should **really** be using Fuchsia\u0027s //third_party/boringssl. I know repo composition in GN is terrible (especially compared to Bazel), but I don\u0027t like this at all.\n\nAt a minimum, I don\u0027t believe this test is run. Understandably, Cobalt does not appear to include BoringSSL\u0027s tests in its own (https://fuchsia.googlesource.com/cobalt/+/main/BUILD.gn).\n\nI will note that I see this same file modified in the version of this CL for fuchsia.git (fxr/855845). But in both that CL and this one I don\u0027t understand why we\u0027re only modifying the `bio_test` and not any others (https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/third_party/boringssl/meta/).\n\nLastly, I\u0027ll fret for just the shortest moment about the idea of making it easy to publish a VMO from something that manages secret key, but I confess it\u0027s conceptually no different than logging in terms of security. 😊",
       "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694e0833_a8261ceb",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-06-29T20:49:20Z",
+      "side": 1,
+      "message": "\u003e Cobalt for Fuchsia should really be using Fuchsia\u0027s //third_party/boringssl.\n\nIsn\u0027t this already the case? I think we have always used the boringssl that is in fuchsia\u0027s third_party. When it was a sub-repo in Fuchsia, we included that repo in the Cobalt repo. When it got switched to be part of the main fuchsia.git repo (not our choice), we did the only thing we could, and synced that directory to the Cobalt repo as well.\n\nI agree with the original comment though. You probably want to make this change in the Fuchsia repo and then sync it into the Cobalt repo.",
+      "parentUuid": "5e42afaf_150b51e1",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
