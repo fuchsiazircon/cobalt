@@ -52,6 +52,24 @@
       "parentUuid": "694e0833_a8261ceb",
       "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825c0e4f_51eaa2e5",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60174
+      },
+      "writtenOn": "2023-06-29T21:12:53Z",
+      "side": 1,
+      "message": "When you say \"sync,\" the only thing i\u0027m finding is instructions to roll boringssl (https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/boringssl/README.fuchsia) but I think that is about updating `//third_party/boringssl` to a repo (https://boringssl.googlesource.com/boringssl/+/master it\u0027s not clear to me how to get updates into this repo), not rolling updates to `//third_party/boringssl` out to clients (by \"client\" I mean specifically `//third_party/cobalt/third_party/boringssl`).\n\nCould you point me to some docs?",
+      "parentUuid": "b81e5794_92b22d30",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
