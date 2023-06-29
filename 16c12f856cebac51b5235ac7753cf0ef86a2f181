@@ -88,6 +88,24 @@
       "parentUuid": "825c0e4f_51eaa2e5",
       "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd3f68a_a17e886e",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60174
+      },
+      "writtenOn": "2023-06-29T21:45:09Z",
+      "side": 1,
+      "message": "InspectSink will be added to `cmc --must-offer [protocol]` in the first third or so of Q3, and at that time if that test is not updated, it would be a hard compilation error. So I guess whether or not it will cause the repo to fail depends on whether or not that file is compiled, not whether or not the test runs. But I don\u0027t think it is, looking at the BUILD file Aaron linked.\n\nWorst case, do you think it\u0027s likely the repo will happen to be synced in that timeframe?",
+      "parentUuid": "b41845f6_a8c8856f",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
