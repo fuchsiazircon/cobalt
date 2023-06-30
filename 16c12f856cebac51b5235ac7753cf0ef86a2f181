@@ -106,6 +106,24 @@
       "parentUuid": "b41845f6_a8c8856f",
       "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9712572e_c4f56d36",
+        "filename": "third_party/boringssl/meta/bio_test_crypto_test.cml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-06-30T17:54:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure, we don\u0027t sync it very often, usually only when there\u0027s a change we know we need. But it\u0027s not the end of the world if the breakage triggers us to do a sync.",
+      "parentUuid": "7cd3f68a_a17e886e",
+      "revId": "16c12f856cebac51b5235ac7753cf0ef86a2f181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
