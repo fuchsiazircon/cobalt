@@ -126,7 +126,8 @@ const MetricDefinition* ProjectConfigs::GetMetricDefinition(lib::MetricIdentifie
   return iter->second;
 }
 
-const ReportDefinition* ProjectConfigs::GetReportDefinition(lib::ReportIdentifier report) const {
+const ReportDefinition* ProjectConfigs::GetReportDefinition(
+    const lib::ReportIdentifier& report) const {
   auto iter = reports_by_id_.find(report);
   if (iter == reports_by_id_.end()) {
     return nullptr;

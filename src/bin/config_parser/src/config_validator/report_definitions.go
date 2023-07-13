@@ -72,7 +72,7 @@ var ReportAllOnlyReports = map[config.ReportDefinition_ReportType]bool{
 func validateReportDefinitions(m *config.MetricDefinition) error {
 	reportErrors := newValidationErrors("report")
 
-	reportIds := map[uint32]int{}
+	reportIds := map[int64]int{}
 	reportNames := map[string]bool{}
 	for i, r := range m.Reports {
 		if _, ok := reportIds[r.Id]; ok {
@@ -163,6 +163,9 @@ func validateReportDefinition(m *config.MetricDefinition, r *config.ReportDefini
 
 	if r.Id == 0 {
 		return fmt.Errorf("Report ID of zero is not allowed. Please specify a positive report ID.")
+	}
+	if r.Id < 0 {
+		return fmt.Errorf("negative report ID is not allowed. Please specify a positive report ID")
 	}
 
 	if err := validateReportDefinitionForType(m, r); err != nil {

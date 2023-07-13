@@ -303,7 +303,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 				if report.ReportName != "" {
 					so.writeIntBuckets(report.GetIntBuckets(), metric.MetricName, report.ReportName)
 
-					metric_reports[fmt.Sprintf("%s %s", metric.MetricName, report.ReportName)] = idEntry{id: report.Id, index: j}
+					metric_reports[fmt.Sprintf("%s %s", metric.MetricName, report.ReportName)] = idEntry{id: uint32(report.Id), index: j}
 				}
 			}
 			reports = append(reports, metric_reports)

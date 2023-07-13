@@ -236,7 +236,7 @@ message MetricDefinition {
 
   // Report IDs that have been previously used and deleted from this metric.
   // These IDs must not be reused in new reports.
-  repeated uint32 deleted_report_ids = 26;
+  repeated int64 deleted_report_ids = 26;
 }
 
 enum MetricUnits {

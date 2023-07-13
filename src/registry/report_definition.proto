@@ -50,7 +50,7 @@ message ReportDefinition {
   // The unique integer ID for this report within its owning metric.
   // The user must manually set this |id| field. This is the stable identifier
   // for a report and should not be changed once data collection begins.
-  uint32 id = 2;
+  int64 id = 2;
 
   // A Report has one of the following types.
   // Next standard report type ID: 22

@@ -92,7 +92,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
   }
 
   local_aggregation::ReportAggregate GetReportAggregate(
-      uint32_t metric_id, MetricDefinition::MetricType metric_type, uint32_t report_id,
+      uint32_t metric_id, MetricDefinition::MetricType metric_type, int64_t report_id,
       local_aggregation::LocalAggregateStorage* store) {
     std::unique_ptr<EventRecord> event_record =
         GetEventRecordWithMetricType(metric_id, metric_type);
@@ -141,7 +141,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     return event_record;
   }
 
-  static ReportDefinition ReportDefinitionWithReportType(uint32_t report_id,
+  static ReportDefinition ReportDefinitionWithReportType(int32_t report_id,
                                                          ReportDefinition::ReportType report_type) {
     ReportDefinition report_definition;
     report_definition.set_report_type(report_type);

@@ -107,7 +107,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
   }
 
   void VerifyStoredIntegerObservation(
-      int observation_num, lib::ReportIdentifier report, uint32_t day_index,
+      int observation_num, const lib::ReportIdentifier& report, uint32_t day_index,
       const std::string& system_version, std::vector<int> expected_count,
       std::vector<std::vector<uint32_t>> expected_event_codes = {}) {
     ObservationMetadata* metadata = test_writer_->metadata_received[observation_num].get();

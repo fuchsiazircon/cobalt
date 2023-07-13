@@ -30,7 +30,7 @@ message ObservationMetadata {
   uint32 customer_id = 1;
   uint32 project_id = 2;
   uint32 metric_id = 3;
-  uint32 report_id = 7;
+  int64 report_id = 7;
 
   // The day on which the observation occurred, expressed as the zero-based
   // index relative to January 1, 1970.

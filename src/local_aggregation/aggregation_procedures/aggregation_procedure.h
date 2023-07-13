@@ -87,8 +87,7 @@ class AggregationProcedure {
   //
   // If the ReportAggregate doesn't exist yet, it will be created and initialized.
   lib::statusor::StatusOr<ReportAggregate *> GetReportAggregate(
-      MetricAggregate *metric_aggregate, uint32_t report_id,
-      CivilTimeManager *civil_time_mgr) const;
+      MetricAggregate *metric_aggregate, int64_t report_id, CivilTimeManager *civil_time_mgr) const;
 
   // UpdateAggregate takes an |event_record| and adds it to the given |aggregate| object according
   // to the aggregation procedure implemented by this instance of AggregationProcedure.

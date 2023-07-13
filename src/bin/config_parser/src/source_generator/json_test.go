@@ -83,7 +83,7 @@ func TestMakeErrorEstimates(t *testing.T) {
 func TestMakeJSONReport(t *testing.T) {
 	jo := constructTestJsonOutputter(t)
 	name := "test_name"
-	id := uint32(123456789)
+	id := int64(123456789)
 	systemProfile := []config.SystemProfileField{config.SystemProfileField_OS, config.SystemProfileField_ARCH}
 	aggregationPercentile := uint32(80)
 	eventVectorBufferMax := uint64(10)
@@ -105,7 +105,7 @@ func TestMakeJSONReport(t *testing.T) {
 	}
 	m := config.MetricDefinition{
 		MetricName: name,
-		Id:         id,
+		Id:         uint32(id),
 		MetricType: config.MetricDefinition_OCCURRENCE,
 	}
 

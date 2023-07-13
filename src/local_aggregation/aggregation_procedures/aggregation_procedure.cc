@@ -114,7 +114,7 @@ AggregationProcedure::AggregationProcedure(const MetricDefinition &metric,
 }
 
 lib::statusor::StatusOr<ReportAggregate *> AggregationProcedure::GetReportAggregate(
-    MetricAggregate *metric_aggregate, uint32_t report_id, CivilTimeManager *civil_time_mgr) const {
+    MetricAggregate *metric_aggregate, int64_t report_id, CivilTimeManager *civil_time_mgr) const {
   bool new_report = (metric_aggregate->mutable_by_report_id()->count(report_id) == 0);
   ReportAggregate *report_aggregate = &(*metric_aggregate->mutable_by_report_id())[report_id];
 

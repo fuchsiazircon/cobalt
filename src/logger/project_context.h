@@ -23,7 +23,7 @@
 namespace cobalt::logger {
 
 // A pair (metric ID, report ID).
-using MetricReportId = std::pair<uint32_t, uint32_t>;
+using MetricReportId = std::pair<uint32_t, int64_t>;
 
 // A reference object that gives access to the names and IDs of a Metric and
 // its owning Project and Customer. One way to obtain a MetricRef is the method

@@ -77,7 +77,8 @@ class ProjectConfigs {
   // Returns the ReportDefinition for the metric with the given
   // (customer_id, project_id, metric_id, report_id), or nullptr if no such
   // report exists.
-  [[nodiscard]] const ReportDefinition* GetReportDefinition(lib::ReportIdentifier report) const;
+  [[nodiscard]] const ReportDefinition* GetReportDefinition(
+      const lib::ReportIdentifier& report) const;
 
   // Returns whether or not this instance of ProjectConfigs contains data for
   // exactly one project.

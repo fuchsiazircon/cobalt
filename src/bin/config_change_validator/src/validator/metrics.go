@@ -41,14 +41,14 @@ func CompareMetrics(oldMetric, newMetric *config.MetricDefinition, ignoreCompatC
 	}
 
 	newReports := map[string]*config.ReportDefinition{}
-	newReportIds := map[uint32]bool{}
+	newReportIds := map[int64]bool{}
 	for _, report := range newMetric.Reports {
 		newReports[report.ReportName] = report
 		newReportIds[report.Id] = true
 	}
 
 	oldReports := map[string]*config.ReportDefinition{}
-	newlyDeletedReportIds := map[uint32]string{}
+	newlyDeletedReportIds := map[int64]string{}
 	for _, report := range oldMetric.Reports {
 		oldReports[report.ReportName] = report
 		_, ok := newReportIds[report.Id]

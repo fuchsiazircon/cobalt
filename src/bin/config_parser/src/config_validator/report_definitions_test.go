@@ -142,6 +142,16 @@ func TestValidateZeroReportId(t *testing.T) {
 	}
 }
 
+func TestValidateNegativeReportId(t *testing.T) {
+	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
+	r := makeValidReportWithName("NRaMinLNcqiYmgEypLLVGnXymNpxJzqabtbbjLycCMEohvVzZtAYpah")
+	r.Id = -1
+
+	if err := validateReportDefinition(m, r); err == nil {
+		t.Error("Accepted report with negative id.")
+	}
+}
+
 func TestValidateUnsetReportType(t *testing.T) {
 	if err := validateReportType(config.MetricDefinition_OCCURRENCE, config.ReportDefinition_REPORT_TYPE_UNSET); err == nil {
 		t.Error("Accepted report with no report type set.")

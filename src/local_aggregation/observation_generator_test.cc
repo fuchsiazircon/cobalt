@@ -199,7 +199,7 @@ class TestObservationStoreWriter : public observation_store::ObservationStoreWri
 
 struct ObservationGeneratorTestParams {
   uint32_t metric_id;
-  uint32_t report_id;
+  int64_t report_id;
   std::function<std::unique_ptr<util::CivilTimeConverterInterface>()> converter_fn;
 };
 
@@ -250,7 +250,7 @@ TEST_P(HourlyObservationGeneratorTest, GeneratesHourlyObservations) {
   std::unique_ptr<Observation> last_observation;
   std::string last_contribution_id;
   uint32_t metric_id = params.metric_id;
-  uint32_t report_id = params.report_id;
+  int64_t report_id = params.report_id;
   TestObservationStoreWriter test_writer(
       [&last_metadata, &last_observation, &last_contribution_id, &metric_id, &report_id](
           std::unique_ptr<observation_store::StoredObservation> observation,
@@ -574,7 +574,7 @@ TEST_P(DailyObservationGeneratorTest, GeneratesDailyObservations) {
   std::unique_ptr<Observation> last_observation;
   std::string last_contribution_id;
   uint32_t metric_id = params.metric_id;
-  uint32_t report_id = params.report_id;
+  int64_t report_id = params.report_id;
   TestObservationStoreWriter test_writer(
       [&last_metadata, &last_observation, &last_contribution_id, &metric_id, &report_id](
           std::unique_ptr<observation_store::StoredObservation> observation,
@@ -1005,7 +1005,7 @@ TEST_P(SystemProfileObservationGeneratorTest, GenerateObservationsFallbackToCurr
   std::unique_ptr<Observation> last_observation;
   std::string last_contribution_id;
   uint32_t metric_id = params.metric_id;
-  uint32_t report_id = params.report_id;
+  int64_t report_id = params.report_id;
   TestObservationStoreWriter test_writer(
       [&last_metadata, &last_observation, &last_contribution_id, &metric_id, &report_id](
           std::unique_ptr<observation_store::StoredObservation> observation,
@@ -1074,7 +1074,7 @@ TEST_P(SystemProfileObservationGeneratorTest, GenerateObservationsWithCurrentSys
   std::unique_ptr<Observation> last_observation;
   std::string last_contribution_id;
   uint32_t metric_id = params.metric_id;
-  uint32_t report_id = params.report_id;
+  int64_t report_id = params.report_id;
   TestObservationStoreWriter test_writer(
       [&last_metadata, &last_observation, &last_contribution_id, &metric_id, &report_id](
           std::unique_ptr<observation_store::StoredObservation> observation,
@@ -1149,7 +1149,7 @@ TEST_P(SystemProfileObservationGeneratorTest,
   std::unique_ptr<Observation> last_observation;
   std::string last_contribution_id;
   uint32_t metric_id = params.metric_id;
-  uint32_t report_id = params.report_id;
+  int64_t report_id = params.report_id;
   TestObservationStoreWriter test_writer(
       [&last_metadata, &last_observation, &last_contribution_id, &metric_id, &report_id](
           std::unique_ptr<observation_store::StoredObservation> observation,

@@ -17,7 +17,7 @@ namespace cobalt::config {
 
 namespace {
 
-constexpr size_t kNumReportsPerMetric = 3;
+constexpr int64_t kNumReportsPerMetric = 3;
 constexpr size_t kNumMetricsPerProject = 5;
 constexpr size_t kNumCustomers = 2;
 constexpr uint32_t kNonExistent = 20;
@@ -30,13 +30,13 @@ std::string NameForId(const std::string& prefix, uint32_t id) {
 
 std::string CustomerNameForId(uint32_t id) { return NameForId("Customer-", id); }
 std::string ProjectNameForId(uint32_t id) { return NameForId("Project-", id); }
-std::string ReportNameForId(uint32_t id) { return NameForId("Report-", id); }
+std::string ReportNameForId(int64_t id) { return NameForId("Report-", id); }
 std::string MetricNameForId(uint32_t id) { return NameForId("Metric-", id); }
 
 // We create 3n projects for customer n.
 size_t NumProjectsForCustomer(uint32_t customer_id) { return size_t{3} * customer_id; }
 
-void SetupReport(uint32_t report_id, ReportDefinition* report) {
+void SetupReport(int64_t report_id, ReportDefinition* report) {
   report->set_id(report_id);
   report->set_report_name(ReportNameForId(report_id));
 }
@@ -44,7 +44,7 @@ void SetupReport(uint32_t report_id, ReportDefinition* report) {
 void SetupMetric(uint32_t metric_id, MetricDefinition* metric) {
   metric->set_id(metric_id);
   metric->set_metric_name(MetricNameForId(metric_id));
-  for (size_t i = 1u; i < kNumReportsPerMetric; i++) {
+  for (int64_t i = 1; i < kNumReportsPerMetric; i++) {
     SetupReport(i, metric->add_reports());
   }
 }

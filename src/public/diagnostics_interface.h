@@ -39,7 +39,7 @@ class DiagnosticsInterface {
           .customer_id = key.customer_id(),
           .project_id = key.project_id(),
           .metric_id = key.metric_id(),
-          .report_id = key.report_id(),
+          .report_id = static_cast<uint32_t>(key.report_id()),
       }] = value;
     }
     ObservationStoreUpdated(map, store_byte_count, max_store_bytes);
