@@ -100,8 +100,8 @@ class MetricIdentifier {
       : project_(metric), metric_id_(metric.id()) {}
 
   // Builder-style ReportIdentifier constructor.
-  [[nodiscard]] ReportIdentifier ForReport(uint32_t report_id) const&;
-  [[nodiscard]] ReportIdentifier ForReport(uint32_t report_id) &&;
+  [[nodiscard]] ReportIdentifier ForReport(int32_t report_id) const&;
+  [[nodiscard]] ReportIdentifier ForReport(int32_t report_id) &&;
 
   [[nodiscard]] uint32_t customer_id() const { return project_.customer_id(); }
   [[nodiscard]] uint32_t project_id() const { return project_.project_id(); }
@@ -128,7 +128,7 @@ class MetricIdentifier {
 
 class ReportIdentifier {
  public:
-  ReportIdentifier(MetricIdentifier metric, uint32_t report_id)
+  ReportIdentifier(MetricIdentifier metric, int32_t report_id)
       : metric_(metric), report_id_(report_id) {}
 
   // Conversion constructors.
@@ -139,7 +139,7 @@ class ReportIdentifier {
   [[nodiscard]] uint32_t project_id() const { return metric_.project_id(); }
   [[nodiscard]] uint32_t metric_id() const { return metric_.metric_id(); }
   [[nodiscard]] const MetricIdentifier& metric() const { return metric_; }
-  [[nodiscard]] uint32_t report_id() const { return report_id_; }
+  [[nodiscard]] int32_t report_id() const { return report_id_; }
 
   // Utility methods.
   bool operator<(const ReportIdentifier& o) const {
@@ -156,7 +156,7 @@ class ReportIdentifier {
 
  private:
   MetricIdentifier metric_;
-  uint32_t report_id_;
+  int32_t report_id_;
 };
 
 }  // namespace cobalt::lib

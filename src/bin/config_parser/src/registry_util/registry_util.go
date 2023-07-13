@@ -61,13 +61,13 @@ func (l *RegistryUtil) FindMetric(customerId uint32, projectId uint32, metricId 
 	return nil, fmt.Errorf("No metric found with id %v", metricId)
 }
 
-func (l *RegistryUtil) FindReport(customerId uint32, projectId uint32, metricId uint32, reportId uint32) (*config.ReportDefinition, error) {
+func (l *RegistryUtil) FindReport(customerId uint32, projectId uint32, metricId uint32, reportId int32) (*config.ReportDefinition, error) {
 	metric, err := l.FindMetric(customerId, projectId, metricId)
 	if err != nil {
 		return nil, err
 	}
 	for _, r := range metric.GetReports() {
-		if r.Id == uint32(reportId) {
+		if r.Id == int32(reportId) {
 			return r, nil
 		}
 	}

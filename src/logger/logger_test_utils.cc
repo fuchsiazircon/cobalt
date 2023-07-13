@@ -42,7 +42,7 @@ HistogramPtr NewHistogram(std::vector<uint32_t> indices, std::vector<uint32_t> c
 }
 
 bool FetchObservations(std::vector<Observation>* observations,
-                       const std::vector<uint32_t>& expected_report_ids,
+                       const std::vector<int32_t>& expected_report_ids,
                        FakeObservationStore& observation_store,
                        TestUpdateRecipient* update_recipient) {
   CHECK(observations);
@@ -97,11 +97,11 @@ bool FetchObservations(std::vector<Observation>* observations,
   return true;
 }
 
-bool FetchSingleObservation(Observation* observation, uint32_t expected_report_id,
+bool FetchSingleObservation(Observation* observation, int32_t expected_report_id,
                             FakeObservationStore& observation_store,
                             TestUpdateRecipient* update_recipient) {
   std::vector<Observation> observations(1);
-  std::vector<uint32_t> expected_report_ids;
+  std::vector<int32_t> expected_report_ids;
   expected_report_ids.push_back(expected_report_id);
   if (!FetchObservations(&observations, expected_report_ids, observation_store, update_recipient)) {
     return false;
@@ -110,7 +110,7 @@ bool FetchSingleObservation(Observation* observation, uint32_t expected_report_i
   return true;
 }
 
-bool CheckNumericEventObservations(const std::vector<uint32_t>& expected_report_ids,
+bool CheckNumericEventObservations(const std::vector<int32_t>& expected_report_ids,
                                    uint32_t expected_event_code,
                                    const std::string& expected_component_name,
                                    int64_t expected_int_value,

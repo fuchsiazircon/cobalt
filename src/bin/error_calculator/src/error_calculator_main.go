@@ -172,7 +172,7 @@ func main() {
 	customerId := uint32(ids[0])
 	projectId := uint32(ids[1])
 	metricId := uint32(ids[2])
-	reportId := uint32(ids[3])
+	reportId := int32(ids[3])
 
 	registryUtil, err := registry_util.NewRegistryUtil(*registryProto)
 	if err != nil {

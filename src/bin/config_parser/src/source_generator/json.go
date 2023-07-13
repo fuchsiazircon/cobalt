@@ -52,7 +52,7 @@ type jsonError map[string]jsonErrorEstimate
 
 type jsonReport struct {
 	Name                                 string    `json:"name"`
-	Id                                   uint32    `json:"id"`
+	Id                                   int32     `json:"id"`
 	ReportType                           string    `json:"report_type"`
 	ReportTypeId                         int32     `json:"report_type_id"`
 	PrivacyLevel                         string    `json:"privacy_level"`

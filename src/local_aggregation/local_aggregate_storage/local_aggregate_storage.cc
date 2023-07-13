@@ -38,7 +38,7 @@ std::unique_ptr<LocalAggregateStorage> LocalAggregateStorage::New(
 namespace {
 
 const ReportDefinition* FindReportDefinition(const MetricDefinition& metric_definition,
-                                             uint32_t report_id) {
+                                             int32_t report_id) {
   for (const ReportDefinition& report_def : metric_definition.reports()) {
     if (report_def.id() == report_id) {
       return &report_def;
@@ -131,7 +131,7 @@ bool LocalAggregateStorage::MigrateStoredData(const std::string& customer_name,
   // ReportAggregates for reports not found in the Registry are also removed.
   auto* by_report_id = metric.mutable_by_report_id();
   for (auto report_it = by_report_id->begin(); report_it != by_report_id->end();) {
-    uint32_t report_id = report_it->first;
+    int32_t report_id = report_it->first;
     ReportAggregate& report = report_it->second;
     const ReportDefinition* report_def = FindReportDefinition(metric_definition, report_id);
 

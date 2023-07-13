@@ -24,7 +24,7 @@ var (
 	testReports = []*config.ReportDefinition{
 		&config.ReportDefinition{
 			ReportName: validName,
-			Id:         validId,
+			Id:         int32(validId),
 		}}
 	testMetrics = []*config.MetricDefinition{
 		&config.MetricDefinition{

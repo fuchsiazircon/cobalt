@@ -116,6 +116,11 @@ func (CPP) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
 	so.writeLineFmt("inline constexpr uint32_t %s = %d;", toCamelCase(name...), value)
 }
 
+func (CPP) writeConstInt32(so *sourceOutputter, value int32, name ...string) {
+	name = append([]string{"k"}, name...)
+	so.writeLineFmt("inline constexpr int32_t %s = %d;", toCamelCase(name...), value)
+}
+
 func (CPP) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
 	name = append([]string{"k"}, name...)
 	so.writeLineFmt("inline constexpr int64_t %s = %d;", toCamelCase(name...), value)

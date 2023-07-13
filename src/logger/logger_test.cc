@@ -171,7 +171,7 @@ TEST_F(LoggerTest, LogOccurrence) {
   // Generate just for this hour
   GenerateHourlyAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<int32_t> expected_report_ids = {
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitCountsReportId,
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitHistogramsReportId,
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitStatsReportId};
@@ -212,7 +212,7 @@ TEST_F(LoggerTest, LogOccurrenceWithInvalidMetric) {
 }
 
 TEST_F(LoggerTest, LogInteger) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<int32_t> expected_report_ids = {
       testing::all_report_types::kNewLoginModuleFrameRateNewLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kNewLoginModuleFrameRateNewLoginModuleFrameRateHistogramReportId,
       testing::all_report_types::kNewLoginModuleFrameRateNewLoginModuleFrameRatePerDeviceReportId};
@@ -257,7 +257,7 @@ TEST_F(LoggerTest, LogIntegerHistogram) {
                 .error_code());
   // TODO(b/278924711): once local_aggregation supports testing, enable this.
   // Observation observation;
-  // uint32_t expected_report_id =
+  // int32_t expected_report_id =
   //     testing::all_report_types::kNewFileSystemWriteTimesNewFileSystemWriteTimesHistogramReportId;
   // ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, *observation_store_,
   //                                    update_recipient_.get()));
@@ -274,7 +274,7 @@ TEST_F(LoggerTest, LogIntegerHistogram) {
 }
 
 TEST_F(LoggerTest, LogString) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<int32_t> expected_report_ids = {
       testing::all_report_types::kNewComponentNewComponentHistogramReportId};
 
   // Use a non-zero event code even though the metric does not have any

@@ -33,6 +33,7 @@ type outputLanguage interface {
 	writeNamespacesBegin(so *sourceOutputter, namespaces []string, outputFilename string)
 	writeNamespacesEnd(so *sourceOutputter, namespaces []string, outputFilename string)
 	writeConstUint32(so *sourceOutputter, value uint32, name ...string)
+	// writeConstInt32(so *sourceOutputter, value int32, name ...string)
 	writeConstInt64(so *sourceOutputter, value int64, name ...string)
 	writeConstMap(so *sourceOutputter, value map[uint32]string, name ...string)
 	writeStringConstant(so *sourceOutputter, value string, name ...string)
@@ -303,7 +304,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 				if report.ReportName != "" {
 					so.writeIntBuckets(report.GetIntBuckets(), metric.MetricName, report.ReportName)
 
-					metric_reports[fmt.Sprintf("%s %s", metric.MetricName, report.ReportName)] = idEntry{id: report.Id, index: j}
+					metric_reports[fmt.Sprintf("%s %s", metric.MetricName, report.ReportName)] = idEntry{id: uint32(report.Id), index: j}
 				}
 			}
 			reports = append(reports, metric_reports)

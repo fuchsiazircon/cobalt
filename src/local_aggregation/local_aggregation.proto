@@ -53,7 +53,7 @@ message MetricAggregate {
 
   // A map of the metric's report ID to all the aggregates stored for that
   // report.
-  map<uint32, ReportAggregate> by_report_id = 2;
+  map<int32, ReportAggregate> by_report_id = 2;
 
   // DEPRECATED: Map from SystemProfile to report aggregates
   repeated DeprecatedSystemProfileAggregate DEPRECATED_by_system_profile = 3;
