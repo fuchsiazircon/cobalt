@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc709d83_87f5be99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027re planning to deprecate fields like the poisson_mean. For some reports, we may stop setting the poisson_mean in the yaml files. But the field still needs to exist. In those cases, the config parser would set the poisson_mean based on the ShuffledDifferentialPrivacyConfig.",
+      "range": {
+        "startLine": 18,
+        "startChar": 110,
+        "endLine": 18,
+        "endChar": 141
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4773b49e_1c5f1ef8",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Perhaps add a default case that throws an error, in case we add other possibilities to the privacy_config oneof.",
+      "range": {
+        "startLine": 561,
+        "startChar": 2,
+        "endLine": 561,
+        "endChar": 3
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50ad81d_aeb98a52",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "These epsilon/delta methods seem simple enough to inline in the validateShuffledDpConfig method.",
+      "range": {
+        "startLine": 587,
+        "startChar": 5,
+        "endLine": 587,
+        "endChar": 17
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deda8647_22f8ebc6",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Is all this checking necessary? I don\u0027t think it\u0027s possible in a proto to specify an infinite or NaN, and the lower bound would require 50 digits. I think a simple \"if epsilon \u003c\u003d 0\" would be sufficient.",
+      "range": {
+        "startLine": 588,
+        "startChar": 1,
+        "endLine": 589,
+        "endChar": 82
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d908f536_f518745e",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Same here. I think this is the only check needed.",
+      "range": {
+        "startLine": 600,
+        "startChar": 4,
+        "endLine": 600,
+        "endChar": 28
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6c4b4c_9d72de0c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "This comment looks like it belongs on the field, not the enum. Here you would say \"This enum...\".",
+      "range": {
+        "startLine": 640,
+        "startChar": 10,
+        "endLine": 640,
+        "endChar": 15
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d523a9a_e6110ead",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Always include an unspecified value in a proto enum: go/protodosdonts#unspecified-enum",
+      "range": {
+        "startLine": 641,
+        "startChar": 2,
+        "endLine": 641,
+        "endChar": 6
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cdb31ce_1dd07681",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Enum values should have comments describing their use.",
+      "range": {
+        "startLine": 642,
+        "startChar": 4,
+        "endLine": 642,
+        "endChar": 21
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3cacc7_28652253",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Needs a comment, especially needs to say when it is required.",
+      "range": {
+        "startLine": 646,
+        "startChar": 19,
+        "endLine": 646,
+        "endChar": 36
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07be221d_a16e1235",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "I think these fields need comments describing them individually.",
+      "range": {
+        "startLine": 651,
+        "startChar": 11,
+        "endLine": 651,
+        "endChar": 18
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfa5048_a817371f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Please use int32. Unsigned integers are not well behaved in some languages.",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 10
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68256971_a690f940",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "Is this field required? You don\u0027t say here, but it is validated as required in the go code. We currently have many reports that have privacy enabled but no threshold. This will make the migration difficult. They are all test/prober/demo reports, but I think we need to understand how to handle them. Here\u0027s an example:\n\nhttps://fuchsia.googlesource.com/cobalt-registry/+/refs/heads/main/fuchsia/prober/metrics.yaml#47",
+      "range": {
+        "startLine": 657,
+        "startChar": 11,
+        "endLine": 657,
+        "endChar": 30
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50a516c_9242e00c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-01T23:45:54Z",
+      "side": 1,
+      "message": "\"If privacy_mechanism is SHUFFLED_DIFFERENTIAL_PRIVACY ...\"",
+      "range": {
+        "startLine": 660,
+        "startChar": 8,
+        "endLine": 660,
+        "endChar": 37
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
