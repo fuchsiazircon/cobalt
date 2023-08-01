@@ -608,7 +608,7 @@ message ReportDefinition {
   bool expedited_sending = 29;
 
   ///////////////////  Fields used by all report types ///////////////////
-  // Next id: 106
+  // Next id: 108
 
   // The list of SystemProfileFields to include in each row of the report.
   // Optional.
@@ -634,6 +634,34 @@ message ReportDefinition {
 
   // Maximum ReleaseStage for which this Report is allowed to be collected.
   ReleaseStage max_release_stage = 105;
+
+  // New Privacy API
+
+  // This field identifies what privacy protection is applied to the report.
+  enum PrivacyMechanism {
+    DE_IDENTIFICATION = 0;
+    SHUFFLED_DIFFERENTIAL_PRIVACY = 1;
+  }
+
+  PrivacyMechanism privacy_mechanism = 106;
+
+  // The object for grouping all parameters needed for SHUFFLED DP mode.
+  message ShuffledDifferentialPrivacyConfig {
+    // Differential privacy budget consumed by the aggregation for this report.
+    double epsilon = 1;
+    double delta = 2;
+
+    // The generated report will exclude an Observation if there are not at
+    // least |reporting_threshold| number of distinct devices reporting
+    // Observations with the same ObservationMetadata.
+    uint32 reporting_threshold = 3;
+  }
+
+  // If SHUFFLED_DIFFERENTIAL_PRIVACY then privacy_config must contain valid
+  // ShuffledDifferentialPrivacyConfig otherwise empty.
+  oneof privacy_config {
+    ShuffledDifferentialPrivacyConfig shuffled_dp = 107;
+  }
 }
 
 // A specification for SystemProfile selection policy.

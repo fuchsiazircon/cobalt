@@ -5,11 +5,12 @@
 package config_validator
 
 import (
-	"config"
 	"errors"
 	"flag"
 	"fmt"
 	"math"
+
+	config "google3/third_party/tq_cobalt/src/registry/registry_go_proto"
 )
 
 // This file contains logic to validate list of ReportDefinition protos in MetricDefinition protos.
@@ -251,6 +252,10 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 		if err := validateUniqueDeviceStringCountsReportDef(r); err != nil {
 			reportErrors.addError("other", err)
 		}
+	}
+
+	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+		reportErrors.addError("other", err)
 	}
 
 	return reportErrors.err()
@@ -541,4 +546,61 @@ func validateMaxCount(r *config.ReportDefinition) error {
 		}
 	}
 	return nil
+}
+
+func validatePrivacyMechanismAndConfig(r *config.ReportDefinition) error {
+	switch r.PrivacyMechanism {
+	case config.ReportDefinition_DE_IDENTIFICATION:
+		if r.PrivacyConfig != nil {
+			return fmt.Errorf("you shouldn't specify privacy config when select DE_IDENTIFICATION")
+		}
+	case config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY:
+		if r.PrivacyConfig != nil {
+			switch op := r.PrivacyConfig.(type) {
+			case *config.ReportDefinition_ShuffledDp:
+				return validateShuffledDpConfig(op.ShuffledDp)
+			}
+		}
+		return fmt.Errorf("you should specify shuffled_dp privacy config  when select SHUFFLED_DIFFERENTIAL_PRIVACY")
+	}
+
+	return nil
+}
+
+func validateShuffledDpConfig(c *config.ReportDefinition_ShuffledDifferentialPrivacyConfig) error {
+	err := checkEpsilon(c.Epsilon)
+	if err != nil {
+		return err
+	}
+
+	err = checkDelta(c.Delta)
+	if err != nil {
+		return err
+	}
+
+	if c.ReportingThreshold <= 0 {
+		return fmt.Errorf("reporting threshold must be > 0")
+	}
+
+	return nil
+}
+
+func checkEpsilon(epsilon float64) error {
+	epsilonLowerBound := 1.0 / float64(int64(1)<<50)
+	if epsilon < epsilonLowerBound || math.IsInf(epsilon, 0) || math.IsNaN(epsilon) {
+		return fmt.Errorf("epsilon is %f, must be nonnegative and finite", epsilon)
+	}
+	return nil
+}
+
+func checkDelta(delta float64) error {
+	if math.IsNaN(delta) {
+		return fmt.Errorf("delta is %e, cannot be NaN", delta)
+	}
+
+	if delta > 0 && delta < 1 {
+		return nil
+	}
+
+	return fmt.Errorf("delta %e must be > 0 and < 1", delta)
 }
