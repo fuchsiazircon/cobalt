@@ -5,10 +5,11 @@
 package config_validator
 
 import (
-	"config"
 	"errors"
 	"math"
 	"testing"
+
+	config "google3/third_party/tq_cobalt/src/registry/registry_go_proto"
 )
 
 // makeValidReport returns a valid instance of config.ReportDefinition which
@@ -797,5 +798,85 @@ func TestDeletedReportIds(t *testing.T) {
 	m.DeletedReportIds = append(m.DeletedReportIds, r.Id)
 	if err := validateReportDefinitionForMetric(m, r); err == nil {
 		t.Errorf("Accepted invalid report with reused deleted report ID")
+	}
+}
+
+func TestValidatePrivacyMechanismAndConfig(t *testing.T) {
+	// Default valid metric uses DEBUG max_release_stage.
+	r := makeValidReportWithType(config.ReportDefinition_UNIQUE_DEVICE_COUNTS)
+	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+		t.Errorf("Rejected report with no privacy mechanism: %v", err)
+	}
+
+	r.PrivacyMechanism = config.ReportDefinition_DE_IDENTIFICATION
+	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+		t.Errorf("Rejected report with privacy mechanism DE_IDENTIFICATION: %v", err)
+	}
+
+	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
+	if err := validatePrivacyMechanismAndConfig(r); err == nil {
+		t.Errorf("Didn't rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and empty config: %v", err)
+	}
+
+	r.PrivacyConfig = &config.ReportDefinition_ShuffledDp{
+		ShuffledDp: &config.ReportDefinition_ShuffledDifferentialPrivacyConfig{
+			Epsilon:            1,
+			Delta:              0.001,
+			ReportingThreshold: 10000,
+		},
+	}
+	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+		t.Errorf("Rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and not empty config: %v", err)
+	}
+}
+
+func TestValidateShuffledDpConfigWithValidConfig(t *testing.T) {
+	c := &config.ReportDefinition_ShuffledDifferentialPrivacyConfig{
+		Epsilon:            1,
+		Delta:              0.001,
+		ReportingThreshold: 10000,
+	}
+
+	if err := validateShuffledDpConfig(c); err != nil {
+		t.Errorf("Rejected valid config: %v", err)
+	}
+}
+
+func TestValidateShuffledDpConfigWithInvalidEpsilon(t *testing.T) {
+	invalidEpsilons := [6]float64{-1, 0, 0.0000000000000000000002, math.Inf(0), math.Inf(-1), math.NaN()}
+	for _, e := range invalidEpsilons {
+		c := &config.ReportDefinition_ShuffledDifferentialPrivacyConfig{
+			Epsilon:            e,
+			Delta:              0.001,
+			ReportingThreshold: 10000,
+		}
+		if err := validateShuffledDpConfig(c); err == nil {
+			t.Errorf("Didn't reject config with invalid Epsilon: %f", e)
+		}
+	}
+}
+
+func TestValidateShuffledDpConfigWithInvalidDelta(t *testing.T) {
+	invalidDeltas := [5]float64{0, 1, math.NaN(), 125, -1}
+	for _, d := range invalidDeltas {
+		c := &config.ReportDefinition_ShuffledDifferentialPrivacyConfig{
+			Epsilon:            1,
+			Delta:              d,
+			ReportingThreshold: 10000,
+		}
+		if err := validateShuffledDpConfig(c); err == nil {
+			t.Errorf("Didn't reject config with invalid Delta: %f", d)
+		}
+	}
+}
+
+func TestValidateShuffledDpConfigWithInvalidReportingThreshold(t *testing.T) {
+	c := &config.ReportDefinition_ShuffledDifferentialPrivacyConfig{
+		Epsilon:            1,
+		Delta:              0.001,
+		ReportingThreshold: 0,
+	}
+	if err := validateShuffledDpConfig(c); err == nil {
+		t.Errorf("Didn't reject config with invalid ReportingThreshold: 0")
 	}
 }
