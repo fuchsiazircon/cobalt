@@ -426,6 +426,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e87542c_2c9b704f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-03T21:05:42Z",
+      "side": 1,
+      "message": "I think it\u0027s probably fine to not specify a privacy mechanism if none is being used.",
+      "parentUuid": "d3b7686e_9bb90432",
+      "range": {
+        "startLine": 646,
+        "startChar": 19,
+        "endLine": 646,
+        "endChar": 36
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07be221d_a16e1235",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 7
@@ -560,6 +584,54 @@
         "startChar": 4,
         "endLine": 657,
         "endChar": 10
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963e391f_3bcb58a4",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-03T21:05:42Z",
+      "side": 1,
+      "message": "The old one will be deprecated when this is done, I\u0027d rather not risk something going wrong there by changing it.",
+      "parentUuid": "4ca25b7e_78bd82bc",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 10
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c25925_8c2c881f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-03T21:05:42Z",
+      "side": 1,
+      "message": "I think we should require the threshold since it\u0027s part of the privacy guarantee.\nWe can always set it to 1 for test reports.",
+      "parentUuid": "4c3a292e_225dbcc5",
+      "range": {
+        "startLine": 657,
+        "startChar": 11,
+        "endLine": 657,
+        "endChar": 30
       },
       "revId": "0478b2277bf720416627f77805ed1bca53145de3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"

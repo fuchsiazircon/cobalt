@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7721a053_3b2b322c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-03T21:05:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t poisson_mean also be included here?",
+      "range": {
+        "startLine": 655,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 43
+      },
+      "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
