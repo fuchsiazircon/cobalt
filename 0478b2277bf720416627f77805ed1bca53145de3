@@ -450,6 +450,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0f7b57a_cd7a234a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-03T22:22:59Z",
+      "side": 1,
+      "message": "I thought the point of the new PrivacyMechanism enum was to specify all types of privacy (e.g. de-identification). So all reports should have a value. So I think eventually it should be required.\n\nFor now, since there is no validation that it is set, I guess you could just say \"will eventually be required once migration from privacy_level is complete.\"",
+      "parentUuid": "0e87542c_2c9b704f",
+      "range": {
+        "startLine": 646,
+        "startChar": 19,
+        "endLine": 646,
+        "endChar": 36
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07be221d_a16e1235",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 7
@@ -627,6 +651,54 @@
       "side": 1,
       "message": "I think we should require the threshold since it\u0027s part of the privacy guarantee.\nWe can always set it to 1 for test reports.",
       "parentUuid": "4c3a292e_225dbcc5",
+      "range": {
+        "startLine": 657,
+        "startChar": 11,
+        "endLine": 657,
+        "endChar": 30
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766c2226_7ed02fc0",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-03T22:22:59Z",
+      "side": 1,
+      "message": "I agree, let\u0027s not change the existing field.",
+      "parentUuid": "963e391f_3bcb58a4",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 10
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a3bb92_4d4b6641",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-03T22:22:59Z",
+      "side": 1,
+      "message": "Today, when it\u0027s not specified, we treat it as a zero, which is the same as doing no thresholding.\n\nThis value is only used in the shuffler for thresholding, it is not used on the client to determine noise.\n\nI don\u0027t think we want to have a way to mark a report as for testing.\n\nWe can set it to 1 in the reports that don\u0027t currently have it. I think that would be equivalent to not setting it. The only concern is, if we should have another value that essentially means unset, instead of just making it optional. Also note that any calculation of the *expected* poisson_mean for the reports like those in the prober or demo, will not match, as we use poisson_mean values appropriate for these test metrics that don\u0027t line up with the threshold value.",
+      "parentUuid": "69c25925_8c2c881f",
       "range": {
         "startLine": 657,
         "startChar": 11,
