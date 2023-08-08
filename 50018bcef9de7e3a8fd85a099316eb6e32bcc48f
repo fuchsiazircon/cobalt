@@ -46,6 +46,30 @@
       },
       "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76d451f_b6b4155f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-08T20:43:13Z",
+      "side": 1,
+      "message": "added poisson_mean, but not sure about other fields, will talk to Markus and Dennis again and get back to you tomorrow. Last time we discussed it\u0027s not really affecting privacy guarantees (like other params),but they control the utility. That\u0027s why it\u0027s not clear whether they should be as part of this config, or simply stay in the report.",
+      "parentUuid": "cc75318e_85f4ba1b",
+      "range": {
+        "startLine": 655,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 43
+      },
+      "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

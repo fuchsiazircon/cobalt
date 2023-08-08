@@ -472,6 +472,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "443b59d9_536d0d80",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-08T20:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0f7b57a_cd7a234a",
+      "range": {
+        "startLine": 646,
+        "startChar": 19,
+        "endLine": 646,
+        "endChar": 36
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07be221d_a16e1235",
@@ -704,6 +728,54 @@
         "startChar": 11,
         "endLine": 657,
         "endChar": 30
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a095be_ba0ee199",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-08T20:43:13Z",
+      "side": 1,
+      "message": "I didn\u0027t get the final conclusion here, are we fine keeping it required and set to 1 for those reports mentioned?\n\n\nRe: \"the only concern is, if we should have another value that essentially means unset, instead of just making it optional\"\nWhat are the situations where we expect it to be unset for private reports?\n\nRe: \"also note that any calculation of the expected poisson_mean for the reports like those in the prober or demo, will not match, as we use poisson_mean values appropriate for these test metrics that don\u0027t line up with the threshold value.\"\nI think in future with automatic computations we can omit computation if the value is specified in the registry, that would solve this issue, right?",
+      "parentUuid": "c1a3bb92_4d4b6641",
+      "range": {
+        "startLine": 657,
+        "startChar": 11,
+        "endLine": 657,
+        "endChar": 30
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954cb4a1_3f463336",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-08T20:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766c2226_7ed02fc0",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 10
       },
       "revId": "0478b2277bf720416627f77805ed1bca53145de3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
