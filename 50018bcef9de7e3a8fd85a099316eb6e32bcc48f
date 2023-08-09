@@ -70,6 +70,30 @@
       },
       "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00596e3_8e74a847",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-09T21:18:24Z",
+      "side": 1,
+      "message": "added small section in the api doc https://docs.google.com/document/d/14EUX3ZtQaiyz4vhq8ssm0SW3bU00s9tNR2xZ0eKbYVo/edit#heading\u003dh.pt5tw7yxtzk9\n\nphal",
+      "parentUuid": "b76d451f_b6b4155f",
+      "range": {
+        "startLine": 655,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 43
+      },
+      "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
