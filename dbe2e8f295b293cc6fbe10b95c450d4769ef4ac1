@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbf72a4_c3439851",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the right way to import as the code isn\u0027t gonna be run in google3. Can you please check with azani@ or wanderin@ on how to do this?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e608b4f0_b4800f83",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Should this be just `+1` here?\n\n(Convolving two arrays resulting in an array of length `len1 + len2 - 1`.)",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48bd3346_e9a46ee1",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is already handled in gonum but in scipy some lengths are much faster than others for FFT and they provide `next_fast_len` to compute that length (https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.next_fast_len.html). Maybe it is worth checking whether this is already handled or we have to do it manually here. Wdyt?",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292af393_3cd41a0f",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Not sure if this is needed given that we explicitly resize in `convertMapToShiftedArray` above?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 2
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207ab8ee_06025641",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a53d07_b7ced0a5",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Remove these?",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 27
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944201ed_67ea94b5",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Good point. That should indeed be more numerically stable.",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 92
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db92bdd3_3cab8806",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Same comment as above; this is probably not necessary.",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a437f7b_abe931cc",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-12T07:54:17Z",
+      "side": 1,
+      "message": "Missing a `}` here?",
+      "range": {
+        "startLine": 384,
+        "startChar": 73,
+        "endLine": 384,
+        "endChar": 74
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
