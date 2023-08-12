@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1b56d5_00a22fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T05:58:08Z",
+      "side": 1,
+      "message": "I have made all changes to the accounting code I wanted. Please let me know if you think these are unmanageable number of edits in a single change, and I can try to break into multiple logical changes.",
+      "revId": "e9668979fab6af8783fd5b74f6619411e4e0ebbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
