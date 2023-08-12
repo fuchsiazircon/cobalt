@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4624120f_3adece6b",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Oh good point. I had copied over the code from my google3 workspace. Changed it back to the original version.\n\n@wanderin @azani: Please let me know if this is correct.",
+      "parentUuid": "1cbf72a4_c3439851",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a501206d_8c9ecfbe",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "@pasin: Do you think `int` suffices here, or should we go for `int64` ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e608b4f0_b4800f83",
         "filename": "src/bin/config_parser/src/privacy/accounting.go",
         "patchSetId": 3
@@ -37,6 +84,30 @@
       "writtenOn": "2023-08-12T07:54:17Z",
       "side": 1,
       "message": "Should this be just `+1` here?\n\n(Convolving two arrays resulting in an array of length `len1 + len2 - 1`.)",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63f3055_4d508cff",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Good catch. That makes sense. But for some reason this breaks a test case. I am looking into this along with the next comment about `next_fast_len`...",
+      "parentUuid": "e608b4f0_b4800f83",
       "range": {
         "startLine": 160,
         "startChar": 41,
@@ -93,6 +164,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf6378e_00af5f18",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Good point. Done. Thanks!",
+      "parentUuid": "292af393_3cd41a0f",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 2
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "207ab8ee_06025641",
@@ -106,6 +201,30 @@
       "writtenOn": "2023-08-12T07:54:17Z",
       "side": 1,
       "message": "Same comment as above.",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f8b14a_177a2a40",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "207ab8ee_06025641",
       "range": {
         "startLine": 180,
         "startChar": 1,
@@ -139,6 +258,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403734e9_a03a5961",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a53d07_b7ced0a5",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 27
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "944201ed_67ea94b5",
@@ -152,6 +295,30 @@
       "writtenOn": "2023-08-12T07:54:17Z",
       "side": 1,
       "message": "Good point. That should indeed be more numerically stable.",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 92
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc820a43_41e45b2f",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Unfortunately Go does not seem to have LogSumExp natively, let along a weighted `LogSumExp \u003d log(\\sum_i a_i exp(b_i))`, like `scipy.special.logsumexp`.\n\nI will leave this for a future edit to figure out.",
+      "parentUuid": "944201ed_67ea94b5",
       "range": {
         "startLine": 237,
         "startChar": 2,
@@ -185,6 +352,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af1aaab_835b2c07",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "db92bdd3_3cab8806",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a437f7b_abe931cc",
@@ -198,6 +389,30 @@
       "writtenOn": "2023-08-12T07:54:17Z",
       "side": 1,
       "message": "Missing a `}` here?",
+      "range": {
+        "startLine": 384,
+        "startChar": 73,
+        "endLine": 384,
+        "endChar": 74
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41b0a56_27e38933",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-12T21:25:16Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "3a437f7b_abe931cc",
       "range": {
         "startLine": 384,
         "startChar": 73,
