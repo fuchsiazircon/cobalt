@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7a0e451_90811f05",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-13T05:40:40Z",
+      "side": 1,
+      "message": "Good point. Actually `int64` would be better since this could become quite large after discretization. (The same should apply to other places in this file too.)\n\nI\u0027m not sure about golang convention though. Maybe azani@ / wanderin@ can chime in on this?",
+      "parentUuid": "a501206d_8c9ecfbe",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e608b4f0_b4800f83",
         "filename": "src/bin/config_parser/src/privacy/accounting.go",
         "patchSetId": 3
