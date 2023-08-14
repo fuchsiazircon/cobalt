@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01de588a_3e71a791",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-14T21:51:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "4624120f_3adece6b",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a501206d_8c9ecfbe",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Good point. Actually `int64` would be better since this could become quite large after discretization. (The same should apply to other places in this file too.)\n\nI\u0027m not sure about golang convention though. Maybe azani@ / wanderin@ can chime in on this?",
       "parentUuid": "a501206d_8c9ecfbe",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad9a083_0e7081fb",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-14T21:51:07Z",
+      "side": 1,
+      "message": "int will use whatever the architecture bit size is. So most likely 64 bits, so it\u0027s probably fine either way.\n\nThat said, what\u0027s the argument for using a map instead of an array? I expect the map will have to grow many times as you add to it. By comparison, you could  use make to allocate an array of the correct size.",
+      "parentUuid": "f7a0e451_90811f05",
       "range": {
         "startLine": 17,
         "startChar": 33,
