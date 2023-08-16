@@ -783,6 +783,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b49afdc_e8d70eb3",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-16T18:30:23Z",
+      "side": 1,
+      "message": "In the absence of a reporting threshold, we\u0027re not providing shuffled dp. So we shouldn\u0027t allow you to specify a shuffled dp config if you\u0027re not also setting that parameter.",
+      "parentUuid": "96a095be_ba0ee199",
+      "range": {
+        "startLine": 657,
+        "startChar": 11,
+        "endLine": 657,
+        "endChar": 30
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f50a516c_9242e00c",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 7
