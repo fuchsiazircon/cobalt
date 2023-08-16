@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c526cd9b_9d631f28",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-16T06:02:18Z",
+      "side": 1,
+      "message": "While writing a new test case, I noticed this sub-optimal thing that is being done here, where `truncatedMass` is being added to `infiniteMass` irrespective of whether the mass is actually getting truncated or not.\n\nOne way to handle this is to have `computeTruncationValueBounds` return the mass on the right and left tails, and we add the right tail to `infiniteMass` and the left tail to the lower most bucket. But since this is a complicated change, I can defer this to a subsequent change (maybe even leave it as is for the short term, since this is not likely to make a big difference). WDYT?",
+      "range": {
+        "startLine": 378,
+        "startChar": 5,
+        "endLine": 378,
+        "endChar": 83
+      },
+      "revId": "c9f9f5846c6d81e3cf84d85d91b4ae43723f7cfa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

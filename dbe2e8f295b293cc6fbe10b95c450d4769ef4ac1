@@ -143,6 +143,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c123ac_0f7b7c64",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-16T06:02:18Z",
+      "side": 1,
+      "message": "Okay, I will leave it as int only then, if that\u0027s okay.\n\nIt\u0027s a good point. Right now, we switch back and forth between the `map` representation and the `shiftedDistribution` representation of the probability mass function. The `map` representation is better for sparse PLDs and the `array` representation is better for dense PLDs (something we handle separately in the Python library). For the Poisson noise parameter computation, we would mostly care about the dense case, so the `array` representation will be better.\n\nBut since there is a lot happening in this change already, I am inclined to leave this as is for now, and revisit this later (especially if we need to speed things up). I have left a TODO for now. Let me know if you have a different suggestion.",
+      "parentUuid": "4ad9a083_0e7081fb",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e608b4f0_b4800f83",
@@ -190,6 +214,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d754a6dd_e0583a94",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-16T06:02:18Z",
+      "side": 1,
+      "message": "Fixed it to `+1`. It turned out that the test case itself was incorrect, and was passing only because the error allowed in the test was too high.",
+      "parentUuid": "d63f3055_4d508cff",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48bd3346_e9a46ee1",
@@ -203,6 +251,30 @@
       "writtenOn": "2023-08-12T07:54:17Z",
       "side": 1,
       "message": "I\u0027m not sure if this is already handled in gonum but in scipy some lengths are much faster than others for FFT and they provide `next_fast_len` to compute that length (https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.next_fast_len.html). Maybe it is worth checking whether this is already handled or we have to do it manually here. Wdyt?",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "dbe2e8f295b293cc6fbe10b95c450d4769ef4ac1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02196b7f_854c8cd5",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-08-16T06:02:18Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any mention of such an optimization on https://pkg.go.dev/gonum.org/v1/gonum/dsp/fourier. I have added a TODO for now, and we can look into this optimization later if it becomes relevant. WDYT?",
+      "parentUuid": "48bd3346_e9a46ee1",
       "range": {
         "startLine": 172,
         "startChar": 8,
