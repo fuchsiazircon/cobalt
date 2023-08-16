@@ -22,6 +22,30 @@
       },
       "revId": "c9f9f5846c6d81e3cf84d85d91b4ae43723f7cfa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b01daa_5d896bc8",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2023-08-16T07:02:49Z",
+      "side": 1,
+      "message": "I think we should try to be as consistent as possible with the python accounting code. In particular, `_truncate_tails` in our python code does basically what you said. If we can have a subroutine like that, that would be good.\n\nAnd, yes, let\u0027s defer this to a subsequent CL. So resolving this one for now.",
+      "parentUuid": "c526cd9b_9d631f28",
+      "range": {
+        "startLine": 378,
+        "startChar": 5,
+        "endLine": 378,
+        "endChar": 83
+      },
+      "revId": "c9f9f5846c6d81e3cf84d85d91b4ae43723f7cfa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
