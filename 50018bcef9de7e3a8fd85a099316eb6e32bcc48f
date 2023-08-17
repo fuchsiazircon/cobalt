@@ -94,6 +94,30 @@
       },
       "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2901ba_898778a5",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-17T20:36:45Z",
+      "side": 1,
+      "message": "as discussed in the doc, I assume the preferred option is to leave them out of the config. PHAL.",
+      "parentUuid": "d00596e3_8e74a847",
+      "range": {
+        "startLine": 655,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 43
+      },
+      "revId": "50018bcef9de7e3a8fd85a099316eb6e32bcc48f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

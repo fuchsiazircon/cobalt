@@ -805,6 +805,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7251fdcf_90dc13f4",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-17T20:36:45Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "1b49afdc_e8d70eb3",
+      "range": {
+        "startLine": 657,
+        "startChar": 11,
+        "endLine": 657,
+        "endChar": 30
+      },
+      "revId": "0478b2277bf720416627f77805ed1bca53145de3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f50a516c_9242e00c",
