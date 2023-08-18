@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6986620_83d97f75",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-18T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16756d07_10919053",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 585,
+        "endChar": 18
+      },
+      "revId": "e119d5a8cef58477799fd895ac6a06e53d6d9e5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ee08b3b_68fd13df",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-17T21:03:40Z",
       "side": 1,
       "message": "Comment should also describe the field. You can just duplicate the comment from the enum above.",
+      "range": {
+        "startLine": 652,
+        "startChar": 5,
+        "endLine": 653,
+        "endChar": 17
+      },
+      "revId": "e119d5a8cef58477799fd895ac6a06e53d6d9e5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d792fbd_dd502e1f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-18T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee08b3b_68fd13df",
       "range": {
         "startLine": 652,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0bba17_43d09a2c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-18T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55740ffa_09f652b6",
+      "range": {
+        "startLine": 661,
+        "startChar": 7,
+        "endLine": 661,
+        "endChar": 28
+      },
+      "revId": "e119d5a8cef58477799fd895ac6a06e53d6d9e5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d435b58_c73500da",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-17T21:03:40Z",
       "side": 1,
       "message": "I think this comment is no longer correct. This field will always be set (if the ShuffledDifferentialPrivacyConfig is used). Though I\u0027m not sure what to say in the interim, when it will need to be set manually in the registry.",
+      "range": {
+        "startLine": 674,
+        "startChar": 6,
+        "endLine": 674,
+        "endChar": 50
+      },
+      "revId": "e119d5a8cef58477799fd895ac6a06e53d6d9e5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d249262e_90495a2f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-18T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d435b58_c73500da",
       "range": {
         "startLine": 674,
         "startChar": 6,
