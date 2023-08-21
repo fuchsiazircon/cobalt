@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68127808_1b074d65",
+        "filename": "src/lib/util/encrypted_message_util_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-21T17:26:31Z",
+      "side": 1,
+      "message": "Why not remove this one too?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "0faf534800a3ab63ef7603663e46ab4f53bf0f18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
