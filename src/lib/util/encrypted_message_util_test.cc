@@ -16,7 +16,6 @@
 #include "third_party/tink/cc/cleartext_keyset_handle.h"
 #include "third_party/tink/cc/hybrid_config.h"
 #include "third_party/tink/cc/hybrid_decrypt_factory.h"
-#include "third_party/tink/cc/hybrid_encrypt_factory.h"
 #include "third_party/tink/cc/hybrid_key_templates.h"
 #include "third_party/tink/cc/keyset_handle.h"
 #include "third_party/tink/proto/tink.pb.h"
