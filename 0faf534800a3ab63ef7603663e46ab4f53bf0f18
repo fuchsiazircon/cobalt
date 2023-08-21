@@ -46,6 +46,30 @@
       },
       "revId": "0faf534800a3ab63ef7603663e46ab4f53bf0f18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45ea745_28597a35",
+        "filename": "src/lib/util/encrypted_message_util_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-21T18:10:13Z",
+      "side": 1,
+      "message": "I think all this file contains is a HybridDecryptFactory class, and I don\u0027t see that being used anywhere. Perhaps some of the includes of that file are needed, and can just be included here?",
+      "parentUuid": "a94a34c9_7743fc9d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "0faf534800a3ab63ef7603663e46ab4f53bf0f18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
