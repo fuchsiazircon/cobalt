@@ -70,6 +70,30 @@
       },
       "revId": "0faf534800a3ab63ef7603663e46ab4f53bf0f18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a870bfe_b39d0326",
+        "filename": "src/lib/util/encrypted_message_util_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-08-21T21:56:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it will be helpful or not, but I have an old CL where I was trying to run cobalt core unit tests in google3: http://cl/500453078.  If you find yourself having trouble trying to manually figure out the include dependencies, you could maybe try pulling out the encrypted_message_util_test.cc portion of that CL, update it to head (I haven\u0027t touched the CL in a while so it might be out of date), and run go/iwyu on it to have that tool figure out the headers (I did try running the tool on the existing CL, but it didn\u0027t remove this specific header though).",
+      "parentUuid": "c45ea745_28597a35",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "0faf534800a3ab63ef7603663e46ab4f53bf0f18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
