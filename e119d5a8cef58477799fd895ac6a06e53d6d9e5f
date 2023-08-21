@@ -119,6 +119,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc460981_86768418",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-21T17:11:23Z",
+      "side": 1,
+      "message": "weird, I definetly fixed that, probably messed it up at some point in this gerrit editor, sorry.",
+      "parentUuid": "1657fd0e_5d75801a",
+      "range": {
+        "startLine": 652,
+        "startChar": 5,
+        "endLine": 653,
+        "endChar": 17
+      },
+      "revId": "e119d5a8cef58477799fd895ac6a06e53d6d9e5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55740ffa_09f652b6",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "Not done?",
       "parentUuid": "7c0bba17_43d09a2c",
+      "range": {
+        "startLine": 661,
+        "startChar": 7,
+        "endLine": 661,
+        "endChar": 28
+      },
+      "revId": "e119d5a8cef58477799fd895ac6a06e53d6d9e5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f51f80e_1b9c691f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-08-21T17:11:23Z",
+      "side": 1,
+      "message": "weird, I definetly fixed that, probably messed it up at some point in this gerrit editor, sorry.",
+      "parentUuid": "62d1ad1e_8c8ff591",
       "range": {
         "startLine": 661,
         "startChar": 7,
