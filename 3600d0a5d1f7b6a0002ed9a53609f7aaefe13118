@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458525b6_cd9d7324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23874
+      },
+      "writtenOn": "2023-08-23T06:43:27Z",
+      "side": 1,
+      "message": "Hey all, PTAL!  We removed all dart support from fuchsia recently, and nothing anywhere is using this Dart support anymore.\n\nI think you can completely remove the dart generation from the tool now, but I wasn\u0027t sure how to do that.",
+      "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
