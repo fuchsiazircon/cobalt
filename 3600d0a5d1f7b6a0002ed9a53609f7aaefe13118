@@ -33,6 +33,24 @@
       "message": "Oh yeah, this will need fxr/906643 to land first.",
       "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895ca01e_ce170ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-23T17:24:02Z",
+      "side": 1,
+      "message": "We also copy this code internally, and so may want to keep the Dart support for non-Fuchsia use cases. So perhaps this CL is not needed.",
+      "parentUuid": "458525b6_cd9d7324",
+      "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
