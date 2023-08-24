@@ -69,6 +69,24 @@
       "parentUuid": "895ca01e_ce170ac9",
       "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1565b49f_d8d0bde2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-24T17:34:30Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I guess this CL can go in, removing just the Fuchsia-specific build rule generation. But we can keep the capability to generate Dart source code in the tool.",
+      "parentUuid": "161ffb06_9926e355",
+      "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
