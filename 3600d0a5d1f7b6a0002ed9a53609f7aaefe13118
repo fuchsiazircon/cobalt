@@ -51,6 +51,24 @@
       "parentUuid": "458525b6_cd9d7324",
       "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161ffb06_9926e355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23874
+      },
+      "writtenOn": "2023-08-24T00:41:02Z",
+      "side": 1,
+      "message": "The build rules that are removed in this CL are only present in `//build/dart/dart_library.gni` in the Fuchsia tree, and the code here is very specific to how those build rules worked inside of Fuchsia.\n\nFrom some cs/ searches, they are indeed not used anywhere else, so this code will rot over time from lack of use anywhere.\n\nIf you want to keep them that is of course fine, but using them in their current form for non-Fuchsia use-cases will be difficult if not impossible. It would require another team to craft a `//build/dart/dart_library.gni` in their repo that exactly mimick\u0027ed how the Fuchsia one works.",
+      "parentUuid": "895ca01e_ce170ac9",
+      "revId": "3600d0a5d1f7b6a0002ed9a53609f7aaefe13118",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
