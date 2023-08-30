@@ -16,6 +16,24 @@
       "message": "Isn\u0027t this discouraged because it hides the change history?",
       "revId": "ac282f29c7b6cafe094e340471d400f187316c50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835f150d_39d54b87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-30T20:45:35Z",
+      "side": 1,
+      "message": "What\u0027s the alternative? I did this because initially this change was much larger, as I ran `cobaltb.py fmt` (like I do on all changes), and it reformatted a lot of python files, hiding the changes I made to them:\n\nhttps://fuchsia-review.git.corp.google.com/c/cobalt/+/909239/1\n\nI thought it was better to take this formatting change now, than to pollute this and future CLs with formatting, which hides the actual changes.",
+      "parentUuid": "5445873d_5eee1bee",
+      "revId": "ac282f29c7b6cafe094e340471d400f187316c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
