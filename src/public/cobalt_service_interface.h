@@ -54,7 +54,7 @@ class CobaltServiceInterface {
   // used instead of system_data().
   virtual system_data::SystemDataInterface& system_data_ref() = 0;
 
-  enum class DataCollectionPolicy {
+  enum class DataCollectionPolicy : uint8_t {
     // In COLLECT_AND_UPLOAD mode, we collect and upload data as normal.
     COLLECT_AND_UPLOAD = 1,
 
