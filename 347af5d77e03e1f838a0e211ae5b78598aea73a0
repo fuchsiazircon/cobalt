@@ -16,6 +16,24 @@
       "message": "I don\u0027t think that\u0027s a good idea. If I specify multiple config dirs, I presumably want all of them to be included, so the command doesn\u0027t really succeed unless they all succeed. This seems like it would hide errors.",
       "revId": "347af5d77e03e1f838a0e211ae5b78598aea73a0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359a103a_da2beb91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-30T20:41:32Z",
+      "side": 1,
+      "message": "This code path is only used when you\u0027re filtering the registry to only a single project. This is for the source code generation used in the metrics_registry build rules like this one:\n\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:src/devices/sysmem/metrics/BUILD.gn;l\u003d7\n\nI think in these cases it doesn\u0027t matter if all the config dirs can be parsed, as long as the one that contains your project is parsed correctly, and the project you\u0027re looking for can be found. If your project can\u0027t be found (either because one or more of the config dirs can\u0027t be parsed, or some other reason), an error is returned.\n\nIf any of the config dirs can\u0027t be parsed, they will still break the global registry parsing, which is the else block below this one. So we still won\u0027t hide errors. If such an issue does come up, we just limit the errors to use of the parser that they affect.",
+      "parentUuid": "863bbc2e_685cd7f5",
+      "revId": "347af5d77e03e1f838a0e211ae5b78598aea73a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
