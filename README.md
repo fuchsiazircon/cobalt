@@ -43,7 +43,7 @@ is known as **Cobalt Core**. It contains:
 
 In order to have a working Cobalt system you need to also have
 - A server-side implementation of the Cobalt pipeline including a *Shuffler*
-and *Analyzers* (aka *Report-Generators*.)
+and *Analyzers* (aka *Report-Generators*).
   - There is a server-side pipeline running at Google with code in the internal Google
     repository.
   - As of this writing that is the only server-side implementation of Cobalt.
