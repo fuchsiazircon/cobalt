@@ -337,17 +337,17 @@ if (!is_kernel) {
 
     group("boringssl_fuzzers") {
       testonly = true
-      deps = [ ":boringssl-fuzzers" ]
+      # TODO(b/278923979): Cobalt does not use fuzzers, and this
+      # was causing missing target issues. Comment out the line to fix the
+      # build.
+      # deps += [ ":${name}_fuzzer" ]
     }
   } else {
     group("boringssl_fuzzers") {
       testonly = true
       deps = []
       foreach(fuzzer, fuzzer_names) {
-        # TODO(b/278923979): Cobalt does not use fuzzers, and this
-        # was causing missing target issues. Comment out the line to fix the
-        # build.
-        # deps += [ ":${name}_fuzzer" ]
+        deps += [ ":${name}_fuzzer" ]
       }
     }
   }
