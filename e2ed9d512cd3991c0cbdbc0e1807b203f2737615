@@ -16,6 +16,24 @@
       "message": "Please rebase on the latest HEAD so we can make sure the lint passes.",
       "revId": "e2ed9d512cd3991c0cbdbc0e1807b203f2737615",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59f0332_1c38f2bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2023-08-30T19:54:55Z",
+      "side": 1,
+      "message": "Since cobalt-x64-linux succeeded before (after I format the dependencies), it won\u0027t rerun within 24 hours. I rebased the change and run lint locally and got result\n```\naniviali@aniviali:~/cobalt$ ./cobaltb.py lint\nRunning check-header-guards.py on 0 files\nRunning clang-tidy on 1 source files\n/usr/local/google/home/aniviali/cobalt/sysroot/bin/clang-tidy -p\u003d/usr/local/google/home/aniviali/cobalt/out -quiet /usr/local/google/home/aniviali/cobalt/src/lib/util/hybrid_tink_encrypted_message_maker.cc\n42736 warnings generated.\nRunning clang-tidy on 1 test files\n/usr/local/google/home/aniviali/cobalt/sysroot/bin/clang-tidy -checks\u003d-bugprone-easily-swappable-parameters,-misc-non-private-member-variables-in-classes,-readability-magic-numbers -p\u003d/usr/local/google/home/aniviali/cobalt/out -quiet /usr/local/google/home/aniviali/cobalt/keys/keys_tests.cc\n37189 warnings generated.\nLinting 0 go files\nNo visibility issues found\nAll linters passed\n```",
+      "parentUuid": "8aecded0_e214f589",
+      "revId": "e2ed9d512cd3991c0cbdbc0e1807b203f2737615",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
