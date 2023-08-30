@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863bbc2e_685cd7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-30T20:33:48Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s a good idea. If I specify multiple config dirs, I presumably want all of them to be included, so the command doesn\u0027t really succeed unless they all succeed. This seems like it would hide errors.",
+      "revId": "347af5d77e03e1f838a0e211ae5b78598aea73a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
