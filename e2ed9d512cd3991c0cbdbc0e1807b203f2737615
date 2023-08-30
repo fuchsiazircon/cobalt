@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aecded0_e214f589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-08-30T18:51:13Z",
+      "side": 1,
+      "message": "Please rebase on the latest HEAD so we can make sure the lint passes.",
+      "revId": "e2ed9d512cd3991c0cbdbc0e1807b203f2737615",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
