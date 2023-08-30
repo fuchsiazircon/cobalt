@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5445873d_5eee1bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-08-30T20:36:03Z",
+      "side": 1,
+      "message": "Isn\u0027t this discouraged because it hides the change history?",
+      "revId": "ac282f29c7b6cafe094e340471d400f187316c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
