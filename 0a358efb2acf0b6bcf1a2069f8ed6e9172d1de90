@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb67511_b60c762f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45630
+      },
+      "writtenOn": "2023-09-06T20:45:04Z",
+      "side": 1,
+      "message": "Approved for F14 given associated operational cost savings and it being months till the next production release",
+      "revId": "0a358efb2acf0b6bcf1a2069f8ed6e9172d1de90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
