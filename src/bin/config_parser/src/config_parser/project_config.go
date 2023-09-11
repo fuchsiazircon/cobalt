@@ -25,6 +25,7 @@ type ProjectConfigData struct {
 	ProjectExperimentsNamespaces  []interface{}
 	DeletedProjectIds             []uint32
 	ProjectConfigFile             *config.ProjectConfigFile
+	IsDeleted                     bool
 }
 
 // Parse the configuration for one project from the yaml string provided into

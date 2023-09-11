@@ -33,7 +33,18 @@ func parseCustomerList(content string, l *[]ProjectConfigData) (err error) {
 	deletedProjectIds := []interface{}{}
 
 	for i, customer := range y {
-		v, ok := customer["customer_name"]
+	  v, ok := customer["deleted_customer_ids"]
+	  if ok {
+	    for _, deleted_customer_id := range v.([]interface{}) {
+	      c := ProjectConfigData{}
+	      c.CustomerId = uint32(deleted_customer_id.(int))
+	      c.IsDeleted = true
+	      *l = append(*l, c)
+	    }
+	    continue
+	  }
+
+		v, ok = customer["customer_name"]
 		if !ok {
 			return fmt.Errorf("customer_name field is missing in entry %v of the customer list.", i)
 		}

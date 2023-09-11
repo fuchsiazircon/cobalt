@@ -138,6 +138,103 @@ func TestParseCustomerListDuplicateValues(t *testing.T) {
 	}
 }
 
+// Tests that deleted customer IDs are parsed.
+func TestParseCustomerListDeletedCustomerIds(t *testing.T) {
+	y := `
+- customer_name: fuchsia
+  customer_id: 20
+  projects:
+  - project_name: ledger
+    project_contact: ben
+    project_id: 10
+    experiments_namespaces: ["red.green.yellow", "blue.green.yellow"]
+- customer_name: test_project
+  customer_id: 25
+  experiments_namespaces: ["black.green.yellow"]
+  projects:
+  - project_name: ledger
+    project_id: 10
+    project_contact: ben
+  deleted_project_ids: [11, 1]
+- customer_name: test_project2
+  customer_id: 26
+  experiments_namespaces: ["white.green.yellow"]
+  projects:
+  - project_name: ledger2
+    project_id: 11
+    project_contact: maria
+    experiments_namespaces: ["red.green.yellow", "blue.green.yellow"]
+  - project_name: ledger3
+    project_id: 12
+    project_contact: maria
+  deleted_project_ids: [10]
+- deleted_customer_ids: [100, 101, 102]
+`
+
+	e := []ProjectConfigData{
+		{
+			CustomerName:                  "fuchsia",
+			CustomerId:                    20,
+			ProjectName:                   "ledger",
+			ProjectId:                     10,
+			Contact:                       "ben",
+			CustomerExperimentsNamespaces: []interface{}{},
+			ProjectExperimentsNamespaces:  []interface{}{"red.green.yellow", "blue.green.yellow"},
+		},
+		{
+			CustomerName:                  "test_project",
+			CustomerId:                    25,
+			ProjectName:                   "ledger",
+			ProjectId:                     10,
+			Contact:                       "ben",
+			CustomerExperimentsNamespaces: []interface{}{"black.green.yellow"},
+			ProjectExperimentsNamespaces:  []interface{}{},
+			DeletedProjectIds:             []uint32{11, 1},
+		},
+		{
+			CustomerName:                  "test_project2",
+			CustomerId:                    26,
+			ProjectName:                   "ledger2",
+			ProjectId:                     11,
+			Contact:                       "maria",
+			CustomerExperimentsNamespaces: []interface{}{"white.green.yellow"},
+			ProjectExperimentsNamespaces:  []interface{}{"red.green.yellow", "blue.green.yellow"},
+			DeletedProjectIds:             []uint32{10},
+		},
+		{
+			CustomerName:                  "test_project2",
+			CustomerId:                    26,
+			ProjectName:                   "ledger3",
+			ProjectId:                     12,
+			Contact:                       "maria",
+			CustomerExperimentsNamespaces: []interface{}{"white.green.yellow"},
+			ProjectExperimentsNamespaces:  []interface{}{},
+			DeletedProjectIds:             []uint32{10},
+		},
+		{
+			CustomerId: 100,
+			IsDeleted: true,
+		},
+		{
+			CustomerId: 101,
+			IsDeleted: true,
+		},
+		{
+			CustomerId: 102,
+			IsDeleted: true,
+		},
+	}
+
+	l := []ProjectConfigData{}
+	if err := parseCustomerList(y, &l); err != nil {
+		t.Error(err)
+	}
+
+	if !cmp.Equal(e, l, cmp.Comparer(proto.Equal)) {
+		t.Errorf("%v != %v", e, l)
+	}
+}
+
 // Tests the customer project_name validation logic.
 func TestParseCustomerListNameValidation(t *testing.T) {
 	var y string

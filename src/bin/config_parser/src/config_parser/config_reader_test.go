@@ -160,6 +160,18 @@ func TestMergeConfigs(t *testing.T) {
 			Contact:           "project2@customer5.com",
 			DeletedProjectIds: []uint32{4, 5},
 		},
+		{
+		  CustomerId:         100,
+		  IsDeleted:          true,
+		},
+		{
+		  CustomerId:         101,
+		  IsDeleted:          true,
+		},
+		{
+		  CustomerId:         102,
+		  IsDeleted:          true,
+		},
 	}
 
 	s := MergeConfigs(l)
@@ -196,6 +208,7 @@ func TestMergeConfigs(t *testing.T) {
 				},
 			},
 		},
+		DeletedCustomerIds: []uint32{100, 101, 102},
 	}
 	if !proto.Equal(&s, &expected) {
 		t.Errorf("%v != %v", s, expected)

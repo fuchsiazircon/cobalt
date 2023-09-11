@@ -170,6 +170,9 @@ func ReadConfig(r configReader, l *[]ProjectConfigData) (err error) {
 	// Then, based on the customer list, we read and parse all the project configs.
 	for i := range *l {
 		c := &((*l)[i])
+		if c.IsDeleted {
+		  continue
+		}
 		if err = ReadProjectConfigData(r, c); err != nil {
 			return fmt.Errorf("Error reading config for %v %v: %v", c.CustomerName, c.ProjectName, err)
 		}
@@ -223,6 +226,10 @@ func MergeConfigs(l []ProjectConfigData) (s config.CobaltRegistry) {
 	customers := map[uint32]int{}
 
 	for _, c := range l {
+	  if c.IsDeleted {
+	    s.DeletedCustomerIds = append(s.DeletedCustomerIds, c.CustomerId)
+	    continue
+	  }
 		if _, ok := customers[c.CustomerId]; !ok {
 			customer := &config.CustomerConfig{
 				CustomerName:          c.CustomerName,
