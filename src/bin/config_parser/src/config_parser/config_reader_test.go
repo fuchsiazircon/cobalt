@@ -61,6 +61,26 @@ const customersYaml = `
       project_contact: bob
 `
 
+const customersYamlWithDeletedCustomerIds = `
+customers:
+- customer_name: fuchsia
+  customer_id: 1
+  projects:
+    - project_name: ledger
+      project_id: 1
+      project_contact: bob
+    - project_name: module_usage_tracking
+      project_id: 2
+      project_contact: bob
+- customer_name: test_customer
+  customer_id: 100
+  projects:
+    - project_name: test_project
+      project_id: 1
+      project_contact: bob
+deleted_customer_ids: [200, 201, 202]
+`
+
 const invalidCustomersYaml = `
 - customer_name: fuchsia
   customer_id: 1
@@ -117,6 +137,23 @@ func TestReadConfig(t *testing.T) {
 	}
 }
 
+// Tests the ReadConfig function's functionality with deleted customer IDs.
+func TestReadConfigWithDeletedCustomerIds(t *testing.T) {
+	r := memConfigReader{
+		customers: customersYamlWithDeletedCustomerIds}
+	r.SetProject("fuchsia", "ledger", projectConfigYaml)
+	r.SetProject("fuchsia", "module_usage_tracking", projectConfigYaml)
+	r.SetProject("test_customer", "test_project", projectConfigYaml)
+	l := []ProjectConfigData{}
+	if err := ReadConfig(r, &l); err != nil {
+		t.Errorf("Error reading project config: %v", err)
+	}
+
+	if len(l) != 6 {
+		t.Errorf("Expected 3 customers plus 3 deleted customers. Got %v.", len(l))
+	}
+}
+
 // Tests that ReadConfig customer parsing failures include the YAML file project_name.
 func TestReadInvalidConfig(t *testing.T) {
 	r := memConfigReader{
@@ -160,6 +197,18 @@ func TestMergeConfigs(t *testing.T) {
 			Contact:           "project2@customer5.com",
 			DeletedProjectIds: []uint32{4, 5},
 		},
+		{
+			CustomerId:        100,
+			IsDeletedCustomer: true,
+		},
+		{
+			CustomerId:        101,
+			IsDeletedCustomer: true,
+		},
+		{
+			CustomerId:        102,
+			IsDeletedCustomer: true,
+		},
 	}
 
 	s := MergeConfigs(l)
@@ -196,6 +245,7 @@ func TestMergeConfigs(t *testing.T) {
 				},
 			},
 		},
+		DeletedCustomerIds: []uint32{100, 101, 102},
 	}
 	if !proto.Equal(&s, &expected) {
 		t.Errorf("%v != %v", s, expected)
