@@ -34,9 +34,16 @@ def main():
     customers = yaml.safe_load(stream)
 
   running_compiles = []
-  for customer in customers:
-    customer_id = customer['customer_id']
-    for project in customer['projects']:
+  for root_entry in customers:
+    if 'deleted_customer_ids' in root_entry:
+      # The entry message is a list of deleted customer IDs, not a
+      # project with reports to test source generation for.
+      continue
+    customer_id = root_entry['customer_id']
+    if root_entry['projects'] is None:
+      # There are no projects defined for the customer.
+      continue
+    for project in root_entry['projects']:
       project_id = project['project_id']
       for format in ['cpp', 'rust', 'go', 'json']:
         cmd = [
@@ -53,7 +60,7 @@ def main():
         if format == 'go':
           cmd.append('-go_package')
           cmd.append(
-              '%s_%s' % (customer['customer_name'], project['project_name'])
+              '%s_%s' % (root_entry['customer_name'], project['project_name'])
           )
         out1 = subprocess.run(cmd, capture_output=True, check=True).stdout
         compile = None
@@ -116,7 +123,7 @@ def main():
 
         if compile:
           running_compiles.append((
-              customer['customer_name'],
+              root_entry['customer_name'],
               project['project_name'],
               format,
               src,
