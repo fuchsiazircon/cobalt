@@ -16,6 +16,24 @@
       "message": "I looked into replacing the ProjectConfigData as",
       "revId": "e5419d12bf875b239250be96812d0eb518f63551",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff6cb5c_bfb6ec3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-12T03:15:50Z",
+      "side": 1,
+      "message": "I looked into replacing the ProjectConfigData as the argument passed around between functions, but with it\u0027s use throughout the parser in so many places, replacing it was extremely difficult, especially with my limited experience writing Go. Adding an IsDeleted field to the struct instead is a bit hacky, but was much simpler and lower risk.",
+      "parentUuid": "2af7ef67_92cd3f8a",
+      "revId": "e5419d12bf875b239250be96812d0eb518f63551",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
