@@ -34,6 +34,52 @@
       "parentUuid": "2af7ef67_92cd3f8a",
       "revId": "e5419d12bf875b239250be96812d0eb518f63551",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad21822e_9857c084",
+        "filename": "src/bin/config_parser/src/config_parser/config_reader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-12T17:48:11Z",
+      "side": 1,
+      "message": "The resulting YAML is a little hard to parse. It looks like you\u0027re adding another customer to the list (due to the \"-\" prefix), but instead of setting the customer fields, you just set the deleted_customer_ids.\n\nPerhaps this could be better achieved if we had a \"customers:\" header field like the \"projects\" or \"metrics\" do. Then you could have the deleted_customer_ids field be represented properly in the YAML as a sibling of the customers list, and not a part of the customer.\n\nSomething like this:\n\n```\ncustomers:\n- customer_name: fuchsia\n  customer_id: 1\n  projects:\n    - project_name: ledger\n      project_id: 1\n      project_contact: bob\n    - project_name: module_usage_tracking\n      project_id: 2\n      project_contact: bob\n- customer_name: test_customer\n  customer_id: 100\n  projects:\n    - project_name: test_project\n      project_id: 1\n      project_contact: bob\n      \ndeleted_customer_ids: [200, 201, 202]\n```\n\nI know it would take some migration to get to this possibility, but I think it could be worth it to preserve the YAML matching the proto. Also, if we ever want to add another top-level field to the CobaltRegistry object, we\u0027ll need this structure.\n\nI guess an alternative solution would be to encode a deleted Customer by creating a CustomerConfig in the list of Customers that only contains an ID and a new is_deleted boolean set to true. This would allow us to make minimal changes to the parser and YAML structure, but it has the downside that deleted customers are handled/entered very differently from deleted projects/metrics/reports. But with the small number of deleted customers we expect to have, this could be acceptable.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "e5419d12bf875b239250be96812d0eb518f63551",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d93b57d_71453c51",
+        "filename": "src/bin/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-12T17:48:11Z",
+      "side": 1,
+      "message": "I think this name is confusing because this object represents a project, not a customer. Perhaps \"IsCustomerDeleted\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "e5419d12bf875b239250be96812d0eb518f63551",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
