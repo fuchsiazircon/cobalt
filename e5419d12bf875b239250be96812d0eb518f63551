@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af7ef67_92cd3f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-12T03:12:15Z",
+      "side": 1,
+      "message": "I looked into replacing the ProjectConfigData as",
+      "revId": "e5419d12bf875b239250be96812d0eb518f63551",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
