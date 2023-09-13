@@ -59,6 +59,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae869895_c8374f01",
+        "filename": "src/bin/config_parser/src/config_parser/config_reader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-13T10:00:20Z",
+      "side": 1,
+      "message": "Done.  With the current patchset, I think the parser should be able to handle both the old and the new projects.yaml file format.  I duplicated most of the relevant unit tests to test both formats, and also ran manual tests against a locally modified Fuchsia/cobalt core projects.yaml.\n\nWith the new parsing taking advantage of the yamlpb library to initially import into a CobaltRegistry proto object, I think some other parts of the registry parser can likely also be updated to possibly not need to use the ProjectConfigData structs (or maybe remove it altogether, since now the initial and end states are a CobaltRegistry object, and we may be able to just merge protos and modify them in-place rather than use an intermediate data type).  It will be easier to see where we can do that though when I can remove the legacy code that uses the interface objects, which can\u0027t be done until all the registries are updated to the new format.  So for this CL, the new code mostly just converts the read in CobaltRegistry proto into ProjectConfigData objects, including converting to using the []iterface{} objects for data that was already in a nicer format.  Once the legacy code that relied on these formats is removed, I\u0027ll optimize it better to likely not use as many []interface{} objects.  I\u0027ll also look into removing the IsDeletedCustomer field from the ProjectConfigData and pass the list of deleted customer IDs along to only the functions that need it, since the yamlpb library already pulls the IDs into a list at the top level library call site.",
+      "parentUuid": "ad21822e_9857c084",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "e5419d12bf875b239250be96812d0eb518f63551",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d93b57d_71453c51",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-09-12T17:48:11Z",
       "side": 1,
       "message": "I think this name is confusing because this object represents a project, not a customer. Perhaps \"IsCustomerDeleted\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "e5419d12bf875b239250be96812d0eb518f63551",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b5fbad_01e51c47",
+        "filename": "src/bin/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-13T10:00:20Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3d93b57d_71453c51",
       "range": {
         "startLine": 30,
         "startChar": 1,
