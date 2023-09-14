@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4d590c_a286a844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-14T20:58:20Z",
+      "side": 1,
+      "message": "Have you run this through an internal roll to make sure it will work internally? go/tq-cobalt-copybara#chain\n\nI think it will also be important to verify that our internal registry, which is built from multiple projects.yaml files, is able to combine the deleted_customer_ids from those files into one list.",
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b8771e_e25f09f2",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-14T20:58:20Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to declare experimentsNamespaces or deletedProjectIds here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fff569f_94a8e984",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-14T20:58:20Z",
+      "side": 1,
+      "message": "I think this is handled in the validator, like it is for deleted projects. Some of the other checks above also look like they are duplicates from the validator. I think anything that isn\u0027t critical to the parsing of the registry should instead be checked in one place in the validator.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91938acc_8f91f447",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-14T20:58:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be needed.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cbe05e_3c770945",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-14T20:58:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure why you parse the experimentsNamespaces into a map above, whereas customer.DeletedProjectIds is used directly for the deletedProjectIds. They seem the same to me.",
+      "range": {
+        "startLine": 98,
+        "startChar": 40,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
