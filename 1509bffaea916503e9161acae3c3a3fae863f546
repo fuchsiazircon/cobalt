@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64304b7_b9c2a1ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-15T03:01:59Z",
+      "side": 1,
+      "message": "Tested the roll with http://cl/565491247 and subsequent updating of projects with http://cl/565531808, and tap presubmit as well as running tests in all affected folders passed on both of them.  There were quite a few linter warnings, but most of them were because of slight differences in style between the existing code and what the linter expects.  If we want to fully conform to the internal linter, I think thats a separate conversation and CL, since it would apply to a lot more than just the modified lines in this CL.\n\nI then tested that deleted customers are properly combined, by building the registry proto and inspecting it with gqui and confirming that both the two deleted customer IDs I added were in the output: http://gpaste/6687551569002496",
+      "parentUuid": "5f4d590c_a286a844",
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b8771e_e25f09f2",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-14T20:58:20Z",
       "side": 1,
       "message": "I don\u0027t think you need to declare experimentsNamespaces or deletedProjectIds here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91399213_f894ca28",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-15T03:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b8771e_e25f09f2",
       "range": {
         "startLine": 34,
         "startChar": 1,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9d38c00_7707c7a5",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-15T03:01:59Z",
+      "side": 1,
+      "message": "TBH, I\u0027m a little confused how the maze of parser/validator code works, and where and when validation happens during different build development flows.  Without this check here, if I add a `deleted_customer_ids: [1]` to the project.yaml (which should fail validation since that\u0027s Fuchsia\u0027s customer number) then run `./cobaltb.py build`, the build unexpectedly succeeds.  However then when I run `./cobaltb.py test`, the test fails in the `test_stable_config_parser.py` test due to the validator.go check for deleted customer IDs.  From what I can tell, the Cobalt build does not set the `skip_validation` flag, so I\u0027d have expected it to fail to build since the registry it was building was invalid.  As an aside, I\u0027m also a little confused why we even have a `skip_validation` flag, as I\u0027m not sure that it would be a good idea to ever let code use a registry that isn\u0027t valid. The only places I see it used are in tests registries, but those could easily have just defined a full valid registry.  I\u0027ll continue to try to look into why validation isn\u0027t properly occurring during a cobalt core build, but unless I figure that out, I\u0027d slightly prefer to err on the side of redundancy.\n\nRegarding the other checks above, all of it was copied from the legacy parseCustomerList function that was renamed to parseCustomerListFromMap below.  At least for this CL, in an effort to keep the changes specific to the new field and yaml format and avoiding any potential regressions, I\u0027d like to keep those checks in.  If we want to remove them, that can be done in it\u0027s own CL.",
+      "parentUuid": "0fff569f_94a8e984",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91938acc_8f91f447",
         "filename": "src/bin/config_parser/src/config_parser/project_list.go",
         "patchSetId": 11
@@ -77,6 +143,30 @@
       "writtenOn": "2023-09-14T20:58:20Z",
       "side": 1,
       "message": "This doesn\u0027t seem to be needed.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eeb02e4_5bdc5a73",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-15T03:01:59Z",
+      "side": 1,
+      "message": "Done.  Good catch. It was something that was done in the original function, but with how I converted lines 99 below (which came from line 202 below), it became unnecessary.",
+      "parentUuid": "91938acc_8f91f447",
       "range": {
         "startLine": 78,
         "startChar": 2,
@@ -100,6 +190,30 @@
       "writtenOn": "2023-09-14T20:58:20Z",
       "side": 1,
       "message": "I\u0027m not sure why you parse the experimentsNamespaces into a map above, whereas customer.DeletedProjectIds is used directly for the deletedProjectIds. They seem the same to me.",
+      "range": {
+        "startLine": 98,
+        "startChar": 40,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623be49b_f941cdc3",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-15T03:01:59Z",
+      "side": 1,
+      "message": "Although gerrit makes it look like this is added code, it was effectively branched from lines 192-205 below when the legacy function was renamed to parseCustomerListFromMap.  The original code did this too, because the deletedProjectIds intermediate that it created was of type `[]interface{}{}` for some reason, instead of just directly creating a `[]uint32` array.  I\u0027m not sure why the original code did that instead of just creating a uint32 array and assigning that.",
+      "parentUuid": "96cbe05e_3c770945",
       "range": {
         "startLine": 98,
         "startChar": 40,
