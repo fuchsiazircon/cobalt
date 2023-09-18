@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57396af4_9a251731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-18T17:46:41Z",
+      "side": 1,
+      "message": "Thanks, looks good. Don\u0027t worry about the Go lint issues. We don\u0027t follow all the internal lint checks in our external repo.",
+      "parentUuid": "e64304b7_b9c2a1ad",
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b8771e_e25f09f2",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "TBH, I\u0027m a little confused how the maze of parser/validator code works, and where and when validation happens during different build development flows.  Without this check here, if I add a `deleted_customer_ids: [1]` to the project.yaml (which should fail validation since that\u0027s Fuchsia\u0027s customer number) then run `./cobaltb.py build`, the build unexpectedly succeeds.  However then when I run `./cobaltb.py test`, the test fails in the `test_stable_config_parser.py` test due to the validator.go check for deleted customer IDs.  From what I can tell, the Cobalt build does not set the `skip_validation` flag, so I\u0027d have expected it to fail to build since the registry it was building was invalid.  As an aside, I\u0027m also a little confused why we even have a `skip_validation` flag, as I\u0027m not sure that it would be a good idea to ever let code use a registry that isn\u0027t valid. The only places I see it used are in tests registries, but those could easily have just defined a full valid registry.  I\u0027ll continue to try to look into why validation isn\u0027t properly occurring during a cobalt core build, but unless I figure that out, I\u0027d slightly prefer to err on the side of redundancy.\n\nRegarding the other checks above, all of it was copied from the legacy parseCustomerList function that was renamed to parseCustomerListFromMap below.  At least for this CL, in an effort to keep the changes specific to the new field and yaml format and avoiding any potential regressions, I\u0027d like to keep those checks in.  If we want to remove them, that can be done in it\u0027s own CL.",
       "parentUuid": "0fff569f_94a8e984",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "1509bffaea916503e9161acae3c3a3fae863f546",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648e79e9_102c9d3b",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-18T17:46:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9d38c00_7707c7a5",
       "range": {
         "startLine": 66,
         "startChar": 2,
