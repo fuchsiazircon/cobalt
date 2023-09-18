@@ -897,3 +897,63 @@ func TestValidateShuffledDpConfigWithInvalidPoissonMean(t *testing.T) {
 		}
 	}
 }
+
+func TestValidateOldAndNewPrivacyFieldsAreEquivalent(t *testing.T) {
+	// Default valid metric uses DEBUG max_release_stage.
+	r := makeValidReportWithType(config.ReportDefinition_UNIQUE_DEVICE_COUNTS)
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err != nil {
+		t.Errorf("Rejected report with no privacy mechanism: %v", err)
+	}
+
+	r.PrivacyMechanism = config.ReportDefinition_DE_IDENTIFICATION
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err != nil {
+		t.Errorf("Rejected report with privacy mechanism DE_IDENTIFICATION and privacy level NO_ADDED_PRIVACY: %v", err)
+	}
+
+	r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism DE_IDENTIFICATION and privacy level LOW_PRIVACY: %v", err)
+	}
+
+	r.PrivacyLevel = config.ReportDefinition_MEDIUM_PRIVACY
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism DE_IDENTIFICATION and privacy level MEDIUM_PRIVACY: %v", err)
+	}
+
+	r.PrivacyLevel = config.ReportDefinition_HIGH_PRIVACY
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism DE_IDENTIFICATION and privacy level HIGH_PRIVACY: %v", err)
+	}
+
+	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
+	r.PrivacyConfig = &config.ReportDefinition_ShuffledDp{
+		ShuffledDp: &config.ReportDefinition_ShuffledDifferentialPrivacyConfig{
+			Epsilon:            1,
+			Delta:              0.001,
+			ReportingThreshold: 10000,
+			PoissonMean:        1,
+		},
+	}
+	r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and privacy level NO_ADDED_PRIVACY: %v", err)
+	}
+
+	r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
+	r.PoissonMean = 1
+	r.ReportingThreshold = 1
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err == nil {
+		t.Errorf("Didn't reject report with not matching reporting thresholds: %v", err)
+	}
+
+	r.ReportingThreshold = 10000
+	r.PoissonMean = 0.1
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err == nil {
+		t.Errorf("Didn't reject report with not matching reporting poisson means: %v", err)
+	}
+
+	r.PoissonMean = 1
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err != nil {
+		t.Errorf("Rejected report with matching privacy parameters in the old and new APIs: %v", err)
+	}
+}
