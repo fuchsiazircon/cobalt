@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677dc957_25a642b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-19T01:05:22Z",
+      "side": 1,
+      "message": "I think you\u0027re missing several uses of the privacy_level: https://cs.opensource.google/search?q\u003dprivacy_level%20file:cobalt%20-file:%2Fcobalt_config%2F\u0026ss\u003dfuchsia%2Ffuchsia\n\nThe yaml files that are used in tests will need to be updated to contain the new fields. I think that\u0027t the cause of the test failure. You can check if that fixes it using `cobaltb.py test`.\n\nThere\u0027s also places in the config parser that still need updating. Like checks on the sparse_output in the histogram buckets, and the expedited_sending field.\n\nI think the JSON source generator is also going to need updating so it contains the new fields. The JSON output is what powers the go/cobalt-ui, so it will need to be able to show the new privacy fields.\n\nOne way of working on replacing old fields with new ones, is to prepare locally a change (or multiple changes) that does the final step of removing the fields from the proto. Then you can be sure that all the uses of the old fields were switched to the new fields in CLs like this one. The changes to Cobalt Core can also be copied internally using go/tq-cobalt-copybara#chain so that you can base internal changes on them to make sure that all internal code is updated as well to use the new fields.",
+      "revId": "c3ea79715d852ab6df8384e72d8eed5d3a026545",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12ab483_cc4e503b",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-19T01:05:22Z",
+      "side": 1,
+      "message": "These checks that relied on the enum tag numbers assigned in a specific order, which is not a good practice. I think that was because there were multiple privacy-enabled enums, which is no longer the case (also at one point we allowed the privacy level to not be set, which would mean NO_ADDED_PRIVACY). This would be better as: `if (report_def.privacy_mechanism() !\u003d ReportDefinition::DE_IDENTIFICATION)`",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "c3ea79715d852ab6df8384e72d8eed5d3a026545",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055e69d7_b3ccaa70",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-19T01:05:22Z",
+      "side": 1,
+      "message": "And this one would be better as: `if (report_def.privacy_mechanism() \u003d\u003d ReportDefinition::DE_IDENTIFICATION)`",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "c3ea79715d852ab6df8384e72d8eed5d3a026545",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
