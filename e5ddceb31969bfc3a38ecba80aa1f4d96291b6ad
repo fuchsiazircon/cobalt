@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41b322a_619febc9",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-19T00:02:38Z",
+      "side": 1,
+      "message": "Is this still possible? I thought there was validation on these already. Before we can use these new fields in clients, I think we also need to validate them the same way that the existing fields are validated.",
+      "range": {
+        "startLine": 596,
+        "startChar": 1,
+        "endLine": 596,
+        "endChar": 81
+      },
+      "revId": "e5ddceb31969bfc3a38ecba80aa1f4d96291b6ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
