@@ -107,7 +107,7 @@ class PrivacyEncoderTest : public testing::Test {
 TEST_F(PrivacyEncoderTest, MaybeMakePrivateObservationsNoAddedPrivacyReport) {
   MetricDefinition metric_def;
   ReportDefinition report_def;
-  report_def.set_privacy_level(ReportDefinition::NO_ADDED_PRIVACY);
+  report_def.set_privacy_mechanism(ReportDefinition::DE_IDENTIFICATION);
   auto observation = std::make_unique<Observation>();
   Observation *expected = observation.get();
   auto status_or = GetPrivacyEncoder()->MaybeMakePrivateObservations(std::move(observation),
@@ -121,7 +121,7 @@ TEST_F(PrivacyEncoderTest, MaybeMakePrivateObservationsNoAddedPrivacyReport) {
 TEST_F(PrivacyEncoderTest, MaybeMakePrivateObservationsNoAddedPrivacyReportNoAggregateData) {
   MetricDefinition metric_def;
   ReportDefinition report_def;
-  report_def.set_privacy_level(ReportDefinition::NO_ADDED_PRIVACY);
+  report_def.set_privacy_mechanism(ReportDefinition::DE_IDENTIFICATION);
   lib::statusor::StatusOr<std::vector<std::unique_ptr<Observation>>> status_or =
       GetPrivacyEncoder()->MaybeMakePrivateObservations(nullptr, metric_def, report_def);
   ASSERT_TRUE(status_or.ok());
@@ -133,7 +133,7 @@ TEST_F(PrivacyEncoderTest, MaybeMakePrivateObservationsNoAddedPrivacyReportNoAgg
 TEST_F(PrivacyEncoderTest, MakePrivateObservationsNoAddedPrivacyReport) {
   MetricDefinition metric_def;
   ReportDefinition report_def;
-  report_def.set_privacy_level(ReportDefinition::NO_ADDED_PRIVACY);
+  report_def.set_privacy_mechanism(ReportDefinition::DE_IDENTIFICATION);
   Observation observation;
   auto status_or = MakePrivateObservations(&observation, metric_def, report_def);
   ASSERT_FALSE(status_or.ok());
@@ -155,7 +155,16 @@ TEST_F(PrivacyEncoderTest, MakePrivateObservationsImplemented) {
 
   MetricDefinition metric_def;
   ReportDefinition report_def;
-  report_def.set_privacy_level(ReportDefinition::LOW_PRIVACY);
+  report_def.set_privacy_mechanism(
+      ReportDefinition::SHUFFLED_DIFFERENTIAL_PRIVACY);
+
+  ReportDefinition_ShuffledDifferentialPrivacyConfig config;
+  config.set_epsilon(10.0);
+  config.set_delta(0.9);
+  config.set_reporting_threshold(1);
+  config.set_poisson_mean(0.1);
+  report_def.set_allocated_shuffled_dp(&config);
+
   Observation observation;
 
   for (const ReportDefinition::ReportType report_type : implemented_report_types) {
@@ -168,7 +177,14 @@ TEST_F(PrivacyEncoderTest, MakePrivateObservationsImplemented) {
 TEST_F(PrivacyEncoderTest, MakePrivateObservationsNullObservation) {
   MetricDefinition metric_def;
   ReportDefinition report_def;
-  report_def.set_privacy_level(ReportDefinition::LOW_PRIVACY);
+
+  ReportDefinition_ShuffledDifferentialPrivacyConfig config;
+  config.set_epsilon(10.0);
+  config.set_delta(0.9);
+  config.set_reporting_threshold(1);
+  config.set_poisson_mean(0.1);
+  report_def.set_allocated_shuffled_dp(&config);
+
   report_def.set_report_type(ReportDefinition::UNIQUE_DEVICE_COUNTS);
   auto status_or = MakePrivateObservations(nullptr, metric_def, report_def);
   ASSERT_TRUE(status_or.ok());
@@ -1005,7 +1021,13 @@ TEST_F(PrivacyEncoderTest, AddNoisePoissonNoiseOutOfRange) {
   std::vector<uint64_t> indices;
 
   // Check that a negative poisson mean is rejected.
-  report_def.set_poisson_mean(-1.0);
+   ReportDefinition_ShuffledDifferentialPrivacyConfig config;
+  config.set_epsilon(10.0);
+  config.set_delta(0.9);
+  config.set_reporting_threshold(1);
+  config.set_poisson_mean(-1.0);
+  report_def.set_allocated_shuffled_dp(&config);
+
   auto status_or = AddNoise(indices, metric_def, report_def);
   ASSERT_FALSE(status_or.ok());
   EXPECT_EQ(status_or.status().error_code(), StatusCode::INVALID_ARGUMENT);
@@ -1021,7 +1043,13 @@ TEST_F(PrivacyEncoderTest, AddNoiseIndexOutOfRange) {
   dim->set_max_event_code(max_event_code);
   std::vector<uint64_t> indices = {max_event_code + 1};
 
-  report_def.set_poisson_mean(1.0);
+ReportDefinition_ShuffledDifferentialPrivacyConfig config;
+  config.set_epsilon(10.0);
+  config.set_delta(0.9);
+  config.set_reporting_threshold(1);
+  config.set_poisson_mean(1.0);
+  report_def.set_allocated_shuffled_dp(&config);
+
   auto status_or = AddNoise(indices, metric_def, report_def);
   ASSERT_FALSE(status_or.ok());
   EXPECT_EQ(status_or.status().error_code(), StatusCode::INVALID_ARGUMENT);
@@ -1037,7 +1065,13 @@ TEST_F(PrivacyEncoderTest, AddNoisePoissonOnly) {
   dim->set_max_event_code(max_event_code);
   std::vector<uint64_t> indices = {1, 2, 3};
 
-  report_def.set_poisson_mean(2.0);
+ReportDefinition_ShuffledDifferentialPrivacyConfig config;
+  config.set_epsilon(10.0);
+  config.set_delta(0.9);
+  config.set_reporting_threshold(1);
+  config.set_poisson_mean(2.0);
+  report_def.set_allocated_shuffled_dp(&config);
+
   auto status_or = AddNoise(indices, metric_def, report_def);
   EXPECT_TRUE(status_or.ok());
 }
