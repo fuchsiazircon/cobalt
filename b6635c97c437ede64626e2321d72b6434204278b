@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee851f71_9ac87fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-19T00:42:55Z",
+      "side": 1,
+      "message": "Before this will pass tests, you will need to manually update the registry that the Cobalt Core repo uses with all your other changes. The cobaltb.py command sync_with_fuchsia can be used, but if it tries to pull in too many changes then you can just update the cobalt_config submodule: `git submodule update --remote third_party/cobalt_config`.",
+      "revId": "b6635c97c437ede64626e2321d72b6434204278b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01325ef3_b0a7b522",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-19T00:42:55Z",
+      "side": 1,
+      "message": "I think this should instead replace the `return nil` below. That way, if we add a new privacy mechanism and someone tries to use it before it\u0027s ready, it will be invalid.",
+      "range": {
+        "startLine": 555,
+        "startChar": 28,
+        "endLine": 557,
+        "endChar": 57
+      },
+      "revId": "b6635c97c437ede64626e2321d72b6434204278b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
