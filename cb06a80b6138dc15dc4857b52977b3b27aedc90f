@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd62b66_2b3832c7",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-22T00:22:20Z",
+      "side": 1,
+      "message": "You\u0027re going to hit this line if DE_IDENTIFICATION and privacy_config is unset. I think you need a `return nil` in the DE_IDENTIFICATION case above.",
+      "range": {
+        "startLine": 573,
+        "startChar": 8,
+        "endLine": 573,
+        "endChar": 66
+      },
+      "revId": "cb06a80b6138dc15dc4857b52977b3b27aedc90f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
