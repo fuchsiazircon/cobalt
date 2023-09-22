@@ -17,6 +17,14 @@ metric_definitions:
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
         system_profile_selection: SELECT_LAST
+        privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
+        shuffled_dp:
+          epsilon: 10
+          delta: 1e-6
+          # setting it to 1 to all tests and demo reports to always bypass Shuffler
+          # thresholding.
+          reporting_threshold: 1
+          poisson_mean: 0.00160138
       - id: 2
         report_name: "unique_device_counts_report_7_days"
         report_type: UNIQUE_DEVICE_COUNTS
@@ -26,6 +34,14 @@ metric_definitions:
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
         system_profile_selection: SELECT_LAST
+        privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
+        shuffled_dp:
+            epsilon: 10
+            delta: 1e-6
+            # setting it to 1 to all tests and demo reports to always bypass Shuffler
+            # thresholding.
+            reporting_threshold: 1
+            poisson_mean: 0.00160138
       - id: 3
         report_name: "not_collected_debug_report"
         report_type: UNIQUE_DEVICE_COUNTS
@@ -36,6 +52,14 @@ metric_definitions:
         system_profile_field: [OS, SYSTEM_VERSION]
         system_profile_selection: SELECT_LAST
         max_release_stage: DEBUG
+        privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
+        shuffled_dp:
+            epsilon: 10
+            delta: 1e-6
+            # setting it to 1 to all tests and demo reports to always bypass Shuffler
+            # thresholding.
+            reporting_threshold: 1
+            poisson_mean: 0.00160138
 
   - id: 2
     metric_name: "not_collected_debug_metric"
@@ -55,3 +79,11 @@ metric_definitions:
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
         system_profile_selection: SELECT_LAST
+        privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
+        shuffled_dp:
+            epsilon: 10
+            delta: 1e-6
+            # setting it to 1 to all tests and demo reports to always bypass Shuffler
+            # thresholding.
+            reporting_threshold: 1
+            poisson_mean: 0.00160138
