@@ -5,11 +5,12 @@
 package config_validator
 
 import (
-	"config"
 	"errors"
 	"flag"
 	"fmt"
 	"math"
+
+	"config"
 )
 
 // This file contains logic to validate list of ReportDefinition protos in MetricDefinition protos.
@@ -254,6 +255,10 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 	}
 
 	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+		reportErrors.addError("other", err)
+	}
+
+	if err := validateOldAndNewPrivacyFieldsAreEquivalent(r); err != nil {
 		reportErrors.addError("other", err)
 	}
 
@@ -553,6 +558,7 @@ func validatePrivacyMechanismAndConfig(r *config.ReportDefinition) error {
 		if r.PrivacyConfig != nil {
 			return fmt.Errorf("you shouldn't specify privacy config when select DE_IDENTIFICATION")
 		}
+		return nil
 	case config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY:
 		if r.PrivacyConfig != nil {
 			switch op := r.PrivacyConfig.(type) {
@@ -565,7 +571,7 @@ func validatePrivacyMechanismAndConfig(r *config.ReportDefinition) error {
 		return fmt.Errorf("you should specify shuffled_dp privacy config  when select SHUFFLED_DIFFERENTIAL_PRIVACY")
 	}
 
-	return nil
+	return fmt.Errorf("you must specify supported privacy mechanism")
 }
 
 func validateShuffledDpConfig(c *config.ReportDefinition_ShuffledDifferentialPrivacyConfig) error {
@@ -583,6 +589,28 @@ func validateShuffledDpConfig(c *config.ReportDefinition_ShuffledDifferentialPri
 
 	if c.PoissonMean <= 0.0 {
 		return fmt.Errorf("poisson_mean must be set and should not be negative")
+	}
+
+	return nil
+}
+
+func validateOldAndNewPrivacyFieldsAreEquivalent(r *config.ReportDefinition) error {
+	switch r.PrivacyLevel {
+	case config.ReportDefinition_NO_ADDED_PRIVACY:
+		if r.PrivacyMechanism != config.ReportDefinition_DE_IDENTIFICATION {
+			return fmt.Errorf("privacy_level and privacy_mechanism don't match")
+		}
+		break
+	default:
+		if r.PrivacyMechanism != config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY {
+			return fmt.Errorf("privacy_level and privacy_mechanism don't match")
+		}
+		if r.PoissonMean != r.GetShuffledDp().PoissonMean {
+			return fmt.Errorf("poisson_mean in the shuffled_dp_config doesn't match poisson_mean in the report")
+		}
+		if r.ReportingThreshold != r.GetShuffledDp().ReportingThreshold {
+			return fmt.Errorf("reporting_threshold in the shuffled_dp_config doesn't match reporting_threshold in the report")
+		}
 	}
 
 	return nil

@@ -1,11 +1,12 @@
 package config_validator
 
 import (
-	"config"
-	"config_parser"
 	"fmt"
 	"testing"
 	"time"
+
+	"config"
+	"config_parser"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -87,6 +88,7 @@ func TestValidateProjectConfigDatasWithDeletedCustomerIds(t *testing.T) {
 						Id:                     10,
 						ReportType:             config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 						PrivacyLevel:           config.ReportDefinition_NO_ADDED_PRIVACY,
+						PrivacyMechanism:       config.ReportDefinition_DE_IDENTIFICATION,
 						SystemProfileSelection: config.SystemProfileSelectionPolicy_REPORT_ALL,
 					},
 					{
@@ -94,6 +96,7 @@ func TestValidateProjectConfigDatasWithDeletedCustomerIds(t *testing.T) {
 						Id:                     20,
 						ReportType:             config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
 						PrivacyLevel:           config.ReportDefinition_NO_ADDED_PRIVACY,
+						PrivacyMechanism:       config.ReportDefinition_DE_IDENTIFICATION,
 						SystemProfileSelection: config.SystemProfileSelectionPolicy_REPORT_ALL,
 					},
 				},
@@ -155,6 +158,7 @@ func TestValidateProjectConfigDatasWithReusedDeletedCustomerIds(t *testing.T) {
 						Id:                     10,
 						ReportType:             config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 						PrivacyLevel:           config.ReportDefinition_NO_ADDED_PRIVACY,
+						PrivacyMechanism:       config.ReportDefinition_DE_IDENTIFICATION,
 						SystemProfileSelection: config.SystemProfileSelectionPolicy_REPORT_ALL,
 					},
 					{
@@ -162,6 +166,7 @@ func TestValidateProjectConfigDatasWithReusedDeletedCustomerIds(t *testing.T) {
 						Id:                     20,
 						ReportType:             config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
 						PrivacyLevel:           config.ReportDefinition_NO_ADDED_PRIVACY,
+						PrivacyMechanism:       config.ReportDefinition_DE_IDENTIFICATION,
 						SystemProfileSelection: config.SystemProfileSelectionPolicy_REPORT_ALL,
 					},
 				},
