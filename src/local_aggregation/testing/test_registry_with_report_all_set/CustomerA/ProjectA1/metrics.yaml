@@ -15,3 +15,4 @@ metric_definitions:
         privacy_level: NO_ADDED_PRIVACY
         event_vector_buffer_max: 100
         system_profile_field: [SYSTEM_VERSION]
+        privacy_mechanism: DE_IDENTIFICATION

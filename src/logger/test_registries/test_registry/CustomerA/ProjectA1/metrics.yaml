@@ -124,6 +124,7 @@ metric_definitions:
         event_vector_buffer_max: 100
         system_profile_field: [OS, SYSTEM_VERSION]
         system_profile_selection: SELECT_LAST
+        privacy_mechanism: DE_IDENTIFICATION
     meta_data:
       expiration_date: "2021/01/01"
       max_release_stage: GA
