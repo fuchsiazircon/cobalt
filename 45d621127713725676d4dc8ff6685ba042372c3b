@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c1eea6_afc322fe",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-09-22T12:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab56ce1e_257d35d9",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "45d621127713725676d4dc8ff6685ba042372c3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e9ebecd_69b8aab5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-22T01:21:56Z",
       "side": 1,
       "message": "Revert this change.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "45d621127713725676d4dc8ff6685ba042372c3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655e9568_a4b4be10",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-09-22T12:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9ebecd_69b8aab5",
       "range": {
         "startLine": 12,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6284d6_3a398c23",
+        "filename": "src/bin/config_parser/src/config_validator/validator_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-09-22T12:53:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "db893601_6e727606",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "45d621127713725676d4dc8ff6685ba042372c3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d15cf3c_15984934",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-22T01:21:56Z",
       "side": 1,
       "message": "I think there\u0027s a few more test registries that should be updated. They\u0027re probably not failing the tests, due to the validation being turned off, but you will have a hard time removing the old fields until you update them. I think it would be better to fix them in this CL. They should all be findable using this search:\n\nhttps://cs.opensource.google/search?q\u003dfile:third_party%2Fcobalt%2F.*%5C.yaml%20-file:third_party%2Fcobalt%2Fthird_party%2F%20privacy_level\u0026ss\u003dfuchsia%2Ffuchsia",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "45d621127713725676d4dc8ff6685ba042372c3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f19699f_9e091f74",
+        "filename": "src/local_aggregation/testing/test_registry_with_report_all_set/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2023-09-22T12:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d15cf3c_15984934",
       "range": {
         "startLine": 16,
         "startChar": 27,
