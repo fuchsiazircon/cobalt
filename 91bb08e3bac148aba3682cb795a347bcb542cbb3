@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab23ebf_a276a074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-22T18:25:23Z",
+      "side": 1,
+      "message": "Also please run go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl to make sure the change will work internally.",
+      "revId": "91bb08e3bac148aba3682cb795a347bcb542cbb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

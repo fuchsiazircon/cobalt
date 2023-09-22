@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9682422_ffd8a80b",
+        "filename": "src/bin/config_parser/src/config_validator/validator_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-22T18:25:23Z",
+      "side": 1,
+      "message": "These changes all still exist. Where are they coming from? Are they the result of auto-formatting? I see fxr/920674 updated the go version, so I guess it\u0027s possible the auto-formatter changed.",
+      "parentUuid": "2a6284d6_3a398c23",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "45d621127713725676d4dc8ff6685ba042372c3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d15cf3c_15984934",
         "filename": "src/local_aggregation/testing/test_registry_with_report_all_set/CustomerA/ProjectA1/metrics.yaml",
         "patchSetId": 6
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4d15cf3c_15984934",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "45d621127713725676d4dc8ff6685ba042372c3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba74c1c_be85c037",
+        "filename": "src/local_aggregation/testing/test_registry_with_report_all_set/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-09-22T18:25:23Z",
+      "side": 1,
+      "message": "Also this one?\n\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/logger/test_registries/test_registry/CustomerA/ProjectA1/metrics.yaml;drc\u003da54bbcd06cb818890e0f6538d43976ef5f939363;l\u003d123",
+      "parentUuid": "0f19699f_9e091f74",
       "range": {
         "startLine": 16,
         "startChar": 27,
