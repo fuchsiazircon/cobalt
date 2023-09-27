@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24739d41_28873b9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-27T01:42:13Z",
+      "side": 1,
+      "message": "Rolling the updated projects.yaml format CL, so that I can start removing the legacy code from the registry parser.",
+      "revId": "bfb0277a9b503409e7c6017b36622f820139034c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
