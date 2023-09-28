@@ -43,7 +43,9 @@ func (r *memConfigReader) SetProject(customerName string, projectName string, ya
 	r.projects[key] = yaml
 }
 
+// STEVE: CHANGE HERE
 const customersYaml = `
+customers:
 - customer_name: fuchsia
   customer_id: 1
   projects:
