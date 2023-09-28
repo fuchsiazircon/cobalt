@@ -16,6 +16,23 @@
       "message": "The CL passed the test roll in cl/569279789.  This CL only removes the legacy support.  There likely are some more optimizations/improvements that can be made to the parser with that code removed, but I think separate bugs and CLs should be filed for any further improvements.\n\nAlso to note, in this CL I also slightly modified a few test expectations to not use yoda-style comparisons, as when those expectations failed in an earlier iteration of the CL, it was more confusing trying to understand the test failure output when it was Yoda style (and it\u0027s also mentioned in the internal style guide to avoid Yoda style).",
       "revId": "c74a287c41c00c7c22af2eb4a74222dd8425fe20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530ec1f2_bff1eca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2023-09-28T23:22:41Z",
+      "side": 1,
+      "message": "I think presubmits are broken, because part of the CQ presubmit checks out the registry\u0027s parent CL, in order to run the registry change validator against the changes between two CLs.  The last CL in the registry right now is the CL that updated the registry format, so the parent CL is still in the legacy format, so this CL fails to parse that CL and fails the presubmit.  There doesn\u0027t seem to be any registry CLs currently in flight, so I created a typo fix CL in https://fxrev.dev/923899, which after it gets rolled, should I think allow this CL to pass presubmits.",
+      "revId": "c74a287c41c00c7c22af2eb4a74222dd8425fe20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
