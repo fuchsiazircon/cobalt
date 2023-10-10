@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeab81bb_8cb83bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-10-10T19:33:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4d6ed4f0_70f11694",
+      "revId": "1a16c2d3f1fd2f89e96e105748084997612f2d26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e20474d7_44facae3",
@@ -41,6 +59,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dcac6d_60b96fcc",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-10-10T19:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20474d7_44facae3",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "1a16c2d3f1fd2f89e96e105748084997612f2d26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1626762_533dec3c",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-10T17:57:24Z",
       "side": 1,
       "message": "Why not change the callers in this repo to use the new method? Like this one:\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/bin/config_parser/src/source_generator/source_outputter.go;drc\u003d044b1f7301cc805f843e852e854a9c0534396139;l\u003d468",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 30
+      },
+      "revId": "1a16c2d3f1fd2f89e96e105748084997612f2d26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe3d5b5_096d9d45",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-10-10T19:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1626762_533dec3c",
       "range": {
         "startLine": 216,
         "startChar": 5,
