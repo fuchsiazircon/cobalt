@@ -16,6 +16,23 @@
       "message": "Seems this breaks the Fuchsia build. Maybe try testing this in a Fuchsia checkout to see what can be done to fix it.\n\nAlso, make sure to check go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
       "revId": "f6abf94571938b29c026e348cd6663f9d220a0b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9e4096_322b58f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-10-18T16:59:35Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "f6abf94571938b29c026e348cd6663f9d220a0b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
