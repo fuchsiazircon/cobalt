@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "15e5d1f5488dc8b12f36e1d92a343dd6e216b8b0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f25b98_f021a11d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-10-24T18:00:09Z",
+      "side": 1,
+      "message": "Please test that this rolls: go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
+      "revId": "15e5d1f5488dc8b12f36e1d92a343dd6e216b8b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87c1cd3_8a63db6a",
+        "filename": "cobaltb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-10-24T18:00:09Z",
+      "side": 1,
+      "message": "Why is this commented out?",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 70
+      },
+      "revId": "15e5d1f5488dc8b12f36e1d92a343dd6e216b8b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e292179_3ae69b75",
+        "filename": "src/bin/config_parser/src/privacy/privacy_encoding_params.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-10-24T18:00:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "15e5d1f5488dc8b12f36e1d92a343dd6e216b8b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ad9aa0_b9692a4b",
+        "filename": "src/bin/config_parser/src/privacy/privacy_encoding_params.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-10-24T18:00:09Z",
+      "side": 1,
+      "message": "Why is this struct kept, and what is this field used for?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "15e5d1f5488dc8b12f36e1d92a343dd6e216b8b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
