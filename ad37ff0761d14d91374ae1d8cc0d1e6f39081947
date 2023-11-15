@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68ba72e_e7b3de9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-15T00:11:56Z",
+      "side": 1,
+      "message": "ptal\n\nI am still working on testing, but I could you take a look at the implementation?",
+      "revId": "ad37ff0761d14d91374ae1d8cc0d1e6f39081947",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
