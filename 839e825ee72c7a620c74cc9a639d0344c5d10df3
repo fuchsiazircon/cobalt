@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5c2c75_c1aa998f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Thanks, and sorry for the delay in my reply.",
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db10f151_1e858e7f",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "I think the implementation below is essentially same as that in the `distuv` package. Is there a reason to not use the `distuv` package directly? If so, maybe it makes sense to add a reference to the `distuv` source (https://github.com/gonum/gonum/blob/v0.14.0/stat/distuv/poisson.go) ?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f047236_9476d83c",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Should there be special cases included for `x \u003c 0` or `x` not an integer?\n\nSee the corresponding source in `distuv` package, which seems to follow a similar outline: https://github.com/gonum/gonum/blob/v0.14.0/stat/distuv/poisson.go#L46",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ce9e06_17b9494b",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Nit: Should there be some additional documentation explaining what this means?\n\nFor convenience, I am pasting the documentation from elsewhere, in case you would like to reuse it. Feel free to rephrase it.\n\n```\n// The Poisson mechanism for computing a scalar-valued function f simply outputs\n// the sum of the true value of the function and a noise drawn from the Poisson\n// distribution. Recall that the Poisson distribution with parameter p has\n// probability density function exp(-p) * p^x / x! at x for any non-negative\n// integer x. We only consider f with sensitivity 1 for classes defined here.\n//\n// The privacy loss distribution of the Poisson mechanism w.r.t. adding one is\n// equivalent to the privacy loss distribution between the Poisson distribution\n// and the same distribution shifted by +1. Specifically, the privacy loss\n// distribution is generated as follows: first pick x according to the Poisson\n// distribution and, let the privacy loss be ln(PDF(x) / PDF(x - 1)), which\n// is equal to ln(p / x).\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 79
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f107792a_d80eb4d7",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "`lower` should be at least `1`. So maybe replacing this with `math.Max(1, findBoundary(...))` works?",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc01b6fc_8c974ff3",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "For numerically stability, would it make sense to have a separate method for `1 - dist.cdf(x)`?\n\nMaybe something like (`sf` \u003d \"survival function\"):\n\n```\nfunc (d poissonDist) sf(x float64) float64 {\n\tif x \u003c 0 {\n\t\treturn 1\n\t}\n\n\treturn mathext.GammaIncReg(math.Floor(x+1), d.lambda)\n}\n```\nSince `mathext.GammaIncReg` is precisely `1 - mathext.GammaIncRegComp`, but maybe is more numerically stable. WDYT?",
+      "range": {
+        "startLine": 75,
+        "startChar": 58,
+        "endLine": 75,
+        "endChar": 73
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9021e2c9_af966d51",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "This should be `1 - dist.cdf(upper)` (or `dist.sf(upper)` if we define such a thing).",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab99439_27cc5983",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Nit: Should there be some additional documentation explaining what this means?\n\nFor convenience, I am pasting the documentation from elsewhere, in case you would like to reuse it. Feel free to rephrase it.\n\n```\n// The Poisson mechanism for computing a scalar-valued function f simply outputs\n// the sum of the true value of the function and a noise drawn from the Poisson\n// distribution. Recall that the Poisson distribution with parameter p has\n// probability density function exp(-p) * p^x / x! at x for any non-negative\n// integer x. We only consider f with sensitivity 1 for classes defined here.\n//\n// The privacy loss distribution of the Poisson mechanism w.r.t. removing one is\n// equivalent to the privacy loss distribution between the Poisson distribution\n// and the same distribution shifted by -1. Specifically, the privacy loss\n// distribution is generated as follows: first pick x according to the Poisson\n// distribution. Then, let the privacy loss be ln(PDF(x) / PDF(x + 1)), which\n// is equal to ln((x + 1) / p).\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 81
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480bbd28_d104cafd",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Here also, we require that `lower` is at least `1`, but this automatically holds because `dist.cdf(1 - 2) \u003d 0` which is `\u003c\u003d truncation / 2`. So we don\u0027t need a `math.Max`.",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac1b7c8_b813506d",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "From before, should we define something like `dist.sf`?",
+      "range": {
+        "startLine": 110,
+        "startChar": 58,
+        "endLine": 110,
+        "endChar": 75
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9d99bc_3e0ced7f",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Use `dist.sf` if we define something like that.",
+      "range": {
+        "startLine": 130,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37953d41_855bade3",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Not sure if this was intentional, but `10e-6` is actually `10^{-5}`. Maybe use `1e-5`, and similarly `1e-15`, to avoid confusion ?",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8842e58_f3047cf8",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Should there be a similar test comparing `goldCdf` and `gotCdf` ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec2620b_430c6a19",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Should this be named `TestFindBoundary` since it is testing `findBoundary`?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ca6665_098670f0",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Can we add some tests for `newPoissonAddPld` and `newPoissonRemovePld` to verify that it is indeed computing the correct PLDs?\n\n(I should have some python code somewhere to generate such test cases. Please let me know if you would like me to point you to the same.)",
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854bfa13_a3299254",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2023-11-20T04:04:25Z",
+      "side": 1,
+      "message": "Following my comment in `poisson.go`, it might be better to use `1e-5` and `1e-15` just for clarity.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
