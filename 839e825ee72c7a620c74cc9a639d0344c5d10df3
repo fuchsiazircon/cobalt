@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0babce4_030366b7",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "They need another third party dependency to do the random number generation. Since we don\u0027t need it, I\u0027d rather avoid taking that on.",
+      "parentUuid": "db10f151_1e858e7f",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f047236_9476d83c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-20T04:04:25Z",
       "side": 1,
       "message": "Should there be special cases included for `x \u003c 0` or `x` not an integer?\n\nSee the corresponding source in `distuv` package, which seems to follow a similar outline: https://github.com/gonum/gonum/blob/v0.14.0/stat/distuv/poisson.go#L46",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a835aa_86ed317e",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f047236_9476d83c",
       "range": {
         "startLine": 35,
         "startChar": 21,
@@ -87,6 +135,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75007baa_f8b94715",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ce9e06_17b9494b",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 79
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f107792a_d80eb4d7",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-11-20T04:04:25Z",
       "side": 1,
       "message": "`lower` should be at least `1`. So maybe replacing this with `math.Max(1, findBoundary(...))` works?",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4dd4248_0a352938",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f107792a_d80eb4d7",
       "range": {
         "startLine": 74,
         "startChar": 7,
@@ -133,6 +229,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f19849_0e40875e",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc01b6fc_8c974ff3",
+      "range": {
+        "startLine": 75,
+        "startChar": 58,
+        "endLine": 75,
+        "endChar": 73
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9021e2c9_af966d51",
@@ -156,6 +276,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd6f6e4_a1cbdca2",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9021e2c9_af966d51",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab99439_27cc5983",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-11-20T04:04:25Z",
       "side": 1,
       "message": "Nit: Should there be some additional documentation explaining what this means?\n\nFor convenience, I am pasting the documentation from elsewhere, in case you would like to reuse it. Feel free to rephrase it.\n\n```\n// The Poisson mechanism for computing a scalar-valued function f simply outputs\n// the sum of the true value of the function and a noise drawn from the Poisson\n// distribution. Recall that the Poisson distribution with parameter p has\n// probability density function exp(-p) * p^x / x! at x for any non-negative\n// integer x. We only consider f with sensitivity 1 for classes defined here.\n//\n// The privacy loss distribution of the Poisson mechanism w.r.t. removing one is\n// equivalent to the privacy loss distribution between the Poisson distribution\n// and the same distribution shifted by -1. Specifically, the privacy loss\n// distribution is generated as follows: first pick x according to the Poisson\n// distribution. Then, let the privacy loss be ln(PDF(x) / PDF(x + 1)), which\n// is equal to ln((x + 1) / p).\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 81
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0a35a4_7158042a",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab99439_27cc5983",
       "range": {
         "startLine": 106,
         "startChar": 0,
@@ -225,6 +393,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61a51d7_177548e3",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac1b7c8_b813506d",
+      "range": {
+        "startLine": 110,
+        "startChar": 58,
+        "endLine": 110,
+        "endChar": 75
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9d99bc_3e0ced7f",
@@ -238,6 +430,30 @@
       "writtenOn": "2023-11-20T04:04:25Z",
       "side": 1,
       "message": "Use `dist.sf` if we define something like that.",
+      "range": {
+        "startLine": 130,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8fbfd9_9840c051",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa9d99bc_3e0ced7f",
       "range": {
         "startLine": 130,
         "startChar": 17,
@@ -271,6 +487,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8830db_08b01ada",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37953d41_855bade3",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8842e58_f3047cf8",
@@ -294,6 +534,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7905c2bc_5ff96ea6",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8842e58_f3047cf8",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec2620b_430c6a19",
@@ -307,6 +571,30 @@
       "writtenOn": "2023-11-20T04:04:25Z",
       "side": 1,
       "message": "Should this be named `TestFindBoundary` since it is testing `findBoundary`?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47271ded_e6e307bd",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec2620b_430c6a19",
       "range": {
         "startLine": 56,
         "startChar": 5,
@@ -347,6 +635,30 @@
       "writtenOn": "2023-11-20T04:04:25Z",
       "side": 1,
       "message": "Following my comment in `poisson.go`, it might be better to use `1e-5` and `1e-15` just for clarity.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "839e825ee72c7a620c74cc9a639d0344c5d10df3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daf9eb1_3b3bca8e",
+        "filename": "src/bin/config_parser/src/privacy/poisson_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-11-28T06:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854bfa13_a3299254",
       "range": {
         "startLine": 67,
         "startChar": 2,
