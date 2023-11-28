@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91577c47_7a2fdb12",
+        "filename": "METADATA.textproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 29352
+      },
+      "writtenOn": "2023-11-28T17:12:25Z",
+      "side": 1,
+      "message": "1352589\n\nthis is the so-called \"Cobalt Core\" repo so might as well use the sub-component",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "9edfad7aebd47cf128e00b3c8271066e31c61ed9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
