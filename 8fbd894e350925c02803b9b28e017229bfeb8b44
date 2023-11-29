@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce262435_d53204af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-11-29T02:18:37Z",
+      "side": 1,
+      "message": "Please test this will roll internally successfully before submitting: go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
+      "revId": "8fbd894e350925c02803b9b28e017229bfeb8b44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
