@@ -16,6 +16,24 @@
       "message": "Please test this will roll internally successfully before submitting: go/tq-cobalt-copybara#testing-a-dangerous-gerrit-cl",
       "revId": "8fbd894e350925c02803b9b28e017229bfeb8b44",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d36a46_291041b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-11-29T02:25:55Z",
+      "side": 1,
+      "message": "Done and added a line to the commit message stating this",
+      "parentUuid": "ce262435_d53204af",
+      "revId": "8fbd894e350925c02803b9b28e017229bfeb8b44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
