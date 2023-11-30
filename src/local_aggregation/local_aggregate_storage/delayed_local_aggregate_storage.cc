@@ -76,8 +76,18 @@ void DelayedLocalAggregateStorage::DeleteData() {
   aggregates_.clear_deprecated_by_customer_id();
   aggregates_.clear_metric_aggregates();
   aggregates_.clear_filtered_system_profiles();
-  state_.lock()->data_modified = true;
-  WaitUntilSave(writeback_frequency_ * 2);
+
+  // Save the changes on this thread to avoid complications from waking up the Run() thread to do
+  // the saving. This thread is already holding a lock on data_mutex_, so the Run() thread would
+  // need to somehow avoid trying to also lock data_mutex_.
+  auto locked_state = state_.lock();
+  locked_state->data_save_start_notifier.notify_all();
+  if (const Status status = proto_store_.Write(aggregates_); !status.ok()) {
+    LOG(WARNING) << "Failed to snapshot GlobalAggregates to disk: " << status;
+  }
+
+  locked_state->data_save_notifier.notify_all();
+  locked_state->data_modified = false;
 }
 
 void DelayedLocalAggregateStorage::MigrateStoreStructure() {
