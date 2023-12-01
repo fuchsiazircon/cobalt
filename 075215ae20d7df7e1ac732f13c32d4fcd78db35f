@@ -22,6 +22,30 @@
       },
       "revId": "075215ae20d7df7e1ac732f13c32d4fcd78db35f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d9f16f_4524e66f",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-12-01T23:50:52Z",
+      "side": 1,
+      "message": "I think it\u0027s only used in tests, but I think it might be needed for tests. That\u0027s why I didn\u0027t ask for it to be removed.",
+      "parentUuid": "557fca9a_b17df591",
+      "range": {
+        "startLine": 176,
+        "startChar": 35,
+        "endLine": 176,
+        "endChar": 48
+      },
+      "revId": "075215ae20d7df7e1ac732f13c32d4fcd78db35f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
