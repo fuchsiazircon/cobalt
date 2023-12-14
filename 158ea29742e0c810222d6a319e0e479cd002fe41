@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50869eee_1f446158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2023-12-14T17:57:58Z",
+      "side": 1,
+      "message": "Can you add the dependency on absl to the build rule just to be explicit?",
+      "revId": "158ea29742e0c810222d6a319e0e479cd002fe41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
