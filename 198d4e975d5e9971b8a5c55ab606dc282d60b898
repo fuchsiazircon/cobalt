@@ -50,6 +50,63 @@
       "message": "Thanks! LGTM.",
       "revId": "198d4e975d5e9971b8a5c55ab606dc282d60b898",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ac9c7d_131c5fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-12-18T21:18:51Z",
+      "side": 1,
+      "message": "LGTM w/o context on privacy",
+      "revId": "198d4e975d5e9971b8a5c55ab606dc282d60b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf783a3_6eaac31e",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-12-18T21:18:51Z",
+      "side": 1,
+      "message": "nit: period at the end of the sentence",
+      "range": {
+        "startLine": 25,
+        "startChar": 65,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "198d4e975d5e9971b8a5c55ab606dc282d60b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3e5011_6dcd5d65",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-12-18T21:18:51Z",
+      "side": 1,
+      "message": "Line width (I think)",
+      "revId": "198d4e975d5e9971b8a5c55ab606dc282d60b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
