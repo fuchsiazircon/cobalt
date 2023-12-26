@@ -5,6 +5,8 @@
 #ifndef COBALT_SRC_LOGGING_H_
 #define COBALT_SRC_LOGGING_H_
 
+#include <thread>
+
 #ifdef HAVE_GLOG
 #include <glog/logging.h>
 
@@ -13,6 +15,12 @@
     google::InitGoogleLogging(val);        \
     google::InstallFailureSignalHandler(); \
   }
+
+namespace cobalt {
+
+void NameThread(const char* name, std::thread& thread);
+
+}  // namespace cobalt
 
 #elif defined(__Fuchsia__)
 #include <lib/syslog/cpp/macros.h>
@@ -38,6 +46,12 @@
 #define DCHECK_LT(val1, val2) FX_DCHECK((val1 < val2))
 #define DCHECK_GE(val1, val2) FX_DCHECK((val1 >= val2))
 #define DCHECK_GT(val1, val2) FX_DCHECK((val1 > val2))
+
+namespace cobalt {
+
+void NameThread(const char* name, std::thread& thread);
+
+}  // namespace cobalt
 #else
 #error "Either HAVE_GLOG or __Fuchsia__ must be defined"
 #endif
