@@ -4,6 +4,10 @@
 
 #include "src/uploader/shipping_manager.h"
 
+#include <zircon/syscalls.h>
+#include <zircon/syscalls/object.h>
+#include <zircon/threads.h>
+
 #include <mutex>
 #include <utility>
 
@@ -71,6 +75,12 @@ void ShippingManager::Start() {
 
   std::thread t([this] { this->Run(); });
   worker_thread_ = std::move(t);
+
+#ifdef __Fuchsia__
+  const char* thread_name = "upload-thread";
+  zx_handle_t thread_handle = native_thread_get_zx_handle(worker_thread_.native_handle());
+  zx_object_set_property(thread_handle, ZX_PROP_NAME, thread_name, strlen(thread_name));
+#endif  // __Fuchsia__
 }
 
 void ShippingManager::NotifyObservationsAdded() {
