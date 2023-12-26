@@ -4,6 +4,12 @@
 
 #include "src/local_aggregation/observation_generator.h"
 
+#ifdef __Fuchsia__
+#include <zircon/syscalls.h>
+#include <zircon/syscalls/object.h>
+#include <zircon/threads.h>
+#endif  // __Fuchsia__
+
 #include <chrono>
 #include <map>
 #include <optional>
@@ -61,6 +67,12 @@ void ObservationGenerator::Start(util::SystemClockInterface* clock) {
   locked->shut_down = false;
   LOG(INFO) << "Starting ObservationGenerator Worker Thread";
   worker_thread_ = std::thread([this, clock]() mutable { this->Run(clock); });
+
+#ifdef __Fuchsia__
+  const char* thread_name = "observation-generation-thread";
+  zx_handle_t thread_handle = native_thread_get_zx_handle(worker_thread_.native_handle());
+  zx_object_set_property(thread_handle, ZX_PROP_NAME, thread_name, strlen(thread_name));
+#endif  // __Fuchsia__
 }
 
 void ObservationGenerator::ShutDown() {
