@@ -71,6 +71,7 @@ void ShippingManager::Start() {
 
   std::thread t([this] { this->Run(); });
   worker_thread_ = std::move(t);
+  NAME_THREAD(worker_thread_, "upload-thread");
 }
 
 void ShippingManager::NotifyObservationsAdded() {

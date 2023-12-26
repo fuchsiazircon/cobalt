@@ -14,8 +14,13 @@
     google::InstallFailureSignalHandler(); \
   }
 
+#define NAME_THREAD(thread, name)
+
 #elif defined(__Fuchsia__)
 #include <lib/syslog/cpp/macros.h>
+#include <zircon/syscalls.h>
+#include <zircon/syscalls/object.h>
+#include <zircon/threads.h>
 
 #define INIT_LOGGING(val)
 
@@ -38,6 +43,10 @@
 #define DCHECK_LT(val1, val2) FX_DCHECK((val1 < val2))
 #define DCHECK_GE(val1, val2) FX_DCHECK((val1 >= val2))
 #define DCHECK_GT(val1, val2) FX_DCHECK((val1 > val2))
+
+#define NAME_THREAD(thread, name)                                                  \
+  zx_handle_t thread_handle = native_thread_get_zx_handle(thread.native_handle()); \
+  zx_object_set_property(thread_handle, ZX_PROP_NAME, name, strlen(name));
 #else
 #error "Either HAVE_GLOG or __Fuchsia__ must be defined"
 #endif

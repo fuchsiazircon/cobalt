@@ -13,6 +13,7 @@
 #include "src/logger/internal_metrics.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
+#include "src/logging.h"
 #include "src/public/lib/registry_identifiers.h"
 #include "src/public/lib/status.h"
 #include "src/public/lib/statusor/statusor.h"
@@ -42,6 +43,7 @@ DelayedLocalAggregateStorage::DelayedLocalAggregateStorage(
 
   std::thread t([this] { this->Run(); });
   writeback_thread_ = std::move(t);
+  NAME_THREAD(writeback_thread_, "writeback-thread");
 }
 
 DelayedLocalAggregateStorage::~DelayedLocalAggregateStorage() {
