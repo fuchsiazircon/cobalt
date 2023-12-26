@@ -21,13 +21,21 @@ group("tests") {
 }
 
 source_set("logging") {
-  sources = [ "logging.h" ]
+  sources = [
+    "logging.cc",
+    "logging.h",
+  ]
 
   if (is_fuchsia_tree) {
     public_deps = [ "//sdk/lib/syslog/cpp" ]
   } else {
     public_deps = [ "//third_party/glog" ]
   }
+
+  include_dirs = [
+    "$cobalt_root",
+    "$root_gen_dir/third_party/cobalt",
+  ]
 }
 
 source_set("tracing") {

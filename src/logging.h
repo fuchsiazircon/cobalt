@@ -5,6 +5,14 @@
 #ifndef COBALT_SRC_LOGGING_H_
 #define COBALT_SRC_LOGGING_H_
 
+#include <thread>
+
+namespace cobalt {
+
+void NameThread(const char* name, std::thread& thread);
+
+}  // namespace cobalt
+
 #ifdef HAVE_GLOG
 #include <glog/logging.h>
 
