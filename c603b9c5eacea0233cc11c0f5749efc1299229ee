@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d9e35f_594dc146",
+        "filename": "src/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-12-27T22:14:08Z",
+      "side": 1,
+      "message": "This macro is implemented as a compound statement and should be turned into a single statement with a do-while, like \n\n```\ndo {\n    /* rename thread */\n} while (false)\n```\n\nThis is sharp edge of the fact that macros are literal text replacement and without  the wrapping we could unintentionally have part of the statement execute when we intend for all lines to be executed. You can see more on this from here https://stackoverflow.com/questions/154136/why-use-apparently-meaningless-do-while-and-if-else-statements-in-macros\n\nAlso, a more C++ alternative could be a plain function, like\n\n```\n# src/thread.h\n\nvoid NameThread(std::string_view name, std::thread\u0026 thread);\n\n# src/thread.cc\n\nvoid NameThread(...) {\n#ifdef __Fuchsia__\n    /* rename thread */\n#endif   \n}\n```",
+      "revId": "c603b9c5eacea0233cc11c0f5749efc1299229ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
