@@ -34,6 +34,24 @@
       "parentUuid": "9f126fa1_63cfa7e9",
       "revId": "c5b4e1586c4027c87728a1d44d439510becd0fae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b953b8d_fe427e08",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-12-27T18:15:45Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any need to add support for other OSes, but you can just move this to a common location. For example, see src/logging.h and src/tracing.h. Following the pattern of those, you could create a macro NAME_THREAD that on Fuchsia does what you\u0027re doing now, and when not __Fuchsia__ is a no-op. Since the naming of threads is essentially for logging/debugging purposes, you could add it to src/logging.h. Adding a new file for this use case is also fine.",
+      "parentUuid": "bd468b54_ed127249",
+      "revId": "c5b4e1586c4027c87728a1d44d439510becd0fae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
