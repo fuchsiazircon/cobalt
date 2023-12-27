@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f126fa1_63cfa7e9",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-12-27T10:57:15Z",
+      "side": 1,
+      "message": "Can this be put into a platform independent function with platform dependent implementations without too much extra effort? Cobalt core tries to avoid platform specific code in most of its code and a utility function would help keep that the case.",
+      "revId": "c5b4e1586c4027c87728a1d44d439510becd0fae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
