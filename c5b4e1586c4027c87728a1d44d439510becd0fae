@@ -52,6 +52,24 @@
       "parentUuid": "bd468b54_ed127249",
       "revId": "c5b4e1586c4027c87728a1d44d439510becd0fae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d98e292_061b9652",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2023-12-27T21:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b953b8d_fe427e08",
+      "revId": "c5b4e1586c4027c87728a1d44d439510becd0fae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
