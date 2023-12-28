@@ -22,6 +22,30 @@
       },
       "revId": "173f09785e29b8d8479843e778fdcfab89755047",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f382508_5e67f389",
+        "filename": "src/logging.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2023-12-28T18:15:55Z",
+      "side": 1,
+      "message": "Switched to `const std::string\u0026` with `.c_str()` and `.size()` because `zx_object_set_property` requires null terminated strings",
+      "parentUuid": "18d7b443_df8b950e",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "173f09785e29b8d8479843e778fdcfab89755047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
