@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d7b443_df8b950e",
+        "filename": "src/logging.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2023-12-28T17:22:10Z",
+      "side": 1,
+      "message": "nit: Passing a pointer to characters is not super common when a string is needed. Prefer to make this an `std::string_view` if a null-terminated string isn\u0027t needed or `const std::string\u0026` if one is and use `.data` and `.size` in the implementation.",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "173f09785e29b8d8479843e778fdcfab89755047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
