@@ -65,6 +65,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5567bc_c9863b28",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-12-28T22:46:40Z",
+      "side": 1,
+      "message": "No, that\u0027s fine. I wasn\u0027t sure, which is why I asked the question.",
+      "parentUuid": "d669442c_59a4dc5a",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "573be80e_1991b27b",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Technically should have already been there if we\u0027re following include-what-you-use so I left it in. Happy to take it out if you want to keep the CL scoped",
       "parentUuid": "573be80e_1991b27b",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5b0cc4_8e4e5d91",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-12-28T22:46:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d51bcb6d_bc75729f",
       "range": {
         "startLine": 21,
         "startChar": 10,
