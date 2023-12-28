@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f900862_2ede30a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2023-12-28T20:14:39Z",
+      "side": 1,
+      "message": "After offline discussion we decided to put `NameThread` in a separate file. This avoids copybara issues and IMO ended up being a cleaner solution anyway.\n\nCameron and Alex, I\u0027ll wait a bit to submit this in case you want to take another look.",
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
