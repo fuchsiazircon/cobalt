@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d669442c_59a4dc5a",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2023-12-28T20:42:34Z",
+      "side": 1,
+      "message": "Technically should have already been there if we\u0027re following include-what-you-use so I left it in. Happy to take it out if you want to keep the CL scoped",
+      "parentUuid": "021d022c_bf1d6b48",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "573be80e_1991b27b",
         "filename": "src/local_aggregation/observation_generator.cc",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-28T20:39:46Z",
       "side": 1,
       "message": "No longer needed?",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51bcb6d_bc75729f",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2023-12-28T20:42:34Z",
+      "side": 1,
+      "message": "Technically should have already been there if we\u0027re following include-what-you-use so I left it in. Happy to take it out if you want to keep the CL scoped",
+      "parentUuid": "573be80e_1991b27b",
       "range": {
         "startLine": 21,
         "startChar": 10,
