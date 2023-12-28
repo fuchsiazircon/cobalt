@@ -16,6 +16,52 @@
       "message": "After offline discussion we decided to put `NameThread` in a separate file. This avoids copybara issues and IMO ended up being a cleaner solution anyway.\n\nCameron and Alex, I\u0027ll wait a bit to submit this in case you want to take another look.",
       "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021d022c_bf1d6b48",
+        "filename": "src/local_aggregation/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-12-28T20:39:46Z",
+      "side": 1,
+      "message": "No longer needed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573be80e_1991b27b",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2023-12-28T20:39:46Z",
+      "side": 1,
+      "message": "No longer needed?",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "3aba08994639a24effdee1949c63b47b3664d29d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
