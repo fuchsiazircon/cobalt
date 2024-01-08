@@ -1,12 +1,12 @@
 syntax = "proto2";
 
-package cobalt.clearcut_extensions;
+package cobalt.clearcut_protos;
 
 import "src/pb/encrypted_message.proto";
 import "src/lib/clearcut/clearcut.proto";
 
 message LogEventExtension {
-  extend cobalt.lib.clearcut.LogEvent {
+  extend cobalt.clearcut_protos.LogEvent {
     optional LogEventExtension ext = 66566376;
   }
 
