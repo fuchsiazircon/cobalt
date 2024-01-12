@@ -262,7 +262,7 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 		}
 	}
 
-	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+	if err := validatePrivacyMechanismAndConfig(m, r); err != nil {
 		reportErrors.addError("other", err)
 	}
 
@@ -583,7 +583,7 @@ func validateMaxCount(r *config.ReportDefinition) error {
 	return nil
 }
 
-func validatePrivacyMechanismAndConfig(r *config.ReportDefinition) error {
+func validatePrivacyMechanismAndConfig(m *config.MetricDefinition, r *config.ReportDefinition) error {
 	switch r.PrivacyMechanism {
 	case config.ReportDefinition_DE_IDENTIFICATION:
 		if r.PrivacyConfig != nil {
@@ -593,12 +593,29 @@ func validatePrivacyMechanismAndConfig(r *config.ReportDefinition) error {
 		if r.PrivacyConfig != nil {
 			switch op := r.PrivacyConfig.(type) {
 			case *config.ReportDefinition_ShuffledDp:
-				return validateShuffledDpConfig(op.ShuffledDp)
+				if err := validateShuffledDpConfig(op.ShuffledDp); err != nil {
+					return err
+				}
+
+				return validateShuffledDpReportPrivacy(m, r)
 			default:
 				return fmt.Errorf("you specified the wrong privacy config, you should specify shuffled_dp privacy config when select SHUFFLED_DIFFERENTIAL_PRIVACY")
 			}
 		}
 		return fmt.Errorf("you should specify shuffled_dp privacy config  when select SHUFFLED_DIFFERENTIAL_PRIVACY")
+	}
+
+	return nil
+}
+
+func validateShuffledDpReportPrivacy(m *config.MetricDefinition, r *config.ReportDefinition) error {
+	p, err := privacy.GetPrivacyParamsForReport(m, r)
+	if err != nil {
+		return err
+	}
+
+	if !p.IsValid() {
+		return fmt.Errorf(p.SuggestValid())
 	}
 
 	return nil
