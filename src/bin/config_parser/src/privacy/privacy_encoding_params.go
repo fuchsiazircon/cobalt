@@ -18,6 +18,27 @@ import (
 	"fmt"
 )
 
+func ValidateReportPrivacy(metric *config.MetricDefinition, report *config.ReportDefinition) error {
+	sparsity, err := getSparsityForReport(metric, report)
+	if err != nil {
+		return err
+	}
+
+	privacyConfig := report.PrivacyConfig.(*config.ReportDefinition_ShuffledDp).ShuffledDp
+
+	epsilon := privacyConfig.Epsilon
+	delta := privacyConfig.Delta
+	threshold := privacyConfig.ReportingThreshold
+	lambda := privacyConfig.PoissonMean * float64(threshold)
+
+	calc := NewPoissonParameterCalculator()
+
+	if !calc.IsPrivate(lambda, sparsity, epsilon, delta) {
+		return fmt.Errorf("the poisson_mean value is too low")
+	}
+	return nil
+}
+
 // Returns the number of valid integer values for |report|. For FleetwideOccurrenceCounts,
 // UniqueDeviceNumericStats, and HourlyValueNumericStats reports, this is the number of integers
 // in the range [|report.MinValue|, |report.MaxValue|] including both endpoints. For
