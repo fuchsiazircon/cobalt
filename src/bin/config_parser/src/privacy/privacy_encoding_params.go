@@ -18,6 +18,56 @@ import (
 	"fmt"
 )
 
+type PrivacyParams struct {
+	sparsity  uint64
+	epsilon   float64
+	delta     float64
+	lambda    float64
+	threshold uint32
+}
+
+func GetPrivacyParamsForReport(m *config.MetricDefinition, r *config.ReportDefinition) (params *PrivacyParams, err error) {
+	sparsity, err := getSparsityForReport(m, r)
+	if err != nil {
+		return
+	}
+
+	privacyConfig, ok := r.PrivacyConfig.(*config.ReportDefinition_ShuffledDp)
+	if !ok {
+		err = fmt.Errorf("Expected PrivacyConfig to be ShuffledDp, but instead got: %T", r.PrivacyConfig)
+	}
+	c := privacyConfig.ShuffledDp
+
+	params = &PrivacyParams{
+		sparsity:  sparsity,
+		epsilon:   c.Epsilon,
+		delta:     c.Delta,
+		lambda:    c.PoissonMean * float64(c.ReportingThreshold),
+		threshold: c.ReportingThreshold,
+	}
+	return
+}
+
+func (p PrivacyParams) IsValid() bool {
+	if p.lambda == 0 {
+		return false
+	}
+
+	calc := NewPoissonParameterCalculator()
+	return calc.IsPrivate(p.lambda, p.sparsity, p.epsilon, p.delta)
+}
+
+func (p PrivacyParams) SuggestValid() string {
+	calc := NewPoissonParameterCalculator()
+	pld, err := newPoissonPld(p.lambda, p.sparsity, calc.discretization, calc.truncation)
+	if err != nil {
+		return fmt.Sprintf("newPoissonPld: %v", err)
+	}
+
+	delta := pld.getDeltaForPrivacyLossDistribution(p.epsilon)
+	return fmt.Sprintf("poisson_mean is too small resulting in a delta of %v", delta)
+}
+
 // Returns the number of valid integer values for |report|. For FleetwideOccurrenceCounts,
 // UniqueDeviceNumericStats, and HourlyValueNumericStats reports, this is the number of integers
 // in the range [|report.MinValue|, |report.MaxValue|] including both endpoints. For
