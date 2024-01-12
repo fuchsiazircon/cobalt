@@ -926,17 +926,17 @@ func TestDeletedReportIds(t *testing.T) {
 func TestValidatePrivacyMechanismAndConfig(t *testing.T) {
 	// Default valid metric uses DEBUG max_release_stage.
 	r := makeValidReportWithType(config.ReportDefinition_UNIQUE_DEVICE_COUNTS)
-	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+	if err := validatePrivacyMechanismAndConfig(nil, r); err != nil {
 		t.Errorf("Rejected report with no privacy mechanism: %v", err)
 	}
 
 	r.PrivacyMechanism = config.ReportDefinition_DE_IDENTIFICATION
-	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+	if err := validatePrivacyMechanismAndConfig(nil, r); err != nil {
 		t.Errorf("Rejected report with privacy mechanism DE_IDENTIFICATION: %v", err)
 	}
 
 	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
-	if err := validatePrivacyMechanismAndConfig(r); err == nil {
+	if err := validatePrivacyMechanismAndConfig(nil, r); err == nil {
 		t.Errorf("Didn't rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and empty config: %v", err)
 	}
 
@@ -948,7 +948,7 @@ func TestValidatePrivacyMechanismAndConfig(t *testing.T) {
 			PoissonMean:        1,
 		},
 	}
-	if err := validatePrivacyMechanismAndConfig(r); err != nil {
+	if err := validatePrivacyMechanismAndConfig(nil, r); err != nil {
 		t.Errorf("Rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and not empty config: %v", err)
 	}
 }
