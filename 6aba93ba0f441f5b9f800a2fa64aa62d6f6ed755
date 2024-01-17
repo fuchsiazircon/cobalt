@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f24d535_a9922c27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-17T18:32:08Z",
+      "side": 1,
+      "message": "Will be submitted after cl/598925830 removes the internal dependencies on the file.",
+      "revId": "6aba93ba0f441f5b9f800a2fa64aa62d6f6ed755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
