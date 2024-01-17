@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080869fc_29e1e1b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-17T18:28:09Z",
+      "side": 1,
+      "message": "Tested this will roll internally in cl/598925830.",
+      "revId": "e798328e2f66bfe086db33b8cb40945f33634763",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
