@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d7202c_3a370810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-22T23:11:53Z",
+      "side": 1,
+      "message": "Tested with a manual roll that this builds internally.",
+      "revId": "a27a7c7537a08c8b46cc7cfb655795866088576e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
