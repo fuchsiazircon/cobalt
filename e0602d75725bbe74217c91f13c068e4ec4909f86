@@ -16,6 +16,46 @@
       "message": "FYI am going to be holding off on submitting this until we have the final ok for Robalt, but have sent for review so I can do server-side work and copy-to-Robalt quickly once it has landed.",
       "revId": "e0602d75725bbe74217c91f13c068e4ec4909f86",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c855c7_dd55de41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-23T18:38:35Z",
+      "side": 1,
+      "message": "Added Alex as reviewer because he reviewed the original code. I looked at the proto and it is fine.",
+      "revId": "e0602d75725bbe74217c91f13c068e4ec4909f86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3e52e0_608c7df2",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-23T18:38:35Z",
+      "side": 1,
+      "message": "I think this should mention something about how only one of this field or string_hashes should be set.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "e0602d75725bbe74217c91f13c068e4ec4909f86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
