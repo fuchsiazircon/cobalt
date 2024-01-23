@@ -73,6 +73,30 @@
       },
       "revId": "e0602d75725bbe74217c91f13c068e4ec4909f86",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd9de32_cd7e59d0",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-01-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3e52e0_608c7df2",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "e0602d75725bbe74217c91f13c068e4ec4909f86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
