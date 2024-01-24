@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "47217d805085e6752268d45e6d167a24038061df",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245b7b57_26841d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-24T19:07:57Z",
+      "side": 1,
+      "message": "What\u0027s the plan for this? Are you going to turn on validation for all privacy-enabled reports? How do we handle a report that has a different poisson parameter than needed, but we can\u0027t change that? Also, is the long-term goal still to generate the poisson mean and not include it in the YAML files, and if so, how does this validation fit into that?",
+      "revId": "47217d805085e6752268d45e6d167a24038061df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84eb972_e4709742",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-24T19:07:57Z",
+      "side": 1,
+      "message": "Tests are needed for the new validation.",
+      "range": {
+        "startLine": 926,
+        "startChar": 5,
+        "endLine": 926,
+        "endChar": 42
+      },
+      "revId": "47217d805085e6752268d45e6d167a24038061df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8cc72d_4b936a1c",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-01-24T19:07:57Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea to not specify a metric for these calls. They should look like real calls to be sure that any errors returned are for the right reason. It\u0027s easy to create a test metric with:\n\n        m :\u003d makeValidMetric(config.MetricDefinition_OCCURRENCE)",
+      "range": {
+        "startLine": 929,
+        "startChar": 45,
+        "endLine": 929,
+        "endChar": 48
+      },
+      "revId": "47217d805085e6752268d45e6d167a24038061df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
