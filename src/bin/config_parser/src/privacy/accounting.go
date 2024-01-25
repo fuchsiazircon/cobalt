@@ -247,6 +247,8 @@ func convolveHomogeneousDistributions(pmf ProbabilityMassFunction, numTimes uint
 	// we precompute truncation bounds and compute values of FFT for part of the array
 	minBound, maxBound := computeTruncationValueBoundsForHomogeneousConvolution(tempDistr.array, numTimes, truncatedMass)
 	if minBound > maxBound {
+		return nil, fmt.Errorf("Incorrect truncation bound for homogeneous convolution: minBound (%d) is greater than maxBound (%d) arraySize (%v) numTimes (%v), truncatedMass (%v)",
+			minBound, maxBound, len(tempDistr.array), numTimes, truncatedMass)
 		return nil, fmt.Errorf("Incorrect truncation bound for homogeneous convolution: minBound (%d) is greater than maxBound (%d)", minBound, maxBound)
 	}
 

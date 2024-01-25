@@ -179,6 +179,18 @@ func TestPldRemoveOne(t *testing.T) {
 	}
 }
 
+func TestNewPoissonPld(t *testing.T) {
+	discretization := 1e-5
+	truncation := 1e-15
+	lambda := 0.00160138
+	sparsity := uint64(10)
+
+	_, err := newPoissonPld(lambda, sparsity, discretization, truncation)
+	if err != nil {
+		t.Errorf("newPoissonPld failed with: %v", err)
+	}
+}
+
 func TestIsPrivate(t *testing.T) {
 	c := NewPoissonParameterCalculator()
 
