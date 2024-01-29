@@ -810,6 +810,34 @@ func TestValidateNoHourlyReports(t *testing.T) {
 	if err := validateNoHourlyReports(m, r); err != nil {
 		t.Errorf("Rejected daily FLEETWIDE_OCCURRENCE_COUNTS report with daily reporting interval: %v", err)
 	}
+
+	// Test STRINGE_COUNTS, which may define a non-hourly reporting
+	// interval.
+	r = makeValidReportWithType(config.ReportDefinition_STRING_COUNTS)
+	// Test unset reporting interval.
+	err := validateNoHourlyReports(m, r)
+	if err == nil {
+		t.Error("Accepted hourly STRING_COUNTS report with default reporting interval")
+	}
+	if !errors.Is(err, errIllegalHourlyReport) {
+		t.Errorf("Incorrect error return type: %v", err)
+	}
+
+	// Test HOURS_1 reporting interval.
+	r.ReportingInterval = config.ReportDefinition_HOURS_1
+	err = validateNoHourlyReports(m, r)
+	if err == nil {
+		t.Error("Accepted hourly STRING_COUNTS report with hourly reporting interval")
+	}
+	if !errors.Is(err, errIllegalHourlyReport) {
+		t.Errorf("Incorrect error return type: %v", err)
+	}
+
+	// Test DAYS_1 reporting interval.
+	r.ReportingInterval = config.ReportDefinition_DAYS_1
+	if err := validateNoHourlyReports(m, r); err != nil {
+		t.Errorf("Rejected daily STRING_COUNTS report with daily reporting interval: %v", err)
+	}
 }
 
 func TestValidateEnabledReportingInterval(t *testing.T) {
@@ -825,24 +853,31 @@ func TestValidateEnabledReportingInterval(t *testing.T) {
 		config.ReportDefinition_UNIQUE_DEVICE_STRING_COUNTS,
 	}
 
+	supportedReportTypes := []config.ReportDefinition_ReportType{
+		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
+		config.ReportDefinition_STRING_COUNTS,
+	}
+
 	reportingIntervalValues := []config.ReportDefinition_ReportingInterval{
 		config.ReportDefinition_HOURS_1,
 		config.ReportDefinition_DAYS_1,
 	}
 
-	// Check supported report types.
-	r := makeValidReportWithType(config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS)
+	for _, reportType := range supportedReportTypes {
+		// Check supported report types.
+		r := makeValidReportWithType(reportType)
 
-	// Unset reporting interval is valid.
-	if err := validateReportingInterval(r, true); err != nil {
-		t.Errorf("Rejected report with no reporting interval set: %v", err)
-	}
-
-	// All reporting interval values are valid.
-	for _, reportingInterval := range reportingIntervalValues {
-		r.ReportingInterval = reportingInterval
+		// Unset reporting interval is valid.
 		if err := validateReportingInterval(r, true); err != nil {
-			t.Errorf("Rejected report with valid %v reporting interval set: %v", reportingInterval, err)
+			t.Errorf("Rejected report with no reporting interval set: %v", err)
+		}
+
+		// All reporting interval values are valid.
+		for _, reportingInterval := range reportingIntervalValues {
+			r.ReportingInterval = reportingInterval
+			if err := validateReportingInterval(r, true); err != nil {
+				t.Errorf("Rejected report with valid %v reporting interval set: %v", reportingInterval, err)
+			}
 		}
 	}
 
