@@ -31,6 +31,10 @@ func CompareProjects(oldCfg, newCfg *config.ProjectConfig, ignoreCompatChecks bo
 	for name, oldMetric := range oldMetrics {
 		newMetric, ok := newMetrics[name]
 		if ok {
+		  if newMetric.Id != oldMetric.Id {
+		    // The metric was copied or moved to a new metric.
+		    continue;
+		  }
 			err := CompareMetrics(oldMetric, newMetric, ignoreCompatChecks)
 			if err != nil {
 				return fmt.Errorf("for metric named '%s': %v", name, err)
