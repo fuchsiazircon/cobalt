@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f98c9e6_f6deb510",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-01-30T01:06:01Z",
+      "side": 1,
+      "message": "nit: Removing the newlines broke the formatting.  It was previously formatted as an indented list, you can click the gitiles links on the base and patchset to view the markdown view",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "15d97ec0a00d9531c9bb5f2d77e9745a22677653",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80d5514_43407b49",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-01-30T01:06:01Z",
+      "side": 1,
+      "message": "nit: typo \u0027STRING_COUNTS\u0027",
+      "range": {
+        "startLine": 814,
+        "startChar": 9,
+        "endLine": 814,
+        "endChar": 23
+      },
+      "revId": "15d97ec0a00d9531c9bb5f2d77e9745a22677653",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
