@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881b10ad_e9fd7b19",
+        "filename": "src/bin/config_change_validator/src/validator/projects_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-01-30T22:07:50Z",
+      "side": 1,
+      "message": "`TestMovedMetricsWithDeletedReports`",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "ec2a65fca568deb8bafa917690466d84a0a07cb1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
