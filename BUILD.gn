@@ -24,6 +24,8 @@ config("cobalt_config") {
       "//zircon/system/ulib/syslog/include",
     ]
   }
+
+  cflags = [ "-Wno-deprecated-declarations" ]
 }
 
 group("tests") {
