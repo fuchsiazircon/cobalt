@@ -33,6 +33,24 @@
       "message": "nit: since I don\u0027t think we\u0027d want to keep this flag long term, can you add a TODO here to remove it once the deprecated string_hashes field is removed, so that we don\u0027t forget to remove it once the migration is complete",
       "revId": "0f06503f5fc0bf93347c441c708ad89759e8c1aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9660a6_4f0f10ef",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-01-31T22:34:08Z",
+      "side": 1,
+      "message": "A TODO likely linked to b/321745113 so that it shows up in the bug\u0027s TODO tab",
+      "parentUuid": "d3c577f1_cdc2ff6a",
+      "revId": "0f06503f5fc0bf93347c441c708ad89759e8c1aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
