@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a526c182_06d4ddcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-02-02T20:00:01Z",
+      "side": 1,
+      "message": "This is a third_party repo that won\u0027t necessarily be in Fuchsia. Perhaps we need to do some sort of translation in logging.h?https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/logging.h;l\u003d22;drc\u003d74d7f35055fac45427e5fae116330ba0effc80b4",
+      "revId": "2bfef6bfc90bf0ab22a6b7697ee273dabbb19b7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
