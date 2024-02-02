@@ -52,6 +52,24 @@
       "parentUuid": "a91faaa6_ee91342f",
       "revId": "2bfef6bfc90bf0ab22a6b7697ee273dabbb19b7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4884f81_ef880f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2024-02-02T21:09:35Z",
+      "side": 1,
+      "message": "Ack -- let me know what you decide. If you want us to change our plans around verbosity, I\u0027m also open on suggestions regarding that (although this would have to be discussed again with my team as well, so I can\u0027t commit to anything immediately there).\n\nSome options that would be easy to implement without broader changes:\n* Keep this as DEBUG level (like what the current patch does).\n* Implement logic in cobalt that would be tested through static_assert tests to choose a severity level dynamically based on what verbosity level you pass in. Note that you lose intermediate verbosity levels and still only have severity with this option.\n\n\nA more complicated option that would be harder:\n* Keep verbosity in Fuchsia and define what this should mean with respect to the platform (maybe restrict it to just Cobalt?)",
+      "parentUuid": "7d98e89d_417aaa24",
+      "revId": "2bfef6bfc90bf0ab22a6b7697ee273dabbb19b7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
