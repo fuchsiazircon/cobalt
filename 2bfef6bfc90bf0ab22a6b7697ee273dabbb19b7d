@@ -34,6 +34,24 @@
       "parentUuid": "a526c182_06d4ddcf",
       "revId": "2bfef6bfc90bf0ab22a6b7697ee273dabbb19b7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d98e89d_417aaa24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-02-02T20:22:49Z",
+      "side": 1,
+      "message": "As in, third_party/cobalt (\"Cobalt Core\") is designed to be usable on Linux as well. `FX_LOGS` isn\u0027t available on Linux which is why this failed CQ. Discussing offline with the Cobalt team if we\u0027re okay just changing these to `LOG(DEBUG)` instead (which will get translated to `FX_LOGST` [1]). There may be a few we want to define as `LOG(TRACE)` instead.\n\n[1] https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/logging.h;l\u003d23;drc\u003d74d7f35055fac45427e5fae116330ba0effc80b4",
+      "parentUuid": "a91faaa6_ee91342f",
+      "revId": "2bfef6bfc90bf0ab22a6b7697ee273dabbb19b7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
