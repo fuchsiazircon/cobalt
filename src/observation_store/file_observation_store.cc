@@ -111,9 +111,9 @@ Status FileObservationStore::StoreObservation(std::unique_ptr<StoredObservation>
     return Status(StatusCode::FAILED_PRECONDITION, err.str());
   }
 
-  VLOG(6) << name_ << ": StoreObservation() metric=(" << metadata->customer_id() << ","
-          << metadata->project_id() << "," << metadata->metric_id() << "), size=" << obs_size
-          << ".";
+  FX_LOGS(DEBUG) << name_ << ": StoreObservation() metric=(" << metadata->customer_id() << ","
+                 << metadata->project_id() << "," << metadata->metric_id() << "), size=" << obs_size
+                 << ".";
 
   size_t estimated_new_byte_count = fields->finalized_bytes + active_file->ByteCount() + obs_size;
   if (estimated_new_byte_count > max_bytes_total_) {
@@ -121,12 +121,12 @@ Status FileObservationStore::StoreObservation(std::unique_ptr<StoredObservation>
     err << name_
         << ": The observation store is full. estimated_new_byte_count=" << estimated_new_byte_count
         << " > " << max_bytes_total_ << ".";
-    VLOG(4) << err.str();
+    FX_LOGS(DEBUG) << err.str();
     return Status(StatusCode::RESOURCE_EXHAUSTED, err.str());
   }
 
   if (!fields->metadata_written || metadata_str != fields->last_written_metadata) {
-    VLOG(5) << name_ << ": Writing observation metadata.";
+    FX_LOGS(DEBUG) << name_ << ": Writing observation metadata.";
     FileObservationStoreRecord stored_metadata;
     stored_metadata.mutable_meta_data()->Swap(metadata.get());
     if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(stored_metadata, active_file)) {
@@ -161,8 +161,8 @@ Status FileObservationStore::StoreObservation(std::unique_ptr<StoredObservation>
   }
 
   if (active_file->ByteCount() >= static_cast<int64_t>(max_bytes_per_envelope_)) {
-    VLOG(4) << name_ << ": In-progress file contains " << active_file->ByteCount()
-            << " bytes (>= " << max_bytes_per_envelope_ << "). Finalizing it.";
+    FX_LOGS(DEBUG) << name_ << ": In-progress file contains " << active_file->ByteCount()
+                   << " bytes (>= " << max_bytes_per_envelope_ << "). Finalizing it.";
 
     if (!FinalizeActiveFile(&fields)) {
       std::stringstream err;
@@ -192,7 +192,7 @@ Status FileObservationStore::StoreObservation(std::unique_ptr<StoredObservation>
 
 bool FileObservationStore::FinalizeActiveFile(
     util::ProtectedFields<Fields>::LockedFieldsPtr *fields) {
-  VLOG(6) << name_ << ": FinalizeActiveFile()";
+  FX_LOGS(DEBUG) << name_ << ": FinalizeActiveFile()";
   auto &f = *fields;
 
   // Close the current file (if it is open).
@@ -341,13 +341,13 @@ void FileObservationStore::ReturnEnvelopeHolder(
 size_t FileObservationStore::Size() const {
   auto fields = protected_fields_.const_lock();
   auto bytes = fields->finalized_bytes;
-  VLOG(4) << name_ << "::Size(): finalized_bytes=" << bytes;
+  FX_LOGS(DEBUG) << name_ << "::Size(): finalized_bytes=" << bytes;
   if (fields->active_file) {
     bytes += fields->active_file->ByteCount();
   } else {
-    VLOG(4) << name_ << "::Size(): there is no active file.";
+    FX_LOGS(DEBUG) << name_ << "::Size(): there is no active file.";
   }
-  VLOG(4) << name_ << "::Size(): total_bytes=" << bytes;
+  FX_LOGS(DEBUG) << name_ << "::Size(): total_bytes=" << bytes;
   return bytes;
 }
 
@@ -427,9 +427,9 @@ const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
     }
 
     if (!clean_eof) {
-      VLOG(1) << "WARNING: Trying to read from `" << file_name
-              << "` encountered a corrupted message. Returning the envelope that "
-                 "has been read so far.";
+      FX_LOGS(DEBUG) << "WARNING: Trying to read from `" << file_name
+                     << "` encountered a corrupted message. Returning the envelope that "
+                        "has been read so far.";
       break;
     }
   }

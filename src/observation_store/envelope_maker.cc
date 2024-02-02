@@ -22,18 +22,18 @@ Status EnvelopeMaker::CanAddObservation(const StoredObservation& observation) co
     err << "WARNING: An Observation that was too big was passed in to "
            "EnvelopeMaker::CanAddObservation(): "
         << obs_size;
-    VLOG(1) << err.str();
+    FX_LOGS(DEBUG) << err.str();
     return Status(StatusCode::FAILED_PRECONDITION, err.str());
   }
 
   size_t new_num_bytes = num_bytes_ + obs_size;
   if (new_num_bytes > max_num_bytes_) {
     std::stringstream err;
-    VLOG(4) << "Envelope full.";
+    FX_LOGS(DEBUG) << "Envelope full.";
 
     err << "Envelope Full: new_num_bytes(" << new_num_bytes << ") > max_num_bytes_("
         << max_num_bytes_ << ")";
-    VLOG(6) << err.str();
+    FX_LOGS(DEBUG) << err.str();
     return Status(StatusCode::RESOURCE_EXHAUSTED, err.str());
   }
 

@@ -49,11 +49,13 @@ void InternalMetricsImpl::LoggerCalled(LoggerCallsMadeMigratedMetricDimensionLog
     auto status = logger_.LogOccurrence(kLoggerCallsMadeMigratedMetricId, 1, {method});
 
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::LoggerCalled: LogOccurrence() returned status=" << status;
+      FX_LOGS(DEBUG) << "InternalMetricsImpl::LoggerCalled: LogOccurrence() returned status="
+                     << status;
     }
 
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::LoggerCalled: LogOccurrence() returned status=" << status;
+      FX_LOGS(DEBUG) << "InternalMetricsImpl::LoggerCalled: LogOccurrence() returned status="
+                     << status;
     }
 
     if (diagnostics_ != nullptr) {
@@ -71,8 +73,8 @@ void InternalMetricsImpl::BytesUploaded(BytesUploadedMetricDimensionStatus uploa
                                           {upload_status});
 
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::BytesUploaded: LogOccurrence() returned "
-              << "status=" << status;
+      FX_LOGS(DEBUG) << "InternalMetricsImpl::BytesUploaded: LogOccurrence() returned "
+                     << "status=" << status;
     }
   });
 }
@@ -89,8 +91,8 @@ void InternalMetricsImpl::BytesUploaded(
                                      {GetProjectEventCode(component.str()), upload_status});
 
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::BytesUploaded: LogInteger() returned "
-              << "status=" << status;
+      FX_LOGS(DEBUG) << "InternalMetricsImpl::BytesUploaded: LogInteger() returned "
+                     << "status=" << status;
     }
   });
 }
@@ -107,7 +109,7 @@ void InternalMetricsImpl::BytesStored(
                            {GetProjectEventCode(component.str()), upload_status});
 
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::BytesStored: LogInteger() returned status=" << status;
+      FX_LOGS(DEBUG) << "InternalMetricsImpl::BytesStored: LogInteger() returned status=" << status;
     }
   });
 }
@@ -118,7 +120,7 @@ void InternalMetricsImpl::InaccurateClockEventsCached(int64_t event_count) {
         logger_.LogOccurrence(kInaccurateClockEventsCachedMigratedMetricId, event_count, {});
 
     if (!status.ok()) {
-      VLOG(1)
+      FX_LOGS(DEBUG)
           << "InternalMetricsImpl::InaccurateClockEventsCached: LogOccurrence() returned status="
           << status;
     }
@@ -131,7 +133,7 @@ void InternalMetricsImpl::InaccurateClockEventsDropped(int64_t event_count) {
         logger_.LogOccurrence(kInaccurateClockEventsDroppedMigratedMetricId, event_count, {});
 
     if (!status.ok()) {
-      VLOG(1)
+      FX_LOGS(DEBUG)
           << "InternalMetricsImpl::InaccurateClockEventsDropped: LogOccurrence() returned status="
           << status;
     }
@@ -145,9 +147,10 @@ void InternalMetricsImpl::SetSoftwareDistributionInfoCalled(
                                         {event_codes.new_channel, event_codes.previous_channel});
 
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::SetSoftwareDistributionInfoCalled: LogOccurrence() returned "
-                 "status="
-              << status;
+      FX_LOGS(DEBUG)
+          << "InternalMetricsImpl::SetSoftwareDistributionInfoCalled: LogOccurrence() returned "
+             "status="
+          << status;
     }
   });
 }
@@ -159,8 +162,9 @@ void InternalMetricsImpl::TrackDiskUsage(StorageClass storage_class, size_t byte
     auto status =
         logger_.LogInteger(kStoreUsageMetricId, static_cast<int64_t>(bytes), {storage_class});
     if (!status.ok()) {
-      VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_usage) returned status="
-              << status;
+      FX_LOGS(DEBUG)
+          << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_usage) returned status="
+          << status;
     }
 
     if (max_bytes >= 0) {
@@ -168,8 +172,9 @@ void InternalMetricsImpl::TrackDiskUsage(StorageClass storage_class, size_t byte
           (static_cast<float>(bytes) / static_cast<float>(max_bytes)) * kPerMilleMultiplier);
       status = logger_.LogInteger(kStoreFullnessMetricId, fullness_per_mille, {storage_class});
       if (!status.ok()) {
-        VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_fullness) returned status="
-                << status;
+        FX_LOGS(DEBUG)
+            << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_fullness) returned status="
+            << status;
       }
     }
 

@@ -33,7 +33,7 @@ namespace cobalt::local_aggregation {
 lib::statusor::StatusOr<util::NotNullUniquePtr<AggregationProcedure>> AggregationProcedure::Get(
     const std::string &customer_name, const std::string &project_name,
     const MetricDefinition &metric, const ReportDefinition &report) {
-  VLOG(5) << "Getting aggregation procedure for report type " << report.report_type();
+  FX_LOGS(DEBUG) << "Getting aggregation procedure for report type " << report.report_type();
   switch (report.report_type()) {
     case ReportDefinition::FLEETWIDE_OCCURRENCE_COUNTS:
       return {util::MakeNotNullUniquePtr<CountAggregationProcedure>(metric, report)};

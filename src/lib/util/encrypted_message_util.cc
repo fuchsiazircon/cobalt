@@ -54,7 +54,7 @@ lib::statusor::StatusOr<cobalt::CobaltEncryptionKey> ParseCobaltEncryptionKey(
 }  // namespace
 
 util::NotNullUniquePtr<EncryptedMessageMaker> EncryptedMessageMaker::MakeUnencrypted() {
-  VLOG(5) << "WARNING: Cobalt data will not be encrypted!";
+  FX_LOGS(DEBUG) << "WARNING: Cobalt data will not be encrypted!";
   return util::MakeNotNullUniquePtr<UnencryptedMessageMaker>();
 }
 
@@ -109,7 +109,7 @@ bool UnencryptedMessageMaker::Encrypt(const google::protobuf::MessageLite& messa
   std::string serialized_message;
   message.SerializeToString(&serialized_message);
   encrypted_message->set_ciphertext(serialized_message);
-  VLOG(5) << "EncryptedMessage: encryption_scheme=NONE.";
+  FX_LOGS(DEBUG) << "EncryptedMessage: encryption_scheme=NONE.";
   return true;
 }
 
