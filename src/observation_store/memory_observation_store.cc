@@ -53,7 +53,7 @@ Status MemoryObservationStore::StoreObservation(std::unique_ptr<StoredObservatio
   Status status_peek = current_envelope_->CanAddObservation(*observation);
 
   if (status_peek.error_code() == StatusCode::RESOURCE_EXHAUSTED) {
-    VLOG(4) << "MemoryObservationStore::StoreObservation(): Current "
+    FX_LOGS(DEBUG) << "MemoryObservationStore::StoreObservation(): Current "
                "envelope would return kStoreFull. Swapping it out for "
                "a new EnvelopeMaker";
     AddEnvelopeToSend(std::move(current_envelope_));
@@ -144,7 +144,7 @@ bool MemoryObservationStore::Empty() const {
 }
 
 void MemoryObservationStore::DeleteData() {
-  VLOG(4) << "MemoryObservationStore: Deleting stored data";
+  FX_LOGS(DEBUG) << "MemoryObservationStore: Deleting stored data";
 
   std::unique_lock<std::mutex> lock(envelope_mutex_);
   current_envelope_ = NewEnvelopeMaker();

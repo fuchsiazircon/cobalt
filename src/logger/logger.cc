@@ -181,9 +181,7 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
   for (const uint32_t& id : experiment_ids_) {
     event_record->system_profile()->add_experiment_ids(id);
   }
-
-  const int kVerboseLoggingLevel = (is_internal_logger_ ? 9 : 7);
-  VLOG(kVerboseLoggingLevel) << "Received logged event for " << event_record->FullMetricName();
+  FX_LOGS(DEBUG) << "Received logged event for " << event_record->FullMetricName();
   auto event_logger = internal::EventLogger::Create(
       metric_type, local_aggregation_, observation_writer_, system_data_, civil_time_converter_);
   Status validation_result =
@@ -194,7 +192,7 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
 
   auto now = validated_clock_->now();
   if (!now) {
-    VLOG(kVerboseLoggingLevel)
+    FX_LOGS(DEBUG)
         << "Buffering logged event because we don't yet have an accurate clock. ";
     // Missing system time means that the clock is not valid, so save the event until it is.
     auto undated_event_manager = undated_event_manager_.lock();
@@ -239,8 +237,7 @@ Status Logger::LogAtTimePoint(uint32_t metric_id, MetricDefinition::MetricType m
     }
   }
 
-  const int kVerboseLoggingLevel = (is_internal_logger_ ? 9 : 7);
-  VLOG(kVerboseLoggingLevel) << "Received logged event for " << event_record->FullMetricName();
+  FX_LOGS(DEBUG) << "Received logged event for " << event_record->FullMetricName();
   auto event_logger = internal::EventLogger::Create(
       metric_type, local_aggregation_, observation_writer_, system_data_, civil_time_converter_);
   Status validation_result =

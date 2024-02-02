@@ -18,7 +18,7 @@ bool PemUtil::ReadTextFile(const std::string& file_path, std::string* file_conte
   if (!result.ok()) {
     // NOTE(rudominer) We use VLOG instead of LOG(ERROR) for any error messages
     // in Cobalt that may occur on the client side.
-    VLOG(1) << result.status().error_message();
+    FX_LOGS(DEBUG) << result.status().error_message();
     return false;
   }
 

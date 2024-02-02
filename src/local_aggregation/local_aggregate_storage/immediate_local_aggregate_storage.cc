@@ -285,7 +285,7 @@ Status ImmediateLocalAggregateStorage::SaveMetricAggregate(lib::MetricIdentifier
 }
 
 Status ImmediateLocalAggregateStorage::GarbageCollection() {
-  VLOG(4) << "Garbage collecting unused system profiles from the local aggregate storage.";
+  FX_LOGS(DEBUG) << "Garbage collecting unused system profiles from the local aggregate storage.";
   // Lock the class so no new calls to GetMetricAggregate will return until the garbage collection
   // has completed.
   std::scoped_lock<std::mutex> data_lock(mutex_);
@@ -356,7 +356,7 @@ Status ImmediateLocalAggregateStorage::GarbageCollection() {
   }
 
   if (removed > 0) {
-    VLOG(4) << "Garbage collecting " << removed
+    FX_LOGS(DEBUG) << "Garbage collecting " << removed
             << " filtered SystemProfiles from the local aggregate storage.";
     CB_RETURN_IF_ERROR(
         proto_store_.Write(absl::StrCat(base_directory_, "/", kFilteredSystemProfilesFile),

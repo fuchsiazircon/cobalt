@@ -146,7 +146,7 @@ Status EventLogger::Log(std::unique_ptr<EventRecord> event_record,
   }
 
   if (event_record->metric()->reports_size() == 0) {
-    VLOG(1) << "Warning: An event was logged for a metric with no reports "
+    FX_LOGS(DEBUG) << "Warning: An event was logged for a metric with no reports "
                "defined: "
             << event_record->project_context()->FullMetricName(*event_record->metric());
   }

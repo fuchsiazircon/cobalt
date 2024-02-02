@@ -68,7 +68,7 @@ bool HybridTinkEncryptedMessageMaker::Encrypt(const google::protobuf::MessageLit
 
   auto encrypted_result = encrypter_->Encrypt(serialized_message, context_info_);
   if (!encrypted_result.ok()) {
-    VLOG(5) << "EncryptedMessage: Tink could not encrypt message: "
+    FX_LOGS(DEBUG) << "EncryptedMessage: Tink could not encrypt message: "
             << encrypted_result.status().error_message();
     return false;
   }

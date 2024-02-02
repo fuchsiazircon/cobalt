@@ -62,7 +62,7 @@ lib::statusor::StatusOr<std::string> ReadTextFile(const Path& file_path) {
         .WithContexts(file_path)
         .Build();
   }
-  VLOG(3) << "Successfully read file at " << file_path;
+  FX_LOGS(DEBUG) << "Successfully read file at " << file_path;
   return file_contents;
 }
 
@@ -110,7 +110,7 @@ lib::statusor::StatusOr<std::string> ReadHexFile(const Path& file_path) {
 std::string ReadHexFileOrDefault(const Path& file_path, const std::string& default_string) {
   auto read_hex_file_result = ReadHexFile(file_path);
   if (!read_hex_file_result.ok()) {
-    VLOG(1) << "Failed to read hex file: " << read_hex_file_result.status();
+    FX_LOGS(DEBUG) << "Failed to read hex file: " << read_hex_file_result.status();
     return default_string;
   }
 

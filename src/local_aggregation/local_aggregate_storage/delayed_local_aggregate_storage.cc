@@ -50,13 +50,13 @@ DelayedLocalAggregateStorage::DelayedLocalAggregateStorage(
 DelayedLocalAggregateStorage::~DelayedLocalAggregateStorage() {
   ShutDown();
   if (writeback_thread_.joinable()) {
-    VLOG(4) << "~DelayedLocalAggregateStorage(): Waiting for writeback thread to exit...";
+    FX_LOGS(DEBUG) << "~DelayedLocalAggregateStorage(): Waiting for writeback thread to exit...";
     writeback_thread_.join();
   }
 }
 
 void DelayedLocalAggregateStorage::ShutDown() {
-  VLOG(4) << "DelayedLocalAggregateStorage::ShutDown(): shut-down requested.";
+  FX_LOGS(DEBUG) << "DelayedLocalAggregateStorage::ShutDown(): shut-down requested.";
   {
     auto locked = state_.lock();
     locked->shut_down = true;
@@ -192,7 +192,7 @@ bool DelayedLocalAggregateStorage::WaitUntilSaveStart(std::chrono::milliseconds 
 void DelayedLocalAggregateStorage::Run() {
   while (true) {
     auto locked_state = state_.lock();
-    VLOG(4) << "DelayedLocalAggregateStorage worker: sleeping for "
+    FX_LOGS(DEBUG) << "DelayedLocalAggregateStorage worker: sleeping for "
             << std::chrono::duration_cast<std::chrono::seconds>(writeback_frequency_).count()
             << " seconds.";
     // We start each iteration of the loop with a sleep of writeback_frequency_. This ensures that
@@ -200,7 +200,7 @@ void DelayedLocalAggregateStorage::Run() {
     locked_state->shutdown_notifier.wait_for(locked_state, writeback_frequency_,
                                              [&locked_state] { return locked_state->shut_down; });
 
-    VLOG(4) << "DelayedLocalAggregateStorage worker: waking up from sleep. shut_down="
+    FX_LOGS(DEBUG) << "DelayedLocalAggregateStorage worker: waking up from sleep. shut_down="
             << locked_state->shut_down << ", data_modified=" << locked_state->data_modified;
 
     if (locked_state->data_modified) {
@@ -238,7 +238,7 @@ void DelayedLocalAggregateStorage::Run() {
       std::scoped_lock<std::mutex> data_lock(data_mutex_);
       locked_state.lock();
 
-      VLOG(4) << "DelayedLocalAggregateStorage worker: data has been modified, writing to disk.";
+      FX_LOGS(DEBUG) << "DelayedLocalAggregateStorage worker: data has been modified, writing to disk.";
       Status status = proto_store_.Write(aggregates_);
       if (!status.ok()) {
         LOG(WARNING) << "Failed to snapshot GlobalAggregates to disk: " << status;
@@ -321,7 +321,7 @@ Status DelayedLocalAggregateStorage::SaveMetricAggregate(lib::MetricIdentifier /
 }
 
 Status DelayedLocalAggregateStorage::GarbageCollection() {
-  VLOG(4) << "Garbage collecting unused system profiles from the local aggregate storage.";
+  FX_LOGS(DEBUG) << "Garbage collecting unused system profiles from the local aggregate storage.";
   // Lock the class so no new calls to GetMetricAggregate will return until the garbage collection
   // has completed.
   std::scoped_lock<std::mutex> data_lock(data_mutex_);
@@ -366,7 +366,7 @@ Status DelayedLocalAggregateStorage::GarbageCollection() {
   }
 
   if (removed > 0) {
-    VLOG(4) << "Garbage collecting " << removed
+    FX_LOGS(DEBUG) << "Garbage collecting " << removed
             << " filtered SystemProfiles from the local aggregate storage.";
     state_.lock()->data_modified = true;
   }

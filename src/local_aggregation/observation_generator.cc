@@ -102,7 +102,7 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
 Status ObservationGenerator::GenerateObservations(
     std::chrono::system_clock::time_point system_time,
     std::chrono::steady_clock::time_point steady_time) {
-  VLOG(5) << "ObservationGenerator::GenerateObservations";
+  FX_LOGS(DEBUG) << "ObservationGenerator::GenerateObservations";
 
   if (steady_time >= next_generate_obs_) {
     next_generate_obs_ += generate_obs_interval_;
