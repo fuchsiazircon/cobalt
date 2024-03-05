@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4811a61_5e3618a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-03-05T00:57:55Z",
+      "side": 1,
+      "message": "Since theres been some customer confusion about candidate strings, I figured a small update to the docstring could help.  Let me know if you can think of anything else that should be called out in it.",
+      "revId": "6bb9b7c94f937f8ba37333728d245d4b2d54324a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
