@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c81c97_230ef077",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "I think this can be rewritten to avoid the use of \"?:\" inside the macro for clarity, like\n\n```\nCountMin\u003cuint64_t\u003e count_min;\nif (!observation.string_histogram().string_hashes().empty()) {\n    // Use legacy hashes if they\u0027re present.\n    CB_ASSIGN_OR_RETURN(count_min, ...);\n} else {\n    // Use Farmhash Fingerprint 64 hashes if they\u0027re present.\n    CB_ASSIGN_OR_RETURN(count_min, ...);\n}\n```",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292ce7ca_0e0900c7",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "Will you add a TODO to cleanup this branch once devices no longer store legacy hashes",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05744648_6854d3b2",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "Prefer to use `std::map` so we don\u0027t have to allocate the correct number of indices and so there won\u0027t be indices with a 0 value (or `std::unordered_map` if order doesn\u0027t matter)",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d542db8_0afcce5d",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "Add `const` and don\u0027t store an intermediate variable\n\n```\nfor (const size_t index : count_min.GetCellIndices(string_histogram_obs-\u003estring_hashes(0)) {\n    ...\n}\n```",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a32c985_1433b9a9",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "We can omit the reserve. It\u0027s good for when we need to be efficient but it adds complexity to the test.",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409bb24f_9bc7b2d1",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "Don\u0027t for get the curly braces in if statements",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b881549_93b62079",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "Use `std::clamp(cell_value, 0, max_count)` or std::max(0, std::min(max_count, cell_value))` if it\u0027s not available",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e72c9f_6fb816c3",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-15T23:19:00Z",
+      "side": 1,
+      "message": "I think we can use `EXPECT_THAT(indices, UnorderedElementsAreArray(expected_private_indices))` to avoid having to sort",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
