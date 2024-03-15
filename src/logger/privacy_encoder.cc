@@ -393,10 +393,15 @@ PrivacyEncoder::PrepareIndexVectorForStringCountsReport(const Observation &obser
                                       string_histogram.event_codes().end());
     CB_ASSIGN_OR_RETURN(auto event_vector_index, EventVectorToIndex(event_codes, metric_def));
 
+    const bool use_legacy = !observation.string_histogram().string_hashes().empty();
     CB_ASSIGN_OR_RETURN(
         CountMin<uint64_t> count_min,
-        MakeCountMinSketch(string_histogram, observation.string_histogram().string_hashes(),
-                           num_cells_per_hash, num_hashes));
+        use_legacy
+            ? MakeCountMinSketch(string_histogram, observation.string_histogram().string_hashes(),
+                                 num_cells_per_hash, num_hashes)
+            : MakeCountMinSketch(string_histogram,
+                                 observation.string_histogram().string_hashes_ff64(),
+                                 num_cells_per_hash, num_hashes));
 
     for (size_t cell_index = 0; cell_index < count_min.size(); ++cell_index) {
       CB_ASSIGN_OR_RETURN(uint64_t cell_value, count_min.GetCellValue(cell_index));
@@ -429,10 +434,15 @@ PrivacyEncoder::PrepareIndexVectorForUniqueDeviceStringCountsReport(
                                       string_histogram.event_codes().end());
     CB_ASSIGN_OR_RETURN(auto event_vector_index, EventVectorToIndex(event_codes, metric_def));
 
+    const bool use_legacy = !observation.string_histogram().string_hashes().empty();
     CB_ASSIGN_OR_RETURN(
         CountMin<uint64_t> count_min,
-        MakeCountMinSketch(string_histogram, observation.string_histogram().string_hashes(),
-                           num_cells_per_hash, num_hashes));
+        use_legacy
+            ? MakeCountMinSketch(string_histogram, observation.string_histogram().string_hashes(),
+                                 num_cells_per_hash, num_hashes)
+            : MakeCountMinSketch(string_histogram,
+                                 observation.string_histogram().string_hashes_ff64(),
+                                 num_cells_per_hash, num_hashes));
 
     for (size_t cell_index = 0; cell_index < count_min.size(); ++cell_index) {
       CB_ASSIGN_OR_RETURN(uint64_t cell_value, count_min.GetCellValue(cell_index));
