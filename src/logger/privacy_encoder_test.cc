@@ -582,6 +582,81 @@ TEST_F(PrivacyEncoderTest, StringCounts) {
   EXPECT_EQ(indices, expected_private_indices);
 }
 
+TEST_F(PrivacyEncoderTest, StringCountsFF64) {
+  size_t num_cells_per_hash = 2;
+  size_t num_hashes = 2;
+  uint32_t max_event_code = 1;
+  uint32_t max_count = 2;
+  uint32_t num_index_points = max_count + 1;
+
+  // |metric_def| has 2 valid event vectors.
+  MetricDefinition metric_def;
+  metric_def.set_metric_type(MetricDefinition::STRING);
+  MetricDefinition::MetricDimension *metric_dim = metric_def.add_metric_dimensions();
+  metric_dim->set_dimension("dimension 0");
+  metric_dim->set_max_event_code(max_event_code);
+
+  // |report_def| has 3 valid count values: {0, 1, 2}.
+  ReportDefinition report_def;
+  report_def.set_max_count(max_count);
+  report_def.set_num_index_points(num_index_points);
+  report_def.set_string_buffer_max(10);
+
+  // Prepare a StringHistogramObservation with 2 IndexHistograms:
+  // - with event vector {0}: ("blobfs", count = 1), ("thinfs", count = 2)
+  // - with event vector {1}: ("thinfs", count = 2)
+  Observation observation;
+  StringHistogramObservation *string_histogram_obs = observation.mutable_string_histogram();
+
+  string_histogram_obs->add_string_hashes_ff64(util::FarmhashFingerprint("blobfs"));
+  string_histogram_obs->add_string_hashes_ff64(util::FarmhashFingerprint("thinfs"));
+
+  IndexHistogram *histogram_1 = string_histogram_obs->add_string_histograms();
+  histogram_1->add_event_codes(0u);
+  histogram_1->add_bucket_indices(0u);
+  histogram_1->add_bucket_counts(1u);
+  histogram_1->add_bucket_indices(1u);
+  histogram_1->add_bucket_counts(2u);
+
+  IndexHistogram *histogram_2 = string_histogram_obs->add_string_histograms();
+  histogram_2->add_event_codes(1u);
+  histogram_2->add_bucket_indices(1u);
+  histogram_2->add_bucket_counts(2u);
+
+  // The general formula for an expected index is:
+  // (count + num_index_points * sketch cell index) * (num_event_vectors) + event_vector_index.
+  // Cells with count 0 are omitted.
+  auto count_min = CountMin<uint64_t>::MakeSketch(num_cells_per_hash, num_hashes);
+  std::vector<size_t> blobfs_indices =
+      count_min.GetCellIndices(string_histogram_obs->string_hashes_ff64(0));
+  std::vector<size_t> thinfs_indices =
+      count_min.GetCellIndices(string_histogram_obs->string_hashes_ff64(1));
+
+  std::vector<uint64_t> expected_private_indices;
+  expected_private_indices.reserve(6);
+
+  for (size_t index : blobfs_indices) {
+    std::cout << index << std::endl;
+    // Expected private indices for a count of 1 for "blobfs" with event vector {0}
+    expected_private_indices.push_back((1 + num_index_points * index) * (max_event_code + 1) + 0);
+  }
+
+  for (size_t index : thinfs_indices) {
+    std::cout << index << std::endl;
+    // Expected private indices for a count of 2 for "thinfs" with event vector {0}
+    expected_private_indices.push_back((2 + num_index_points * index) * (max_event_code + 1) + 0);
+    // Expected private indices for a count of 2 for "thinfs" with event vector {1}
+    expected_private_indices.push_back((2 + num_index_points * index) * (max_event_code + 1) + 1);
+  }
+
+  CB_ASSERT_OK_AND_ASSIGN(std::vector<uint64_t> indices,
+                          PrepareIndexVectorForStringCountsReport(
+                              observation, metric_def, report_def, num_cells_per_hash, num_hashes));
+  std::sort(indices.begin(), indices.end());
+  std::sort(expected_private_indices.begin(), expected_private_indices.end());
+  EXPECT_EQ(indices, expected_private_indices);
+}
+
 // Checks that the `max_count` bound of a StringCounts report is enforced on each
 // cell of the CountMin sketch before encoding. In particular, if two strings hash
 // to the same cell of the sketch, then the total count for that sketch cell must
