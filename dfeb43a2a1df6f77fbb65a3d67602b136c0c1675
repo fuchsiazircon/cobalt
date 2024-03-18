@@ -35,6 +35,42 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f883652_fdb4482e",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292ce7ca_0e0900c7",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02cdd4c_9cae765e",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "21c81c97_230ef077",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05744648_6854d3b2",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-03-15T23:19:00Z",
       "side": 1,
       "message": "Prefer to use `std::map` so we don\u0027t have to allocate the correct number of indices and so there won\u0027t be indices with a 0 value (or `std::unordered_map` if order doesn\u0027t matter)",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972b9077_e22c68d8",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05744648_6854d3b2",
       "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -69,6 +123,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41705ae4_68f76cae",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done. Is that for improving readability?",
+      "parentUuid": "2d542db8_0afcce5d",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a32c985_1433b9a9",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-03-15T23:19:00Z",
       "side": 1,
       "message": "We can omit the reserve. It\u0027s good for when we need to be efficient but it adds complexity to the test.",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed48b1fd_5b75f818",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a32c985_1433b9a9",
       "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -103,6 +193,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c025a92b_26a27c6c",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done. Thanks for reminding!",
+      "parentUuid": "409bb24f_9bc7b2d1",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b881549_93b62079",
@@ -120,6 +228,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f7fc6c_b4425ba7",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b881549_93b62079",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e72c9f_6fb816c3",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-03-15T23:19:00Z",
       "side": 1,
       "message": "I think we can use `EXPECT_THAT(indices, UnorderedElementsAreArray(expected_private_indices))` to avoid having to sort",
+      "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4e1127_fd2ab1ca",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T19:43:53Z",
+      "side": 1,
+      "message": "Done. Nice suggestion!",
+      "parentUuid": "82e72c9f_6fb816c3",
       "revId": "dfeb43a2a1df6f77fbb65a3d67602b136c0c1675",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
