@@ -34,6 +34,24 @@
       "parentUuid": "4aa48e3c_d2861e95",
       "revId": "59e3b1ed09878116f52f12e3011216190777f3ed",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcda6c4_4c56c5b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-18T22:17:26Z",
+      "side": 1,
+      "message": "The UniqueDeviceStringCount test for FF64. I will have another cl to support FF64 for Unique Device String Count privacy encoding.",
+      "parentUuid": "ae53a899_cf71897d",
+      "revId": "59e3b1ed09878116f52f12e3011216190777f3ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
