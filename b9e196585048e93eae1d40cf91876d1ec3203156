@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0513d79_a735174d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-18T23:21:40Z",
+      "side": 1,
+      "message": "Will you add the issue to the CL description?",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d36364d_57f2848f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-18T23:21:40Z",
+      "side": 1,
+      "message": "Mostly style things! Also adding Alex Z. since this is privacy code :-D",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fb7c0b_d3de193e",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-18T23:21:40Z",
+      "side": 1,
+      "message": "`TODO(https://fxbug.dev/322409910):` here and everywhere else",
+      "range": {
+        "startLine": 398,
+        "startChar": 7,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3b14c3_c2cd6958",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-18T23:21:40Z",
+      "side": 1,
+      "message": "Will you add a TODO to update unique device string counts and update the CL description to state it\u0027s not done in this CL?",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d4c2eb_939be050",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-18T23:21:40Z",
+      "side": 1,
+      "message": "This should be declared in the anonymous namespace, like:\n\n```\nnamespace cobalt::logger {\nnamespace {\n\nusing testing::UnorderedElementsAreArray;\n\n/* all of the tests */\n\n} // namespace \n} // namespace cobalt::logger\n\n```",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
