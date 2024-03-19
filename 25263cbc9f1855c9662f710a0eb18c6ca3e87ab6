@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190dc9ca_8134255e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T23:48:12Z",
+      "side": 1,
+      "message": "FYI: fxr/1010605 and fxr/1006918 are merged now. Please migrate the TODOs in src/logger/privacy_encoder.cc and src/logger/privacy_encoder_test.cc. Thanks!",
+      "revId": "25263cbc9f1855c9662f710a0eb18c6ca3e87ab6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
