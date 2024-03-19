@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f437fade_21875347",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T00:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0513d79_a735174d",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1d36364d_57f2848f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -58,6 +76,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e437f6_5cf335d8",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T00:00:49Z",
+      "side": 1,
+      "message": "Done. Because of open source?",
+      "parentUuid": "a9fb7c0b_d3de193e",
+      "range": {
+        "startLine": 398,
+        "startChar": 7,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3b14c3_c2cd6958",
@@ -75,6 +117,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2b5494_64341d6f",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T00:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b3b14c3_c2cd6958",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d4c2eb_939be050",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-03-18T23:21:40Z",
       "side": 1,
       "message": "This should be declared in the anonymous namespace, like:\n\n```\nnamespace cobalt::logger {\nnamespace {\n\nusing testing::UnorderedElementsAreArray;\n\n/* all of the tests */\n\n} // namespace \n} // namespace cobalt::logger\n\n```",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae3c5f7_cbe0fceb",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T00:00:49Z",
+      "side": 1,
+      "message": "Done. What about `using google::protobuf::RepeatedPtrField;` in private_encoder.cc?",
+      "parentUuid": "b1d4c2eb_939be050",
       "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
