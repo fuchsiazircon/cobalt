@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96eec75b_062b0b8e",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-19T16:47:56Z",
+      "side": 1,
+      "message": "`b/` technically works in open source, but `https://fxbug.dev` is the style Fuchsia uses. And it works with the Monorail -\u003e Buganizer migration\n\nI\u0027m working on updating the lint rules in https://fxbug.dev/330342856",
+      "parentUuid": "a624b571_4382d672",
+      "range": {
+        "startLine": 398,
+        "startChar": 7,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b3b14c3_c2cd6958",
         "filename": "src/logger/privacy_encoder.cc",
         "patchSetId": 12
