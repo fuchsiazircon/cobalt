@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a624b571_4382d672",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T03:58:04Z",
+      "side": 1,
+      "message": "./cobaltb.py lint warns about \n```\n   ^ WARNING: Using deprecated TODO format. Please use TODO(fxbug.dev/42074368): With a colon if a message is present for Monorail Issues or TODO(b/12345): With a colon if a message is present for Buganizer Issues.\n```\nI wonder why we are using Monorail link instead of Buganizer link?",
+      "parentUuid": "d7e437f6_5cf335d8",
+      "range": {
+        "startLine": 398,
+        "startChar": 7,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b3b14c3_c2cd6958",
         "filename": "src/logger/privacy_encoder.cc",
         "patchSetId": 12
@@ -166,6 +190,24 @@
       "side": 1,
       "message": "Done. What about `using google::protobuf::RepeatedPtrField;` in private_encoder.cc?",
       "parentUuid": "b1d4c2eb_939be050",
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21ae10c_4638b1fd",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T03:58:04Z",
+      "side": 1,
+      "message": "FYI: class PrivacyEncoderTest static functions calls private functions in PrivacyEncoder, i.e. the PrivacyEncoder::PrepareIndexVectorFor functions. So I moved the anonymous namespace to wrap around all the TEST_F instances.",
+      "parentUuid": "cae3c5f7_cbe0fceb",
       "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
