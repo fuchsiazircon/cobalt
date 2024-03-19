@@ -148,6 +148,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff72100_b21a5b35",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-19T17:09:39Z",
+      "side": 1,
+      "message": "Gotcha! Thanks",
+      "parentUuid": "96eec75b_062b0b8e",
+      "range": {
+        "startLine": 398,
+        "startChar": 7,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "b9e196585048e93eae1d40cf91876d1ec3203156",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3b14c3_c2cd6958",
