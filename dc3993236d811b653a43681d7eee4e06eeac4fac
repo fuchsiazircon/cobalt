@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6355eb73_43f7cffe",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-19T00:02:21Z",
+      "side": 1,
+      "message": "nit: newline before namespace",
+      "revId": "dc3993236d811b653a43681d7eee4e06eeac4fac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
