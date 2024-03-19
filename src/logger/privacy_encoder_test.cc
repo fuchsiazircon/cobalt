@@ -934,6 +934,8 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportFleetwideHistogramsIntegerHistogramM
 TEST_F(PrivacyEncoderTest, MaxIndexForReportStringCounts) {
   uint64_t max_event_code = 9;
   uint32_t num_index_points = 6;
+  int32_t num_cells_per_hash = 15;
+  int32_t num_hashes = 11;
 
   // |metric_def| has 10 valid event vectors.
   MetricDefinition metric_def;
@@ -946,10 +948,10 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportStringCounts) {
   ReportDefinition report_def;
   report_def.set_report_type(ReportDefinition::STRING_COUNTS);
   report_def.set_num_index_points(num_index_points);
-
-  CB_ASSERT_OK_AND_ASSIGN(size_t num_cells_per_hash,
-                          PrivacyEncoder::GetNumCountMinCellsPerHash(report_def));
-  CB_ASSERT_OK_AND_ASSIGN(size_t num_hashes, PrivacyEncoder::GetNumCountMinHashes(report_def));
+  StringSketchParameters sketch_params;
+  sketch_params.set_num_cells_per_hash(num_cells_per_hash);
+  sketch_params.set_num_hashes(num_hashes);
+  *report_def.mutable_string_sketch_params() = sketch_params;
 
   // The expected max index is:
   // (# of valid event vectors) * (# valid count values) * (size of count min sketch) - 1
@@ -964,6 +966,8 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportStringCounts) {
 
 TEST_F(PrivacyEncoderTest, MaxIndexForReportUniqueDeviceStringCounts) {
   uint64_t max_event_code = 9;
+  int32_t num_cells_per_hash = 15;
+  int32_t num_hashes = 11;
 
   // |metric_def| has 10 valid event vectors.
   MetricDefinition metric_def;
@@ -974,10 +978,10 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportUniqueDeviceStringCounts) {
 
   ReportDefinition report_def;
   report_def.set_report_type(ReportDefinition::UNIQUE_DEVICE_STRING_COUNTS);
-
-  CB_ASSERT_OK_AND_ASSIGN(size_t num_cells_per_hash,
-                          PrivacyEncoder::GetNumCountMinCellsPerHash(report_def));
-  CB_ASSERT_OK_AND_ASSIGN(size_t num_hashes, PrivacyEncoder::GetNumCountMinHashes(report_def));
+  StringSketchParameters sketch_params;
+  sketch_params.set_num_cells_per_hash(num_cells_per_hash);
+  sketch_params.set_num_hashes(num_hashes);
+  *report_def.mutable_string_sketch_params() = sketch_params;
 
   // The expected max index is: (# of valid event vectors) * (size of count min sketch) - 1 = 10 *
   // 50 - 1 = 499.
