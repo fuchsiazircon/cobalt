@@ -70,12 +70,17 @@ StringHistogramAggregationProcedure::GenerateHourlyObservation(
     return {nullptr};
   }
 
+  // Use legacy hashes if they're present. Use Farmhash Fingerprint 64 hashes otherwise.
+  //
+  // TODO(b/322409910): Delete usage of legacy hash after clients no longer store them.
+  bool use_legacy_hash = !bucket.string_hashes.empty();
   std::vector<std::string> hashes;
-  for (const std::string &hash : bucket.string_hashes) {
+  for (const std::string &hash :
+       use_legacy_hash ? bucket.string_hashes : bucket.string_hashes_ff64) {
     hashes.push_back(hash);
   }
 
-  return logger::encoder::EncodeStringHistogramObservation(hashes, data);
+  return logger::encoder::EncodeStringHistogramObservation(hashes, data, use_legacy_hash);
 }
 
 std::string StringHistogramAggregationProcedure::DebugString() const { return "STRING_HISTOGRAM"; }
