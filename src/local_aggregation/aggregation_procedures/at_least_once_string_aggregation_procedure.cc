@@ -92,7 +92,16 @@ AtLeastOnceStringAggregationProcedure::GenerateSingleObservation(
   // seen hashes is a mapping from a string hash to it's hash index, which correlates to the index
   // of string hashes in the hashes vector above.
   std::map<std::string, uint32_t> seen_hashes;
+
+  // Assume the aggregate data to generate buckets using the same hash for FF64 soft migration b/c
+  // there are only 1-day UNIQUE_DEVICE_STRING_COUNTS reports. Use legacy hashes if they're present.
+  // Use Farmhash Fingerprint 64 hashes otherwise.
+  //
+  // TODO(https://fxbug.dev/322409910): Delete usage of legacy hash after clients no longer store
+  // them.
+  bool use_legacy_hash = true;
   for (const AggregateDataToGenerate &bucket : buckets) {
+    use_legacy_hash = bucket.use_legacy_hash;
     for (const EventCodesAggregateData &aggregate_data : bucket.aggregate_data) {
       std::vector<uint32_t> event_vector(aggregate_data.event_codes().begin(),
                                          aggregate_data.event_codes().end());
@@ -139,7 +148,7 @@ AtLeastOnceStringAggregationProcedure::GenerateSingleObservation(
     return {nullptr};
   }
 
-  return logger::encoder::EncodeStringHistogramObservation(hashes, data);
+  return logger::encoder::EncodeStringHistogramObservation(hashes, data, use_legacy_hash);
 }
 
 void AtLeastOnceStringAggregationProcedure::ObservationsCommitted(
