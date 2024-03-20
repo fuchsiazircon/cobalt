@@ -33,13 +33,17 @@ namespace cobalt::local_aggregation {
 // For multi-day reports, multiple of these objects are needed to generate the observation. When
 // generating observations, all AggregateDataToGenerate and all the aggregate_data they contain must
 // be for the same system profile.
+//
+// TODO(b/322409910): Delete usage of legacy hash after clients no longer store them.
 struct AggregateDataToGenerate {
   std::vector<std::reference_wrapper<EventCodesAggregateData>> aggregate_data;
   const google::protobuf::RepeatedPtrField<std::string> &string_hashes;
+  const google::protobuf::RepeatedPtrField<std::string> &string_hashes_ff64;
 
   explicit AggregateDataToGenerate(
-      const google::protobuf::RepeatedPtrField<std::string> &string_hashes)
-      : string_hashes(string_hashes) {}
+      const google::protobuf::RepeatedPtrField<std::string> &string_hashes,
+      const google::protobuf::RepeatedPtrField<std::string> &string_hashes_ff64)
+      : string_hashes(string_hashes), string_hashes_ff64(string_hashes_ff64) {}
 
   // Make the struct move only
   AggregateDataToGenerate(AggregateDataToGenerate const &) = delete;
