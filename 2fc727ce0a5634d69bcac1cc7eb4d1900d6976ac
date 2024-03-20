@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393384e1_42042549",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-20T16:28:10Z",
+      "side": 1,
+      "message": "Is value 15 and 11 a random choice just for testing?",
+      "range": {
+        "startLine": 1148,
+        "startChar": 0,
+        "endLine": 1148,
+        "endChar": 26
+      },
+      "revId": "2fc727ce0a5634d69bcac1cc7eb4d1900d6976ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
