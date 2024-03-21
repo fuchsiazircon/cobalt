@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68266f3a_78feafce",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-21T22:32:12Z",
+      "side": 1,
+      "message": "If I remember correctly, the multi-day UNIQUE_DEVICE_STRING_COUNTS report, are test reports. The non-test UNIQUE_DEVICE_STRING_COUNTS rconnectivity_wlan is 1-day. And that is the reason we were going to hard transition for the multi-day reports?",
+      "parentUuid": "38fc6a52_62880176",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bb694c8_7ce8a532",
         "filename": "src/local_aggregation/aggregation_procedures/string_histogram_aggregation_procedure.cc",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-21T22:05:45Z",
       "side": 1,
       "message": "What about handling incoming logged events? How do you plan to make sure that a bucket only contains legacy or ff64 hashes, but not both?",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dac756c_8c544354",
+        "filename": "src/local_aggregation/aggregation_procedures/string_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-21T22:32:12Z",
+      "side": 1,
+      "message": "I will use string_hashes_ff64 and string_hashes from the AggregationPeriodBucket.\n\nThe logic will be: \n\nif string_hashes is non-empty, which means there are events logged using legacy hash for this aggregation period bucket. So we keep using the legacy hash.\n\notherwise, we use ff64 for the aggregation period bucket.\n\nAbove is what I understand based on our past discussion https://chat.google.com/room/AAAAzdo9qhA/W-qJWGafdS4. Please correct me if there is misunderstanding!",
+      "parentUuid": "4bb694c8_7ce8a532",
       "range": {
         "startLine": 24,
         "startChar": 12,
