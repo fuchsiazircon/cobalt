@@ -16,6 +16,52 @@
       "message": "Cameron may be able to clarify (or correct me), but this is problematic if different event vectors for the same system profile + day combination use different hash functions. IIUC this won\u0027t technically be an issue because each AggregationPeriodBucket will use a single hash function but we should be cognizant that there\u0027s a chance \"use_legacy_hash\" could differ across buckets.\n\nWhat do you think about being resilient to \"use_legacy_hash\" being different across buckets such that strings encoded with the new hash function are sent if so?",
       "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fc6a52_62880176",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-21T22:05:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this does what the comment says. It looks like it will use legacy depending only on the value of the last bucket.\n\nI don\u0027t remember what we decided to do in this case. I thought that we were going to hard transition by dropping any legacy string hashes if a multi-day report has a mix of legacy and ff64 across multiple days.\n\nBut I don\u0027t think what you\u0027re doing here will work. It looks like the multi-day report will try to send a mix of legacy and ff64 hashes. I think we need to be careful to make sure that the `hashes` contains only hashes of one type, not both. Maybe that could be accomplished by filtering the buckets before this method is called, or it could be filtered in this method.",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb694c8_7ce8a532",
+        "filename": "src/local_aggregation/aggregation_procedures/string_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-21T22:05:45Z",
+      "side": 1,
+      "message": "What about handling incoming logged events? How do you plan to make sure that a bucket only contains legacy or ff64 hashes, but not both?",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
