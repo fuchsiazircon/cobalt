@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d51019_fefba879",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-21T16:43:12Z",
+      "side": 1,
+      "message": "Will you add the code that determines what `use_legacy_hashes` is in this CL? I\u0027m less familiar with data flows in Cobalt core and it\u0027s harder for me to get a sense of the overall flow in isolation.",
+      "range": {
+        "startLine": 142,
+        "startChar": 93,
+        "endLine": 142,
+        "endChar": 97
+      },
+      "revId": "00d59a06fb7fc4f1c8075e9ac7b6f8e7ec4c0f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
