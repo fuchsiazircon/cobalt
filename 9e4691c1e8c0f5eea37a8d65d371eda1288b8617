@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95795156_0dac337b",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-21T22:02:54Z",
+      "side": 1,
+      "message": "Cameron may be able to clarify (or correct me), but this is problematic if different event vectors for the same system profile + day combination use different hash functions. IIUC this won\u0027t technically be an issue because each AggregationPeriodBucket will use a single hash function but we should be cognizant that there\u0027s a chance \"use_legacy_hash\" could differ across buckets.\n\nWhat do you think about being resilient to \"use_legacy_hash\" being different across buckets such that strings encoded with the new hash function are sent if so?",
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
