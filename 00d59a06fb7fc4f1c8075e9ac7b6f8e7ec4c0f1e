@@ -22,6 +22,30 @@
       },
       "revId": "00d59a06fb7fc4f1c8075e9ac7b6f8e7ec4c0f1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f33497d_99b7de84",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-21T20:22:33Z",
+      "side": 1,
+      "message": "Hey Alex, just added the code that determines whether to use legacy hashes to encode the observations with some comments to help understand the flows. Currently, since we have not yet introduce FF64 in the local aggregation procedure, i.e. `UpdateAggregateData`, no observation will contains FF64 string hashes for now.\n\nAlso, in Patchset 2, the linter complains about me introducing `string_hashes_ff64` in the `AggregateDataToGenerate`, I am thinking of whether I should add a boolean field in it instead of `string_hashes_ff64`, what do you think?",
+      "parentUuid": "c6d51019_fefba879",
+      "range": {
+        "startLine": 142,
+        "startChar": 93,
+        "endLine": 142,
+        "endChar": 97
+      },
+      "revId": "00d59a06fb7fc4f1c8075e9ac7b6f8e7ec4c0f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
