@@ -107,6 +107,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "195eb621_cc85b54f",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-25T19:17:57Z",
+      "side": 1,
+      "message": "I was thinking a hard transition means we drop some string hashes for multi-day reports that have a mix of hashing across the days. This is some loss of data, but that should be fine for the test reports that are the only users of multi-day string histogram.\n\nBut I don\u0027t think we want to send ff64 hashes in the string_hashes field that is supposed to only contain ff128 hashes, or vice-versa. That violates the API contract between the client and server, and could result in bugs/issues.\n\nAnyway, this CL is fine now without this code, just adding this clarification for the future work.",
+      "parentUuid": "d703233c_9d7e7341",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bb694c8_7ce8a532",
