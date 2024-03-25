@@ -22,6 +22,30 @@
       },
       "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee07813_45c94023",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T22:57:15Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. Reversing it will change the logic to \"default to use ff64, if there is one bucket is using legacy hash, we use legacy hash\", which is incorrect. Do you think a if statement after the for loop to capture empty buckets scenario and set use_legacy_hash to false readable?",
+      "parentUuid": "753ed162_261791c7",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
