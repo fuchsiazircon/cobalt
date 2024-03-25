@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1673754e_c6466bb6",
+        "filename": "src/local_aggregation/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-25T17:58:53Z",
+      "side": 1,
+      "message": "The ternary operator (`?:`) here is somewhat hard to read and used in a few places. What do you think about a function in the anonymous namespace that handles the branching for us and returns the correct `AggregateDataToGenerate`?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 3
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236746db_db675c04",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-25T17:58:53Z",
+      "side": 1,
+      "message": "IIUC this results in us storing the 64 bit hash and it\u0027ll be used by Cobalt core from here on out. Just double checking that we support using the 64-bit hash in all observation generation code after this CL.",
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b01f4cd_445fdef4",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-25T17:58:53Z",
+      "side": 1,
+      "message": "`!\u003d` is clearer for checking `use_legacy_hash` is the same for both, especially since it\u0027s referred to later in the function.",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
