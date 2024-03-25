@@ -83,6 +83,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d703233c_9d7e7341",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T17:51:54Z",
+      "side": 1,
+      "message": "I have uploaded fxr/1014313 for ff64 migration in local aggregation, please check!",
+      "parentUuid": "68266f3a_78feafce",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bb694c8_7ce8a532",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "I will use string_hashes_ff64 and string_hashes from the AggregationPeriodBucket.\n\nThe logic will be: \n\nif string_hashes is non-empty, which means there are events logged using legacy hash for this aggregation period bucket. So we keep using the legacy hash.\n\notherwise, we use ff64 for the aggregation period bucket.\n\nAbove is what I understand based on our past discussion https://chat.google.com/room/AAAAzdo9qhA/W-qJWGafdS4. Please correct me if there is misunderstanding!",
       "parentUuid": "4bb694c8_7ce8a532",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "9e4691c1e8c0f5eea37a8d65d371eda1288b8617",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917703b6_39a18d53",
+        "filename": "src/local_aggregation/aggregation_procedures/string_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T17:51:54Z",
+      "side": 1,
+      "message": "Implementation of this is available in fxr/1014313.",
+      "parentUuid": "3dac756c_8c544354",
       "range": {
         "startLine": 24,
         "startChar": 12,
