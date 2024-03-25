@@ -16,6 +16,24 @@
       "message": "Accidentally added?",
       "revId": "a21df3d308a4690b1b57aa8f73f3f6e696a4d056",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0cf772_e2539a19",
+        "filename": "~cobalt_test",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T21:51:20Z",
+      "side": 1,
+      "message": "Yes :(, removed!",
+      "parentUuid": "076a9536_9bef8ec7",
+      "revId": "a21df3d308a4690b1b57aa8f73f3f6e696a4d056",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

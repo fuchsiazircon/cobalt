@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "360f9ffc_c081f752",
+        "filename": "src/local_aggregation/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T21:51:20Z",
+      "side": 1,
+      "message": "Sounds good! Done.",
+      "parentUuid": "1673754e_c6466bb6",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 3
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236746db_db675c04",
@@ -41,6 +65,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e7f41a_50358000",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T21:51:20Z",
+      "side": 1,
+      "message": "Double checked with code search query by searching for `string_hashes` usage.",
+      "parentUuid": "236746db_db675c04",
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b01f4cd_445fdef4",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-25T17:58:53Z",
       "side": 1,
       "message": "`!\u003d` is clearer for checking `use_legacy_hash` is the same for both, especially since it\u0027s referred to later in the function.",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8451a9_73a342a6",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-25T21:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b01f4cd_445fdef4",
       "range": {
         "startLine": 124,
         "startChar": 8,
