@@ -1,0 +1,1336 @@
+[==========] Running 16 tests from 5 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from ReadTextFile
+[ RUN      ] ReadTextFile.ReadFile
+[       OK ] ReadTextFile.ReadFile (0 ms)
+[ RUN      ] ReadTextFile.ReadEmptyFile
+[       OK ] ReadTextFile.ReadEmptyFile (0 ms)
+[ RUN      ] ReadTextFile.ReadNonExistentFile
+[       OK ] ReadTextFile.ReadNonExistentFile (0 ms)
+[----------] 3 tests from ReadTextFile (0 ms total)
+
+[----------] 2 tests from ReadNonEmptyTextFile
+[ RUN      ] ReadNonEmptyTextFile.ReadFile
+[       OK ] ReadNonEmptyTextFile.ReadFile (0 ms)
+[ RUN      ] ReadNonEmptyTextFile.ReadEmptyFile
+[       OK ] ReadNonEmptyTextFile.ReadEmptyFile (0 ms)
+[----------] 2 tests from ReadNonEmptyTextFile (0 ms total)
+
+[----------] 1 test from ReadNonEmtpyTextFile
+[ RUN      ] ReadNonEmtpyTextFile.ReadNonExistentFile
+[       OK ] ReadNonEmtpyTextFile.ReadNonExistentFile (0 ms)
+[----------] 1 test from ReadNonEmtpyTextFile (0 ms total)
+
+[----------] 5 tests from ReadHexFile
+[ RUN      ] ReadHexFile.ReadHexFile
+[       OK ] ReadHexFile.ReadHexFile (0 ms)
+[ RUN      ] ReadHexFile.ReadEmptyFile
+[       OK ] ReadHexFile.ReadEmptyFile (0 ms)
+[ RUN      ] ReadHexFile.ReadNonExistentFile
+[       OK ] ReadHexFile.ReadNonExistentFile (0 ms)
+[ RUN      ] ReadHexFile.ReadHexTooShortFile
+[       OK ] ReadHexFile.ReadHexTooShortFile (0 ms)
+[ RUN      ] ReadHexFile.ReadHexWrongCharFile
+[       OK ] ReadHexFile.ReadHexWrongCharFile (0 ms)
+[----------] 5 tests from ReadHexFile (0 ms total)
+
+[----------] 5 tests from ReadHexFileOrDefault
+[ RUN      ] ReadHexFileOrDefault.ReadHexFile
+[       OK ] ReadHexFileOrDefault.ReadHexFile (0 ms)
+[ RUN      ] ReadHexFileOrDefault.ReadEmptyFile
+[       OK ] ReadHexFileOrDefault.ReadEmptyFile (0 ms)
+[ RUN      ] ReadHexFileOrDefault.ReadNonExistentFile
+[       OK ] ReadHexFileOrDefault.ReadNonExistentFile (0 ms)
+[ RUN      ] ReadHexFileOrDefault.ReadHexTooShortFile
+[       OK ] ReadHexFileOrDefault.ReadHexTooShortFile (0 ms)
+[ RUN      ] ReadHexFileOrDefault.ReadHexWrongCharFile
+[       OK ] ReadHexFileOrDefault.ReadHexWrongCharFile (0 ms)
+[----------] 5 tests from ReadHexFileOrDefault (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 16 tests from 5 test suites ran. (2 ms total)
+[  PASSED  ] 16 tests.
+Running main() from ../third_party/googletest/src/googletest/src/gtest_main.cc
+[==========] Running 643 tests from 91 test suites.
+[----------] Global test environment set-up.
+[----------] 19 tests from HistogramEncoderTest
+[ RUN      ] HistogramEncoderTest.BucketWiseEncode
+[       OK ] HistogramEncoderTest.BucketWiseEncode (0 ms)
+[ RUN      ] HistogramEncoderTest.BucketWiseEncodeNonzeroP
+[       OK ] HistogramEncoderTest.BucketWiseEncodeNonzeroP (0 ms)
+[ RUN      ] HistogramEncoderTest.BucketWiseEstimateSum
+[       OK ] HistogramEncoderTest.BucketWiseEstimateSum (0 ms)
+[ RUN      ] HistogramEncoderTest.BucketWiseEstimateSumNonzeroP
+[       OK ] HistogramEncoderTest.BucketWiseEstimateSumNonzeroP (0 ms)
+[ RUN      ] HistogramEncoderTest.OccurrenceWiseEncode
+[       OK ] HistogramEncoderTest.OccurrenceWiseEncode (0 ms)
+[ RUN      ] HistogramEncoderTest.OccurrenceWiseEncodeNonzeroP
+[       OK ] HistogramEncoderTest.OccurrenceWiseEncodeNonzeroP (0 ms)
+[ RUN      ] HistogramEncoderTest.OccurrenceWiseEstimateSum
+[       OK ] HistogramEncoderTest.OccurrenceWiseEstimateSum (0 ms)
+[ RUN      ] HistogramEncoderTest.OccurrenceWiseEstimateSumNonzeroP
+[       OK ] HistogramEncoderTest.OccurrenceWiseEstimateSumNonzeroP (0 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimRapporHistogramEncoderAllZero
+[       OK ] HistogramEncoderTest.TwoDimRapporHistogramEncoderAllZero (0 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimRapporHistogramEncoder
+[       OK ] HistogramEncoderTest.TwoDimRapporHistogramEncoder (0 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimRapporHistogramSumEstimator
+[       OK ] HistogramEncoderTest.TwoDimRapporHistogramSumEstimator (6 ms)
+[ RUN      ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramEncoderAllZero
+[       OK ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramEncoderAllZero (0 ms)
+[ RUN      ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramEncoderZeroP
+[       OK ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramEncoderZeroP (0 ms)
+[ RUN      ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramEncoder
+[       OK ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramEncoder (0 ms)
+[ RUN      ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramSumEstimator
+[       OK ] HistogramEncoderTest.SinglePassTwoDimRapporHistogramSumEstimator (6 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimBinomialHistogramEncoderAllZero
+[       OK ] HistogramEncoderTest.TwoDimBinomialHistogramEncoderAllZero (0 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimBinomialHistogramEncoderZeroP
+[       OK ] HistogramEncoderTest.TwoDimBinomialHistogramEncoderZeroP (0 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimBinomialHistogramEncoder
+[       OK ] HistogramEncoderTest.TwoDimBinomialHistogramEncoder (0 ms)
+[ RUN      ] HistogramEncoderTest.TwoDimBinomialHistogramSumEstimator
+[       OK ] HistogramEncoderTest.TwoDimBinomialHistogramSumEstimator (5 ms)
+[----------] 19 tests from HistogramEncoderTest (23 ms total)
+
+[----------] 4 tests from IntegerEncoderTest
+[ RUN      ] IntegerEncoderTest.EncodeWithIntegerBuckets
+[       OK ] IntegerEncoderTest.EncodeWithIntegerBuckets (0 ms)
+[ RUN      ] IntegerEncoderTest.EncodeWithCoarseBuckets
+[       OK ] IntegerEncoderTest.EncodeWithCoarseBuckets (0 ms)
+[ RUN      ] IntegerEncoderTest.EncodeWithIntegerBucketsNonzeroP
+[       OK ] IntegerEncoderTest.EncodeWithIntegerBucketsNonzeroP (0 ms)
+[ RUN      ] IntegerEncoderTest.EncodeWithCoarseBucketsNonzeroP
+[       OK ] IntegerEncoderTest.EncodeWithCoarseBucketsNonzeroP (0 ms)
+[----------] 4 tests from IntegerEncoderTest (0 ms total)
+
+[----------] 5 tests from IntegerSumEstimatorTest
+[ RUN      ] IntegerSumEstimatorTest.EstimateWithIntegerBucketsZeroP
+[       OK ] IntegerSumEstimatorTest.EstimateWithIntegerBucketsZeroP (0 ms)
+[ RUN      ] IntegerSumEstimatorTest.EstimateWithCoarseBucketsZeroP
+[       OK ] IntegerSumEstimatorTest.EstimateWithCoarseBucketsZeroP (0 ms)
+[ RUN      ] IntegerSumEstimatorTest.EstimateWithIntegerBucketsNonzeroP
+[       OK ] IntegerSumEstimatorTest.EstimateWithIntegerBucketsNonzeroP (0 ms)
+[ RUN      ] IntegerSumEstimatorTest.EstimateWithCoarseBucketsNonzeroP
+[       OK ] IntegerSumEstimatorTest.EstimateWithCoarseBucketsNonzeroP (0 ms)
+[ RUN      ] IntegerSumEstimatorTest.EstimateWithShiftedRange
+[       OK ] IntegerSumEstimatorTest.EstimateWithShiftedRange (0 ms)
+[----------] 5 tests from IntegerSumEstimatorTest (0 ms total)
+
+[----------] 1 test from ResponseRandomizerTest
+[ RUN      ] ResponseRandomizerTest.Encode
+[       OK ] ResponseRandomizerTest.Encode (1 ms)
+[ DISABLED ] ResponseRandomizerTest.DISABLED_EncodeNonzeroP
+[----------] 1 test from ResponseRandomizerTest (1 ms total)
+
+[----------] 3 tests from FrequencyEstimatorTest
+[ RUN      ] FrequencyEstimatorTest.EstimateFrequenciesZeroP
+[       OK ] FrequencyEstimatorTest.EstimateFrequenciesZeroP (0 ms)
+[ RUN      ] FrequencyEstimatorTest.EstimateFrequenciesNonzeroP
+[       OK ] FrequencyEstimatorTest.EstimateFrequenciesNonzeroP (0 ms)
+[ RUN      ] FrequencyEstimatorTest.EstimateFrequenciesFromHistograms
+[       OK ] FrequencyEstimatorTest.EstimateFrequenciesFromHistograms (0 ms)
+[----------] 3 tests from FrequencyEstimatorTest (0 ms total)
+
+[----------] 4 tests from ArchivedBucketWiseHistogramEncoderTest
+[ RUN      ] ArchivedBucketWiseHistogramEncoderTest.Encode
+[       OK ] ArchivedBucketWiseHistogramEncoderTest.Encode (0 ms)
+[ RUN      ] ArchivedBucketWiseHistogramEncoderTest.EncodeNonzeroP
+[       OK ] ArchivedBucketWiseHistogramEncoderTest.EncodeNonzeroP (0 ms)
+[ RUN      ] ArchivedBucketWiseHistogramEncoderTest.EstimateSum
+[       OK ] ArchivedBucketWiseHistogramEncoderTest.EstimateSum (0 ms)
+[ RUN      ] ArchivedBucketWiseHistogramEncoderTest.EstimateSumNonzeroP
+[       OK ] ArchivedBucketWiseHistogramEncoderTest.EstimateSumNonzeroP (0 ms)
+[----------] 4 tests from ArchivedBucketWiseHistogramEncoderTest (1 ms total)
+
+[----------] 4 tests from ArchivedKrrIntegerEncoderTest
+[ RUN      ] ArchivedKrrIntegerEncoderTest.EncodeWithIntegerBuckets
+[       OK ] ArchivedKrrIntegerEncoderTest.EncodeWithIntegerBuckets (0 ms)
+[ RUN      ] ArchivedKrrIntegerEncoderTest.EncodeWithCoarseBuckets
+[       OK ] ArchivedKrrIntegerEncoderTest.EncodeWithCoarseBuckets (0 ms)
+[ RUN      ] ArchivedKrrIntegerEncoderTest.EncodeWithIntegerBucketsNonzeroP
+[       OK ] ArchivedKrrIntegerEncoderTest.EncodeWithIntegerBucketsNonzeroP (0 ms)
+[ RUN      ] ArchivedKrrIntegerEncoderTest.EncodeWithCoarseBucketsNonzeroP
+[       OK ] ArchivedKrrIntegerEncoderTest.EncodeWithCoarseBucketsNonzeroP (0 ms)
+[----------] 4 tests from ArchivedKrrIntegerEncoderTest (0 ms total)
+
+[----------] 5 tests from ArchivedKrrIntegerSumEstimatorTest
+[ RUN      ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithIntegerBucketsZeroP
+[       OK ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithIntegerBucketsZeroP (0 ms)
+[ RUN      ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithCoarseBucketsZeroP
+[       OK ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithCoarseBucketsZeroP (0 ms)
+[ RUN      ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithIntegerBucketsNonzeroP
+[       OK ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithIntegerBucketsNonzeroP (0 ms)
+[ RUN      ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithCoarseBucketsNonzeroP
+[       OK ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithCoarseBucketsNonzeroP (0 ms)
+[ RUN      ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithShiftedRange
+[       OK ] ArchivedKrrIntegerSumEstimatorTest.EstimateWithShiftedRange (0 ms)
+[----------] 5 tests from ArchivedKrrIntegerSumEstimatorTest (0 ms total)
+
+[----------] 4 tests from ArchivedOccurrenceWiseHistogramEncoderTest
+[ RUN      ] ArchivedOccurrenceWiseHistogramEncoderTest.Encode
+[       OK ] ArchivedOccurrenceWiseHistogramEncoderTest.Encode (0 ms)
+[ RUN      ] ArchivedOccurrenceWiseHistogramEncoderTest.EncodeNonzeroP
+[       OK ] ArchivedOccurrenceWiseHistogramEncoderTest.EncodeNonzeroP (0 ms)
+[ RUN      ] ArchivedOccurrenceWiseHistogramEncoderTest.EstimateSum
+[       OK ] ArchivedOccurrenceWiseHistogramEncoderTest.EstimateSum (0 ms)
+[ RUN      ] ArchivedOccurrenceWiseHistogramEncoderTest.EstimateSumNonzeroP
+[       OK ] ArchivedOccurrenceWiseHistogramEncoderTest.EstimateSumNonzeroP (0 ms)
+[----------] 4 tests from ArchivedOccurrenceWiseHistogramEncoderTest (0 ms total)
+
+[----------] 1 test from ArchivedResponseRandomizerTest
+[ RUN      ] ArchivedResponseRandomizerTest.Encode
+[       OK ] ArchivedResponseRandomizerTest.Encode (1 ms)
+[ DISABLED ] ArchivedResponseRandomizerTest.DISABLED_EncodeNonzeroP
+[----------] 1 test from ArchivedResponseRandomizerTest (1 ms total)
+
+[----------] 3 tests from ArchivedFrequencyEstimatorTest
+[ RUN      ] ArchivedFrequencyEstimatorTest.EstimateFrequenciesZeroP
+[       OK ] ArchivedFrequencyEstimatorTest.EstimateFrequenciesZeroP (0 ms)
+[ RUN      ] ArchivedFrequencyEstimatorTest.EstimateFrequenciesNonzeroP
+[       OK ] ArchivedFrequencyEstimatorTest.EstimateFrequenciesNonzeroP (0 ms)
+[ RUN      ] ArchivedFrequencyEstimatorTest.EstimateFrequenciesFromHistograms
+[       OK ] ArchivedFrequencyEstimatorTest.EstimateFrequenciesFromHistograms (0 ms)
+[----------] 3 tests from ArchivedFrequencyEstimatorTest (0 ms total)
+
+[----------] 3 tests from ArchivedTwoDimRapporHistogramEncoderTest
+[ RUN      ] ArchivedTwoDimRapporHistogramEncoderTest.EncodeAllZero
+[       OK ] ArchivedTwoDimRapporHistogramEncoderTest.EncodeAllZero (0 ms)
+[ RUN      ] ArchivedTwoDimRapporHistogramEncoderTest.Encode
+[       OK ] ArchivedTwoDimRapporHistogramEncoderTest.Encode (0 ms)
+[ RUN      ] ArchivedTwoDimRapporHistogramEncoderTest.EstimateSum
+[       OK ] ArchivedTwoDimRapporHistogramEncoderTest.EstimateSum (6 ms)
+[----------] 3 tests from ArchivedTwoDimRapporHistogramEncoderTest (7 ms total)
+
+[----------] 7 tests from CountMin
+[ RUN      ] CountMin.IncrementStringAndGetCount
+[       OK ] CountMin.IncrementStringAndGetCount (1 ms)
+[ RUN      ] CountMin.IncrementCellAndGetValue
+[       OK ] CountMin.IncrementCellAndGetValue (0 ms)
+[ RUN      ] CountMin.IncrementCellOutOfRange
+[       OK ] CountMin.IncrementCellOutOfRange (0 ms)
+[ RUN      ] CountMin.GetCellValueOutOfRange
+[       OK ] CountMin.GetCellValueOutOfRange (0 ms)
+[ RUN      ] CountMin.MakeSketchFromCells
+[       OK ] CountMin.MakeSketchFromCells (0 ms)
+[ RUN      ] CountMin.MakeSketchFromCellsWrongDimensions
+[       OK ] CountMin.MakeSketchFromCellsWrongDimensions (0 ms)
+[ RUN      ] CountMin.GetCellIndices
+[       OK ] CountMin.GetCellIndices (0 ms)
+[----------] 7 tests from CountMin (2 ms total)
+
+[----------] 10 tests from HashTest
+[ RUN      ] HashTest.Hash64WithSeedStableHash
+[       OK ] HashTest.Hash64WithSeedStableHash (0 ms)
+[ RUN      ] HashTest.Hash64WithSeedDifferentSeeds
+[       OK ] HashTest.Hash64WithSeedDifferentSeeds (0 ms)
+[ RUN      ] HashTest.Hash64WithSeedDifferentFirstLetter
+[       OK ] HashTest.Hash64WithSeedDifferentFirstLetter (0 ms)
+[ RUN      ] HashTest.Hash64WithSeedDifferentLastLetter
+[       OK ] HashTest.Hash64WithSeedDifferentLastLetter (0 ms)
+[ RUN      ] HashTest.TruncatedDigestStableDigest
+[       OK ] HashTest.TruncatedDigestStableDigest (0 ms)
+[ RUN      ] HashTest.TruncatedDigestDifferentSeeds
+[       OK ] HashTest.TruncatedDigestDifferentSeeds (0 ms)
+[ RUN      ] HashTest.TruncatedDigestDifferentFirstLetter
+[       OK ] HashTest.TruncatedDigestDifferentFirstLetter (0 ms)
+[ RUN      ] HashTest.TruncatedDigestDifferentLastLetter
+[       OK ] HashTest.TruncatedDigestDifferentLastLetter (0 ms)
+[ RUN      ] HashTest.FarmhashFingerprint
+[       OK ] HashTest.FarmhashFingerprint (0 ms)
+[ RUN      ] HashTest.FarmhashFingerprint64
+[       OK ] HashTest.FarmhashFingerprint64 (0 ms)
+[----------] 10 tests from HashTest (0 ms total)
+
+[----------] 12 tests from NumericEncodingTest
+[ RUN      ] NumericEncodingTest.DoubleToIndexEqualsMaxValue
+[       OK ] NumericEncodingTest.DoubleToIndexEqualsMaxValue (0 ms)
+[ RUN      ] NumericEncodingTest.DoubleToIndexEqualsMinValue
+[       OK ] NumericEncodingTest.DoubleToIndexEqualsMinValue (0 ms)
+[ RUN      ] NumericEncodingTest.DoubleToIndexEqualsInteriorIndexPoint
+[       OK ] NumericEncodingTest.DoubleToIndexEqualsInteriorIndexPoint (0 ms)
+[ RUN      ] NumericEncodingTest.DoubleToIndexBetweenTwoIndicesNoSeed
+[       OK ] NumericEncodingTest.DoubleToIndexBetweenTwoIndicesNoSeed (12 ms)
+[ RUN      ] NumericEncodingTest.IntegerToIndexBetweenTwoIndicesNoSeed
+[       OK ] NumericEncodingTest.IntegerToIndexBetweenTwoIndicesNoSeed (13 ms)
+[ RUN      ] NumericEncodingTest.CountToIndex
+[       OK ] NumericEncodingTest.CountToIndex (0 ms)
+[ RUN      ] NumericEncodingTest.HistogramBucketAndCountToIndex
+[       OK ] NumericEncodingTest.HistogramBucketAndCountToIndex (0 ms)
+[ RUN      ] NumericEncodingTest.DoubleFromIndex
+[       OK ] NumericEncodingTest.DoubleFromIndex (0 ms)
+[ RUN      ] NumericEncodingTest.CountFromIndex
+[       OK ] NumericEncodingTest.CountFromIndex (0 ms)
+[ RUN      ] NumericEncodingTest.HistogramBucketAndCountFromIndex
+[       OK ] NumericEncodingTest.HistogramBucketAndCountFromIndex (0 ms)
+[ RUN      ] NumericEncodingTest.ValueAndEventVectorIndicesToIndex
+[       OK ] NumericEncodingTest.ValueAndEventVectorIndicesToIndex (0 ms)
+[ RUN      ] NumericEncodingTest.IsCountIndex
+[       OK ] NumericEncodingTest.IsCountIndex (0 ms)
+[----------] 12 tests from NumericEncodingTest (26 ms total)
+
+[----------] 5 tests from PoissonNoiseTest
+[ RUN      ] PoissonNoiseTest.LambdaIsZero
+[       OK ] PoissonNoiseTest.LambdaIsZero (0 ms)
+[ RUN      ] PoissonNoiseTest.NumIndicesChanged
+[       OK ] PoissonNoiseTest.NumIndicesChanged (25 ms)
+[ RUN      ] PoissonNoiseTest.DebiasPoissonCountPIsZero
+[       OK ] PoissonNoiseTest.DebiasPoissonCountPIsZero (0 ms)
+[ RUN      ] PoissonNoiseTest.DebiasPoissonCountNegativeEstimate
+[       OK ] PoissonNoiseTest.DebiasPoissonCountNegativeEstimate (0 ms)
+[ RUN      ] PoissonNoiseTest.DebiasPoissonCount
+[       OK ] PoissonNoiseTest.DebiasPoissonCount (0 ms)
+[----------] 5 tests from PoissonNoiseTest (26 ms total)
+
+[----------] 5 tests from DistributionsTest
+[ RUN      ] DistributionsTest.BernoulliSample
+[       OK ] DistributionsTest.BernoulliSample (0 ms)
+[ RUN      ] DistributionsTest.BinomialSample
+[       OK ] DistributionsTest.BinomialSample (0 ms)
+[ RUN      ] DistributionsTest.DiscreteUniformSample
+[       OK ] DistributionsTest.DiscreteUniformSample (0 ms)
+[ RUN      ] DistributionsTest.GeometricSample
+[       OK ] DistributionsTest.GeometricSample (0 ms)
+[ RUN      ] DistributionsTest.PoissonSample
+[       OK ] DistributionsTest.PoissonSample (2 ms)
+[----------] 5 tests from DistributionsTest (3 ms total)
+
+[----------] 2 tests from RandomNumberGeneratorTest
+[ RUN      ] RandomNumberGeneratorTest.Generate
+[       OK ] RandomNumberGeneratorTest.Generate (0 ms)
+[ RUN      ] RandomNumberGeneratorTest.MinMax
+[       OK ] RandomNumberGeneratorTest.MinMax (0 ms)
+[----------] 2 tests from RandomNumberGeneratorTest (0 ms total)
+
+[----------] 1 test from FakeRandomNumberGeneratorTest
+[ RUN      ] FakeRandomNumberGeneratorTest.Generate
+[       OK ] FakeRandomNumberGeneratorTest.Generate (0 ms)
+[----------] 1 test from FakeRandomNumberGeneratorTest (0 ms total)
+
+[----------] 1 test from FakeRandomNumberGenerator
+[ RUN      ] FakeRandomNumberGenerator.MinMax
+[       OK ] FakeRandomNumberGenerator.MinMax (0 ms)
+[----------] 1 test from FakeRandomNumberGenerator (0 ms total)
+
+[----------] 1 test from SecureRandomNumberGeneratorTest
+[ RUN      ] SecureRandomNumberGeneratorTest.GenerateMany
+[       OK ] SecureRandomNumberGeneratorTest.GenerateMany (111 ms)
+[----------] 1 test from SecureRandomNumberGeneratorTest (111 ms total)
+
+[----------] 6 tests from UploaderTest
+[ RUN      ] UploaderTest.BasicClearcutDemoUpload
+[       OK ] UploaderTest.BasicClearcutDemoUpload (0 ms)
+[ RUN      ] UploaderTest.CorrectDeadlineUsed
+[       OK ] UploaderTest.CorrectDeadlineUsed (0 ms)
+[ RUN      ] UploaderTest.RateLimitingWorks
+[       OK ] UploaderTest.RateLimitingWorks (0 ms)
+[ RUN      ] UploaderTest.ShouldRetryOnFailedUpload
+[       OK ] UploaderTest.ShouldRetryOnFailedUpload (0 ms)
+[ RUN      ] UploaderTest.ExceedsTimeout
+[       OK ] UploaderTest.ExceedsTimeout (0 ms)
+[ RUN      ] UploaderTest.HttpResponseCodes
+[       OK ] UploaderTest.HttpResponseCodes (1 ms)
+[----------] 6 tests from UploaderTest (3 ms total)
+
+[----------] 11 tests from IntegerBucketConfigTest
+[ RUN      ] IntegerBucketConfigTest.BucketsNotSetTest
+[       OK ] IntegerBucketConfigTest.BucketsNotSetTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.LinearZeroBucketsTest
+[       OK ] IntegerBucketConfigTest.LinearZeroBucketsTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.LinearZeroStepSizeTest
+[       OK ] IntegerBucketConfigTest.LinearZeroStepSizeTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.LinearTest
+[       OK ] IntegerBucketConfigTest.LinearTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.ExponentialZeroBucketsTest
+[       OK ] IntegerBucketConfigTest.ExponentialZeroBucketsTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.ExponentialZeroInitialStepTest
+[       OK ] IntegerBucketConfigTest.ExponentialZeroInitialStepTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.ExponentialZeroStepMultiplierTest
+[       OK ] IntegerBucketConfigTest.ExponentialZeroStepMultiplierTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.ExponentialTest
+[       OK ] IntegerBucketConfigTest.ExponentialTest (0 ms)
+[ RUN      ] IntegerBucketConfigTest.ExponentialTestCommon
+[       OK ] IntegerBucketConfigTest.ExponentialTestCommon (0 ms)
+[ RUN      ] IntegerBucketConfigTest.ExponentialTestLarge
+[       OK ] IntegerBucketConfigTest.ExponentialTestLarge (0 ms)
+[ RUN      ] IntegerBucketConfigTest.BucketFloor
+[       OK ] IntegerBucketConfigTest.BucketFloor (0 ms)
+[----------] 11 tests from IntegerBucketConfigTest (0 ms total)
+
+[----------] 2 tests from RandomTest
+[ RUN      ] RandomTest.TestRandomBitsExtremeValues
+[       OK ] RandomTest.TestRandomBitsExtremeValues (1 ms)
+[ RUN      ] RandomTest.TestRandomBitsStatisticalTests
+[       OK ] RandomTest.TestRandomBitsStatisticalTests (255 ms)
+[----------] 2 tests from RandomTest (256 ms total)
+
+[----------] 11 tests from PrivateIndexDecodingTest
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsEventVectorValid
+[       OK ] PrivateIndexDecodingTest.DecodeAsEventVectorValid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsEventVectorInvalid
+[       OK ] PrivateIndexDecodingTest.DecodeAsEventVectorInvalid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsDoubleValid
+[       OK ] PrivateIndexDecodingTest.DecodeAsDoubleValid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsDoubleInvalid
+[       OK ] PrivateIndexDecodingTest.DecodeAsDoubleInvalid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsSumOrCountValidSum
+[       OK ] PrivateIndexDecodingTest.DecodeAsSumOrCountValidSum (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsSumOrCountValidCount
+[       OK ] PrivateIndexDecodingTest.DecodeAsSumOrCountValidCount (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsSumOrCountInvalid
+[       OK ] PrivateIndexDecodingTest.DecodeAsSumOrCountInvalid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexValid
+[       OK ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexValid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexInvalid
+[       OK ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexInvalid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexAndCountValid
+[       OK ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexAndCountValid (0 ms)
+[ RUN      ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexAndCountInvalid
+[       OK ] PrivateIndexDecodingTest.DecodeAsHistogramBucketIndexAndCountInvalid (0 ms)
+[----------] 11 tests from PrivateIndexDecodingTest (2 ms total)
+
+[----------] 8 tests from ConsistentProtoStoreTest
+[ RUN      ] ConsistentProtoStoreTest.DirectoryMissing
+[       OK ] ConsistentProtoStoreTest.DirectoryMissing (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.NoFileToRead
+[       OK ] ConsistentProtoStoreTest.NoFileToRead (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.Normal
+[       OK ] ConsistentProtoStoreTest.Normal (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.OverriddenPrimaryFilename
+[       OK ] ConsistentProtoStoreTest.OverriddenPrimaryFilename (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.ReadCompatible
+[       OK ] ConsistentProtoStoreTest.ReadCompatible (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.ReadIncompatible
+[       OK ] ConsistentProtoStoreTest.ReadIncompatible (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.ReadCorrupt
+[       OK ] ConsistentProtoStoreTest.ReadCorrupt (0 ms)
+[ RUN      ] ConsistentProtoStoreTest.TestFailures
+[       OK ] ConsistentProtoStoreTest.TestFailures (2 ms)
+[----------] 8 tests from ConsistentProtoStoreTest (6 ms total)
+
+[----------] 24 tests from DatetimeUtilTest
+[ RUN      ] DatetimeUtilTest.CalendarDateToDayIndex
+[       OK ] DatetimeUtilTest.CalendarDateToDayIndex (0 ms)
+[ RUN      ] DatetimeUtilTest.DayIndexToCalendarDate
+[       OK ] DatetimeUtilTest.DayIndexToCalendarDate (0 ms)
+[ RUN      ] DatetimeUtilTest.DayIndexCalendarDateInversesTest
+[       OK ] DatetimeUtilTest.DayIndexCalendarDateInversesTest (2 ms)
+[ RUN      ] DatetimeUtilTest.DayIndexToWeekIndex
+[       OK ] DatetimeUtilTest.DayIndexToWeekIndex (0 ms)
+[ RUN      ] DatetimeUtilTest.CalendarDateToWeekIndex
+[       OK ] DatetimeUtilTest.CalendarDateToWeekIndex (0 ms)
+[ RUN      ] DatetimeUtilTest.WeekIndexToCalendarDate
+[       OK ] DatetimeUtilTest.WeekIndexToCalendarDate (0 ms)
+[ RUN      ] DatetimeUtilTest.WeekIndexCalendarDateInversesTest
+[       OK ] DatetimeUtilTest.WeekIndexCalendarDateInversesTest (0 ms)
+[ RUN      ] DatetimeUtilTest.CalendarDateToMonthIndex
+[       OK ] DatetimeUtilTest.CalendarDateToMonthIndex (0 ms)
+[ RUN      ] DatetimeUtilTest.DayIndexToMonthIndex
+[       OK ] DatetimeUtilTest.DayIndexToMonthIndex (0 ms)
+[ RUN      ] DatetimeUtilTest.MonthIndexToCalendarDate
+[       OK ] DatetimeUtilTest.MonthIndexToCalendarDate (0 ms)
+[ RUN      ] DatetimeUtilTest.MonthIndexCalendarDateInversesTest
+[       OK ] DatetimeUtilTest.MonthIndexCalendarDateInversesTest (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeToHourIdTest
+[       OK ] DatetimeUtilTest.TimeToHourIdTest (0 ms)
+[ RUN      ] DatetimeUtilTest.TimePointToHourIdWithUtcConverter
+[       OK ] DatetimeUtilTest.TimePointToHourIdWithUtcConverter (0 ms)
+[ RUN      ] DatetimeUtilTest.TimePointToHourIdWithOffsetConverter
+[       OK ] DatetimeUtilTest.TimePointToHourIdWithOffsetConverter (0 ms)
+[ RUN      ] DatetimeUtilTest.HourIdToDayIndexTest
+[       OK ] DatetimeUtilTest.HourIdToDayIndexTest (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeToDayIndexTest
+[       OK ] DatetimeUtilTest.TimeToDayIndexTest (0 ms)
+[ RUN      ] DatetimeUtilTest.TimePointToDayIndexWithUtcConverterTest
+[       OK ] DatetimeUtilTest.TimePointToDayIndexWithUtcConverterTest (0 ms)
+[ RUN      ] DatetimeUtilTest.TimePointToDayIndexWithOffsetConverterTest
+[       OK ] DatetimeUtilTest.TimePointToDayIndexWithOffsetConverterTest (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeInfoFromTimePointUtcConverter
+[       OK ] DatetimeUtilTest.TimeInfoFromTimePointUtcConverter (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeInfoFromTimePointFakeCivilTimeConverter
+[       OK ] DatetimeUtilTest.TimeInfoFromTimePointFakeCivilTimeConverter (0 ms)
+[ RUN      ] DatetimeUtilTest.FailingCivilTimeConverter
+[       OK ] DatetimeUtilTest.FailingCivilTimeConverter (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeInfoFromDayIndex
+[       OK ] DatetimeUtilTest.TimeInfoFromDayIndex (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeInfoFromHourId
+[       OK ] DatetimeUtilTest.TimeInfoFromHourId (0 ms)
+[ RUN      ] DatetimeUtilTest.TimeInfoFromTimePointDeprecated
+[       OK ] DatetimeUtilTest.TimeInfoFromTimePointDeprecated (0 ms)
+[----------] 24 tests from DatetimeUtilTest (3 ms total)
+
+[----------] 1 test from EncryptedMessageUtilTest
+[ RUN      ] EncryptedMessageUtilTest.NoEncryption
+[       OK ] EncryptedMessageUtilTest.NoEncryption (0 ms)
+[----------] 1 test from EncryptedMessageUtilTest (0 ms total)
+
+[----------] 7 tests from EncryptedMessageMakerTest
+[ RUN      ] EncryptedMessageMakerTest.EncryptObservation
+[       OK ] EncryptedMessageMakerTest.EncryptObservation (36 ms)
+[ RUN      ] EncryptedMessageMakerTest.EncryptEnvelope
+[       OK ] EncryptedMessageMakerTest.EncryptEnvelope (36 ms)
+[ RUN      ] EncryptedMessageMakerTest.ZeroKeyIndex
+[       OK ] EncryptedMessageMakerTest.ZeroKeyIndex (5 ms)
+[ RUN      ] EncryptedMessageMakerTest.PurposeUnset
+[       OK ] EncryptedMessageMakerTest.PurposeUnset (5 ms)
+[ RUN      ] EncryptedMessageMakerTest.WrongPurpose
+[       OK ] EncryptedMessageMakerTest.WrongPurpose (5 ms)
+[ RUN      ] EncryptedMessageMakerTest.NotASerializedCobaltEncryptionKey
+[       OK ] EncryptedMessageMakerTest.NotASerializedCobaltEncryptionKey (4 ms)
+[ RUN      ] EncryptedMessageMakerTest.NotRealSerializedKey
+[       OK ] EncryptedMessageMakerTest.NotRealSerializedKey (6 ms)
+[----------] 7 tests from EncryptedMessageMakerTest (102 ms total)
+
+[----------] 4 tests from ProtectedFields
+[ RUN      ] ProtectedFields.BasicFunctionality
+[       OK ] ProtectedFields.BasicFunctionality (0 ms)
+[ RUN      ] ProtectedFields.StressTest
+[       OK ] ProtectedFields.StressTest (31 ms)
+[ RUN      ] ProtectedFields.ConditionVariables
+[       OK ] ProtectedFields.ConditionVariables (0 ms)
+[ RUN      ] ProtectedFields.Constructor
+[       OK ] ProtectedFields.Constructor (0 ms)
+[----------] 4 tests from ProtectedFields (31 ms total)
+
+[----------] 1 test from RWProtectedFields
+[ RUN      ] RWProtectedFields.StressTest
+[       OK ] RWProtectedFields.StressTest (28 ms)
+[----------] 1 test from RWProtectedFields (28 ms total)
+
+[----------] 3 tests from SleeperTest
+[ RUN      ] SleeperTest.BasicFakeSleeper
+[       OK ] SleeperTest.BasicFakeSleeper (0 ms)
+[ RUN      ] SleeperTest.FakeSleeperWithSteadyClock
+[       OK ] SleeperTest.FakeSleeperWithSteadyClock (0 ms)
+[ RUN      ] SleeperTest.FakeSleeperWithCallback
+[       OK ] SleeperTest.FakeSleeperWithCallback (0 ms)
+[----------] 3 tests from SleeperTest (0 ms total)
+
+[----------] 9 tests from StatusBuilder
+[ RUN      ] StatusBuilder.Ok
+[       OK ] StatusBuilder.Ok (0 ms)
+[ RUN      ] StatusBuilder.BasicConstructor
+[       OK ] StatusBuilder.BasicConstructor (0 ms)
+[ RUN      ] StatusBuilder.SetCodeWorks
+[       OK ] StatusBuilder.SetCodeWorks (0 ms)
+[ RUN      ] StatusBuilder.WithContextWorks
+[       OK ] StatusBuilder.WithContextWorks (0 ms)
+[ RUN      ] StatusBuilder.AppendMsgWorks
+[       OK ] StatusBuilder.AppendMsgWorks (0 ms)
+[ RUN      ] StatusBuilder.ErrorMessageLimit
+[       OK ] StatusBuilder.ErrorMessageLimit (0 ms)
+[ RUN      ] StatusBuilder.ContextFormatterWorks
+[       OK ] StatusBuilder.ContextFormatterWorks (0 ms)
+[ RUN      ] StatusBuilder.CustomContextFormatter
+[       OK ] StatusBuilder.CustomContextFormatter (0 ms)
+[ RUN      ] StatusBuilder.LogWorks
+[       OK ] StatusBuilder.LogWorks (0 ms)
+[----------] 9 tests from StatusBuilder (1 ms total)
+
+[----------] 19 tests from BackfillManager
+[ RUN      ] BackfillManager.HourlyBackfill
+[       OK ] BackfillManager.HourlyBackfill (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillEdgecase
+[       OK ] BackfillManager.HourlyBackfillEdgecase (1 ms)
+[ RUN      ] BackfillManager.HourlyBackstopDayAligned
+[       OK ] BackfillManager.HourlyBackstopDayAligned (0 ms)
+[ RUN      ] BackfillManager.HourlyBackstopDayUnaligned
+[       OK ] BackfillManager.HourlyBackstopDayUnaligned (0 ms)
+[ RUN      ] BackfillManager.DailyBackfill
+[       OK ] BackfillManager.DailyBackfill (0 ms)
+[ RUN      ] BackfillManager.DailyBackfillExpedited
+[       OK ] BackfillManager.DailyBackfillExpedited (0 ms)
+[ RUN      ] BackfillManager.DailyBackstop
+[       OK ] BackfillManager.DailyBackstop (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillOtherTimeZone
+[       OK ] BackfillManager.HourlyBackfillOtherTimeZone (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillOtherTimeZoneUtcOffset
+[       OK ] BackfillManager.HourlyBackfillOtherTimeZoneUtcOffset (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillOtherTimeZoneEarlyBackstop
+[       OK ] BackfillManager.HourlyBackfillOtherTimeZoneEarlyBackstop (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillOtherTimeZoneDst
+[       OK ] BackfillManager.HourlyBackfillOtherTimeZoneDst (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillWithDstStart
+[       OK ] BackfillManager.HourlyBackfillWithDstStart (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillWithDstEnd
+[       OK ] BackfillManager.HourlyBackfillWithDstEnd (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillSameAsLoggedHoursWithDstStart
+[       OK ] BackfillManager.HourlyBackfillSameAsLoggedHoursWithDstStart (7 ms)
+[ RUN      ] BackfillManager.HourlyBackfillSameAsLoggedHoursWithDstEnd
+[       OK ] BackfillManager.HourlyBackfillSameAsLoggedHoursWithDstEnd (6 ms)
+[ RUN      ] BackfillManager.DailyBackfillOtherTimeZone
+[       OK ] BackfillManager.DailyBackfillOtherTimeZone (0 ms)
+[ RUN      ] BackfillManager.DailyBackfillShiftedOtherTimeZone
+[       OK ] BackfillManager.DailyBackfillShiftedOtherTimeZone (0 ms)
+[ RUN      ] BackfillManager.DailyBackstopOtherTimeZone
+[       OK ] BackfillManager.DailyBackstopOtherTimeZone (0 ms)
+[ RUN      ] BackfillManager.HourlyBackfillWithCaching
+[       OK ] BackfillManager.HourlyBackfillWithCaching (0 ms)
+[----------] 19 tests from BackfillManager (20 ms total)
+
+[----------] 4 tests from CivilTimeManager
+[ RUN      ] CivilTimeManager.GetInitialUtc
+[       OK ] CivilTimeManager.GetInitialUtc (0 ms)
+[ RUN      ] CivilTimeManager.GetTimeInfoUtc
+[       OK ] CivilTimeManager.GetTimeInfoUtc (0 ms)
+[ RUN      ] CivilTimeManager.GetTimeInfoLocal
+[       OK ] CivilTimeManager.GetTimeInfoLocal (0 ms)
+[ RUN      ] CivilTimeManager.GetTimeInfoOtherTimeZone
+[       OK ] CivilTimeManager.GetTimeInfoOtherTimeZone (0 ms)
+[----------] 4 tests from CivilTimeManager (1 ms total)
+
+[----------] 10 tests from LocalAggregationTest
+[ RUN      ] LocalAggregationTest.AddEventWorks
+[       OK ] LocalAggregationTest.AddEventWorks (5 ms)
+[ RUN      ] LocalAggregationTest.DisableWorks
+[       OK ] LocalAggregationTest.DisableWorks (3 ms)
+[ RUN      ] LocalAggregationTest.GenerateObservationsWorks
+[       OK ] LocalAggregationTest.GenerateObservationsWorks (361 ms)
+[ RUN      ] LocalAggregationTest.GenerateObservationsWriterFailures
+[       OK ] LocalAggregationTest.GenerateObservationsWriterFailures (92 ms)
+[ RUN      ] LocalAggregationTest.GenerateObservationsExpedited
+[       OK ] LocalAggregationTest.GenerateObservationsExpedited (1230 ms)
+[ RUN      ] LocalAggregationTest.StorageQuotasWork
+[       OK ] LocalAggregationTest.StorageQuotasWork (10 ms)
+[ RUN      ] LocalAggregationTest.CrashesIfTooManyBytes
+[       OK ] LocalAggregationTest.CrashesIfTooManyBytes (12 ms)
+[ RUN      ] LocalAggregationTest.MigrateToReportAll
+[       OK ] LocalAggregationTest.MigrateToReportAll (11 ms)
+[ RUN      ] LocalAggregationTest.MigrateFromReportAll
+[       OK ] LocalAggregationTest.MigrateFromReportAll (10 ms)
+[ RUN      ] LocalAggregationTest.ReportAllWorks
+[       OK ] LocalAggregationTest.ReportAllWorks (85 ms)
+[----------] 10 tests from LocalAggregationTest (1826 ms total)
+
+[----------] 8 tests from ObservationGeneratorTest
+[ RUN      ] ObservationGeneratorTest.GeneratesHourlyObservationsWithDstStart
+[       OK ] ObservationGeneratorTest.GeneratesHourlyObservationsWithDstStart (20 ms)
+[ RUN      ] ObservationGeneratorTest.GeneratesHourlyObservationsWithDstEnd
+[       OK ] ObservationGeneratorTest.GeneratesHourlyObservationsWithDstEnd (20 ms)
+[ RUN      ] ObservationGeneratorTest.GeneratesNoObservationsForNoAggregateData
+[       OK ] ObservationGeneratorTest.GeneratesNoObservationsForNoAggregateData (32 ms)
+[ RUN      ] ObservationGeneratorTest.GeneratesDailyObservationsAsExpectedDespiteFailure
+[       OK ] ObservationGeneratorTest.GeneratesDailyObservationsAsExpectedDespiteFailure (80 ms)
+[ RUN      ] ObservationGeneratorTest.GeneratesDailyObservationsWithReportAllAsExpected
+[       OK ] ObservationGeneratorTest.GeneratesDailyObservationsWithReportAllAsExpected (68 ms)
+[ RUN      ] ObservationGeneratorTest.GeneratesPrivateObservations
+[       OK ] ObservationGeneratorTest.GeneratesPrivateObservations (23 ms)
+[ RUN      ] ObservationGeneratorTest.GeneratesPrivateObservationsForNoObservation
+[       OK ] ObservationGeneratorTest.GeneratesPrivateObservationsForNoObservation (21 ms)
+[ RUN      ] ObservationGeneratorTest.DoesNotDeadlock
+[       OK ] ObservationGeneratorTest.DoesNotDeadlock (162 ms)
+[----------] 8 tests from ObservationGeneratorTest (431 ms total)
+
+[----------] 10 tests from PrivacyObservationGeneratorTest
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservations
+[       OK ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservations (7 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservationsForNoObservation
+[       OK ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservationsForNoObservation (5 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservationsNewReport
+[       OK ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservationsNewReport (4 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservationsBackfillAfterSomeTime
+[       OK ] PrivacyObservationGeneratorTest.GeneratesDailyPrivateObservationsBackfillAfterSomeTime (7 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservations
+[       OK ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservations (31 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservationsForNoObservation
+[       OK ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservationsForNoObservation (33 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservationsNewReport
+[       OK ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservationsNewReport (33 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservationsBackfillAfterSomeTime
+[       OK ] PrivacyObservationGeneratorTest.GeneratesWeeklyPrivateObservationsBackfillAfterSomeTime (7 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.SkipsReportsNotInTheReleaseStage
+[       OK ] PrivacyObservationGeneratorTest.SkipsReportsNotInTheReleaseStage (5 ms)
+[ RUN      ] PrivacyObservationGeneratorTest.SkipsMetricsNotInTheReleaseStage
+[       OK ] PrivacyObservationGeneratorTest.SkipsMetricsNotInTheReleaseStage (5 ms)
+[----------] 10 tests from PrivacyObservationGeneratorTest (143 ms total)
+
+[----------] 15 tests from AggregationProcedureTest
+[ RUN      ] AggregationProcedureTest.GetWorks
+[       OK ] AggregationProcedureTest.GetWorks (2 ms)
+[ RUN      ] AggregationProcedureTest.UpdateHourlyAggregate
+[       OK ] AggregationProcedureTest.UpdateHourlyAggregate (376 ms)
+[ RUN      ] AggregationProcedureTest.UpdateHourlyAggregateSelectLastSystemProfile
+[       OK ] AggregationProcedureTest.UpdateHourlyAggregateSelectLastSystemProfile (751 ms)
+[ RUN      ] AggregationProcedureTest.UpdateHourlyAggregateSelectFirstSystemProfile
+[       OK ] AggregationProcedureTest.UpdateHourlyAggregateSelectFirstSystemProfile (749 ms)
+[ RUN      ] AggregationProcedureTest.UpdateHourlyAggregateReportAllSystemProfile
+[       OK ] AggregationProcedureTest.UpdateHourlyAggregateReportAllSystemProfile (751 ms)
+[ RUN      ] AggregationProcedureTest.UpdateDailyAggregate
+[       OK ] AggregationProcedureTest.UpdateDailyAggregate (374 ms)
+[ RUN      ] AggregationProcedureTest.UpdateDailyAggregateSelectLast
+[       OK ] AggregationProcedureTest.UpdateDailyAggregateSelectLast (745 ms)
+[ RUN      ] AggregationProcedureTest.UpdateDailyAggregateSelectFirst
+[       OK ] AggregationProcedureTest.UpdateDailyAggregateSelectFirst (2 ms)
+[ RUN      ] AggregationProcedureTest.UpdateDailyAggregateReportAll
+[       OK ] AggregationProcedureTest.UpdateDailyAggregateReportAll (2 ms)
+[ RUN      ] AggregationProcedureTest.MergeSystemProfileAggregatesForSelectLast
+[       OK ] AggregationProcedureTest.MergeSystemProfileAggregatesForSelectLast (736 ms)
+[ RUN      ] AggregationProcedureTest.MergeSystemProfileAggregatesForSelectFirst
+[       OK ] AggregationProcedureTest.MergeSystemProfileAggregatesForSelectFirst (754 ms)
+[ RUN      ] AggregationProcedureTest.GenerateHourlyObservation
+[       OK ] AggregationProcedureTest.GenerateHourlyObservation (781 ms)
+[ RUN      ] AggregationProcedureTest.GenerateDailyObservation
+[       OK ] AggregationProcedureTest.GenerateDailyObservation (727 ms)
+[ RUN      ] AggregationProcedureTest.GenerateDailyObservationSelectLast
+[       OK ] AggregationProcedureTest.GenerateDailyObservationSelectLast (728 ms)
+[ RUN      ] AggregationProcedureTest.GenerateDailyObservationSelectFirst
+[       OK ] AggregationProcedureTest.GenerateDailyObservationSelectFirst (2 ms)
+[----------] 15 tests from AggregationProcedureTest (7488 ms total)
+
+[----------] 11 tests from AtLeastOnceAggregationProcedureTest
+[ RUN      ] AtLeastOnceAggregationProcedureTest.UpdateAggregate1DayReport
+[       OK ] AtLeastOnceAggregationProcedureTest.UpdateAggregate1DayReport (361 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] AtLeastOnceAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.GenerateObservation1DayReport
+[       OK ] AtLeastOnceAggregationProcedureTest.GenerateObservation1DayReport (380 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.GenerateObservation1DayReportExpedited
+[       OK ] AtLeastOnceAggregationProcedureTest.GenerateObservation1DayReportExpedited (3 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.GenerateObservation7DaysReport
+[       OK ] AtLeastOnceAggregationProcedureTest.GenerateObservation7DaysReport (6 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.GenerateObservation7DaysReportExpedited
+[       OK ] AtLeastOnceAggregationProcedureTest.GenerateObservation7DaysReportExpedited (7 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.GenerateObservation7DaysReportSomeDaysMissing
+[       OK ] AtLeastOnceAggregationProcedureTest.GenerateObservation7DaysReportSomeDaysMissing (2 ms)
+[ RUN      ] AtLeastOnceAggregationProcedureTest.GenerateObservationNoAggregates
+[       OK ] AtLeastOnceAggregationProcedureTest.GenerateObservationNoAggregates (2 ms)
+[----------] 11 tests from AtLeastOnceAggregationProcedureTest (774 ms total)
+
+[----------] 15 tests from AtLeastOnceStringAggregationProcedureTest
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.UpdateAggregate1DayReportLegacy
+[       OK ] AtLeastOnceStringAggregationProcedureTest.UpdateAggregate1DayReportLegacy (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.UpdateAggregate1DayReportFF64
+[       OK ] AtLeastOnceStringAggregationProcedureTest.UpdateAggregate1DayReportFF64 (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] AtLeastOnceStringAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReportFF64
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReportFF64 (3 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReportLegacy
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReportLegacy (3 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReportExpedited
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation1DayReportExpedited (3 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportMix
+../src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure_test.cc:668: Failure
+Value of: actualHashes
+Expected: has 2 elements and there exists some permutation of elements such that:
+ - element #0 is equal to "Suspendisse ullamcorper mi vel pulvinar dictum.", and
+ - element #1 is equal to "Integer a ullamcorper dolor."
+  Actual: { "8<\x8AG\a\vp\xD5", "\x9A\xCA\xB0k\\ x\xAE" }, where the following matchers don't match any elements:
+matcher #0: is equal to "Suspendisse ullamcorper mi vel pulvinar dictum.",
+matcher #1: is equal to "Integer a ullamcorper dolor."
+and where the following elements don't match any matchers:
+element #0: "8<\x8AG\a\vp\xD5",
+element #1: "\x9A\xCA\xB0k\\ x\xAE"
+[  FAILED  ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportMix (3 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReport
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReport (6 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportWithDifferentEventVectors
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportWithDifferentEventVectors (3 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportExpedited
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportExpedited (7 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.RejectExcessStrings
+[       OK ] AtLeastOnceStringAggregationProcedureTest.RejectExcessStrings (2 ms)
+[ RUN      ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportRejectExcessStrings
+[       OK ] AtLeastOnceStringAggregationProcedureTest.GenerateObservation7DaysReportRejectExcessStrings (3 ms)
+[----------] 15 tests from AtLeastOnceStringAggregationProcedureTest (52 ms total)
+
+[----------] 8 tests from CountAggregationProcedureTest
+[ RUN      ] CountAggregationProcedureTest.UpdateAggregateWorks
+[       OK ] CountAggregationProcedureTest.UpdateAggregateWorks (362 ms)
+[ RUN      ] CountAggregationProcedureTest.UpdateAggregateWorksCountAsInt
+[       OK ] CountAggregationProcedureTest.UpdateAggregateWorksCountAsInt (361 ms)
+[ RUN      ] CountAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] CountAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] CountAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] CountAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] CountAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] CountAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] CountAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] CountAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] CountAggregationProcedureTest.GenerateObservationWorks
+[       OK ] CountAggregationProcedureTest.GenerateObservationWorks (9 ms)
+[ RUN      ] CountAggregationProcedureTest.GenerateObservationWorksCountAsInt
+[       OK ] CountAggregationProcedureTest.GenerateObservationWorksCountAsInt (8 ms)
+[----------] 8 tests from CountAggregationProcedureTest (751 ms total)
+
+[----------] 8 tests from IntegerHistogramAggregationProcedureTest
+[ RUN      ] IntegerHistogramAggregationProcedureTest.UpdateAggregateWorksInteger
+[       OK ] IntegerHistogramAggregationProcedureTest.UpdateAggregateWorksInteger (9 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.UpdateAggregateWorksIntegerHistogram
+[       OK ] IntegerHistogramAggregationProcedureTest.UpdateAggregateWorksIntegerHistogram (9 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] IntegerHistogramAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.GenerateObservationWorksInteger
+[       OK ] IntegerHistogramAggregationProcedureTest.GenerateObservationWorksInteger (5 ms)
+[ RUN      ] IntegerHistogramAggregationProcedureTest.GenerateObservationWorksIntegerHistogram
+[       OK ] IntegerHistogramAggregationProcedureTest.GenerateObservationWorksIntegerHistogram (5 ms)
+[----------] 8 tests from IntegerHistogramAggregationProcedureTest (38 ms total)
+
+[----------] 4 tests from SumNumericStatAggregationProcedureTest
+[ RUN      ] SumNumericStatAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] SumNumericStatAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] SumNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] SumNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] SumNumericStatAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] SumNumericStatAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] SumNumericStatAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] SumNumericStatAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[----------] 4 tests from SumNumericStatAggregationProcedureTest (9 ms total)
+
+[----------] 4 tests from MinNumericStatAggregationProcedureTest
+[ RUN      ] MinNumericStatAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] MinNumericStatAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] MinNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] MinNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] MinNumericStatAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] MinNumericStatAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] MinNumericStatAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] MinNumericStatAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[----------] 4 tests from MinNumericStatAggregationProcedureTest (9 ms total)
+
+[----------] 4 tests from MaxNumericStatAggregationProcedureTest
+[ RUN      ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] MaxNumericStatAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[----------] 4 tests from MaxNumericStatAggregationProcedureTest (9 ms total)
+
+[----------] 4 tests from MeanNumericStatAggregationProcedureTest
+[ RUN      ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] MeanNumericStatAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[----------] 4 tests from MeanNumericStatAggregationProcedureTest (9 ms total)
+
+[----------] 4 tests from MedianNumericStatAggregationProcedureTest
+[ RUN      ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] MedianNumericStatAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[----------] 4 tests from MedianNumericStatAggregationProcedureTest (9 ms total)
+
+[----------] 4 tests from PercentileNNumericStatAggregationProcedureTest
+[ RUN      ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] PercentileNNumericStatAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[----------] 4 tests from PercentileNNumericStatAggregationProcedureTest (9 ms total)
+
+[----------] 9 tests from SelectFirstAggregationProcedureTest
+[ RUN      ] SelectFirstAggregationProcedureTest.UpdateAggregate1DayReport
+[       OK ] SelectFirstAggregationProcedureTest.UpdateAggregate1DayReport (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] SelectFirstAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] SelectFirstAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] SelectFirstAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] SelectFirstAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.GenerateObservation1DayReport
+[       OK ] SelectFirstAggregationProcedureTest.GenerateObservation1DayReport (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.GenerateObservation1DayReportExpedited
+[       OK ] SelectFirstAggregationProcedureTest.GenerateObservation1DayReportExpedited (2 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.GenerateObservation7DaysReport
+[       OK ] SelectFirstAggregationProcedureTest.GenerateObservation7DaysReport (5 ms)
+[ RUN      ] SelectFirstAggregationProcedureTest.GenerateObservation7DaysReportExpedited
+[       OK ] SelectFirstAggregationProcedureTest.GenerateObservation7DaysReportExpedited (6 ms)
+[----------] 9 tests from SelectFirstAggregationProcedureTest (29 ms total)
+
+[----------] 8 tests from SelectMostCommonAggregationProcedureTest
+[ RUN      ] SelectMostCommonAggregationProcedureTest.UpdateAggregate1DayReport
+[       OK ] SelectMostCommonAggregationProcedureTest.UpdateAggregate1DayReport (367 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] SelectMostCommonAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.GenerateObservation1DayReportNoEvents
+[       OK ] SelectMostCommonAggregationProcedureTest.GenerateObservation1DayReportNoEvents (2 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.GenerateObservation1DayReport
+[       OK ] SelectMostCommonAggregationProcedureTest.GenerateObservation1DayReport (375 ms)
+[ RUN      ] SelectMostCommonAggregationProcedureTest.GenerateObservation7DaysReport
+[       OK ] SelectMostCommonAggregationProcedureTest.GenerateObservation7DaysReport (4 ms)
+[----------] 8 tests from SelectMostCommonAggregationProcedureTest (758 ms total)
+
+[----------] 9 tests from StringHistogramAggregationProcedureTest
+[ RUN      ] StringHistogramAggregationProcedureTest.UpdateAggregateFF64Works
+[       OK ] StringHistogramAggregationProcedureTest.UpdateAggregateFF64Works (34 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.UpdateAggregateLegacyWorks
+[       OK ] StringHistogramAggregationProcedureTest.UpdateAggregateLegacyWorks (35 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] StringHistogramAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] StringHistogramAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] StringHistogramAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] StringHistogramAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.GenerateObservationFF64Works
+[       OK ] StringHistogramAggregationProcedureTest.GenerateObservationFF64Works (10 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.GenerateObservationLegacyWorks
+[       OK ] StringHistogramAggregationProcedureTest.GenerateObservationLegacyWorks (10 ms)
+[ RUN      ] StringHistogramAggregationProcedureTest.RejectExcessStrings
+[       OK ] StringHistogramAggregationProcedureTest.RejectExcessStrings (16 ms)
+[----------] 9 tests from StringHistogramAggregationProcedureTest (117 ms total)
+
+[----------] 6 tests from SumAndCountAggregationProcedureTest
+[ RUN      ] SumAndCountAggregationProcedureTest.UpdateAggregateWorks
+[       OK ] SumAndCountAggregationProcedureTest.UpdateAggregateWorks (362 ms)
+[ RUN      ] SumAndCountAggregationProcedureTest.MergeAggregateDataBothSet
+[       OK ] SumAndCountAggregationProcedureTest.MergeAggregateDataBothSet (2 ms)
+[ RUN      ] SumAndCountAggregationProcedureTest.MergeAggregateDataNeitherSet
+[       OK ] SumAndCountAggregationProcedureTest.MergeAggregateDataNeitherSet (2 ms)
+[ RUN      ] SumAndCountAggregationProcedureTest.MergeAggregateDataFromSet
+[       OK ] SumAndCountAggregationProcedureTest.MergeAggregateDataFromSet (2 ms)
+[ RUN      ] SumAndCountAggregationProcedureTest.MergeAggregateDataToSet
+[       OK ] SumAndCountAggregationProcedureTest.MergeAggregateDataToSet (2 ms)
+[ RUN      ] SumAndCountAggregationProcedureTest.GenerateObservationWorks
+[       OK ] SumAndCountAggregationProcedureTest.GenerateObservationWorks (8 ms)
+[----------] 6 tests from SumAndCountAggregationProcedureTest (380 ms total)
+
+[----------] 15 tests from DelayedLocalAggregateStorageTest
+[ RUN      ] DelayedLocalAggregateStorageTest.CanReadAlreadyWrittenFiles
+[       OK ] DelayedLocalAggregateStorageTest.CanReadAlreadyWrittenFiles (409 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.CleansUpOldReports
+[       OK ] DelayedLocalAggregateStorageTest.CleansUpOldReports (211 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.CleansUpOldMetrics
+[       OK ] DelayedLocalAggregateStorageTest.CleansUpOldMetrics (210 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.CleansUpOldProjects
+[       OK ] DelayedLocalAggregateStorageTest.CleansUpOldProjects (208 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.ClearBySystemProfiles
+[       OK ] DelayedLocalAggregateStorageTest.ClearBySystemProfiles (212 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.MigrateDailyToSystemProfileAggregates
+[       OK ] DelayedLocalAggregateStorageTest.MigrateDailyToSystemProfileAggregates (213 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.MigrateHourlyToSystemProfileAggregates
+[       OK ] DelayedLocalAggregateStorageTest.MigrateHourlyToSystemProfileAggregates (212 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.MigrateAtLeastOnce
+[       OK ] DelayedLocalAggregateStorageTest.MigrateAtLeastOnce (212 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.FlattensStoredData
+[       OK ] DelayedLocalAggregateStorageTest.FlattensStoredData (10 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.DeleteDataWorks
+[       OK ] DelayedLocalAggregateStorageTest.DeleteDataWorks (406 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.DeleteDataIsFast
+[       OK ] DelayedLocalAggregateStorageTest.DeleteDataIsFast (210 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.ShutDownIsFast
+[       OK ] DelayedLocalAggregateStorageTest.ShutDownIsFast (14 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.StoreAndSave
+[       OK ] DelayedLocalAggregateStorageTest.StoreAndSave (205 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.GarbageCollection
+[       OK ] DelayedLocalAggregateStorageTest.GarbageCollection (618 ms)
+[ RUN      ] DelayedLocalAggregateStorageTest.UsageTrackingWorks
+[       OK ] DelayedLocalAggregateStorageTest.UsageTrackingWorks (221 ms)
+[----------] 15 tests from DelayedLocalAggregateStorageTest (3579 ms total)
+
+[----------] 1 test from DelayedLocalAggregateStorageTestDeadlock
+[ RUN      ] DelayedLocalAggregateStorageTestDeadlock.NoDeadlock
+[       OK ] DelayedLocalAggregateStorageTestDeadlock.NoDeadlock (106 ms)
+[----------] 1 test from DelayedLocalAggregateStorageTestDeadlock (106 ms total)
+
+[----------] 12 tests from ImmediateLocalAggregateStorageTest
+[ RUN      ] ImmediateLocalAggregateStorageTest.MakesExpectedFiles
+[       OK ] ImmediateLocalAggregateStorageTest.MakesExpectedFiles (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.CanReadAlreadyWrittenFiles
+[       OK ] ImmediateLocalAggregateStorageTest.CanReadAlreadyWrittenFiles (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.CleansUpOldReports
+[       OK ] ImmediateLocalAggregateStorageTest.CleansUpOldReports (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.CleansUpOldMetrics
+[       OK ] ImmediateLocalAggregateStorageTest.CleansUpOldMetrics (5 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.CleansUpOldProjects
+[       OK ] ImmediateLocalAggregateStorageTest.CleansUpOldProjects (3 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.MigrateDailyToSystemProfileAggregates
+[       OK ] ImmediateLocalAggregateStorageTest.MigrateDailyToSystemProfileAggregates (7 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.MigrateHourlyToSystemProfileAggregates
+[       OK ] ImmediateLocalAggregateStorageTest.MigrateHourlyToSystemProfileAggregates (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.MigrateAtLeastOnce
+[       OK ] ImmediateLocalAggregateStorageTest.MigrateAtLeastOnce (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.DeleteDataWorks
+[       OK ] ImmediateLocalAggregateStorageTest.DeleteDataWorks (3 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.StoreAndSave
+[       OK ] ImmediateLocalAggregateStorageTest.StoreAndSave (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.GarbageCollection
+[       OK ] ImmediateLocalAggregateStorageTest.GarbageCollection (6 ms)
+[ RUN      ] ImmediateLocalAggregateStorageTest.UsageTrackingWorks
+[       OK ] ImmediateLocalAggregateStorageTest.UsageTrackingWorks (11 ms)
+[----------] 12 tests from ImmediateLocalAggregateStorageTest (77 ms total)
+
+[----------] 1 test from ImmediateLocalAggregateStorageMissingDirectoryTest
+[ RUN      ] ImmediateLocalAggregateStorageMissingDirectoryTest.DontAssumeDirectoryExists
+[       OK ] ImmediateLocalAggregateStorageMissingDirectoryTest.DontAssumeDirectoryExists (3 ms)
+[----------] 1 test from ImmediateLocalAggregateStorageMissingDirectoryTest (3 ms total)
+
+[----------] 3 tests from LocalAggregateStorageTest
+[ RUN      ] LocalAggregateStorageTest.HandlesBookkeepingAsExpected
+[       OK ] LocalAggregateStorageTest.HandlesBookkeepingAsExpected (2 ms)
+[ RUN      ] LocalAggregateStorageTest.MigrateDailyReportAllToSelectLast
+[       OK ] LocalAggregateStorageTest.MigrateDailyReportAllToSelectLast (6 ms)
+[ RUN      ] LocalAggregateStorageTest.MigrateHourlyReportAllToSelectFirst
+[       OK ] LocalAggregateStorageTest.MigrateHourlyReportAllToSelectFirst (6 ms)
+[----------] 3 tests from LocalAggregateStorageTest (15 ms total)
+
+[----------] 10 tests from Encoder
+[ RUN      ] Encoder.EncodeIntegerObservationSingleValue
+[       OK ] Encoder.EncodeIntegerObservationSingleValue (0 ms)
+[ RUN      ] Encoder.EncodeIntegerObservationMultipleValues
+[       OK ] Encoder.EncodeIntegerObservationMultipleValues (0 ms)
+[ RUN      ] Encoder.EncodeSumAndCountObservationSingleValue
+[       OK ] Encoder.EncodeSumAndCountObservationSingleValue (0 ms)
+[ RUN      ] Encoder.EncodeSumAndCountObservationMultipleValues
+[       OK ] Encoder.EncodeSumAndCountObservationMultipleValues (0 ms)
+[ RUN      ] Encoder.EncodeIndexHistogramObservationSingleValue
+[       OK ] Encoder.EncodeIndexHistogramObservationSingleValue (0 ms)
+[ RUN      ] Encoder.EncodeIndexHistogramObservationMultipleValues
+[       OK ] Encoder.EncodeIndexHistogramObservationMultipleValues (0 ms)
+[ RUN      ] Encoder.EncodeStringHistogramObservationSingleValueLegacy
+[       OK ] Encoder.EncodeStringHistogramObservationSingleValueLegacy (0 ms)
+[ RUN      ] Encoder.EncodeStringHistogramObservationSingleValueFF64
+[       OK ] Encoder.EncodeStringHistogramObservationSingleValueFF64 (0 ms)
+[ RUN      ] Encoder.EncodeStringHistogramObservationMultipleValuesLegacy
+[       OK ] Encoder.EncodeStringHistogramObservationMultipleValuesLegacy (0 ms)
+[ RUN      ] Encoder.EncodeStringHistogramObservationMultipleValuesFF64
+[       OK ] Encoder.EncodeStringHistogramObservationMultipleValuesFF64 (0 ms)
+[----------] 10 tests from Encoder (1 ms total)
+
+[----------] 14 tests from EventLoggersLocalAggregationTest
+[ RUN      ] EventLoggersLocalAggregationTest.OccurrenceUniqueDeviceHistogramsValidation
+[       OK ] EventLoggersLocalAggregationTest.OccurrenceUniqueDeviceHistogramsValidation (3 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.OccurrenceUniqueDeviceHistogramsValidationWrongType
+[       OK ] EventLoggersLocalAggregationTest.OccurrenceUniqueDeviceHistogramsValidationWrongType (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.OccurrenceUniqueDeviceHistograms
+[       OK ] EventLoggersLocalAggregationTest.OccurrenceUniqueDeviceHistograms (4 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerFleetwideMeansValidation
+[       OK ] EventLoggersLocalAggregationTest.IntegerFleetwideMeansValidation (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerFleetwideMeansValidationWrongType
+[       OK ] EventLoggersLocalAggregationTest.IntegerFleetwideMeansValidationWrongType (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerFleetwideMeans
+[       OK ] EventLoggersLocalAggregationTest.IntegerFleetwideMeans (5 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistogramsValidation
+[       OK ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistogramsValidation (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistogramsValidationWrongType
+[       OK ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistogramsValidationWrongType (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistogramsValidationWrongBuckets
+[       OK ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistogramsValidationWrongBuckets (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistograms
+[       OK ] EventLoggersLocalAggregationTest.IntegerHistogramFleetwideHistograms (5 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.StringStringHistogramsValidation
+[       OK ] EventLoggersLocalAggregationTest.StringStringHistogramsValidation (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.StringStringHistogramsValidationWrongType
+[       OK ] EventLoggersLocalAggregationTest.StringStringHistogramsValidationWrongType (2 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.StringStringHistograms
+[       OK ] EventLoggersLocalAggregationTest.StringStringHistograms (5 ms)
+[ RUN      ] EventLoggersLocalAggregationTest.OccurrenceOtherTimeZone
+[       OK ] EventLoggersLocalAggregationTest.OccurrenceOtherTimeZone (5 ms)
+[----------] 14 tests from EventLoggersLocalAggregationTest (51 ms total)
+
+[----------] 3 tests from GetNumEventCodesTest
+[ RUN      ] GetNumEventCodesTest.ConsecutiveNoMaxEventCode
+[       OK ] GetNumEventCodesTest.ConsecutiveNoMaxEventCode (0 ms)
+[ RUN      ] GetNumEventCodesTest.NotConsecutiveNoMaxEventCode
+[       OK ] GetNumEventCodesTest.NotConsecutiveNoMaxEventCode (0 ms)
+[ RUN      ] GetNumEventCodesTest.MaxEventCode
+[       OK ] GetNumEventCodesTest.MaxEventCode (0 ms)
+[----------] 3 tests from GetNumEventCodesTest (0 ms total)
+
+[----------] 1 test from GetNumEventVectorsTest
+[ RUN      ] GetNumEventVectorsTest.AllDimensionTypes
+[       OK ] GetNumEventVectorsTest.AllDimensionTypes (0 ms)
+[----------] 1 test from GetNumEventVectorsTest (0 ms total)
+
+[----------] 5 tests from EventCodeToIndexForDimensionTest
+[ RUN      ] EventCodeToIndexForDimensionTest.ConsecutiveNoMaxEventCode
+[       OK ] EventCodeToIndexForDimensionTest.ConsecutiveNoMaxEventCode (0 ms)
+[ RUN      ] EventCodeToIndexForDimensionTest.NotConsecutiveNoMaxEventCode
+[       OK ] EventCodeToIndexForDimensionTest.NotConsecutiveNoMaxEventCode (0 ms)
+[ RUN      ] EventCodeToIndexForDimensionTest.MaxEventCode
+[       OK ] EventCodeToIndexForDimensionTest.MaxEventCode (0 ms)
+[ RUN      ] EventCodeToIndexForDimensionTest.EventCodeLargerThanMaxEventCode
+[       OK ] EventCodeToIndexForDimensionTest.EventCodeLargerThanMaxEventCode (0 ms)
+[ RUN      ] EventCodeToIndexForDimensionTest.InvalidEventCodeNoMaxEventCode
+[       OK ] EventCodeToIndexForDimensionTest.InvalidEventCodeNoMaxEventCode (0 ms)
+[----------] 5 tests from EventCodeToIndexForDimensionTest (0 ms total)
+
+[----------] 2 tests from EventCodeFromIndexForDimensionTest
+[ RUN      ] EventCodeFromIndexForDimensionTest.InvalidIndexNoMaxEventCode
+[       OK ] EventCodeFromIndexForDimensionTest.InvalidIndexNoMaxEventCode (0 ms)
+[ RUN      ] EventCodeFromIndexForDimensionTest.InvalidIndexMaxEventCode
+[       OK ] EventCodeFromIndexForDimensionTest.InvalidIndexMaxEventCode (0 ms)
+[----------] 2 tests from EventCodeFromIndexForDimensionTest (0 ms total)
+
+[----------] 2 tests from EventVectorToIndexTest
+[ RUN      ] EventVectorToIndexTest.WorksWithValidEventCodes
+[       OK ] EventVectorToIndexTest.WorksWithValidEventCodes (2 ms)
+[ RUN      ] EventVectorToIndexTest.WrongEventVectorSize
+[       OK ] EventVectorToIndexTest.WrongEventVectorSize (0 ms)
+[----------] 2 tests from EventVectorToIndexTest (2 ms total)
+
+[----------] 1 test from EventVectorFromIndexTest
+[ RUN      ] EventVectorFromIndexTest.InvalidEventVectorIndex
+[       OK ] EventVectorFromIndexTest.InvalidEventVectorIndex (0 ms)
+[----------] 1 test from EventVectorFromIndexTest (0 ms total)
+
+[----------] 11 tests from InternalMetricsImplTest
+[ RUN      ] InternalMetricsImplTest.LoggerCalled
+[       OK ] InternalMetricsImplTest.LoggerCalled (0 ms)
+[ RUN      ] InternalMetricsImplTest.LoggerCalledPauseWorks
+[       OK ] InternalMetricsImplTest.LoggerCalledPauseWorks (0 ms)
+[ RUN      ] InternalMetricsImplTest.BytesUploaded
+[       OK ] InternalMetricsImplTest.BytesUploaded (0 ms)
+[ RUN      ] InternalMetricsImplTest.BytesUploadedPauseWorks
+[       OK ] InternalMetricsImplTest.BytesUploadedPauseWorks (0 ms)
+[ RUN      ] InternalMetricsImplTest.MegaBytesUploaded
+[       OK ] InternalMetricsImplTest.MegaBytesUploaded (0 ms)
+[ RUN      ] InternalMetricsImplTest.MegaBytesUploadedPauseWorks
+[       OK ] InternalMetricsImplTest.MegaBytesUploadedPauseWorks (0 ms)
+[ RUN      ] InternalMetricsImplTest.BytesStored
+[       OK ] InternalMetricsImplTest.BytesStored (0 ms)
+[ RUN      ] InternalMetricsImplTest.BytesStoredPauseWorks
+[       OK ] InternalMetricsImplTest.BytesStoredPauseWorks (0 ms)
+[ RUN      ] InternalMetricsImplTest.SetSoftwareDistributionInfoCalledWorks
+[       OK ] InternalMetricsImplTest.SetSoftwareDistributionInfoCalledWorks (0 ms)
+[ RUN      ] InternalMetricsImplTest.SetSoftwareDistributionInfoCalledPauseWorks
+[       OK ] InternalMetricsImplTest.SetSoftwareDistributionInfoCalledPauseWorks (0 ms)
+[ RUN      ] InternalMetricsImplTest.TrackDiskUsageWorks
+[       OK ] InternalMetricsImplTest.TrackDiskUsageWorks (0 ms)
+[----------] 11 tests from InternalMetricsImplTest (1 ms total)
+
+[----------] 14 tests from LoggerTest
+[ RUN      ] LoggerTest.LogOccurrence
+[       OK ] LoggerTest.LogOccurrence (22 ms)
+[ RUN      ] LoggerTest.LogOccurrenceWithInvalidMetric
+[       OK ] LoggerTest.LogOccurrenceWithInvalidMetric (3 ms)
+[ RUN      ] LoggerTest.LogInteger
+[       OK ] LoggerTest.LogInteger (5 ms)
+[ RUN      ] LoggerTest.LogIntegerHistogram
+[       OK ] LoggerTest.LogIntegerHistogram (4 ms)
+[ RUN      ] LoggerTest.LogString
+[       OK ] LoggerTest.LogString (4 ms)
+[ RUN      ] LoggerTest.TestPausingLogging
+[       OK ] LoggerTest.TestPausingLogging (5 ms)
+[ RUN      ] LoggerTest.AccurateClockEventsLogged
+[       OK ] LoggerTest.AccurateClockEventsLogged (4 ms)
+[ RUN      ] LoggerTest.InaccurateClockEventsSaved
+[       OK ] LoggerTest.InaccurateClockEventsSaved (3 ms)
+[ RUN      ] LoggerTest.InaccurateClockEventsSavedOnlyWhileClockIsInaccurate
+[       OK ] LoggerTest.InaccurateClockEventsSavedOnlyWhileClockIsInaccurate (4 ms)
+[ RUN      ] LoggerTest.AlreadyDeletedError
+[       OK ] LoggerTest.AlreadyDeletedError (3 ms)
+[ RUN      ] LoggerTest.AlreadyDeletedRaceCondition
+[       OK ] LoggerTest.AlreadyDeletedRaceCondition (4 ms)
+[ RUN      ] LoggerTest.AlreadyFlushedError
+[       OK ] LoggerTest.AlreadyFlushedError (4 ms)
+[ RUN      ] LoggerTest.ClockBecomesAccurateRaceCondition
+[       OK ] LoggerTest.ClockBecomesAccurateRaceCondition (4 ms)
+[ RUN      ] LoggerTest.LogInOtherTimeZone
+[       OK ] LoggerTest.LogInOtherTimeZone (19 ms)
+[----------] 14 tests from LoggerTest (92 ms total)
+
+[----------] 1 test from NoValidatedClockLoggerTest
+[ RUN      ] NoValidatedClockLoggerTest.AccurateClockEventsLogged
+[       OK ] NoValidatedClockLoggerTest.AccurateClockEventsLogged (4 ms)
+[----------] 1 test from NoValidatedClockLoggerTest (4 ms total)
+
+[----------] 40 tests from PrivacyEncoderTest
+[ RUN      ] PrivacyEncoderTest.MaybeMakePrivateObservationsNoAddedPrivacyReport
+[       OK ] PrivacyEncoderTest.MaybeMakePrivateObservationsNoAddedPrivacyReport (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaybeMakePrivateObservationsNoAddedPrivacyReportNoAggregateData
+[       OK ] PrivacyEncoderTest.MaybeMakePrivateObservationsNoAddedPrivacyReportNoAggregateData (0 ms)
+[ RUN      ] PrivacyEncoderTest.MakePrivateObservationsNoAddedPrivacyReport
+[       OK ] PrivacyEncoderTest.MakePrivateObservationsNoAddedPrivacyReport (0 ms)
+[ RUN      ] PrivacyEncoderTest.MakePrivateObservationsImplemented
+[       OK ] PrivacyEncoderTest.MakePrivateObservationsImplemented (0 ms)
+[ RUN      ] PrivacyEncoderTest.MakePrivateObservationsNullObservation
+[       OK ] PrivacyEncoderTest.MakePrivateObservationsNullObservation (0 ms)
+[ RUN      ] PrivacyEncoderTest.GetNumHistogramBuckets
+[       OK ] PrivacyEncoderTest.GetNumHistogramBuckets (0 ms)
+[ RUN      ] PrivacyEncoderTest.GetNumCountMinMethodsSucceed
+[       OK ] PrivacyEncoderTest.GetNumCountMinMethodsSucceed (0 ms)
+[ RUN      ] PrivacyEncoderTest.GetNumCountMinMethodsFail
+[       OK ] PrivacyEncoderTest.GetNumCountMinMethodsFail (0 ms)
+[ RUN      ] PrivacyEncoderTest.UniqueDeviceCount
+[       OK ] PrivacyEncoderTest.UniqueDeviceCount (0 ms)
+[ RUN      ] PrivacyEncoderTest.UniqueDeviceCountInvalidObservationType
+[       OK ] PrivacyEncoderTest.UniqueDeviceCountInvalidObservationType (0 ms)
+[ RUN      ] PrivacyEncoderTest.PerDeviceInteger
+[       OK ] PrivacyEncoderTest.PerDeviceInteger (0 ms)
+[ RUN      ] PrivacyEncoderTest.PerDeviceIntegerInvalidObservationType
+[       OK ] PrivacyEncoderTest.PerDeviceIntegerInvalidObservationType (0 ms)
+[ RUN      ] PrivacyEncoderTest.FleetwideMeans
+[       OK ] PrivacyEncoderTest.FleetwideMeans (0 ms)
+[ RUN      ] PrivacyEncoderTest.FleetwideMeansInvalidObservationType
+[       OK ] PrivacyEncoderTest.FleetwideMeansInvalidObservationType (0 ms)
+[ RUN      ] PrivacyEncoderTest.PerDeviceHistograms
+[       OK ] PrivacyEncoderTest.PerDeviceHistograms (0 ms)
+[ RUN      ] PrivacyEncoderTest.PerDeviceHistogramsInvalidObservationType
+[       OK ] PrivacyEncoderTest.PerDeviceHistogramsInvalidObservationType (0 ms)
+[ RUN      ] PrivacyEncoderTest.FleetwideHistogramsIntegerMetric
+[       OK ] PrivacyEncoderTest.FleetwideHistogramsIntegerMetric (0 ms)
+[ RUN      ] PrivacyEncoderTest.FleetwideHistogramsIntegerHistogramMetric
+[       OK ] PrivacyEncoderTest.FleetwideHistogramsIntegerHistogramMetric (0 ms)
+[ RUN      ] PrivacyEncoderTest.StringCounts
+[       OK ] PrivacyEncoderTest.StringCounts (0 ms)
+[ RUN      ] PrivacyEncoderTest.StringCountsFF64
+[       OK ] PrivacyEncoderTest.StringCountsFF64 (0 ms)
+[ RUN      ] PrivacyEncoderTest.StringCountsEnforceMaxCount
+[       OK ] PrivacyEncoderTest.StringCountsEnforceMaxCount (0 ms)
+[ RUN      ] PrivacyEncoderTest.UniqueDeviceStringCounts
+[       OK ] PrivacyEncoderTest.UniqueDeviceStringCounts (0 ms)
+[ RUN      ] PrivacyEncoderTest.UniqueDeviceStringCountsFF64
+[       OK ] PrivacyEncoderTest.UniqueDeviceStringCountsFF64 (0 ms)
+[ RUN      ] PrivacyEncoderTest.ObservationsFromIndicesNoIndices
+[       OK ] PrivacyEncoderTest.ObservationsFromIndicesNoIndices (0 ms)
+[ RUN      ] PrivacyEncoderTest.ObservationsFromIndices
+[       OK ] PrivacyEncoderTest.ObservationsFromIndices (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportImplemented
+[       OK ] PrivacyEncoderTest.MaxIndexForReportImplemented (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportUniqueDeviceCount
+[       OK ] PrivacyEncoderTest.MaxIndexForReportUniqueDeviceCount (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportPerDeviceInteger
+[       OK ] PrivacyEncoderTest.MaxIndexForReportPerDeviceInteger (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportFleetwideMeans
+[       OK ] PrivacyEncoderTest.MaxIndexForReportFleetwideMeans (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportPerDeviceHistogram
+[       OK ] PrivacyEncoderTest.MaxIndexForReportPerDeviceHistogram (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportFleetwideHistogramsIntegerMetric
+[       OK ] PrivacyEncoderTest.MaxIndexForReportFleetwideHistogramsIntegerMetric (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportFleetwideHistogramsIntegerHistogramMetric
+[       OK ] PrivacyEncoderTest.MaxIndexForReportFleetwideHistogramsIntegerHistogramMetric (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportStringCounts
+[       OK ] PrivacyEncoderTest.MaxIndexForReportStringCounts (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportUniqueDeviceStringCounts
+[       OK ] PrivacyEncoderTest.MaxIndexForReportUniqueDeviceStringCounts (0 ms)
+[ RUN      ] PrivacyEncoderTest.MaxIndexForReportUnimplemented
+[       OK ] PrivacyEncoderTest.MaxIndexForReportUnimplemented (0 ms)
+[ RUN      ] PrivacyEncoderTest.AddNoisePoissonNoiseOutOfRange
+[       OK ] PrivacyEncoderTest.AddNoisePoissonNoiseOutOfRange (0 ms)
+[ RUN      ] PrivacyEncoderTest.AddNoiseIndexOutOfRange
+[       OK ] PrivacyEncoderTest.AddNoiseIndexOutOfRange (0 ms)
+[ RUN      ] PrivacyEncoderTest.AddNoisePoissonOnly
+[       OK ] PrivacyEncoderTest.AddNoisePoissonOnly (0 ms)
+[ RUN      ] PrivacyEncoderTest.ClipValue
+[       OK ] PrivacyEncoderTest.ClipValue (0 ms)
+[ RUN      ] PrivacyEncoderTest.ClipCount
+[       OK ] PrivacyEncoderTest.ClipCount (0 ms)
+[----------] 40 tests from PrivacyEncoderTest (9 ms total)
+
+[----------] 4 tests from ProjectContextFactoryTest
+[ RUN      ] ProjectContextFactoryTest.InvalidBytes
+[       OK ] ProjectContextFactoryTest.InvalidBytes (0 ms)
+[ RUN      ] ProjectContextFactoryTest.RegistryA
+[       OK ] ProjectContextFactoryTest.RegistryA (0 ms)
+[ RUN      ] ProjectContextFactoryTest.RegistryB
+[       OK ] ProjectContextFactoryTest.RegistryB (0 ms)
+[ RUN      ] ProjectContextFactoryTest.RegistryC
+[       OK ] ProjectContextFactoryTest.RegistryC (0 ms)
+[----------] 4 tests from ProjectContextFactoryTest (1 ms total)
+
+[----------] 2 tests from ProjectContextTest
+[ RUN      ] ProjectContextTest.ConstructWithOwnedProjectConfig
+[       OK ] ProjectContextTest.ConstructWithOwnedProjectConfig (0 ms)
+[ RUN      ] ProjectContextTest.ConstructWithUnownedProjectConfig
+[       OK ] ProjectContextTest.ConstructWithUnownedProjectConfig (0 ms)
+[----------] 2 tests from ProjectContextTest (0 ms total)
+
+[----------] 5 tests from UndatedEventManagerTest
+[ RUN      ] UndatedEventManagerTest.DeletedProjectContext
+[       OK ] UndatedEventManagerTest.DeletedProjectContext (4 ms)
+[ RUN      ] UndatedEventManagerTest.OneImmediatelyFlushedEvent
+[       OK ] UndatedEventManagerTest.OneImmediatelyFlushedEvent (4 ms)
+[ RUN      ] UndatedEventManagerTest.OneDayDelayInSystemClockAccuracy
+[       OK ] UndatedEventManagerTest.OneDayDelayInSystemClockAccuracy (4 ms)
+[ RUN      ] UndatedEventManagerTest.TooManyEventsToStore
+[       OK ] UndatedEventManagerTest.TooManyEventsToStore (11 ms)
+[ RUN      ] UndatedEventManagerTest.SaveAfterFlush
+[       OK ] UndatedEventManagerTest.SaveAfterFlush (4 ms)
+[----------] 5 tests from UndatedEventManagerTest (28 ms total)
+
+[----------] 7 tests from EnvelopeMakerTest
+[ RUN      ] EnvelopeMakerTest.TestThrice
+[       OK ] EnvelopeMakerTest.TestThrice (58 ms)
+[ RUN      ] EnvelopeMakerTest.MergeWith
+[       OK ] EnvelopeMakerTest.MergeWith (17 ms)
+[ RUN      ] EnvelopeMakerTest.ObservationTooBig
+[       OK ] EnvelopeMakerTest.ObservationTooBig (0 ms)
+[ RUN      ] EnvelopeMakerTest.EnvelopeFull
+[       OK ] EnvelopeMakerTest.EnvelopeFull (2 ms)
+[ RUN      ] EnvelopeMakerTest.CanWriteUnencrypted
+[       OK ] EnvelopeMakerTest.CanWriteUnencrypted (0 ms)
+[ RUN      ] EnvelopeMakerTest.CanReadUnencrypted
+[       OK ] EnvelopeMakerTest.CanReadUnencrypted (0 ms)
+[ RUN      ] EnvelopeMakerTest.CanReadWriteUnencrypted
+[       OK ] EnvelopeMakerTest.CanReadWriteUnencrypted (0 ms)
+[----------] 7 tests from EnvelopeMakerTest (79 ms total)
+
+[----------] 18 tests from FileObservationStoreTest
+[ RUN      ] FileObservationStoreTest.UpdateObservationCount
+[       OK ] FileObservationStoreTest.UpdateObservationCount (0 ms)
+[ RUN      ] FileObservationStoreTest.UpdateObservationCountTooBig
+[       OK ] FileObservationStoreTest.UpdateObservationCountTooBig (0 ms)
+[ RUN      ] FileObservationStoreTest.AddRetrieveSingleObservation
+[       OK ] FileObservationStoreTest.AddRetrieveSingleObservation (0 ms)
+[ RUN      ] FileObservationStoreTest.Disable
+[       OK ] FileObservationStoreTest.Disable (1 ms)
+[ RUN      ] FileObservationStoreTest.DeleteData
+[       OK ] FileObservationStoreTest.DeleteData (1 ms)
+[ RUN      ] FileObservationStoreTest.AddRetrieveFullEnvelope
+[       OK ] FileObservationStoreTest.AddRetrieveFullEnvelope (1 ms)
+[ RUN      ] FileObservationStoreTest.AddRetrieveMultipleFullEnvelopes
+[       OK ] FileObservationStoreTest.AddRetrieveMultipleFullEnvelopes (4 ms)
+[ RUN      ] FileObservationStoreTest.Add2FullAndReturn1
+[       OK ] FileObservationStoreTest.Add2FullAndReturn1 (1 ms)
+[ RUN      ] FileObservationStoreTest.AddWhileEnvelopeTaken
+[       OK ] FileObservationStoreTest.AddWhileEnvelopeTaken (14 ms)
+[ RUN      ] FileObservationStoreTest.StoreFull
+[       OK ] FileObservationStoreTest.StoreFull (61 ms)
+[ RUN      ] FileObservationStoreTest.RecoverAfterCrashWithNoObservations
+[       OK ] FileObservationStoreTest.RecoverAfterCrashWithNoObservations (0 ms)
+[ RUN      ] FileObservationStoreTest.RecoverAfterCrash
+[       OK ] FileObservationStoreTest.RecoverAfterCrash (1 ms)
+[ RUN      ] FileObservationStoreTest.IgnoresUnexpectedFiles
+[       OK ] FileObservationStoreTest.IgnoresUnexpectedFiles (1 ms)
+[ RUN      ] FileObservationStoreTest.HandlesCorruptFiles
+[       OK ] FileObservationStoreTest.HandlesCorruptFiles (0 ms)
+[ RUN      ] FileObservationStoreTest.StressTest
+Will run tests in the following directories: cpp, go, other, rust.
+********************************************************
+Running all tests in /usr/local/google/home/aniviali/fuchsia/third_party/cobalt/out/tests/cpp 
+Test arguments: '['-logtostderr']'
+Running file_util_test...
+Running cobalt_core_tests...
