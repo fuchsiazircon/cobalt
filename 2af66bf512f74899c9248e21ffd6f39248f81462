@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753ed162_261791c7",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-25T22:22:11Z",
+      "side": 1,
+      "message": "I wanted to point out that if the buckets list is empty, this would use legacy hashes. I don\u0027t think that\u0027s possible, as there are checks for empty aggregates, such as this one:\n\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/local_aggregation/aggregation_procedures/aggregation_procedure.cc;drc\u003dd83e0937751bee973388516c9fd903fc31717c42;l\u003d375\n\nBut it might be safer to reverse this such that we default to FF64 hashes if the buckets is empty, as we want to not use legacy hashes after this CL unless we have to.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
