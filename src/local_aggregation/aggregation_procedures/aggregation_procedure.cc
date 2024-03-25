@@ -329,6 +329,22 @@ util::TimeInfo AggregationProcedure::GetStartTimeInfo(
   return current_time_info;
 }
 
+namespace {
+
+// Create aggregate data needed to generate a single string histogram observation for a aggregation
+// period bucket. Use legacy hashes if they're present. Use Farmhash Fingerprint 64 hashes
+// otherwise.
+//
+// TODO(https://fxbug.dev/322409910): Delete usage of legacy hash after clients no longer
+// store them.
+AggregateDataToGenerate GetAggregateDataToGenerateForFF64Migration(AggregationPeriodBucket *agg) {
+  bool use_legacy_hash = !agg->string_hashes().empty();
+  return AggregateDataToGenerate(use_legacy_hash ? agg->string_hashes() : agg->string_hashes_ff64(),
+                                 use_legacy_hash);
+}
+
+}  // namespace
+
 std::map<uint64_t, std::vector<AggregateDataToGenerate>>
 AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info,
                                                  ReportAggregate &aggregate) const {
@@ -348,7 +364,7 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
           continue;
         }
         AggregationPeriodBucket *agg = &(*aggregate.mutable_daily()->mutable_by_day_index())[i];
-        AggregateDataToGenerate agg_to_generate(agg->string_hashes());
+        AggregateDataToGenerate agg_to_generate = GetAggregateDataToGenerateForFF64Migration(agg);
         for (SystemProfileAggregate &system_profile_aggregate :
              *agg->mutable_system_profile_aggregates()) {
           // For SELECT_FIRST and SELECT_LAST there should only be one SystemProfileAggregate, but
@@ -383,7 +399,7 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
         AggregationPeriodBucket *agg = &(*aggregate.mutable_daily()->mutable_by_day_index())[i];
         for (SystemProfileAggregate &system_profile_aggregate :
              *agg->mutable_system_profile_aggregates()) {
-          AggregateDataToGenerate agg_to_generate(agg->string_hashes());
+          AggregateDataToGenerate agg_to_generate = GetAggregateDataToGenerateForFF64Migration(agg);
           for (EventCodesAggregateData &data : *system_profile_aggregate.mutable_by_event_code()) {
             agg_to_generate.aggregate_data.push_back(data);
           }
@@ -398,7 +414,7 @@ AggregationProcedure::GetAggregateDataToGenerate(const util::TimeInfo &time_info
           &(*aggregate.mutable_hourly()->mutable_by_hour_id())[start_time_info.hour_id];
       for (SystemProfileAggregate &system_profile_aggregate :
            *agg->mutable_system_profile_aggregates()) {
-        AggregateDataToGenerate agg_to_generate(agg->string_hashes());
+        AggregateDataToGenerate agg_to_generate = GetAggregateDataToGenerateForFF64Migration(agg);
         for (EventCodesAggregateData &data : *system_profile_aggregate.mutable_by_event_code()) {
           agg_to_generate.aggregate_data.push_back(data);
         }
