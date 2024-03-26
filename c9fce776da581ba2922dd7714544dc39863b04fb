@@ -140,6 +140,30 @@
       },
       "revId": "c9fce776da581ba2922dd7714544dc39863b04fb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503799e4_def8b9b3",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-26T23:44:37Z",
+      "side": 1,
+      "message": "IMO the detail is best added in the comment to keep the code itself easier to read, like\n\n```\n// Drop aggregated data for any bucket that doesn\u0027t match the correct string hash. \n// Note, FF64 string hashes are never expected to be dropped because the function\n// takes precedence over the legacy function when determining `generate_observation_use_legacy_hash`.\n```",
+      "parentUuid": "60459592_e86ea5d2",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 71
+      },
+      "revId": "c9fce776da581ba2922dd7714544dc39863b04fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

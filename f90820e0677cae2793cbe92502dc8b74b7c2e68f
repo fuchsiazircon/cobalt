@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3064ec4f_2e05af8a",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-26T23:44:37Z",
+      "side": 1,
+      "message": "FYI there\u0027s a `std::none_of` and `std::all_of` to so we can write\n\n```\n!buckets.empty() \u0026\u0026 std::all_of(...);\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "f90820e0677cae2793cbe92502dc8b74b7c2e68f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
