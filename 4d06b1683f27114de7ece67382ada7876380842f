@@ -200,6 +200,30 @@
       },
       "revId": "4d06b1683f27114de7ece67382ada7876380842f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264f3cbd_e66604de",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-26T19:45:43Z",
+      "side": 1,
+      "message": "I think those 4 cases are correct, though only 2 and 4 should occur on real reports (1 should not be possible, and 3 may only occur on some test reports).\n\nI don\u0027t see any changes.",
+      "parentUuid": "00b066e3_b1499704",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
