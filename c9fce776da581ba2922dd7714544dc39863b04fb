@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a804af2f_4a499cc3",
+        "filename": "src/local_aggregation/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T23:32:21Z",
+      "side": 1,
+      "message": "Done. Looks cleaner than `?:`!",
+      "parentUuid": "504d1e10_2080fe65",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 50
+      },
+      "revId": "c9fce776da581ba2922dd7714544dc39863b04fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83d9e9d3_6cc83fcf",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "241061db_4c8d6248",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T23:32:21Z",
+      "side": 1,
+      "message": "Ah I was not aware of std::any_of. Thanks for suggesting! Done.\n\nFYI: \nuse ff64 either bucket is empty or any of the bucket is using the new hash, so it is \n```\nuse_ff64_hash \u003d buckets.empty() || \nstd::any_of(buckets.begin(), buckets.end(), [](const auto\u0026 b) {\n    return b.use_legacy_hash \u003d\u003d false;\n});\n```\n`use_legacy_hash` is a negate of it.",
+      "parentUuid": "83d9e9d3_6cc83fcf",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 3
+      },
+      "revId": "c9fce776da581ba2922dd7714544dc39863b04fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eb358d6_3fab20cc",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-26T23:07:51Z",
       "side": 1,
       "message": "I may be missing something: why can\u0027t \n\n```\ngenerate_observation_use_legacy_hash !\u003d bucket.use_legacy_hash\n```\n\nbe used? It generically skips any bucket that doesn\u0027t use the right hash function and is easier to reason about than only checking `bucket.use_legacy_hash` is true if `generate_observation_use_legacy_hash` is false",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 71
+      },
+      "revId": "c9fce776da581ba2922dd7714544dc39863b04fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60459592_e86ea5d2",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T23:32:21Z",
+      "side": 1,
+      "message": "Heyy, quoting from this comment: https://fuchsia-review.git.corp.google.com/c/cobalt/+/1014313/comment/3b01f4cd_445fdef4/\n\nI want to make it explicit that if we decided to generate observation using ff64, we drop the buckets using legacy hash. From my perspective I feel `!\u003d` can also implies if we decide to generate observation using legacy hash, we drop the buckets using ff64 (which is not gonna happened based on how we decide the value of `generate_observation_use_legacy_hash).",
+      "parentUuid": "1eb358d6_3fab20cc",
       "range": {
         "startLine": 129,
         "startChar": 8,
