@@ -176,6 +176,30 @@
       },
       "revId": "4d06b1683f27114de7ece67382ada7876380842f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b066e3_b1499704",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T18:37:27Z",
+      "side": 1,
+      "message": "Double check for what we want to do for multiday UNIQUE_DEVICE_STRING_COUNTS report, there are 4 cases:\n1. no data for generating observation: use ff64 in observation\n2. all buckets use legacy hash: use legacy hashes in observation\n3. some buckets use legacy hash and some using ff64: use ff64 in observation and drop the data from bucket using legacy hash\n4. all buckets use ff64: use ff64 in observation\n\nWe don\u0027t allow `use_legacy_hash` to be true when there is even 1 ff64 hashes present in the buckets. Renamed the variable to `generate_observation_use_legacy_hash` and updated the comments to make it more clear.",
+      "parentUuid": "ac5fe660_21d4d47c",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

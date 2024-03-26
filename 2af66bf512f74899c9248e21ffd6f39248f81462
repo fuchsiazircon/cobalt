@@ -70,6 +70,30 @@
       },
       "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548857b8_d12ef2f0",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T18:37:27Z",
+      "side": 1,
+      "message": "Added the if statement to make it clear that we default to ff64. But just want to call out that this function always returns nullptr is the buckets is empty. It will not reach to `EncodeStringHistogramObservation`.",
+      "parentUuid": "18f81e32_ad7fd6fc",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
