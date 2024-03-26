@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645562be_9def4201",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-26T21:43:23Z",
+      "side": 1,
+      "message": "Also check the ff64 field is empty",
+      "revId": "1c58ea9c8d2646f8634bbc9e1037fdff95413a79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cded6ae_06447ae1",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-03-26T21:43:23Z",
+      "side": 1,
+      "message": "Also check the legacy field is empty (here and everywhere else)",
+      "revId": "1c58ea9c8d2646f8634bbc9e1037fdff95413a79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
