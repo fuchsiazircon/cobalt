@@ -46,6 +46,30 @@
       },
       "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f81e32_ad7fd6fc",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-26T17:59:00Z",
+      "side": 1,
+      "message": "That sounds fine. It feels like there should be a more elegant way to do it, but I can\u0027t come up with one.",
+      "parentUuid": "fee07813_45c94023",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "2af66bf512f74899c9248e21ffd6f39248f81462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

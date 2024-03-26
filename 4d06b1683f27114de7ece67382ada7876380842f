@@ -152,6 +152,30 @@
       },
       "revId": "4d06b1683f27114de7ece67382ada7876380842f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5fe660_21d4d47c",
+        "filename": "src/local_aggregation/aggregation_procedures/at_least_once_string_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-03-26T17:59:00Z",
+      "side": 1,
+      "message": "If we were going to allow use_legacy_hash to be true when there are ff64 hashes present, the right thing to do in this if statement would be to drop the ff64 hashes. The key to this check is to make sure that only one type of hash gets sent. So comparing the type of hash of the bucket to the type that we are going to send (`use_legacy_hash`) makes sense. Perhaps if the comments described the two steps as: first, determine which has we are going to send by assigning `use_legacy_hash`; second, filter the buckets to only the hash type we are going to send.",
+      "parentUuid": "b9bdce13_2fa91895",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "4d06b1683f27114de7ece67382ada7876380842f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
