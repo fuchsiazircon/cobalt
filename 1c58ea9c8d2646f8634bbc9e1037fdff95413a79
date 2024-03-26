@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74c1f18_6d14e474",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T22:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645562be_9def4201",
+      "revId": "1c58ea9c8d2646f8634bbc9e1037fdff95413a79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cded6ae_06447ae1",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-26T21:43:23Z",
       "side": 1,
       "message": "Also check the legacy field is empty (here and everywhere else)",
+      "revId": "1c58ea9c8d2646f8634bbc9e1037fdff95413a79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d4c8c2_247dbe48",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-03-26T22:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cded6ae_06447ae1",
       "revId": "1c58ea9c8d2646f8634bbc9e1037fdff95413a79",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
