@@ -164,7 +164,6 @@ TEST_F(LoggerTest, LogOccurrence) {
                 ->LogOccurrence(testing::all_report_types::kNewReadCacheHitsMetricId, 303,
                                 std::vector<uint32_t>({}))
                 .error_code());
-
   // Generate up until last hour
   GenerateHourlyAggregatedObservations(-1);
   ResetObservationStore();
