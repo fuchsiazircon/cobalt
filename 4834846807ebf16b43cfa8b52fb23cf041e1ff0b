@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e62c319_3c05030e",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-04-04T21:48:09Z",
+      "side": 1,
+      "message": "For all of these, you also need to validate that if the old privacy fields are set, the new fields are also set.",
+      "range": {
+        "startLine": 613,
+        "startChar": 4,
+        "endLine": 613,
+        "endChar": 51
+      },
+      "revId": "4834846807ebf16b43cfa8b52fb23cf041e1ff0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
