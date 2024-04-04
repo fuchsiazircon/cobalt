@@ -22,6 +22,30 @@
       },
       "revId": "4834846807ebf16b43cfa8b52fb23cf041e1ff0b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b401d2be_a310c25a",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-04-04T23:43:59Z",
+      "side": 1,
+      "message": "I separate the validation of legacy and new privacy fields match to a new function and called after the legacy and new privacy fields validation. Please take a look.",
+      "parentUuid": "6e62c319_3c05030e",
+      "range": {
+        "startLine": 613,
+        "startChar": 4,
+        "endLine": 613,
+        "endChar": 51
+      },
+      "revId": "4834846807ebf16b43cfa8b52fb23cf041e1ff0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
