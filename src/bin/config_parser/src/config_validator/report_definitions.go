@@ -211,6 +211,10 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 		reportErrors.addError("privacy_level", fmt.Errorf("The privacy_level field is required for reports of type %s", r.ReportType))
 	}
 
+	if r.PrivacyMechanism == config.ReportDefinition_PRIVACY_MECHANISM_UNSPECIFIED {
+		reportErrors.addError("privacy_mechanism", fmt.Errorf("The privacy_mechanism field is required for reports of type %s", r.ReportType))
+	}
+
 	if err := validatePoissonFields(r); err != nil {
 		reportErrors.addError("poisson_mean, num_index_points, or string_sketch_params", err)
 	}
@@ -587,15 +591,27 @@ func validateMaxCount(r *config.ReportDefinition) error {
 func validatePrivacyMechanismAndConfig(m *config.MetricDefinition, r *config.ReportDefinition) error {
 	switch r.PrivacyMechanism {
 	case config.ReportDefinition_DE_IDENTIFICATION:
+		if r.PrivacyLevel != config.ReportDefinition_NO_ADDED_PRIVACY {
+			return fmt.Errorf("privacy_mechanism should set to SHUFFLED_DIFFERENTIAL_PRIVACY when privacy_level is not NO_ADDED_PRIVACY")
+		}
+
 		if r.PrivacyConfig != nil {
 			return fmt.Errorf("you shouldn't specify privacy config when select DE_IDENTIFICATION")
 		}
 	case config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY:
+		if r.PrivacyLevel == config.ReportDefinition_NO_ADDED_PRIVACY {
+			return fmt.Errorf("privacy_mechanism should set to DE_IDENTIFICATION when privacy_level is NO_ADDED_PRIVACY")
+		}
+
 		if r.PrivacyConfig != nil {
 			switch op := r.PrivacyConfig.(type) {
 			case *config.ReportDefinition_ShuffledDp:
 				if err := validateShuffledDpConfig(op.ShuffledDp); err != nil {
 					return err
+				}
+
+				if op.ShuffledDp.PoissonMean != r.PoissonMean {
+					return fmt.Errorf("the value of poission_mean in shuffled_dp should match the value of poission_mean")
 				}
 
 				if *validatePoissonMean {
