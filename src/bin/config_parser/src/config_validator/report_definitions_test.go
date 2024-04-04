@@ -27,10 +27,11 @@ func makeValidReportWithName(name string) *config.ReportDefinition {
 
 func makeValidReportWithNameAndType(name string, t config.ReportDefinition_ReportType) *config.ReportDefinition {
 	return &config.ReportDefinition{
-		Id:           10,
-		ReportName:   name,
-		ReportType:   t,
-		PrivacyLevel: config.ReportDefinition_NO_ADDED_PRIVACY,
+		Id:               10,
+		ReportName:       name,
+		ReportType:       t,
+		PrivacyLevel:     config.ReportDefinition_NO_ADDED_PRIVACY,
+		PrivacyMechanism: config.ReportDefinition_DE_IDENTIFICATION,
 	}
 }
 
@@ -962,17 +963,29 @@ func TestValidatePrivacyMechanismAndConfig(t *testing.T) {
 	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
 	r := makeValidReportWithType(config.ReportDefinition_UNIQUE_DEVICE_COUNTS)
 	if err := validatePrivacyMechanismAndConfig(m, r); err != nil {
-		t.Errorf("Rejected report with no privacy mechanism: %v", err)
+		t.Errorf("Rejected report with privacy mechanism DE_IDENTIFICATION and empty config: %v", err)
 	}
 
-	r.PrivacyMechanism = config.ReportDefinition_DE_IDENTIFICATION
-	if err := validatePrivacyMechanismAndConfig(m, r); err != nil {
-		t.Errorf("Rejected report with privacy mechanism DE_IDENTIFICATION: %v", err)
+	r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
+	if err := validatePrivacyMechanismAndConfig(m, r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism DE_IDENTIFICATION and privacy level not NO_ADDED_PRIVACY: %v", err)
+	}
+
+	r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
+	r.PrivacyConfig = &config.ReportDefinition_ShuffledDp{}
+	if err := validatePrivacyMechanismAndConfig(m, r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism DE_IDENTIFICATION and non empty config: %v", err)
 	}
 
 	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
 	if err := validatePrivacyMechanismAndConfig(m, r); err == nil {
-		t.Errorf("Didn't rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and empty config: %v", err)
+		t.Errorf("Didn't reject report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and privacy level NO_ADDED_PRIVACY: %v", err)
+	}
+
+	r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
+	r.PrivacyConfig = nil
+	if err := validatePrivacyMechanismAndConfig(m, r); err == nil {
+		t.Errorf("Didn't reject report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and empty config: %v", err)
 	}
 
 	r.PrivacyConfig = &config.ReportDefinition_ShuffledDp{
@@ -983,6 +996,11 @@ func TestValidatePrivacyMechanismAndConfig(t *testing.T) {
 			PoissonMean:        1,
 		},
 	}
+	if err := validatePrivacyMechanismAndConfig(m, r); err == nil {
+		t.Errorf("Didn't rejected report with unmatched poission mean: %v", err)
+	}
+
+	r.PoissonMean = 1
 	if err := validatePrivacyMechanismAndConfig(m, r); err != nil {
 		t.Errorf("Rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and not empty config: %v", err)
 	}
