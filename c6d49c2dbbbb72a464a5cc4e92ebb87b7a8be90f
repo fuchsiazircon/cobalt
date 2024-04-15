@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4043644_1ac15b01",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-04-15T18:31:52Z",
+      "side": 1,
+      "message": "There are some test cases in report generator does not specify privacy mechanism, omitting the unspecified mechanism will cause the test failure.",
+      "parentUuid": "0a63ce00_04c379a6",
+      "range": {
+        "startLine": 29,
+        "startChar": 58,
+        "endLine": 29,
+        "endChar": 87
+      },
+      "revId": "c6d49c2dbbbb72a464a5cc4e92ebb87b7a8be90f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79da93ea_9a802051",
         "filename": "src/logger/privacy_encoder_test.cc",
         "patchSetId": 7
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Can\u0027t the assignment be omitted? Does this work?\n\n`report_def.mutable_shuffled_dp()-\u003eset_poisson_mean(-1.0);`",
       "parentUuid": "79da93ea_9a802051",
+      "range": {
+        "startLine": 1224,
+        "startChar": 2,
+        "endLine": 1224,
+        "endChar": 52
+      },
+      "revId": "c6d49c2dbbbb72a464a5cc4e92ebb87b7a8be90f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a7a4b6_0766df69",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-04-15T18:31:52Z",
+      "side": 1,
+      "message": "Yes it works, thanks for bring it up! Done.",
+      "parentUuid": "8690aabb_a47aa9e2",
       "range": {
         "startLine": 1224,
         "startChar": 2,
