@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da93ea_9a802051",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-04-15T16:29:41Z",
+      "side": 1,
+      "message": "FYI Cobalt core has preferred to use nested classes to the top-level classes, e.g. `MetricDefinition::MetricDimension` to `MetricDefinition_MetricDimension`. Both are valid [1], but we should stay consistent with style.\n\n[1] https://protobuf.dev/getting-started/cpptutorial/#enums-nested-classes",
+      "range": {
+        "startLine": 1224,
+        "startChar": 2,
+        "endLine": 1224,
+        "endChar": 52
+      },
+      "revId": "c6d49c2dbbbb72a464a5cc4e92ebb87b7a8be90f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
