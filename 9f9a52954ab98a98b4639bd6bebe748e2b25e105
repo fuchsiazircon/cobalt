@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af3e2f2_961edb65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-04-16T21:20:12Z",
+      "side": 1,
+      "message": "Deprecations LGTM, just a question for Cameron about the enum.",
+      "revId": "9f9a52954ab98a98b4639bd6bebe748e2b25e105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976f07cb_4079797a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-04-16T21:20:12Z",
+      "side": 1,
+      "message": "Cameron, thoughts about marking the enum as deprecated too? With: \n\n```\nenum PrivacyLevel { \n  option deprecated \u003d true;\n...\n}\n```",
+      "revId": "9f9a52954ab98a98b4639bd6bebe748e2b25e105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
