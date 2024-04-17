@@ -33,6 +33,24 @@
       "message": "Cameron, thoughts about marking the enum as deprecated too? With: \n\n```\nenum PrivacyLevel { \n  option deprecated \u003d true;\n...\n}\n```",
       "revId": "9f9a52954ab98a98b4639bd6bebe748e2b25e105",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793b8a22_36c75bb8",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-04-17T21:37:48Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters either way. These protos aren\u0027t used programmatically by anyone but us, so communicating deprecation is less important. In the past I think we\u0027ve avoided deprecation to not cause tons of build warnings. But I don\u0027t know if that is still relevant.",
+      "parentUuid": "976f07cb_4079797a",
+      "revId": "9f9a52954ab98a98b4639bd6bebe748e2b25e105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
