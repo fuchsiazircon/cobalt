@@ -244,6 +244,18 @@ func (c PoissonParameterCalculator) IsPrivate(lambda float64, sparsity uint64, e
 		return false
 	}
 
+	// Delta = 1 implies no privacy is added.
+	if delta == 1 {
+		return true
+	}
+
+	// Computes an upper bound on the infinite mass.
+	// This check allows Cobalt to handle very small lambda values.
+	infiniteMassUpperBound := -math.Expm1(float64(sparsity) * math.Log(-math.Expm1(-lambda)))
+	if infiniteMassUpperBound > delta {
+		return false
+	}
+
 	pld, err := newPoissonPld(lambda, sparsity, c.discretization, c.truncation)
 	if err != nil {
 		return false
