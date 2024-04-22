@@ -403,24 +403,6 @@ message ReportDefinition {
     HIGH_PRIVACY = 4;
   }
 
-  // This field is used to specify the privacy level for a Cobalt report.
-  // All Cobalt report types support differential privacy and are required
-  // to set this field (use NO_ADDED_PRIVACY to disable differential privacy).
-  PrivacyLevel privacy_level = 20 [deprecated = true];
-
-  // The mean number of observations added per index point when performing the
-  // Poisson mechanism encoding for Cobalt reports. Should be set if and only if
-  // `privacy_level` is not NO_ADDED_PRIVACY.
-  //
-  // In the future, the value of this field will be computed by the registry
-  // parser as a function of other privacy-related fields and an estimate of the
-  // user population size. For now, it should be set manually in the Cobalt
-  // registry in consultation with the Cobalt team.
-  //
-  // TODO(https://fxbug.dev/295053509): update this comment once the field is populated by
-  // the registry parser.
-  double poisson_mean = 30 [deprecated = true];
-
   // When reporting numerical values with privacy, the values are mapped to
   // indices from 0 to num_index_points-1 with a randomized rounding method.
   //

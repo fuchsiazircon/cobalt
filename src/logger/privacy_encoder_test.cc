@@ -1256,7 +1256,6 @@ TEST_F(PrivacyEncoderTest, AddNoisePoissonOnly) {
   std::vector<uint64_t> indices = {1, 2, 3};
 
   report_def.mutable_shuffled_dp()->set_poisson_mean(2.0);
-
   auto status_or = AddNoise(indices, metric_def, report_def);
   EXPECT_TRUE(status_or.ok());
 }
