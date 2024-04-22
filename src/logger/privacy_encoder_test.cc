@@ -1265,7 +1265,7 @@ TEST_F(PrivacyEncoderTest, AddNoisePoissonOnly) {
   dim->set_max_event_code(max_event_code);
   std::vector<uint64_t> indices = {1, 2, 3};
 
-  report_def.set_poisson_mean(2.0);
+  report_def.mutable_shuffled_dp()->set_poisson_mean(2.0);
   auto status_or = AddNoise(indices, metric_def, report_def);
   EXPECT_TRUE(status_or.ok());
 }
