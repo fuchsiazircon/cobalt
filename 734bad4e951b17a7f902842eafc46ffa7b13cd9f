@@ -34,6 +34,24 @@
       "parentUuid": "c7567586_fed1bab6",
       "revId": "734bad4e951b17a7f902842eafc46ffa7b13cd9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5cd1f8_98b62643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-04-23T17:56:08Z",
+      "side": 1,
+      "message": "This CL should also wait until all clients (and server) migration is done, to make sure that the registry remains valid for old clients.",
+      "parentUuid": "be1aba9f_ae97f8c8",
+      "revId": "734bad4e951b17a7f902842eafc46ffa7b13cd9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
