@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "b37950ff7e9f8a53d183a525326f182d7d2349be",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3ac82e_cbece7e8",
+        "filename": "src/bin/config_parser/src/privacy/poisson.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 60979
+      },
+      "writtenOn": "2024-04-24T05:03:49Z",
+      "side": 1,
+      "message": "This is actually a *lower bound* on the infinity mass. If this lower bound is already greater than delta, then there is no point in trying to perform composition, etc. and hence we can already return false.\n\nThe variable `infiniteMassUpperBound` below should be renamed to `infiniteMassLowerBound` as well.",
+      "range": {
+        "startLine": 252,
+        "startChar": 16,
+        "endLine": 252,
+        "endChar": 27
+      },
+      "revId": "b37950ff7e9f8a53d183a525326f182d7d2349be",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
