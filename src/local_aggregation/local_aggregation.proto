@@ -158,6 +158,34 @@ message EventCodesAggregateData {
   AggregateData data = 2;
 }
 
+message GroupByFieldValueNode {
+  oneof value {
+    bool bool_value = 2;
+    uint32 enum_value = 3;
+    string string_value = 4;
+    uint32 histogram_bucket = 5;
+  }
+}
+
+message FieldAggregateData {
+  oneof aggregate_data {
+    uint32 count = 1;
+    // Used by MEAN
+    SumAndCount sum_and_count = 2;
+    // Used by SUM, MIN, MAX
+    int64 integer_value = 3;
+    double double_value = 4;
+    // Used by MEDIAN, PERCENTILE
+    IntegerValues integer_values = 5;
+    // Used by MEDIAN, PERCENTILE
+    DoubleValues double_values = 6;
+  }
+}
+
+message GroupByFieldTree {
+  uint32 field_id = 1;
+}
+
 // Aggregated data specific to the local aggregation procedure.
 message AggregateData {
   oneof aggregate_data {
@@ -204,6 +232,12 @@ message IntegerValues {
   // Integers that occurred, in the order they occurred. If an integer occurs
   // multiple times, it will be in the list multiple times.
   repeated int64 value = 1;
+}
+
+message DoubleValues {
+  // Doubles that occurred, in the order they occurred. If a double occurs
+  // multiple times, it will be in the list multiple times.
+  repeated double value = 1;
 }
 
 // Aggregates a histogram of counts of all the integers that occurred in the
