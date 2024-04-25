@@ -75,3 +75,17 @@ message IntegerHistogramEvent {
   // The set of bucket indices and their corresponding counts.
   repeated HistogramBucket buckets = 3;
 }
+
+message StructEvent {
+  message FieldValue {
+    oneof value {
+      double double_value = 1;
+      int64 int_value = 2;
+      bool bool_value = 3;
+      string string_value = 4;
+      uint32 enum_value = 5;
+    }
+  }
+
+  map<uint32, FieldValue> fields = 1;
+}
