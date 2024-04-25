@@ -1,0 +1,35 @@
+// Copyright 2024 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+syntax = "proto3";
+
+package cobalt;
+
+option go_package = "src/registry;config";
+
+message Expression {
+  string field = 1;
+  uint32 field_id = 2;
+
+  double double_const = 3;
+  int64 int_const = 4;
+  bool bool_const = 5;
+  string string_const = 6;
+  uint32 enum_const = 7;
+
+  BinaryOperation or = 8;
+  BinaryOperation and = 9;
+  Expression not = 10;
+
+  BinaryOperation eq = 11;
+  BinaryOperation neq = 12;
+  BinaryOperation lt = 13;
+  BinaryOperation gt = 14;
+  BinaryOperation lte = 15;
+  BinaryOperation gte = 16;
+}
+
+message BinaryOperation {
+  Expression a = 1;
+  Expression b = 2;
+}

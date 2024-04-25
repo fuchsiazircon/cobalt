@@ -13,6 +13,7 @@ config("proto_config") {
 
 _registry_protos = [
   "cobalt_registry",
+  "expression",
   "metric_definition",
   "project",
   "report_definition",
