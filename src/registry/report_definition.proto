@@ -53,7 +53,7 @@ message ReportDefinition {
   uint32 id = 2;
 
   // A Report has one of the following types.
-  // Next standard report type ID: 22
+  // Next standard report type ID: 23
   enum ReportType {
     reserved 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 19, 9999;
     reserved "CUSTOM_RAW_DUMP", "EVENT_COMPONENT_OCCURRENCE_COUNT", "HIGH_FREQUENCY_STRING_COUNTS",
@@ -381,6 +381,8 @@ message ReportDefinition {
     //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
     //     uniqueness, REPORT_ALL may be useful in some cases)
     UNIQUE_DEVICE_STRING_COUNTS = 21;
+
+    STRUCT = 22;
   }
   ReportType report_type = 3;
 
@@ -556,6 +558,54 @@ message ReportDefinition {
   // Time window over which the metric is aggregated. The local aggregation
   // period is specified for UNIQUE_DEVICE_* report types.
   WindowSize local_aggregation_period = 19;
+
+  message LocalAggregateDef {
+    uint32 field_id = 1;
+    string field_name = 2;
+
+    enum Operation {
+      UNSET = 0;
+      COUNT = 1;
+      GROUP_BY = 2;
+      SUM = 3;
+      MIN = 4;
+      MAX = 5;
+      MEAN = 6;
+      PERCENTILE = 7;
+      HISTOGRAM = 8;
+      MEDIAN = 9;
+    }
+
+    Operation op = 4;
+
+    string on = 5;
+    uint32 on_id = 6;
+
+    // Required if |op| is PERCENTILE
+    int32 percentile = 7;
+
+    // Required if |on| has type INTEGER and |op| is GROUP_BY or HISTOGRAM.
+    IntegerBuckets int_buckets = 8;
+
+    // The following fields are required only for reports with differential privacy.
+
+    // Required if |on| has type INTEGER and |op| is one of SUM, MIN, MAX, MEAN, PERCENTILE..
+    int64 min_int = 9;
+    int64 max_int = 10;
+
+    // Required if |on| has type DOUBLE and |op| is one of SUM, MIN, MAX, MEAN, PERCENTILE.
+    double min_double = 11;
+    double max_double = 12;
+
+    // Required if |op| is one of SUM, MIN, MAX, MEAN, PERCENTILE, COUNT.
+    uint32 num_index_points = 13;
+
+    // Required for operation GROUP_BY when |on| has type ENUM.
+    uint32 max_enum_value = 14;
+
+  }
+
+  repeated LocalAggregateDef local_aggregates = 33;
 
   // The maximum number of distinct event vectors for which an instance of the Cobalt
   // client should produce an observation, for a given local aggregation period. Event

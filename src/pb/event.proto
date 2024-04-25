@@ -21,6 +21,7 @@ message Event {
     IntegerEvent integer_event = 9;
     IntegerHistogramEvent integer_histogram_event = 10;
     StringEvent string_event = 11;
+    StructEvent struct_event = 12;
   }
 
   // The three-part unique numerical identifier of the Metric that this
@@ -74,4 +75,18 @@ message IntegerHistogramEvent {
   repeated uint32 event_code = 1;
   // The set of bucket indices and their corresponding counts.
   repeated HistogramBucket buckets = 3;
+}
+
+message StructEvent {
+  message FieldValue {
+    oneof value {
+      double double_value = 1;
+      int64 int_value = 2;
+      bool bool_value = 3;
+      string string_value = 4;
+      uint32 enum_value = 5;
+    }
+  }
+
+  map<uint32, FieldValue> fields = 1;
 }
