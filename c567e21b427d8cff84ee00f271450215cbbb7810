@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8358933_223df8cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2024-04-25T23:35:26Z",
+      "side": 1,
+      "message": "Note: We had some assumptions about these triples that were used in the rust remote wrapper, but fortunately, it seems like nothing broke.\n\nFor reference:\nhttps://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/build/rbe/fuchsia.py#304\n\nWe may even be able to simplify or outright discard some of that mapping logic.",
+      "revId": "c567e21b427d8cff84ee00f271450215cbbb7810",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
