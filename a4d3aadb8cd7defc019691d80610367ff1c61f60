@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e781a857_2b14281e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-04-30T16:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73eacf9_62f3bebb",
+      "revId": "a4d3aadb8cd7defc019691d80610367ff1c61f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "504b78bc_495b70cf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -52,6 +70,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6cdbd23_ac853916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-04-30T16:54:49Z",
+      "side": 1,
+      "message": "The issue is that those reports need to use very small values of lambda to avoid having too much noise during testing. At such low levels, we get numerical instability issues that make it very difficult to compute the privacy from that amount of noise. There are some ways around this, but they are computationally expensive, would probably require some amount of special-casing in the registry code and would never be used outside the context of these tests.\n\nThe other alternative I considered was setting delta to 1. With delta \u003d 1, no differential privacy is provided and so we can exit early and just say we have met the privacy guarantees no matter what lambda is. The problem with this approach IMO is that the delta values for real reports are all being set to something like 1e-10. I\u0027m worried that some typos and maybe unexpected parser behavior might result in someone setting delta \u003d 1 accidentally. So I would prefer to keep the validation check that requires delta \u003c 1.",
+      "parentUuid": "a313a61d_25576547",
+      "revId": "a4d3aadb8cd7defc019691d80610367ff1c61f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bcedd45_1a6e6b6a",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-04-30T00:53:50Z",
       "side": 1,
       "message": "Is this needed for this CL?",
+      "revId": "a4d3aadb8cd7defc019691d80610367ff1c61f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b26fbb_9abbc453",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-04-30T16:54:49Z",
+      "side": 1,
+      "message": "Nope. It blocks something else I needed to work on this CL. I\u0027ll put it elsewhere.",
+      "parentUuid": "3bcedd45_1a6e6b6a",
       "revId": "a4d3aadb8cd7defc019691d80610367ff1c61f60",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
