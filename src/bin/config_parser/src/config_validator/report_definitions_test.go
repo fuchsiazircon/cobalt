@@ -972,6 +972,7 @@ func TestValidatePrivacyMechanismAndConfig(t *testing.T) {
 	}
 
 	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
+	r.LocalAggregationProcedure = config.ReportDefinition_SELECT_FIRST
 	if err := validatePrivacyMechanismAndConfig(m, r); err == nil {
 		t.Errorf("Didn't rejected report with privacy mechanism SHUFFLED_DIFFERENTIAL_PRIVACY and empty config: %v", err)
 	}
@@ -1011,6 +1012,11 @@ func TestValidateShuffledDpReportPrivacy(t *testing.T) {
 	r.PrivacyConfig.(*config.ReportDefinition_ShuffledDp).ShuffledDp.PoissonMean = 0.07
 	if err := validateReportPoissonMean(m, r); err == nil {
 		t.Error("Accepted report with invalid privacy parameters")
+	}
+
+	r.PrivacyConfig.(*config.ReportDefinition_ShuffledDp).ShuffledDp.SkipPoissonMeanValidationTestOnly = true
+	if err := validateReportPoissonMean(m, r); err != nil {
+		t.Error("Rejected report with invalid privacy parameters despite skip_poisson_mean_validation_test_only=true")
 	}
 }
 
