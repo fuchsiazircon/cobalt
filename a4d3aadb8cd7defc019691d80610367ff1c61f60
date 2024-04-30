@@ -88,6 +88,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa40709_aae1ccdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-04-30T18:39:31Z",
+      "side": 1,
+      "message": "Thanks for the context, a config of test reports makes sense to me. \n\nAlso, don\u0027t want to delay this too much, but are there other fields thats that the validator can skip for test reports? Wondering if some sort of `testonly` / `nonprod` project-level flag would make sense",
+      "parentUuid": "f6cdbd23_ac853916",
+      "revId": "a4d3aadb8cd7defc019691d80610367ff1c61f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bcedd45_1a6e6b6a",
