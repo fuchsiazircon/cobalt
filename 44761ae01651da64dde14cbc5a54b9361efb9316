@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b75869_da2cb142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2024-05-15T22:38:45Z",
+      "side": 1,
+      "message": "Fuchsia is cleaning up traces of Goma (deprecated) in the build system (b/340581192).  Hope this helps.",
+      "revId": "44761ae01651da64dde14cbc5a54b9361efb9316",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
