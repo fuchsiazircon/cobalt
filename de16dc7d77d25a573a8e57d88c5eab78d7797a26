@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dfca96_a4e3bb1a",
+        "filename": "build/toolchain/goma.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2024-05-16T22:08:36Z",
+      "side": 0,
+      "message": "This CL doesn\u0027t remove the usage of this arg, so when I build Cobalt I get there errors:\n\n```\n$ ./cobaltb.py setup \u0026\u0026 ./cobaltb.py build \u0026\u0026 ./cobaltb.py lint\nSynchronizing submodule url for \u0027build/secondary/third_party/protobuf\u0027\nSynchronizing submodule url for \u0027third_party/abseil-cpp\u0027\nSynchronizing submodule url for \u0027third_party/boringssl/src\u0027\nSynchronizing submodule url for \u0027third_party/cobalt_config\u0027\nSynchronizing submodule url for \u0027third_party/curl\u0027\nSynchronizing submodule url for \u0027third_party/gflags\u0027\nSynchronizing submodule url for \u0027third_party/github.com/google/farmhash\u0027\nSynchronizing submodule url for \u0027third_party/glog\u0027\nSynchronizing submodule url for \u0027third_party/go/src/github.com/golang/glog\u0027\nSynchronizing submodule url for \u0027third_party/go/src/github.com/google/go-cmp\u0027\nSynchronizing submodule url for \u0027third_party/go/src/gonum.org/v1/gonum\u0027\nSynchronizing submodule url for \u0027third_party/go/src/google.golang.org/protobuf\u0027\nSynchronizing submodule url for \u0027third_party/go/src/gopkg.in/yaml.v2\u0027\nSynchronizing submodule url for \u0027third_party/googletest/src\u0027\nSynchronizing submodule url for \u0027third_party/protobuf\u0027\nSynchronizing submodule url for \u0027third_party/python/mock\u0027\nSynchronizing submodule url for \u0027third_party/pytoml\u0027\nSynchronizing submodule url for \u0027third_party/pyyaml\u0027\nSynchronizing submodule url for \u0027third_party/tink\u0027\nSynchronizing submodule url for \u0027third_party/zlib\u0027\nEnsuring cipd\nWARNING at the command-line \"--args\":1:24: Build argument has no effect.\nuse_goma\u003dtrue goma_dir\u003d\"/usr/local/google/home/camrdale/fuchsia/third_party/cobalt/sysroot/goma\"\n                       ^------------------------------------------------------------------------\nThe variable \"goma_dir\" was set as a build argument\nbut never appeared in a declare_args() block in any buildfile.\n\nTo view all possible args, run \"gn args --list \u003cout_dir\u003e\"\n\nThe build continued as if that argument was unspecified. \n\nGenerating compile_commands took 10ms\n```\n\nAlso, it seems to break our lint checker:\n\n```\nTraceback (most recent call last):\n  File \"/usr/local/google/home/camrdale/fuchsia/third_party/cobalt/./cobaltb.py\", line 888, in \u003cmodule\u003e\n    sys.exit(main())\n             ^^^^^^\n  File \"/usr/local/google/home/camrdale/fuchsia/third_party/cobalt/./cobaltb.py\", line 884, in main\n    return args.func(args)\n           ^^^^^^^^^^^^^^^\n  File \"/usr/local/google/home/camrdale/fuchsia/third_party/cobalt/./cobaltb.py\", line 335, in _lint\n    result \u003d lint_visibility.main()\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/google/home/camrdale/fuchsia/third_party/cobalt/tools/lint_visibility.py\", line 60, in main\n    data \u003d json.loads(out)\n           ^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/json/decoder.py\", line 337, in decode\n    obj, end \u003d self.raw_decode(s, idx\u003d_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n```\n\nThe cause of this lint failure is also due to the warning, as I ran the gn command manually and I get:\n\n```\n$ ./sysroot/bin/gn desc /usr/local/google/home/camrdale/fuchsia/third_party/cobalt/out //src/* visibility --format\u003djson\nWARNING at build arg file (use \"gn args \u003cout_dir\u003e\" to edit):3:5: Build argument has no effect.\n    \"/usr/local/google/home/camrdale/fuchsia/third_party/cobalt/sysroot/goma\"\n    ^------------------------------------------------------------------------\nThe variable \"goma_dir\" was set as a build argument\nbut never appeared in a declare_args() block in any buildfile.\n\nTo view all possible args, run \"gn args --list \u003cout_dir\u003e\"\n\nThe build continued as if that argument was unspecified.\n\n{  \n   \"//src/algorithms/experimental/archived:bucket_wise_histogram_encoder\": {\n      \"visibility\": [ \"//src/algorithms/experimental/archived:*\" ]\n   },\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "de16dc7d77d25a573a8e57d88c5eab78d7797a26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
