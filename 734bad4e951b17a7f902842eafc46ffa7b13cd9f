@@ -70,6 +70,24 @@
       "parentUuid": "dd5cd1f8_98b62643",
       "revId": "734bad4e951b17a7f902842eafc46ffa7b13cd9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6d0486_14bacb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-05-29T22:50:50Z",
+      "side": 1,
+      "message": "Done. All server and clients migration is done (including copybara).",
+      "parentUuid": "eca2deb4_97110322",
+      "revId": "734bad4e951b17a7f902842eafc46ffa7b13cd9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
