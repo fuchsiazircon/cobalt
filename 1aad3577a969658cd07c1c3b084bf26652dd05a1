@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9c3201_10f9f4d8",
+        "filename": "third_party/boringssl/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-06-05T23:37:54Z",
+      "side": 1,
+      "message": "Just to confirm that you tried a local Cobalt build with this CL in your tree?  IIRC from previous rolls, re-enabling this line caused build errors.",
+      "revId": "1aad3577a969658cd07c1c3b084bf26652dd05a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f113c105_6c0bb931",
+        "filename": "third_party/boringssl/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-06-05T23:37:54Z",
+      "side": 0,
+      "message": "Should these be left in?  It looks like this might have been manually added, but its hard to tell since this was in the first check-in.  When you run a build, does `git status` show a bunch of untracked files in any of these directories?  If not, its probably fine to remove these for now, as we can easily re-add them later if we notice untracked files here, but I just wanted to check first.",
+      "revId": "c1f4a1b72368e4097e077515c385ef0efd24457b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6539abdc_f21b4c92",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-06-05T23:37:54Z",
+      "side": 0,
+      "message": "I think this needs to be re-added",
+      "revId": "c1f4a1b72368e4097e077515c385ef0efd24457b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
