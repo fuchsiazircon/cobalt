@@ -29,21 +29,7 @@ group("boringssl-static") {
   ]
 }
 
-if (current_cpu == "arm64" && (is_fuchsia || is_linux)) {
-  crypto_sources += crypto_sources_linux_aarch64
-} else if (current_cpu == "arm64" && is_mac) {
-  crypto_sources += crypto_sources_apple_aarch64
-} else if (current_cpu == "x64" && (is_fuchsia || is_linux)) {
-  crypto_sources += crypto_sources_linux_x86_64
-} else if (current_cpu == "x64" && is_mac) {
-  crypto_sources += crypto_sources_apple_x86_64
-} else if (current_cpu == "riscv64" && (is_fuchsia || is_linux)) {
-  # Nothing to do here: As of 2023-03-07, only openssl contains riscv64
-  # assembly routines, but only for crypto/aes and crypto/ghash which are
-  # not part of boringssl.
-} else if (!is_kernel) {
-  assert(false, "unsupported OS or CPU: $current_os/$current_cpu")
-}
+crypto_sources += crypto_sources_asm
 
 # TODO(https://fxbug.dev/42122741): remove this added source.
 crypto_sources += [ "src/decrepit/xts/xts.c" ]
@@ -120,7 +106,7 @@ foreach(lib_type, lib_types) {
     deps = [ ":crypto-${lib_type}" ]
     if (is_fuchsia) {
       # boringssl should always be optimized for speed because otherwise performance is significantly
-      # worse, impacting pave and boot times on debug builds (fxb/55456)
+      # worse, impacting pave and boot times on debug builds (https://fxbug.dev/42133086)
       configs -= [ "//build/config:default_optimize" ]
       configs += [ "//build/config:optimize_speed" ]
     }
@@ -173,7 +159,7 @@ if (!is_kernel) {
   # bssl command line tool #
   ##########################
   if (is_fuchsia) {
-    fuchsia_shell_package("boringssl_tool") {
+    fuchsia_package("boringssl_tool") {
       deps = [ ":bssl" ]
     }
   } else {
@@ -204,7 +190,6 @@ if (!is_kernel) {
   common_crypto_test_sources = [
     # This test does nothing when BORINGSSL_SHARED_LIBRARY is defined and is
     # needed to resolve missing symbols. /shrug
-    "src/crypto/test/abi_test.cc",
     "src/crypto/test/file_test_gtest.cc",
     "src/crypto/test/gtest_main.cc",
   ]
@@ -233,6 +218,7 @@ if (!is_kernel) {
       deps = [
         ":crypto",
         ":crypto_test_data",
+        "//third_party/googletest:gmock",
         "//third_party/googletest:gtest",
       ]
     }
@@ -245,6 +231,7 @@ if (!is_kernel) {
     deps = [
       ":crypto",
       ":ssl",
+      "//third_party/googletest:gmock",
       "//third_party/googletest:gtest",
     ]
   }
@@ -303,6 +290,27 @@ if (!is_kernel) {
     fuzzer_names -= [ "arm_cpuinfo" ]
   }
 
+  # Explicitly remove libpki fuzzers
+  # TODO(b/323926212): properly integrate libpki and fix these.
+  if (is_fuchsia) {
+    fuzzer_names -= [
+      "crl_getcrlstatusforcert_fuzzer",
+      "crl_parse_crl_certificatelist_fuzzer",
+      "crl_parse_crl_tbscertlist_fuzzer",
+      "crl_parse_issuing_distribution_point_fuzzer",
+      "ocsp_parse_ocsp_cert_id_fuzzer",
+      "ocsp_parse_ocsp_response_data_fuzzer",
+      "ocsp_parse_ocsp_response_fuzzer",
+      "ocsp_parse_ocsp_single_response_fuzzer",
+      "parse_authority_key_identifier_fuzzer",
+      "parse_certificate_fuzzer",
+      "parse_crldp_fuzzer",
+      "verify_name_match_fuzzer",
+      "verify_name_match_normalizename_fuzzer",
+      "verify_name_match_verifynameinsubtree_fuzzer",
+    ]
+  }
+
   foreach(name, fuzzer_names) {
     cpp_fuzzer("${name}_fuzzer") {
       visibility = [ ":*" ]
@@ -339,10 +347,7 @@ if (!is_kernel) {
       testonly = true
       deps = []
       foreach(fuzzer, fuzzer_names) {
-        # TODO(b/278923979): Cobalt does not use fuzzers, and this
-        # was causing missing target issues. Comment out the line to fix the
-        # build.
-        # deps += [ ":${name}_fuzzer" ]
+        deps += [ ":${name}_fuzzer" ]
       }
     }
   }
