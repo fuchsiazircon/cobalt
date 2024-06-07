@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f893433d_98266e28",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-06-07T22:46:11Z",
+      "side": 1,
+      "message": "nit: can you re-sort these",
+      "fixSuggestions": [
+        {
+          "fixId": "fa524992_3bcc2908",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  reserved 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 20, 21, 30, 31, 101, 102;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b4c32abf2ea3729a3ec525026e2f5d9db4e2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
