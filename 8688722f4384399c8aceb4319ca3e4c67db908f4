@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "8688722f4384399c8aceb4319ca3e4c67db908f4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b327976_aafe5039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-06-13T23:26:03Z",
+      "side": 1,
+      "message": "LGTM once the test is fixed and a Copybara dry run is done.",
+      "revId": "8688722f4384399c8aceb4319ca3e4c67db908f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
