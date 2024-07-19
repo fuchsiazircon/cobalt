@@ -22,6 +22,30 @@
       },
       "revId": "de16dc7d77d25a573a8e57d88c5eab78d7797a26",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712f3164_9139c533",
+        "filename": "build/toolchain/goma.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2024-07-19T20:20:44Z",
+      "side": 0,
+      "message": "Updated affected scripts.",
+      "parentUuid": "92dfca96_a4e3bb1a",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "de16dc7d77d25a573a8e57d88c5eab78d7797a26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
