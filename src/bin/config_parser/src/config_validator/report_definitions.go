@@ -646,5 +646,11 @@ func validateShuffledDpConfig(c *config.ReportDefinition_ShuffledDifferentialPri
 		return fmt.Errorf("poisson_mean must be set and should not be negative")
 	}
 
+	// TODO(v/343727054): Validate the local priavcy dependency set once its populated in all registries.
+	//
+	//if c.LocalPrivacyDependencySet != config.ReportDefinition_ShuffledDifferentialPrivacyConfig_V1 {
+	//	return fmt.Errorf("local privacy dependency set must be specified")
+	//}
+
 	return nil
 }

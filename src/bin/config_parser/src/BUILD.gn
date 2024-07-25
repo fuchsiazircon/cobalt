@@ -32,6 +32,7 @@ go_library("config_parser") {
     "config_reader.go",
     "expand_defaults.go",
     "filter.go",
+    "local_privacy_set.go",
     "populate_privacy_params.go",
     "project_config.go",
     "project_list.go",
@@ -42,6 +43,7 @@ go_library("config_parser") {
     "config_reader_test.go",
     "expand_defaults_test.go",
     "filter_test.go",
+    "local_privacy_set_test.go",
     "project_config_test.go",
     "project_list_test.go",
   ]
