@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3953f15b_b6991bc4",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-07-26T22:00:51Z",
+      "side": 1,
+      "message": "b/343727054",
+      "range": {
+        "startLine": 649,
+        "startChar": 9,
+        "endLine": 649,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52bb8b44_68c8179e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_validator/report_definitions.go",
+              "range": {
+                "startLine": 649,
+                "startChar": 0,
+                "endLine": 650,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/343727054): Validate the local priavcy dependency set once its populated in all registries.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12128fa29a726d2c6ab084493c9cbb7b4982803c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a3d5244_27201fcd",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 2
@@ -20,6 +61,88 @@
         "endLine": 669,
         "endChar": 29
       },
+      "revId": "12128fa29a726d2c6ab084493c9cbb7b4982803c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d4b68f_32573087",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-07-26T22:00:51Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 672,
+        "startChar": 12,
+        "endLine": 672,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb49ef31_68498c49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 672,
+                "startChar": 0,
+                "endLine": 673,
+                "endChar": 0
+              },
+              "replacement": "    // make contributions, real and fabricated, to a report.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12128fa29a726d2c6ab084493c9cbb7b4982803c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a0afd6_77905633",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-07-26T22:00:51Z",
+      "side": 1,
+      "message": "duplication?",
+      "range": {
+        "startLine": 686,
+        "startChar": 12,
+        "endLine": 686,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c014cfb6_35b56d18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 685,
+                "startChar": 0,
+                "endLine": 686,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "12128fa29a726d2c6ab084493c9cbb7b4982803c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
