@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3d5244_27201fcd",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-07-26T21:35:28Z",
+      "side": 1,
+      "message": "Can we call it something other than LocalPrivacy given that that\u0027s already something in the context of Cobalt? Maybe DevicePrivacyDependencySet?",
+      "range": {
+        "startLine": 669,
+        "startChar": 4,
+        "endLine": 669,
+        "endChar": 29
+      },
+      "revId": "12128fa29a726d2c6ab084493c9cbb7b4982803c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
