@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ca2e03_8b9ce7a4",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-07-29T18:54:26Z",
+      "side": 1,
+      "message": "LGTM! Just a small typo here",
+      "range": {
+        "startLine": 674,
+        "startChar": 41,
+        "endLine": 674,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "80132405_c8d61da7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 674,
+                "startChar": 0,
+                "endLine": 675,
+                "endChar": 0
+              },
+              "replacement": "    // Any report field that changes how observations are encoded or noise is\n"
+            }
+          ]
+        }
+      ],
+      "revId": "012d163e73da742b603c90ceaac769cddd714b95",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
