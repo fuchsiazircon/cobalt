@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b044476a_aaaa6288",
+        "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-08-12T18:57:44Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c4a831c_5cd2ed12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "\t// Note, if you\u0027re changing this function then the DevicePrivacyDependencySet enum likely needs\n"
+            }
+          ]
+        }
+      ],
+      "revId": "351b39022d860c8ace1d4af3ce526d38c6b4ccfd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
