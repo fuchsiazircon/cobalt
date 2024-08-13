@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff9c613_01918d9d",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad74e639_28e5889c",
+      "range": {
+        "startLine": 30,
+        "startChar": 49,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "965ad45e_2a65e0b2",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11da4168_90d799c2",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965ad45e_2a65e0b2",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 26
+      },
       "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -242,6 +290,30 @@
           ]
         }
       ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee8230e_542e5bb3",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602540b4_58592e14",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 10
+      },
       "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -487,6 +559,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c73dea_04bd05d3",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f878cb32_cb347cf7",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35649d46_ed9529ea",
@@ -538,6 +634,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89d6965_30f04d04",
+        "filename": "src/bin/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35649d46_ed9529ea",
+      "range": {
+        "startLine": 287,
+        "startChar": 47,
+        "endLine": 287,
+        "endChar": 50
+      },
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b458e6a6_ff48f0f7",
@@ -575,6 +695,30 @@
           ]
         }
       ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9cebc8_310e4474",
+        "filename": "src/bin/config_parser/src/config_parser_main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b458e6a6_ff48f0f7",
+      "range": {
+        "startLine": 45,
+        "startChar": 127,
+        "endLine": 45,
+        "endChar": 135
+      },
       "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
