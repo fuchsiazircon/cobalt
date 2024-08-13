@@ -40,6 +40,30 @@
       ],
       "revId": "351b39022d860c8ace1d4af3ce526d38c6b4ccfd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8262f8_35fc2937",
+        "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-13T00:37:37Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b044476a_aaaa6288",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "351b39022d860c8ace1d4af3ce526d38c6b4ccfd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
