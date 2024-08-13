@@ -1,0 +1,582 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad74e639_28e5889c",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-13T05:06:58Z",
+      "side": 1,
+      "message": "nit: typo \"metrics\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 49,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965ad45e_2a65e0b2",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-13T05:06:58Z",
+      "side": 1,
+      "message": "parseCustomerAndProjectAndMetric",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "171453e7_1f65666b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "// parseCustomerAndProjectAndMetric parses a customer ID, project ID, and metric ID from a metric string.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602540b4_58592e14",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-13T05:06:58Z",
+      "side": 1,
+      "message": "I think this might be more readable if its renamed to something liked `projectFilterMap` or similar, since this is the map of projects to filter for the given customer.  Otherwise, its hard to read through the rest of the for loop separate which variables are from the generated map, and which are from the actual project config data.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21d82025_e191b80e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\tcustomerToProjectFilter :\u003d make(map[uint32]map[uint32]bool)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customerToProjectFilter[customerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcustomerToProjectFilter[customerId] \u003d make(map[uint32]bool)\n\t\t\tcustomer \u003d customerToProjectFilter[customerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tif customer, ok :\u003d customerToProjectFilter[config.CustomerId]; ok {\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\tcustomerToProjectToMetricFilter :\u003d make(map[uint32]map[uint32]map[uint32]bool)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customerToProjectToMetricFilter[customerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcustomerToProjectToMetricFilter[customerId] \u003d make(map[uint32]map[uint32]bool)\n\t\t\tcustomer \u003d customerToProjectToMetricFilter[customerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customerToProjectToMetricFilter[config.CustomerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\tcustomerToInclude :\u003d make(map[uint32]bool)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomerToInclude[uint32(customerId)] \u003d true\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\tcustomerToProjectToInclude :\u003d make(map[uint32]map[uint32]bool)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customerToProjectToInclude[customerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcustomerToProjectToInclude[customerId] \u003d make(map[uint32]bool)\n\t\t\tcustomer \u003d customerToProjectToInclude[customerId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\t\tif _, ok :\u003d customerToInclude[config.CustomerId]; ok {\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else if customer, ok :\u003d customerToProjectToInclude[config.CustomerId]; ok {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f878cb32_cb347cf7",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-13T05:06:58Z",
+      "side": 1,
+      "message": "Same here with this variable naming, it would be more readable as something like `metricFilterSet`.  Its espcially easy to get confused since the next code block uses `metric`, which is the actual list of metrics from the project definition data.",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7966060_9e7781e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\tcustomerID, err :\u003d strconv.ParseUint(projectStrings[0], 10, 32)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\tprojectID, err :\u003d strconv.ParseUint(projectStrings[1], 10, 32)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\treturn uint32(customerID), uint32(projectID), nil\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\tcustomerID, err :\u003d strconv.ParseUint(metricStrings[0], 10, 32)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\tprojectID, err :\u003d strconv.ParseUint(metricStrings[1], 10, 32)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\tmetricID, err :\u003d strconv.ParseUint(metricStrings[2], 10, 32)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\treturn uint32(customerID), uint32(projectID), uint32(metricID), nil\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomerID, projectID, err :\u003d parseCustomerAndProject(excludeProject)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customersToFilter[customerID]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer[projectID] \u003d true\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomerID, projectID, metricID, err :\u003d parseCustomerAndProjectAndMetric(excludeMetric)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customersToFilter[customerID]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\t\tproject, ok :\u003d customer[projectID]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t\tproject[metricID] \u003d true\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\t\tprojectFilterSet, ok :\u003d customer[config.ProjectId]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif _, ok :\u003d projectFilterSet[metric.Id]; !ok {\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomerID, err :\u003d strconv.ParseUint(includeCustomer, 10, 32)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomersToInclude[uint32(customerID)] \u003d true\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomerID, projectID, err :\u003d parseCustomerAndProject(includeProject)\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer, ok :\u003d customersWithProjectsToInclude[customerID]\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\t\tcustomer[projectID] \u003d true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35649d46_ed9529ea",
+        "filename": "src/bin/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-13T05:06:58Z",
+      "side": 1,
+      "message": "Can you maybe change this test to instead filter out the first and third metric leaving the second one?  All the tests that do filter metrics currently filter out the metrics at the beginning and leave the one at the end, so changing this to filter the first and third would ensure that its not accidentally just filtering from the start of the list when filter matches are found.",
+      "range": {
+        "startLine": 287,
+        "startChar": 47,
+        "endLine": 287,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "725b1b0f_13a961f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter_test.go",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "\t\texcludeMetrics: []string{\"1:234:567\", \"1:234:123\"},\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_parser/filter_test.go",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\u0026config.MetricDefinition{Id: 890},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b458e6a6_ff48f0f7",
+        "filename": "src/bin/config_parser/src/config_parser_main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-13T05:06:58Z",
+      "side": 1,
+      "message": "Metrics",
+      "range": {
+        "startLine": 45,
+        "startChar": 127,
+        "endLine": 45,
+        "endChar": 135
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "26af0183_2c393d76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_parser_main.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\tflag.Var(\u0026excludeMetrics, \"exclude_metric\", \"Metrics to exclude from the config directories, can be specified multiple times. Metrics are identified by a colon separated \u0027customer_id:project_id:metric_id\u0027.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bcacfc00556cd3b5a85b0ffe7c60c9ee50e3779",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
