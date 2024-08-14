@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ab6d89_92890894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2024-08-14T17:23:27Z",
+      "side": 1,
+      "message": "PTAL. This update will be required for new toolchains.",
+      "revId": "79c2b203475cd771cc6f8f2fa0356ad444f5fc9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
