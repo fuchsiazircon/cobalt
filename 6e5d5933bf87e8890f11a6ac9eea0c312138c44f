@@ -60,6 +60,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda99b50_817f85c1",
+        "filename": "src/algorithms/privacy/rmse.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-08-15T20:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f15de4_98afb727",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0dcade_0bbfed6a",
@@ -83,6 +107,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b92680e_abe97a20",
+        "filename": "src/algorithms/privacy/rmse.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-08-15T20:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0dcade_0bbfed6a",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e009959_0ebfd047",
@@ -96,6 +144,30 @@
       "writtenOn": "2024-08-14T18:59:58Z",
       "side": 1,
       "message": "nit: Formatting\n\n```\nnamespace cobalt {\nnamespace {\n\ninline double square(double v) { return v * v; }\n\n}  // namespace\n```",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59616fa1_6ddc702d",
+        "filename": "src/algorithms/privacy/rmse.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-08-15T20:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e009959_0ebfd047",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -176,6 +248,42 @@
       "writtenOn": "2024-08-14T18:59:58Z",
       "side": 1,
       "message": "Can the sum and unary formulas be combined into a single function? I\u0027m wondering if it\u0027s easier from a UX perspective instead of having the caller choose?",
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a7b61e_5bcff2bb",
+        "filename": "src/algorithms/privacy/rmse.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-08-15T20:21:26Z",
+      "side": 1,
+      "message": "They could in theory, but in practice,",
+      "parentUuid": "af19d044_a676f885",
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b00cca8_f88347a8",
+        "filename": "src/algorithms/privacy/rmse.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-08-15T20:21:26Z",
+      "side": 1,
+      "message": "I would rather not. The alternative would mean the caller passing in a value of 1 for num_index_points. But we don\u0027t have num_index_points \u003d 1 for the unary case. It\u0027s usually going to be 0. So the caller will have to know to set this variable to 1 which is less transparent than simply calling a different function.",
+      "parentUuid": "af19d044_a676f885",
       "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
