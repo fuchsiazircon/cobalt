@@ -95,7 +95,7 @@ func validateReportDefinitions(m *config.MetricDefinition) error {
 		}
 
 		if suggestion, ok := SuggestedSystemProfileSelectionPolicy[r.ReportType]; ok {
-			if r.SystemProfileSelection == config.SystemProfileSelectionPolicy_SELECT_DEFAULT {
+			if r.SystemProfileSelection == config.SystemProfileSelectionPolicy_SYSTEM_PROFILE_SELECTION_POLICY_UNSET {
 				reportErrors.addError(r.ReportName, fmt.Errorf("you must manually specify the system_profile_selection for this report (%v may be a good choice)", suggestion))
 			}
 		}
