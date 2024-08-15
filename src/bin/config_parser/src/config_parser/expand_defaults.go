@@ -5,6 +5,7 @@ import (
 )
 
 func ExpandDefaults(configs []ProjectConfigData) {
+	//test
 	for _, c := range configs {
 		if !c.IsDeletedCustomer {
 			expandDefaultsForConfig(&c)
