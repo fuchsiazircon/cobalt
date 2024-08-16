@@ -16,6 +16,81 @@
       "message": "ptal",
       "revId": "1c33b1fc2ef63176889764a0c8c3bd8c366d66d6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea4673d_3166d77c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-16T00:17:55Z",
+      "side": 1,
+      "message": "Small nits",
+      "revId": "1c33b1fc2ef63176889764a0c8c3bd8c366d66d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf246c5a_6c33bb03",
+        "filename": "src/algorithms/privacy/rmse_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-16T00:17:55Z",
+      "side": 1,
+      "message": "\u003e Incorrect copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e See: https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md#file-headers\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT.\n\nPlease fix.",
+      "parentUuid": "798093bf_3b3559d8",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "1c33b1fc2ef63176889764a0c8c3bd8c366d66d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fc388c_d7097a89",
+        "filename": "src/algorithms/privacy/rmse_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-16T00:17:55Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "1c33b1fc2ef63176889764a0c8c3bd8c366d66d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9f54c9_2c080928",
+        "filename": "src/algorithms/privacy/rmse_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-16T00:17:55Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "1c33b1fc2ef63176889764a0c8c3bd8c366d66d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

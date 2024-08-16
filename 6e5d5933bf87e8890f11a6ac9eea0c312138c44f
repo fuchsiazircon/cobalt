@@ -218,6 +218,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2102e80b_5f6e0bf1",
+        "filename": "src/algorithms/privacy/rmse.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-16T00:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b6665e_31b56f8d",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9927111e_cbcd3632",
@@ -231,6 +255,24 @@
       "writtenOn": "2024-08-14T18:59:58Z",
       "side": 1,
       "message": "nit: new line before namespace line",
+      "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b3e4fc_4aba6b30",
+        "filename": "src/algorithms/privacy/rmse.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-16T00:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9927111e_cbcd3632",
       "revId": "6e5d5933bf87e8890f11a6ac9eea0c312138c44f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
