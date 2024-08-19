@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ecfaa4_7e6840b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-08-19T22:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd8d3bf_f9acb114",
+      "revId": "c2acecce1aa5baf7f4270a0e92f99f0562feeb0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55ee28e8_788d8c78",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-15T21:29:42Z",
       "side": 1,
       "message": "The proto that defines the SystemProfileSelection enum [1] is missing from this CL, was the change added to this commit? Also, SELECT_DEFAULT is used in some of the C++ code [2]\n\n[1] https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/registry/report_definition.proto;l\u003d706;drc\u003d65a1c725db6ec8c0b2adafdf667fd7c5dfe72686\n\n[2] https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/local_aggregation/aggregation_procedures/aggregation_procedure.cc?q\u003df:aggregation_procedure.cc%20SELECT_DEFAULT\u0026ss\u003dfuchsia%2Ffuchsia",
+      "revId": "c2acecce1aa5baf7f4270a0e92f99f0562feeb0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ab3d47_e0ea69c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-08-19T22:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55ee28e8_788d8c78",
       "revId": "c2acecce1aa5baf7f4270a0e92f99f0562feeb0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
