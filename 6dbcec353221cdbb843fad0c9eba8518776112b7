@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "35a840a0_444ec66f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-08-20T19:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25570d9e_c17a8a72",
+      "range": {
+        "startLine": 9,
+        "startChar": 100,
+        "endLine": 9,
+        "endChar": 127
+      },
+      "revId": "6dbcec353221cdbb843fad0c9eba8518776112b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3ede779a_cbd0a545",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -64,6 +88,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9a8673_85fe4bd8",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-08-20T19:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7893fe42_b62cdd16",
+      "range": {
+        "startLine": 104,
+        "startChar": 74,
+        "endLine": 104,
+        "endChar": 88
+      },
+      "revId": "6dbcec353221cdbb843fad0c9eba8518776112b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43972b25_ed9df7f6",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-08-20T18:22:58Z",
       "side": 1,
       "message": "\"This must be set for all other report types.\"\n\nSince the being set to `SYSTEM_PROFILE_SELECTION_POLICY_UNSET` and unset are equivalent",
+      "range": {
+        "startLine": 710,
+        "startChar": 45,
+        "endLine": 712,
+        "endChar": 45
+      },
+      "revId": "6dbcec353221cdbb843fad0c9eba8518776112b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5830933e_bc1f3438",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-08-20T19:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43972b25_ed9df7f6",
       "range": {
         "startLine": 710,
         "startChar": 45,
