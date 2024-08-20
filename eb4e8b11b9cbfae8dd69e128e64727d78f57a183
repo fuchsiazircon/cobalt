@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e56874_381b28d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-20T23:49:54Z",
+      "side": 1,
+      "message": "Will you run the dangerous CL check (if you haven\u0027t already) add a `Test: ` stating that you ran it?",
+      "revId": "eb4e8b11b9cbfae8dd69e128e64727d78f57a183",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fbef14_964a4a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-20T23:49:54Z",
+      "side": 1,
+      "message": "LGTM with the dangerous CL check test",
+      "revId": "eb4e8b11b9cbfae8dd69e128e64727d78f57a183",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
