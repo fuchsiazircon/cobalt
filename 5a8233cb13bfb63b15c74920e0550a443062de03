@@ -16,6 +16,47 @@
       "message": "FYI presubmits will fail until fuchsia-review.googlesource.com/1106472 is merged",
       "revId": "5a8233cb13bfb63b15c74920e0550a443062de03",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e4cefb_df38051d",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-08-23T01:44:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we really have anything that specifically reads the errors or any set guidelines, but this could probably be its own \"experiments\" key rather than using \"other\", since this validation function should only be returning experiments-related validation faliures",
+      "range": {
+        "startLine": 271,
+        "startChar": 25,
+        "endLine": 271,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "291b8682_ce16d0d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_validator/report_definitions.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\treportErrors.addError(\"experiments\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a8233cb13bfb63b15c74920e0550a443062de03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
