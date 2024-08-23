@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5055c6b_41ef09c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-08-23T01:04:13Z",
+      "side": 1,
+      "message": "FYI presubmits will fail until fuchsia-review.googlesource.com/1106472 is merged",
+      "revId": "5a8233cb13bfb63b15c74920e0550a443062de03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
