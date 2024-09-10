@@ -3,6 +3,7 @@ package config_validator
 import (
 	"config"
 	"fmt"
+	"math"
 	"testing"
 	"time"
 )
@@ -172,6 +173,15 @@ func TestValidateEventCodesMaxEventCodeTooBig(t *testing.T) {
 		if err := validateMetricDimensions(m); err != nil {
 			t.Errorf("Rejected max_event_code with value no less than 1024 for metric: %v", err)
 		}
+	}
+}
+
+func TestValidateMetricDimensionsMaxEventCodeTooBig(t *testing.T) {
+	m := makeSomeValidMetric()
+	m.MaxEventCode = math.MaxInt32
+
+	if err := validateMetricDimensions(m); err == nil {
+		t.Errorf("Accepted metric with invalid max_event_code value larger than max int: %v", err)
 	}
 }
 
