@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e65a2a8_0f9479ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-09-10T22:37:02Z",
+      "side": 1,
+      "message": "No idea why I can\u0027t reproduce this locally (I have `cobalt_app_unittests` included in my build), but regardless I see what should be the issue. Uploaded https://fxrev.dev/1116732 to fix.",
+      "revId": "8fa932e82b04c1d69be764553aada62b4e31f5e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
