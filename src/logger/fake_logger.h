@@ -6,14 +6,9 @@
 #define COBALT_SRC_LOGGER_FAKE_LOGGER_H_
 
 #include <map>
-#include <memory>
-#include <set>
 #include <string>
-#include <tuple>
 #include <utility>
 #include <vector>
-
-#include <gtest/gtest.h>
 
 #include "src/logger/logger_interface.h"
 #include "src/public/lib/status.h"
