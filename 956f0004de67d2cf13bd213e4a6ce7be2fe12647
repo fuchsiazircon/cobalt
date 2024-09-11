@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60b1f370_3797e9d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-09-11T20:27:39Z",
+      "side": 1,
+      "message": "Add to the CL description:\n\n* the purpose for doing this validation\n* a `Bug: ` line with the issue # \n* a `Test: ` line that states the tests you ran",
+      "revId": "956f0004de67d2cf13bd213e4a6ce7be2fe12647",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c51bde73_dd620823",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
