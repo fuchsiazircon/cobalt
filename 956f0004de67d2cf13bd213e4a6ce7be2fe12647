@@ -16,6 +16,46 @@
       "message": "FYI the metric validation tests fail. Form the builder\n\n```\nFAILED: tests/go/config_validator_test \n/usr/bin/env ../build/go/build.py --library-metadata gen/src/bin/config_parser/src/config_validator.go_deps --godepfile /b/s/w/ir/x/w/fuchsia/cobalt/sysroot/golang/bin/godepfile --root-out-dir . --depfile /b/s/w/ir/x/w/fuchsia/cobalt/out/tests/go/config_validator_test.d --current-cpu x64 --current-os linux --binname tests/go/config_validator_test --go-cache /b/s/w/ir/x/w/fuchsia/cobalt/out/.gocache --cc /b/s/w/ir/x/w/fuchsia/cobalt/sysroot/bin/clang --cxx /b/s/w/ir/x/w/fuchsia/cobalt/sysroot/bin/clang++ --objcopy /b/s/w/ir/x/w/fuchsia/cobalt/sysroot/bin/llvm-objcopy --sysroot /b/s/w/ir/x/w/fuchsia/cobalt/sysroot --target x86_64-linux-gnu --go-root /b/s/w/ir/x/w/fuchsia/cobalt/sysroot/golang/ --buildidtool ../sysroot/bin/buildidtool --build-id-dir .build-id --is-test\u003dtrue --go-dep-files /b/s/w/ir/x/w/fuchsia/cobalt/out/gen/third_party/golibs/github.com/golang/glog.go_deps /b/s/w/ir/x/w/fuchsia/cobalt/out/gen/third_party/golibs/github.com/google/go-cmp.go_deps /b/s/w/ir/x/w/fuchsia/cobalt/out/gen/src/bin/config_parser/src/config_validator.go_deps\n# config_validator [config_validator.test]\ngen/gopaths/tests/go/config_validator_test/src/config_validator/metric_definitions_test.go:181:4: m.MaxEventCode undefined (type *config.MetricDefinition has no field or method MaxEventCode)\n```",
       "revId": "956f0004de67d2cf13bd213e4a6ce7be2fe12647",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b7a711_7f0cd732",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-09-11T00:24:11Z",
+      "side": 1,
+      "message": "nit: specify what the max event code, e.g. INT32.MAX",
+      "range": {
+        "startLine": 191,
+        "startChar": 87,
+        "endLine": 191,
+        "endChar": 108
+      },
+      "revId": "956f0004de67d2cf13bd213e4a6ce7be2fe12647",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc10feb_801a6b03",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-09-11T00:24:11Z",
+      "side": 1,
+      "message": "We should also have tests that check the behavior when:\n\n* none of the max event codes in the metric dimensions are set\n* all of the max event codes in the metric dimensions are valid\n* one of the max event codes in the metrics dimensions are invalid",
+      "revId": "956f0004de67d2cf13bd213e4a6ce7be2fe12647",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
