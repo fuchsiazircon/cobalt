@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d9bd6c_6e17dc7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-09-12T23:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc0d83b_e26b9b73",
+      "revId": "399b48fda4f95710269ac59d9099dbd231a60587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe4638ab_7cce1cb8",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-12T22:54:49Z",
       "side": 1,
       "message": "I\u0027m not sure if this comment should be split across multiple lines, will you run the Cobalt formatter on this file just to be sure?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 108
+      },
+      "revId": "399b48fda4f95710269ac59d9099dbd231a60587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cb3132_97461a1f",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3582653
+      },
+      "writtenOn": "2024-09-12T23:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4638ab_7cce1cb8",
       "range": {
         "startLine": 37,
         "startChar": 0,
