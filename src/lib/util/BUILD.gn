@@ -10,6 +10,7 @@ import("//third_party/protobuf/proto_library.gni")
 source_set("clock") {
   sources = [ "clock.h" ]
   public_deps = [
+    "$cobalt_root/src:logging",
     "$cobalt_root/src/public/lib:clock_interfaces",
     "$cobalt_root/src/public/lib/statusor",
   ]

@@ -10,6 +10,7 @@
 #include <optional>
 #include <string>
 
+#include "src/logging.h"
 #include "src/public/lib/clock_interfaces.h"
 #include "src/public/lib/statusor/statusor.h"
 
@@ -26,6 +27,23 @@ class SystemClock : public SystemClockInterface {
 class SteadyClock : public SteadyClockInterface {
  public:
   std::chrono::steady_clock::time_point now() override { return std::chrono::steady_clock::now(); }
+};
+
+// A clock that returns the boot time, i.e. the amount of time since the OS booted.
+class BootClock : public BootClockInterface {
+ public:
+  BootClockInterface::time_point now() override {
+    std::timespec ts;
+    if (clock_gettime(CLOCK_BOOTTIME, &ts) != 0) {
+      LOG(ERROR) << "Failed to get boot time";
+      return BootClockInterface::time_point();
+    }
+
+    const BootClockInterface::duration duration =
+        std::chrono::seconds(ts.tv_sec) + std::chrono::nanoseconds(ts.tv_nsec);
+
+    return BootClockInterface::time_point(duration);
+  }
 };
 
 // A wrapper for a SystemClockInterface that is always accurate.
