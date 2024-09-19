@@ -16,6 +16,63 @@
       "message": "FYI this is taking me a bit longer than expected to get through, will have the first round of comments (or an LGTM) sent tomorrow",
       "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b508024c_52723bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-09-19T16:22:14Z",
+      "side": 1,
+      "message": "Just style comments",
+      "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c1eb45_e55e94bc",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-09-19T16:22:14Z",
+      "side": 1,
+      "message": "Nothing required, feel free to disregard.\n\nThe fact that the C++ standard lib doesn\u0027t have a boot clock make it awkward b/c the the `time_point` and `duration` types have to be defined before we define a `BootClock` class. What are your thoughts about having a `BootClock` clock class that defines the required types and `now`, like `steady_clock` and `system_clock`, and the implementation of the `BootClockInterface` calling that, like the two above?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79180761_bd84a891",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-09-19T16:22:14Z",
+      "side": 1,
+      "message": "`IncrementingClock` types are only used in tests, can we move this definition to a test-only file adjacent to this one, like `clock_fakes.h`, in order to clarify test-only and production code?",
+      "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
