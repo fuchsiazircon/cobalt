@@ -8,7 +8,7 @@
 
 #include <gtest/gtest.h>
 
-#include "src/lib/util/clock.h"
+#include "src/lib/util/testing/clock_fakes.h"
 
 using std::chrono::milliseconds;
 using std::chrono::steady_clock;
@@ -29,7 +29,7 @@ TEST(SleeperTest, BasicFakeSleeper) {
 
 TEST(SleeperTest, FakeSleeperWithSteadyClock) {
   FakeSleeper fake_sleeper;
-  IncrementingSteadyClock clock;
+  testing::IncrementingSteadyClock clock;
   clock.set_time(steady_clock::time_point(milliseconds(100)));
   fake_sleeper.set_incrementing_steady_clock(&clock);
   fake_sleeper.sleep_for(milliseconds(17));
