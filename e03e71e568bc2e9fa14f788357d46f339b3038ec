@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04df115b_d66c19c7",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-09-30T23:53:20Z",
+      "side": 1,
+      "message": "I actually did think about that and was torn on what would be cleaner. One sticking point for me was running out of meaningful, distinct names. Right now we have `BootClockInterface` for the interface and `BootClock` for the implementation, which fits the pattern established by the SystemClock and SteadyClocks. What would we call the class defining `time_point` and `duration`? `cobalt::util::boot_clock`? It violates our class naming style, but would fit the style used by `std::chrono`",
+      "parentUuid": "44c1eb45_e55e94bc",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79180761_bd84a891",
         "filename": "src/lib/util/clock.h",
         "patchSetId": 2
@@ -88,6 +112,24 @@
       "writtenOn": "2024-09-19T16:22:14Z",
       "side": 1,
       "message": "`IncrementingClock` types are only used in tests, can we move this definition to a test-only file adjacent to this one, like `clock_fakes.h`, in order to clarify test-only and production code?",
+      "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5702ce09_80c28c5c",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-09-30T23:53:20Z",
+      "side": 1,
+      "message": "Done in https://fxrev.dev/1128198",
+      "parentUuid": "79180761_bd84a891",
       "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
