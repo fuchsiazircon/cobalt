@@ -9,7 +9,7 @@
 #include <string>
 #include <thread>
 
-#include "src/lib/util/clock.h"
+#include "src/lib/util/testing/clock_fakes.h"
 
 namespace cobalt::util {
 
@@ -47,7 +47,7 @@ class FakeSleeper : public SleeperInterface {
   // If a clock is set, its increment_by() method will be invoked each time
   // sleep_for() is invoked. In this way, in a test where both sleeping and the
   // clock are fakes, the fake clock will be advanced by the fake sleep time.
-  void set_incrementing_steady_clock(cobalt::util::IncrementingSteadyClock* clock) {
+  void set_incrementing_steady_clock(testing::IncrementingSteadyClock* clock) {
     incrementing_steady_clock_ = clock;
   }
 
@@ -68,7 +68,7 @@ class FakeSleeper : public SleeperInterface {
  private:
   std::chrono::milliseconds last_sleep_duration_;
   std::function<void(const std::chrono::milliseconds&)> callback_ = nullptr;
-  cobalt::util::IncrementingSteadyClock* incrementing_steady_clock_ = nullptr;
+  testing::IncrementingSteadyClock* incrementing_steady_clock_ = nullptr;
 };
 
 }  // namespace cobalt::util
