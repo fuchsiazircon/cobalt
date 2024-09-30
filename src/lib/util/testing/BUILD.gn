@@ -15,3 +15,9 @@ source_set("test_with_files") {
     "//third_party/googletest:gtest",
   ]
 }
+
+source_set("clock_fakes") {
+  testonly = true
+  sources = [ "clock_fakes.h" ]
+  public_deps = [ "$cobalt_root/src/public/lib/clock_interfaces" ]
+}
