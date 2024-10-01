@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8d24f59_6ffbc241",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-01T00:03:49Z",
+      "side": 1,
+      "message": "\u003e which fits the pattern established by the SystemClock and SteadyClocks\n\nAgree we should keep the interface style consistent, especially since we\u0027re using it in a templated context.\n\n\u003e What would we call the class defining time_point and duration? cobalt::util::boot_clock?\n\nWhat do you think about `cobalt::util::compat:boot_clock`? And then a BootClock that uses it like the `SystemClock` and `SteadyClock`?",
+      "parentUuid": "04df115b_d66c19c7",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "e03e71e568bc2e9fa14f788357d46f339b3038ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79180761_bd84a891",
         "filename": "src/lib/util/clock.h",
         "patchSetId": 2
