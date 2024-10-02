@@ -104,6 +104,24 @@
       "parentUuid": "6b31b06e_3fbaffee",
       "revId": "53e7739a09d10a02754505223428fef62820b221",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa568d1d_a9602f83",
+        "filename": "src/lib/util/testing/clock_fakes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-10-02T22:52:11Z",
+      "side": 1,
+      "message": "IIRC you _can_ do that, but have to be somewhat careful on exactly where you declare the `using` statement, as if its not in an anonymous namespace, it likely will become part of the namespace that you\u0027re declaring it in, so usually isn\u0027t done just for the sole purpose of readability.  In a testing namespace like this, thats probably fine, but you likely wouldn\u0027t want that in the normal class namespace.  Some related points are in go/cstyle#Namespaces",
+      "parentUuid": "6b31b06e_3fbaffee",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
