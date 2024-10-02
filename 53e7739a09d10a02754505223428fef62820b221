@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338c74a3_0bd72b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-02T20:52:11Z",
+      "side": 1,
+      "message": "Generally LGTM",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971743d1_3fdc9285",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-02T20:52:11Z",
+      "side": 1,
+      "message": "Move the implementation of `now` to the `boot_clock` compat class and in the header file. It makes the compat type closer in style to the std types and consequently this class simpler.",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81b4f28_40488ba2",
+        "filename": "src/lib/util/testing/clock_fakes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-02T20:52:11Z",
+      "side": 1,
+      "message": "FYI we can also define `duration` and `time_point` in `IncrementingClock` with a public \n\n```\nusing duration \u003d typename Clock::duration;\nusing time_point \u003d typename Clock::time_point;\n```\n\nto avoid having to reference them as `Clock::...` everywhere.\n\nThat said, I\u0027m not sure if this is a recommend approach / good to do. WDYT?",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
