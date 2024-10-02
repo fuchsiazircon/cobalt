@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "325c913c_335b8319",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-10-02T22:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "971743d1_3fdc9285",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81b4f28_40488ba2",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-02T20:52:11Z",
       "side": 1,
       "message": "FYI we can also define `duration` and `time_point` in `IncrementingClock` with a public \n\n```\nusing duration \u003d typename Clock::duration;\nusing time_point \u003d typename Clock::time_point;\n```\n\nto avoid having to reference them as `Clock::...` everywhere.\n\nThat said, I\u0027m not sure if this is a recommend approach / good to do. WDYT?",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b31b06e_3fbaffee",
+        "filename": "src/lib/util/testing/clock_fakes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-10-02T22:43:06Z",
+      "side": 1,
+      "message": "I can\u0027t find any guidance on this. Personally I don\u0027t find the `Clock::` prefixes too distracting so I think I would lean towards leaving as-is, but I could be convinced otherwise",
+      "parentUuid": "e81b4f28_40488ba2",
       "revId": "53e7739a09d10a02754505223428fef62820b221",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
