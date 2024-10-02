@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40702bb2_6e8df6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-02T16:06:07Z",
+      "side": 1,
+      "message": "Will you also run the \"dangerous CL\" copybara presubmit. Don\u0027t expect this would cause issues in a roll, but let\u0027s check before submitting.",
+      "revId": "9f920668434627abe8c4be96b448341bf1fd7b6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
