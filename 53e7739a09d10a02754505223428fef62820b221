@@ -122,6 +122,24 @@
       "parentUuid": "6b31b06e_3fbaffee",
       "revId": "53e7739a09d10a02754505223428fef62820b221",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fa3774_d40ef5fa",
+        "filename": "src/lib/util/testing/clock_fakes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-10-02T22:52:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa568d1d_a9602f83",
+      "revId": "53e7739a09d10a02754505223428fef62820b221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
