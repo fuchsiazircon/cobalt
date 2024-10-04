@@ -255,7 +255,7 @@ class AggregationProcedure {
   WindowSize window_;
   MetricDefinition::MetricType metric_type_;
   ReportDefinition::ReportType report_type_;
-  SystemProfileSelectionPolicy system_profile_selection_policy_;
+  const SystemProfileSelectionPolicy system_profile_selection_policy_;
   uint64_t event_vector_buffer_max_;
 };
 
