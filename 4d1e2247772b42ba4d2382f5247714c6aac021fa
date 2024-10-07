@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfd75d6_f25e023d",
+        "filename": "src/local_aggregation/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-07T23:23:54Z",
+      "side": 1,
+      "message": "nit: we\u0027ve preferred to not add `const` to member variables",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 7
+      },
+      "revId": "4d1e2247772b42ba4d2382f5247714c6aac021fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
