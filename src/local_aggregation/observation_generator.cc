@@ -47,16 +47,13 @@ ObservationGenerator::ObservationGenerator(
       global_project_context_factory_(global_project_context_factory),
       system_data_(system_data),
       observation_writer_(observation_writer),
-      steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval),
       backfill_manager_(backfill_manager_days),
       privacy_encoder_(std::move(privacy_encoder)),
       civil_time_converter_(civil_time_converter),
       generate_observations_with_current_system_profile_(
           generate_observations_with_current_system_profile),
-      test_dont_backfill_empty_reports_(test_dont_backfill_empty_reports) {
-  next_generate_obs_ = steady_clock_->now() + kDefaultInitialWaitToGenerate;
-}
+      test_dont_backfill_empty_reports_(test_dont_backfill_empty_reports) {}
 
 void ObservationGenerator::Start(util::SystemClockInterface* clock) {
   auto locked = protected_fields_.lock();
@@ -81,6 +78,8 @@ void ObservationGenerator::ShutDown() {
 
 void ObservationGenerator::Run(util::SystemClockInterface* clock) {
   LOG(INFO) << "ObservationGenerator Worker Thread running";
+  next_generate_obs_ = clock->now() + kDefaultInitialWaitToGenerate;
+
   auto locked = protected_fields_.lock();
   while (true) {
     // Exit if a shutdown has been requested.
@@ -92,7 +91,7 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
     locked->wakeup_notifier.wait_until(locked, next_generate_obs_,
                                        [&locked]() { return locked->shut_down; });
 
-    const Status status = GenerateObservations(clock->now(), steady_clock_->now());
+    const Status status = GenerateObservations(clock->now());
     if (!status.ok()) {
       LOG(ERROR) << "Error occurred while generating observations: " << status;
     }
@@ -100,11 +99,10 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
 }
 
 Status ObservationGenerator::GenerateObservations(
-    std::chrono::system_clock::time_point system_time,
-    std::chrono::steady_clock::time_point steady_time) {
+    std::chrono::system_clock::time_point system_time) {
   VLOG(5) << "ObservationGenerator::GenerateObservations";
 
-  if (steady_time >= next_generate_obs_) {
+  if (system_time >= next_generate_obs_) {
     next_generate_obs_ += generate_obs_interval_;
     return GenerateObservationsOnce(system_time);
   }

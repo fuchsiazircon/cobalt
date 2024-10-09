@@ -8,7 +8,6 @@
 #include <condition_variable>
 #include <thread>
 
-#include "src/lib/util/clock.h"
 #include "src/local_aggregation/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation/backfill_manager.h"
 #include "src/local_aggregation/civil_time_manager.h"
@@ -77,17 +76,17 @@ class ObservationGenerator {
   // can be called manually while testing to avoid having to wait.
   Status GenerateObservationsOnce(std::chrono::system_clock::time_point system_time);
 
+  // GenerateObservations determines whether enough time has passed such that observations should be
+  // generated. Outside of tests, this function should only be called periodically by the obervation
+  // generation thread.
+  Status GenerateObservations(std::chrono::system_clock::time_point system_time);
+
   void ResetInternalMetrics(logger::InternalMetrics* internal_metrics) {
     internal_metrics_.reset(internal_metrics);
   }
 
  private:
   void Run(util::SystemClockInterface* clock);
-
-  // GenerateObservations calculates TimeInfos for UTC and LOCAL timezones, and passes them in to
-  // InnerGenerateObservations().
-  Status GenerateObservations(std::chrono::system_clock::time_point system_time,
-                              std::chrono::steady_clock::time_point steady_time);
 
   // GenerateObservationsForReportAggregate generates all needed observations for a given
   // ReportAggregate, returning a StatusCode::OK if all observations were generated.
@@ -124,8 +123,7 @@ class ObservationGenerator {
   system_data::SystemDataInterface& system_data_;
   const logger::ObservationWriter& observation_writer_;
   logger::InternalMetricsPtr internal_metrics_;
-  std::unique_ptr<util::SteadyClockInterface> steady_clock_;
-  std::chrono::steady_clock::time_point next_generate_obs_;
+  std::chrono::system_clock::time_point next_generate_obs_;
   std::chrono::seconds generate_obs_interval_;
   BackfillManager backfill_manager_;
   std::unique_ptr<logger::PrivacyEncoder> privacy_encoder_;

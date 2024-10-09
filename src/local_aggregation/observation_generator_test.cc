@@ -214,6 +214,67 @@ using HourlyObservationGeneratorTest = ObservationGeneratorTestWithParams;
 using DailyObservationGeneratorTest = ObservationGeneratorTestWithParams;
 using SystemProfileObservationGeneratorTest = ObservationGeneratorTestWithParams;
 
+TEST_F(ObservationGeneratorTest, GeneratesOncePerSystemHour) {
+  const uint32_t kMaxHourIdOffset = 101;
+
+  auto converter = std::make_unique<util::UtcTimeConverter>();
+  const MetricDefinition& metric = *project_context_->GetMetric(kOccurrenceMetricMetricId);
+  CB_ASSERT_OK_AND_ASSIGN(uint32_t start_hour_id,
+                          util::TimePointToHourId(starting_time_, *converter, metric));
+
+  SystemProfile system_profile;
+  system_profile.set_os(SystemProfile::FUCHSIA);
+  system_profile.set_system_version("100");
+  uint64_t system_profile_hash = util::Farmhash64(system_profile.SerializeAsString());
+
+  {
+    // |metric_agg| must go out of scope to release a mutex.
+    MetricAggregateRef metric_agg = GetMetricAggregate(kOccurrenceMetricMetricId);
+    ReportAggregate* report_agg =
+        &(*metric_agg.aggregate()
+               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+
+    for (uint32_t i = 0; i <= kMaxHourIdOffset; i += util::kHourIdsPerHour) {
+      uint32_t count = (i + 1) * 100;
+      SystemProfileAggregate* agg =
+          (*report_agg->mutable_hourly()->mutable_by_hour_id())[start_hour_id + i]
+              .add_system_profile_aggregates();
+      agg->set_system_profile_hash(system_profile_hash);
+      agg->add_by_event_code()->mutable_data()->set_count(count);
+    }
+
+    metric_agg.StoreFilteredSystemProfile(system_profile_hash, system_profile);
+    ASSERT_TRUE(metric_agg.Save().ok());
+  }
+
+  std::string last_contribution_id;
+  TestObservationStoreWriter test_writer(
+      [&last_contribution_id](std::unique_ptr<observation_store::StoredObservation> observation,
+                              std::unique_ptr<ObservationMetadata> metadata) {
+        if (metadata->metric_id() == kOccurrenceMetricMetricId &&
+            metadata->report_id() == kOccurrenceMetricFleetwideOccurrenceCountsReportReportId) {
+          if (observation->has_unencrypted()) {
+            last_contribution_id = observation->contribution_id();
+          }
+        }
+      });
+
+  logger::ObservationWriter observation_writer(test_writer, nullptr);
+  ConstructObservationGenerator(observation_writer, std::make_unique<FakePrivacyEncoder>(false),
+                                *converter);
+
+  for (uint32_t i = 0; i <= kMaxHourIdOffset; i += util::kHourIdsPerHour) {
+    // Before an hour has passed, calling GenerateObservations should do nothing.
+    last_contribution_id = "";
+    observation_generator_->GenerateObservations(system_clock_->now());
+    EXPECT_EQ(last_contribution_id, "");
+
+    system_clock_->increment_by(std::chrono::hours(1));
+    observation_generator_->GenerateObservations(system_clock_->now());
+    EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
+  }
+}
+
 TEST_P(HourlyObservationGeneratorTest, GeneratesHourlyObservations) {
   // The delta between the hour IDs for consecutive hours, assuming no change in time zone
   // (including DST status).
@@ -232,6 +293,7 @@ TEST_P(HourlyObservationGeneratorTest, GeneratesHourlyObservations) {
   uint64_t system_profile_hash = util::Farmhash64(system_profile.SerializeAsString());
 
   {
+    // |metric_agg| must go out of scope to release a mutex.
     MetricAggregateRef metric_agg = GetMetricAggregate(params.metric_id);
     ReportAggregate* report_agg =
         &(*metric_agg.aggregate()->mutable_by_report_id())[params.report_id];
