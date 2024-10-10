@@ -22,6 +22,30 @@
       },
       "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7903151_61c8259d",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-10-10T19:29:03Z",
+      "side": 0,
+      "message": "No idea. It might have been an arbitrary decision since once the system clock is accurate, the system and steady clocks (should) tick at a reasonably similar rate. Possibly some more context here [1], but it seems like even when choosing the steady clock, implementations just convert it to a system time anyway.\n\n[1] https://en.cppreference.com/w/cpp/thread/condition_variable_any/wait_until",
+      "parentUuid": "b14bd9bd_f60bc848",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 53
+      },
+      "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
