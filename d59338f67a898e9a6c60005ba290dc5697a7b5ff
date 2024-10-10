@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14bd9bd_f60bc848",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-10T19:22:51Z",
+      "side": 0,
+      "message": "Do you have context about why the steady time was used in the past? This change looks fine at surface level but I don\u0027t have the previous context to know what the consequences could be.",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 53
+      },
+      "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
