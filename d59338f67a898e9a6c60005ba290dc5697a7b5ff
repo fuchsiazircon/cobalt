@@ -46,6 +46,30 @@
       },
       "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68266a60_0a167029",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-10T21:29:15Z",
+      "side": 0,
+      "message": "WDYT about making this change about using the boot clock instead of the steady clock? IIUC that should be equivalent to what is here already and avoids the potential pitfalls around time, e.g. time zones, day light savings, etc?",
+      "parentUuid": "e7903151_61c8259d",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 53
+      },
+      "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
