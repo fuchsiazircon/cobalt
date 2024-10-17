@@ -70,6 +70,30 @@
       },
       "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82dbdfe9_9ee1590d",
+        "filename": "src/local_aggregation/observation_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-10-17T17:53:16Z",
+      "side": 0,
+      "message": "As discussed offline, unfortunately the std library doesn\u0027t offer much for sleeping based on the boot clock",
+      "parentUuid": "68266a60_0a167029",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 53
+      },
+      "revId": "d59338f67a898e9a6c60005ba290dc5697a7b5ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
