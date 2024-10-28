@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf156db3_75d66a43",
+        "filename": "src/lib/privacy/private_index_decoding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-10-28T16:39:04Z",
+      "side": 1,
+      "message": "We should try to match the year of creation, if possible: https://fuchsia.dev/fuchsia-src/contribute/governance/policy/open-source-licensing-policies?hl\u003den#fuchsia_project_code",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "eada3fbf33abdf50fb920918ec7ac228a5787b8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
