@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13fc04f6_4ac0c776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-10-29T17:45:18Z",
+      "side": 1,
+      "message": "Will submit after https://fxrev.dev/1146135 to avoid breaking cobalt roller",
+      "revId": "2428989cb15d7b136bb09b4b4089a9146ccc912a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
