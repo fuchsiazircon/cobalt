@@ -38,15 +38,23 @@ MakeHybridTinkEncryptedMessageMaker(
   if (!read_result.ok()) {
     return StatusFromTinkStatus(read_result.status());
   }
+#ifndef TINK_USE_ABSL_STATUSOR
   auto keyset_handle = std::move(read_result.ValueOrDie());
+#else
+  auto keyset_handle = std::move(read_result.value());
+#endif
 
   auto primitive_result = keyset_handle->GetPrimitive<::crypto::tink::HybridEncrypt>();
   if (!primitive_result.ok()) {
     return StatusFromTinkStatus(primitive_result.status());
   }
-
+#ifndef TINK_USE_ABSL_STATUSOR
   return {util::MakeNotNullUniquePtr<HybridTinkEncryptedMessageMaker>(
       std::move(primitive_result.ValueOrDie()), context_info, key_index)};
+#else
+  return {util::MakeNotNullUniquePtr<HybridTinkEncryptedMessageMaker>(
+      std::move(primitive_result.value()), context_info, key_index)};
+#endif
 }
 
 HybridTinkEncryptedMessageMaker::HybridTinkEncryptedMessageMaker(
@@ -68,11 +76,20 @@ bool HybridTinkEncryptedMessageMaker::Encrypt(const google::protobuf::MessageLit
 
   auto encrypted_result = encrypter_->Encrypt(serialized_message, context_info_);
   if (!encrypted_result.ok()) {
+#ifndef TINK_USE_ABSL_STATUS
     VLOG(5) << "EncryptedMessage: Tink could not encrypt message: "
             << encrypted_result.status().error_message();
+#else
+    VLOG(5) << "EncryptedMessage: Tink could not encrypt message: "
+            << encrypted_result.status().message();
+#endif
     return false;
   }
+#ifndef TINK_USE_ABSL_STATUSOR
   encrypted_message->set_ciphertext(encrypted_result.ValueOrDie());
+#else
+  encrypted_message->set_ciphertext(encrypted_result.value());
+#endif
   encrypted_message->set_key_index(key_index_);
 
   return true;
