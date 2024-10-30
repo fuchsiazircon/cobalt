@@ -16,6 +16,24 @@
       "message": "Will submit after https://fxrev.dev/1146135 to avoid breaking cobalt roller",
       "revId": "2428989cb15d7b136bb09b4b4089a9146ccc912a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0247cf5_54c7d7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2024-10-30T18:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13fc04f6_4ac0c776",
+      "revId": "2428989cb15d7b136bb09b4b4089a9146ccc912a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
