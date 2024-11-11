@@ -88,3 +88,101 @@ func TestNoOverrideSystemProfileSelectionDefaults(t *testing.T) {
 	}
 
 }
+
+func TestExpandDefaultsForStructMetric(t *testing.T) {
+	fieldName := "field_name"
+	r := &config.ReportDefinition{
+		Aggregates: []*config.ReportDefinition_AggregateDefinition{
+			&config.ReportDefinition_AggregateDefinition{
+				// Neither For nor Name should be changed.
+				// ForId should be set
+				Id:   1,
+				Name: "some_name",
+				For:  fieldName,
+			},
+			&config.ReportDefinition_AggregateDefinition{
+				// Name should be copied to For
+				// ForId should be set
+				Id:   2,
+				Name: fieldName,
+			},
+			&config.ReportDefinition_AggregateDefinition{
+				// For should be copied to Name
+				// ForId should be set
+				Id:  3,
+				For: fieldName,
+			},
+			&config.ReportDefinition_AggregateDefinition{
+				// ForId should remain unset
+				Id: 4,
+			},
+			&config.ReportDefinition_AggregateDefinition{
+				// ForId should remain unset
+				Id:  5,
+				For: "unknown_field",
+			},
+		},
+	}
+
+	id := uint32(75)
+	m := &config.MetricDefinition{
+		StructFields: []*config.MetricDefinition_StructField{
+			&config.MetricDefinition_StructField{
+				Name: fieldName,
+				Id:   id,
+			},
+		},
+
+		Reports: []*config.ReportDefinition{r},
+	}
+
+	expandDefaultsForStructMetric(m)
+
+	// For and Name were set. Neither should be changed and ForId should be set.
+	aggregate := r.Aggregates[0]
+	if aggregate.For != fieldName {
+		t.Errorf("For was unexpectedly changed. Expected %v but got %v", fieldName, aggregate.For)
+	}
+	if aggregate.Name != "some_name" {
+		t.Errorf("Name was unexpectedly changed. Expected \"some_name\" but got %v", aggregate.Name)
+	}
+	if aggregate.ForId != id {
+		t.Errorf("Expected id %v but got %v", id, aggregate.ForId)
+	}
+
+	// Name was set. For should be copied from Name and ForId should be set.
+	aggregate = r.Aggregates[1]
+	if aggregate.For != fieldName {
+		t.Errorf("For was not copied from Name. Expected %v but got %v", fieldName, aggregate.For)
+	}
+	if aggregate.Name != fieldName {
+		t.Errorf("Name was unexpectedly changed. Expected %v but got %v", fieldName, aggregate.Name)
+	}
+	if aggregate.ForId != id {
+		t.Errorf("Expected id %v but got %v", id, aggregate.ForId)
+	}
+
+	// For was set. Name should be copied from For and ForId should be set.
+	aggregate = r.Aggregates[2]
+	if aggregate.For != fieldName {
+		t.Errorf("For was not copied from Name. Expected %v but got %v", fieldName, aggregate.For)
+	}
+	if aggregate.Name != fieldName {
+		t.Errorf("Name was unexpectedly changed. Expected %v but got %v", fieldName, aggregate.Name)
+	}
+	if aggregate.ForId != id {
+		t.Errorf("Expected id %v but got %v", id, aggregate.ForId)
+	}
+
+	// Neither Name not For was set. ForId should remain unset.
+	aggregate = r.Aggregates[3]
+	if aggregate.ForId != 0 {
+		t.Errorf("Expected id to remain unset but got %v", aggregate.ForId)
+	}
+
+	// For was set to non-existent field. ForId should remain unset.
+	aggregate = r.Aggregates[4]
+	if aggregate.ForId != 0 {
+		t.Errorf("Expected id to remain unset but got %v", aggregate.ForId)
+	}
+}
