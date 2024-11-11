@@ -129,3 +129,35 @@ metric_definitions:
     meta_data:
       expiration_date: "2021/01/01"
       max_release_stage: GA
+  - id: 6
+    metric_name: "struct_metric"
+    metric_type: STRUCT
+    metric_semantics: [USAGE_COUNTING]
+    struct_fields:
+      - id: 1
+        name: "my_enum"
+        type: ENUM
+        enum:
+          1: FIRST
+          2: SECOND
+          3: THIRD
+      - id: 2
+        name: "my_string"
+        type: STRING
+    reports:
+      - id: 1
+        report_name: "struct_report"
+        report_type: STRUCT
+        aggregates:
+          - id: 1
+            name: "group_string"
+            for: "my_string"
+            local: GROUP_BY
+          - id: 2
+            name: "group_enum"
+            for: "my_enum"
+            local: GROUP_BY
+          - id: 3
+            name: "count"
+            local: COUNT
+            global: SUM
