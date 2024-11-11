@@ -508,6 +508,54 @@ func TestValidateMetricDefinitionSemantics(t *testing.T) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+// Tests concerning STRUCT metrics.
+////////////////////////////////////////////////////////////////////////////////
+
+func TestStructField(t *testing.T) {
+	f := makeValidStructFieldAny()
+	f.Type = config.MetricDefinition_StructField_FIELD_TYPE_UNSPECIFIED
+	if err := validateStructField(f); err == nil {
+		t.Errorf("Accepted STRUCT field with unspecified type")
+	}
+
+	f = makeValidStructFieldAny()
+	f.Name = ""
+	if err := validateStructField(f); err == nil {
+		t.Errorf("Accepted STRUCT field with no name specified")
+	}
+
+	f = makeValidStructFieldAny()
+	f.Id = 0
+	if err := validateStructField(f); err == nil {
+		t.Errorf("Accepted STRUCT field with no id")
+	}
+}
+
+func TestStructFieldEnum(t *testing.T) {
+	f := makeValidStructFieldEnum()
+	if err := validateStructField(f); err != nil {
+		t.Errorf("Rejected valid STRUCT ENUM field with: %v", err)
+	}
+
+	f = makeValidStructFieldEnum()
+	f.Enum = map[uint32]string{
+		1: "One",
+		2: "Two",
+		3: "One",
+	}
+	if err := validateStructField(f); err == nil {
+		t.Errorf("Accepted STRUCT ENUM field with duplicate enum name")
+	}
+}
+
+func TestStructFieldString(t *testing.T) {
+	f := makeValidStructFieldString()
+	if err := validateStructField(f); err != nil {
+		t.Errorf("Rejected valid STRUCT STRING field with: %v", err)
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // Following are utility functions to facilitate testing.
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -585,6 +633,41 @@ func makeValidStringMetric() *config.MetricDefinition {
 	m := makeValidBaseMetric(config.MetricDefinition_STRING)
 	m.StringCandidateFile = "some_file"
 	return m
+}
+
+func makeValidStructField(t config.MetricDefinition_StructField_FieldType) *config.MetricDefinition_StructField {
+	switch t {
+	case config.MetricDefinition_StructField_ENUM:
+		return makeValidStructFieldEnum()
+	case config.MetricDefinition_StructField_STRING:
+		return makeValidStructFieldString()
+	}
+	return nil
+}
+
+func makeValidStructFieldAny() *config.MetricDefinition_StructField {
+	return makeValidStructFieldEnum()
+}
+
+func makeValidStructFieldEnum() *config.MetricDefinition_StructField {
+	return &config.MetricDefinition_StructField{
+		Id:   1,
+		Type: config.MetricDefinition_StructField_ENUM,
+		Name: "the_enum_field",
+		Enum: map[uint32]string{
+			1: "First",
+			2: "Second",
+		},
+	}
+}
+
+func makeValidStructFieldString() *config.MetricDefinition_StructField {
+	return &config.MetricDefinition_StructField{
+		Id:                  2,
+		Type:                config.MetricDefinition_StructField_STRING,
+		Name:                "the_string_field",
+		StringCandidateFile: "some_file.txt",
+	}
 }
 
 func makeValidMetric(t config.MetricDefinition_MetricType) *config.MetricDefinition {

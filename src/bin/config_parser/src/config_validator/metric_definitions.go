@@ -259,6 +259,8 @@ func validateMetricDefinitionForType(m *config.MetricDefinition) error {
 		return validateIntegerHistogram(m)
 	case config.MetricDefinition_STRING:
 		return validateString(m)
+	case config.MetricDefinition_STRUCT:
+		return validateStruct(m)
 	}
 
 	return fmt.Errorf("Unknown MetricType: %v", m.MetricType)
@@ -285,5 +287,57 @@ func validateString(m *config.MetricDefinition) error {
 		return fmt.Errorf("no string_candidate_file specified for metric of type STRING")
 	}
 
+	return nil
+}
+
+func validateStruct(m *config.MetricDefinition) error {
+	for _, f := range m.StructFields {
+		if err := validateStructField(f); err != nil {
+			return err
+		}
+	}
+
+	return fmt.Errorf("Some error!")
+}
+
+func validateStructField(f *config.MetricDefinition_StructField) error {
+	if len(f.Name) == 0 {
+		return fmt.Errorf("no name specified for field %v", f.Id)
+	}
+
+	validationErrors := newValidationErrors(f.Name)
+	if f.Id == 0 {
+		validationErrors.addErrorf("id", "field ID must not be 0. Please specifiy a positive field ID.")
+	}
+
+	switch f.Type {
+	case config.MetricDefinition_StructField_FIELD_TYPE_UNSPECIFIED:
+		validationErrors.addErrorf("type", "is not set")
+	case config.MetricDefinition_StructField_ENUM:
+		validationErrors.addError("enum", validateStructFieldEnum(f))
+	case config.MetricDefinition_StructField_STRING:
+		validationErrors.addError("string", validateStructFieldString(f))
+	default:
+		validationErrors.addErrorf("type", "is not supported")
+	}
+	return validationErrors.err()
+}
+
+func validateStructFieldEnum(f *config.MetricDefinition_StructField) error {
+	if len(f.Enum) == 0 {
+		return fmt.Errorf("no enum specified for field of type ENUM")
+	}
+
+	names := map[string]bool{}
+	for _, name := range f.Enum {
+		if names[name] {
+			return fmt.Errorf("duplicate enum name \"%s\"", name)
+		}
+		names[name] = true
+	}
+	return nil
+}
+
+func validateStructFieldString(f *config.MetricDefinition_StructField) error {
 	return nil
 }
