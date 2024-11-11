@@ -47,6 +47,8 @@ func getMatchingReportType(mt config.MetricDefinition_MetricType) config.ReportD
 		return config.ReportDefinition_FLEETWIDE_HISTOGRAMS
 	case config.MetricDefinition_STRING:
 		return config.ReportDefinition_STRING_COUNTS
+	case config.MetricDefinition_STRUCT:
+		return config.ReportDefinition_STRUCT
 	}
 
 	return config.ReportDefinition_REPORT_TYPE_UNSET
