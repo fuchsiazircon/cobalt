@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ccd043_c7399e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-11-19T22:21:11Z",
+      "side": 1,
+      "message": "I remember we talked about struct metric before but kind of forget the context. Is there an issue/doc tracking it?",
+      "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
