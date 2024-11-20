@@ -16,6 +16,40 @@
       "message": "I remember we talked about struct metric before but kind of forget the context. Is there an issue/doc tracking it?",
       "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06a8832_78bae214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-20T01:22:41Z",
+      "side": 1,
+      "message": "This looks super cool! Would you include an example of a struct metric in a README or the CL description?",
+      "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29272bda_8ec8517b",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-20T01:22:41Z",
+      "side": 1,
+      "message": "Small suggestion that we should also consider support for booleans and integers too. Took a look a while back at Fuchsia and a ton of metrics has some version of true / false",
+      "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
