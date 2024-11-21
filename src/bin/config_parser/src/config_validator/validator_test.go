@@ -238,6 +238,35 @@ func TestValidateProjectConfigDatasProjectExperimentNamespaces(t *testing.T) {
 	}
 }
 
+func TestValidateProjectConfigDatasMissingExperimentNamespaces(t *testing.T) {
+	*validateExperimentNamespaces = true
+	m := makeValidMetric(config.MetricDefinition_OCCURRENCE)
+	r := makeValidReport()
+
+	r.SystemProfileSelection = config.SystemProfileSelectionPolicy_REPORT_ALL
+	r.SystemProfileField = []config.SystemProfileField{config.SystemProfileField_EXPERIMENT_IDS}
+	r.ExperimentId = []int64{1}
+	m.Reports = []*config.ReportDefinition{r}
+
+	projectConfigFile := config.ProjectConfigFile{
+		MetricDefinitions: []*config.MetricDefinition{m},
+	}
+	configs := []config_parser.ProjectConfigData{
+		{
+			CustomerName:      "customer5",
+			CustomerId:        5,
+			ProjectName:       "project4",
+			ProjectId:         4,
+			Contact:           "project4@customer5.com",
+			ProjectConfigFile: &projectConfigFile,
+		},
+	}
+	err := ValidateProjectConfigDatas(configs)
+	if err == nil {
+		t.Errorf("Validation did not catch expected error for experiment report with no experiment namespaces set")
+	}
+}
+
 func TestValidateProjectConfigDatasDeletedProject(t *testing.T) {
 	projectConfigFile := config.ProjectConfigFile{
 		MetricDefinitions: []*config.MetricDefinition{
