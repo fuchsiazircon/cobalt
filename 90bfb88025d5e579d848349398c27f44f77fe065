@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b177fee_05255299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-21T23:38:56Z",
+      "side": 1,
+      "message": "Thanks for doing this!",
+      "revId": "90bfb88025d5e579d848349398c27f44f77fe065",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2462706_bdfd63a5",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-21T23:38:56Z",
+      "side": 1,
+      "message": "nit: `makeValidMetricWithMultipleValidReports` for clarity",
+      "range": {
+        "startLine": 608,
+        "startChar": 5,
+        "endLine": 608,
+        "endChar": 36
+      },
+      "revId": "90bfb88025d5e579d848349398c27f44f77fe065",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a990a4_9838cc88",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-21T23:38:56Z",
+      "side": 1,
+      "message": "Use `makeValidReportWithNameAndType` for `r1` to so a reader can see what the difference is between r1 and r2",
+      "revId": "90bfb88025d5e579d848349398c27f44f77fe065",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
