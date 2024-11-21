@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1509916a_535cbdbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-11-21T21:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b06a8832_78bae214",
+      "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29272bda_8ec8517b",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-11-20T01:22:41Z",
       "side": 1,
       "message": "Small suggestion that we should also consider support for booleans and integers too. Took a look a while back at Fuchsia and a ton of metrics has some version of true / false",
+      "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53939d3_c9d53545",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-11-21T21:52:35Z",
+      "side": 1,
+      "message": "I added BOOLs. I want to handle numeric values later on when this is working end to end.",
+      "parentUuid": "29272bda_8ec8517b",
       "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
