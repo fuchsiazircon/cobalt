@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679ac3ab_3cc66cae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-27T22:02:42Z",
+      "side": 1,
+      "message": "Please add a body to the commit message explaining why this change was made :-)",
+      "revId": "43c3b775b9adc5e44f36039e524ed1a4864740a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f75b7ee_4c6f812b",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-11-27T22:02:42Z",
+      "side": 1,
+      "message": "Will you manually set ids in this function? Based on the test case above this could also fail because the ids might be the same",
+      "revId": "43c3b775b9adc5e44f36039e524ed1a4864740a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
