@@ -14,6 +14,9 @@ func ExpandDefaults(configs []ProjectConfigData) {
 
 func expandDefaultsForConfig(c *ProjectConfigData) {
 	for _, metric := range c.ProjectConfigFile.MetricDefinitions {
+		if metric.MetricType == config.MetricDefinition_INTEGER_HISTOGRAM {
+			expandDefaultsForIntegerHistogramMetric(metric)
+		}
 		for _, report := range metric.Reports {
 			expandDefaultsForReport(report)
 		}
@@ -38,5 +41,25 @@ func expandDefaultsForReport(report *config.ReportDefinition) {
 		if def, ok := DefaultSystemProfileSelectionPolicy[report.ReportType]; ok {
 			report.SystemProfileSelection = def
 		}
+	}
+
+	// Copy the value from the integer step_multiplier to the floating point step_multiplier_float if it is not set.
+	switch report.ReportType {
+	case config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS:
+		fallthrough
+	case config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:
+		fallthrough
+	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS:
+		if bucket_value := report.IntBuckets.GetExponential(); bucket_value != nil && bucket_value.StepMultiplierFloat == 0 {
+			bucket_value.StepMultiplierFloat = float32(bucket_value.StepMultiplier)
+		}
+	}
+}
+
+func expandDefaultsForIntegerHistogramMetric(m *config.MetricDefinition) {
+
+	// Copy the value from the integer step_multiplier to the floating point step_multiplier_float if it is not set.
+	if bucket_value := metric.IntBuckets.GetExponential(); bucket_value != nil && bucket_value.StepMultiplierFloat == 0 {
+		bucket_value.StepMultiplierFloat = float32(bucket_value.StepMultiplier)
 	}
 }
