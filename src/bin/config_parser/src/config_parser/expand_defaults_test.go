@@ -35,6 +35,133 @@ func TestExpandEventVectorBufferMax(t *testing.T) {
 	}
 }
 
+func TestExpandIntegerBucketStepMultiplierFloatForMetric(t *testing.T) {
+	metric := config.MetricDefinition{
+		MetricType: config.MetricDefinition_INTEGER_HISTOGRAM,
+		IntBuckets: &config.IntegerBuckets{
+			Buckets: &config.IntegerBuckets_Exponential{
+				Exponential: &config.ExponentialIntegerBuckets{
+					Floor:          0,
+					NumBuckets:     0,
+					InitialStep:    10,
+					StepMultiplier: 2,
+				},
+			},
+		},
+	}
+
+	projectConfig := config.ProjectConfigFile{
+		MetricDefinitions: []*config.MetricDefinition{&metric},
+	}
+
+	projectConfigData := ProjectConfigData{
+		ProjectConfigFile: &projectConfig,
+	}
+
+	expandDefaultsForConfig(&projectConfigData)
+	if metric.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
+		t.Errorf("Failed to set step_multiplier_float to StepMultiplier")
+	}
+}
+
+func TestExpandIntegerBucketStepMultiplierFloatForUniqueDeviceHistogramsReport(t *testing.T) {
+	integerMetric := config.MetricDefinition{
+		MetricType: config.MetricDefinition_INTEGER,
+	}
+
+	uniqueDeviceHistogramReport := config.ReportDefinition{
+		ReportType: config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
+		IntBuckets: &config.IntegerBuckets{
+			Buckets: &config.IntegerBuckets_Exponential{
+				Exponential: &config.ExponentialIntegerBuckets{
+					Floor:          0,
+					NumBuckets:     0,
+					InitialStep:    10,
+					StepMultiplier: 2,
+				},
+			},
+		},
+	}
+
+	expandDefaultsForIntegerHistogramReport(&uniqueDeviceHistogramReport, &integerMetric)
+	if uniqueDeviceHistogramReport.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
+		t.Errorf("Failed to set step_multiplier_float to the value of step_multiplier for Unique Device Histogram report")
+	}
+}
+
+func TestExpandIntegerBucketStepMultiplierFloatForHourlyValueHistogramsReport(t *testing.T) {
+	integerMetric := config.MetricDefinition{
+		MetricType: config.MetricDefinition_INTEGER,
+	}
+
+	hourlyValueHistogramReport := config.ReportDefinition{
+		ReportType: config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
+		IntBuckets: &config.IntegerBuckets{
+			Buckets: &config.IntegerBuckets_Exponential{
+				Exponential: &config.ExponentialIntegerBuckets{
+					Floor:          0,
+					NumBuckets:     0,
+					InitialStep:    10,
+					StepMultiplier: 2,
+				},
+			},
+		},
+	}
+
+	expandDefaultsForIntegerHistogramReport(&hourlyValueHistogramReport, &integerMetric)
+	if hourlyValueHistogramReport.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
+		t.Errorf("Failed to set step_multiplier_float to the value of step_multiplier for Hourly Value Histogram report")
+	}
+}
+
+func TestExpandIntegerBucketStepMultiplierFloatForFleetwideHistogramsReport(t *testing.T) {
+	intHistogramMetric := config.MetricDefinition{
+		MetricType: config.MetricDefinition_INTEGER_HISTOGRAM,
+		IntBuckets: &config.IntegerBuckets{
+			Buckets: &config.IntegerBuckets_Exponential{
+				Exponential: &config.ExponentialIntegerBuckets{
+					Floor:          0,
+					NumBuckets:     0,
+					InitialStep:    10,
+					StepMultiplier: 2,
+				},
+			},
+		},
+	}
+
+	integerMetric := config.MetricDefinition{
+		MetricType: config.MetricDefinition_INTEGER,
+	}
+
+	noBucketFleetwideHistogramReport := config.ReportDefinition{
+		ReportType: config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+	}
+
+	fleetwideHistogramReport := config.ReportDefinition{
+		ReportType: config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+		IntBuckets: &config.IntegerBuckets{
+			Buckets: &config.IntegerBuckets_Exponential{
+				Exponential: &config.ExponentialIntegerBuckets{
+					Floor:          0,
+					NumBuckets:     0,
+					InitialStep:    10,
+					StepMultiplier: 2,
+				},
+			},
+		},
+	}
+
+	expandDefaultsForIntegerHistogramReport(&fleetwideHistogramReport, &integerMetric)
+	if fleetwideHistogramReport.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
+		t.Errorf("Failed to set step_multiplier_float to the value of step_multiplier for Fleetwide Histogram report")
+	}
+
+	expandDefaultsForIntegerHistogramReport(&noBucketFleetwideHistogramReport, &intHistogramMetric)
+	if noBucketFleetwideHistogramReport.IntBuckets != nil {
+		t.Errorf("IntBucket should not be redefined in Fleetwide Histogram report for Integer Histogram metric")
+	}
+}
+
 var expandDefaultsTest = []struct {
 	ty     config.ReportDefinition_ReportType
 	policy config.SystemProfileSelectionPolicy
