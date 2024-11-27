@@ -35,6 +35,36 @@ func TestExpandEventVectorBufferMax(t *testing.T) {
 	}
 }
 
+func TestExpandIntegerBucketStepMultiplierFloat(t *testing.T) {
+	metric := config.MetricDefinition{
+		MetricType: config.MetricDefinition_INTEGER_HISTOGRAM,
+		IntBuckets: &config.IntegerBuckets{
+			Buckets: &config.IntegerBuckets_Exponential{
+				Exponential: &config.ExponentialIntegerBuckets{
+					Floor:        0,
+					NumBuckets:   0,
+					InitialStep:  10,
+					StepMultiplier: 2,
+				},
+			},
+		},
+	}
+
+	projectConfig := config.ProjectConfigFile{
+		MetricDefinitions: []*config.MetricDefinition{&metric},
+	}
+
+	projectConfigData := ProjectConfigData{
+		ProjectConfigFile: &projectConfig,
+	}
+
+	expandDefaultsForConfig(&projectConfigData)
+	if metric.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
+		t.Errorf("Failed to set step_multiplier_float to StepMultiplier")
+	}
+}
+
+
 var expandDefaultsTest = []struct {
 	ty     config.ReportDefinition_ReportType
 	policy config.SystemProfileSelectionPolicy
