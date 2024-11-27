@@ -793,8 +793,8 @@ enum ReleaseStage {
 //
 // Then, the buckets are defined as follows:
 // Bucket 0 is the underflow bucket: (-infinity, floor)
-// Bucket i for 0 < i < n+1: [a[i-1], a[i])
-// Bucket n+1 is the overflow bucket: [a[n], +infinity)
+// Bucket i for 0 < i < n+1: [ceiling(a[i-1]), ceiling(a[i]))
+// Bucket n+1 is the overflow bucket: [ceiling(a[n]), +infinity)
 //
 // Examples:
 // floor = 0
@@ -825,6 +825,24 @@ enum ReleaseStage {
 // Then, the buckets are:
 // (-infinity, 0), [0, 100), [100, 1000), [1000, 10000), [10000, +infinity)
 //
+// When the step_multipler is between 1 and 2, some of bucket are for floating point range that does
+// not include any round integer values, which makes the bucket "impossible". The impossible bucket
+// are dropped regardless there are miss reported value or generated noise for them.
+//
+// Examples:
+// floor = 0
+// num_buckets = 3
+// initial_step = 1
+// step_multiplier = 1.1
+// Then, the buckets are:
+// (-infinity, 0), [0, 1), [1, 2), [2, 2)[IMPOSSIBLE], [2, +infinity)
+//
+// floor = 0
+// num_buckets = 3
+// initial_step = 10
+// step_multiplier = 1.1
+// Then, the buckets are:
+// (-infinity, 0), [0, 10), [10, 11), [11, 13), [13, +infinity)
 message ExponentialIntegerBuckets {
   int64 floor = 1;
 
@@ -835,7 +853,13 @@ message ExponentialIntegerBuckets {
   uint32 initial_step = 3;
 
   // Must be greater than one.
+  //
+  // TODO(b/321745113): Deprecate `step_multiplier`` after Cobalt's backend supports
+  // `step_multiplier_float`.
   uint32 step_multiplier = 4;
+
+  // Must be at least one.
+  float step_multiplier_float = 5;
 }
 
 // LinearIntegerBuckets is used to define a partition of the integers into a
