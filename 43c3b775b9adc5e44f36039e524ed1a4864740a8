@@ -69,6 +69,24 @@
       "parentUuid": "6f75b7ee_4c6f812b",
       "revId": "43c3b775b9adc5e44f36039e524ed1a4864740a8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47713a5d_4a0c810d",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-02T17:43:02Z",
+      "side": 1,
+      "message": "\u003e add a line saying r1.Id \u003d 1 even though its already set to 1\n\nWill you do this? The fact the id is not 2 is not clear from the test code and finding that it\u0027s 1 requires finding the function definition in another file",
+      "parentUuid": "df48367e_699f2f92",
+      "revId": "43c3b775b9adc5e44f36039e524ed1a4864740a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
