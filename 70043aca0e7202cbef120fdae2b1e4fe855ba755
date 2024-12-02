@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d56975_303a30f2",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-02T23:32:57Z",
+      "side": 1,
+      "message": "Can we allowlist the use of struct metrics? Realize we have comments in the proto files, but we should also make sure it\u0027s an error for this to be used.",
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba46998_8ec56415",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-02T23:32:57Z",
+      "side": 1,
+      "message": "`field_value`? `field_type` is a misnomer b/c the type is implied by the `field_id`",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 22
+      },
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa485f4_0ff0362c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-02T23:32:57Z",
+      "side": 1,
+      "message": "Just to make sure I understand, the local and global `AggregateDefinition`s operate on the previous steps data? And the process creates \"intermediate\" fields along the way. For example, if we wanted to count the number of occurrences of each error type on devices and compute the average number of errors per device the \"structs\" along the way, in proto, would look like:\n\n\n```\n// Logged by the client.\nmessage Error {\n    ErrorType type;\n}\n\n// Aggregated by locally using `GROUP_BY` on `type` and `COUNT`.\nmessage ErrorOccurrences {\n    ErrorType type;\n    int64 count;\n}\n\n// Aggregated by globally using `GROUP_BY` on `type` and `MEAN` on count.\nmessage ErrorOccurrenceAverages {\n    ErrorType type;\n    int64 mean;\n}\n```",
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf92a14_2c164a35",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-02T23:32:57Z",
+      "side": 1,
+      "message": "`for` here and a bunch of other places?\n\nI can\u0027t find a field named `on`",
+      "range": {
+        "startLine": 588,
+        "startChar": 55,
+        "endLine": 588,
+        "endChar": 57
+      },
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36a614c_3e3ed4f7",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-02T23:32:57Z",
+      "side": 1,
+      "message": "What does groups mean in this context?",
+      "range": {
+        "startLine": 609,
+        "startChar": 54,
+        "endLine": 609,
+        "endChar": 60
+      },
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
