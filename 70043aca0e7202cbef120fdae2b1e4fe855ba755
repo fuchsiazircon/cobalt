@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd70e7f_d42479a7",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-04T00:53:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d56975_303a30f2",
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ba46998_8ec56415",

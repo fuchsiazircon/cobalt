@@ -53,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396eade1_3716788a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-04T00:53:05Z",
+      "side": 1,
+      "message": "I added a link to a bug I created for it.",
+      "parentUuid": "b8ccd043_c7399e83",
+      "revId": "cb74c4bab08206999ec7c602e0729d1f30816a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29272bda_8ec8517b",
