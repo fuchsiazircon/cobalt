@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cf6ca24_1974889e",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-09T23:59:12Z",
+      "side": 1,
+      "message": "Thanks, WDYT about eventually having a tool that could generate the intermediate types? That way we can hopefully give users a way to visualize the flow of data and possible document it in comments?",
+      "parentUuid": "0f9e0c39_cab3133c",
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acf92a14_2c164a35",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 13

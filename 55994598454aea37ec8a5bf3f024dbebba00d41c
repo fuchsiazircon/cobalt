@@ -16,6 +16,103 @@
       "message": "friendly ping",
       "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd91d38_acca8a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-09T23:59:12Z",
+      "side": 1,
+      "message": "Don\u0027t expect anything really on my end to block +2 after this set of comments",
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2143eb_ed29d125",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-09T23:59:12Z",
+      "side": 1,
+      "message": "Nothing for this CL (I think), but calling out that `max_event_code` is not taken into consideration for struct fields here.",
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0129764d_8aec5bbf",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-09T23:59:12Z",
+      "side": 1,
+      "message": "It might make sense to have separate `LocalAggregationFunction` and `GlobalAggregationFunction` enums given the difference in semantics, like the `COUNT` value. Additionally, we\u0027ll benefit clarity wise if some functions are exclusively local or global.\n\nWDYT?",
+      "range": {
+        "startLine": 598,
+        "startChar": 9,
+        "endLine": 598,
+        "endChar": 28
+      },
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a41c33a_597d3b36",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-09T23:59:12Z",
+      "side": 1,
+      "message": "Ideally we\u0027d specify how values are select, e.g. first N, last N, etc.",
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99868cf3_0ee0c93a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-09T23:59:12Z",
+      "side": 1,
+      "message": "This name should capture the max applies on device.",
+      "range": {
+        "startLine": 636,
+        "startChar": 11,
+        "endLine": 636,
+        "endChar": 30
+      },
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
