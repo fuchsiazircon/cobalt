@@ -111,6 +111,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d9dcf7_d25875db",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:36:47Z",
+      "side": 1,
+      "message": "Nvm this comment. Figured it out",
+      "parentUuid": "8555d7fa_a039530a",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 534,
+        "endChar": 40
+      },
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2143eb_ed29d125",
