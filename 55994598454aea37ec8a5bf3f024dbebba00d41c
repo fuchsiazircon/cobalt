@@ -37,6 +37,82 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "946e79fb_47bc0786",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:29:09Z",
+      "side": 1,
+      "message": "should we validate that string_candidate_file field is set?",
+      "fixSuggestions": [
+        {
+          "fixId": "dc051a29_636493f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "\t\tif f.StringCandidateFile \u003d\u003d \"\" {\n\t\t\tvalidationErrors.addErrorf(\"string_candidate_file\", \"is not set\")\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8555d7fa_a039530a",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:29:09Z",
+      "side": 1,
+      "message": "based on the description for `name` field: \n\n// If for is not specified, this field is required.\n\nI assume `for` can be unset?",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 534,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0adc3120_a2ffa567",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_validator/report_definitions.go",
+              "range": {
+                "startLine": 533,
+                "startChar": 0,
+                "endLine": 536,
+                "endChar": 0
+              },
+              "replacement": "\tif a.ForId \u003d\u003d 0 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b2143eb_ed29d125",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 15
@@ -48,6 +124,47 @@
       "writtenOn": "2024-12-09T23:59:12Z",
       "side": 1,
       "message": "Nothing for this CL (I think), but calling out that `max_event_code` is not taken into consideration for struct fields here.",
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c188f5d_a0f4469d",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:29:09Z",
+      "side": 1,
+      "message": "the value of `for`?",
+      "range": {
+        "startLine": 588,
+        "startChar": 46,
+        "endLine": 588,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "80bdf254_83bd3cf2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 588,
+                "startChar": 0,
+                "endLine": 589,
+                "endChar": 0
+              },
+              "replacement": "    // If this field is left unspecified, the value of \u0027for\u0027 will be used.\n"
+            }
+          ]
+        }
+      ],
       "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -71,6 +188,47 @@
         "endLine": 598,
         "endChar": 28
       },
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dc2b3f_20a23d6d",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:29:09Z",
+      "side": 1,
+      "message": "2 BOOLs",
+      "range": {
+        "startLine": 602,
+        "startChar": 51,
+        "endLine": 602,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2acc26f8_bee6c7f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 602,
+                "startChar": 0,
+                "endLine": 603,
+                "endChar": 0
+              },
+              "replacement": "      //  - Can be used with BOOL, ENUM, STRING or 2 BOOL fields.\n"
+            }
+          ]
+        }
+      ],
       "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -111,6 +269,92 @@
         "endLine": 636,
         "endChar": 30
       },
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10153c4f_4b8f9f76",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:29:09Z",
+      "side": 1,
+      "message": "Does it means that this field is set, if and only if the AggregateDef is for a STRING field and both local \u0026 global aggregate function \u003d GROUP_BY?\n\nIf so, the report definition validation only validates that this field is set if the aggregate is for a STRING field, without validate the aggregate functions are GROUP_BY.",
+      "range": {
+        "startLine": 638,
+        "startChar": 51,
+        "endLine": 638,
+        "endChar": 99
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "584e7bc3_97714711",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 638,
+                "startChar": 0,
+                "endLine": 643,
+                "endChar": 0
+              },
+              "replacement": "    // The path to a list of candidate strings for a GROUP_BY aggregate\n    // referring to a STRING field. The path should be relative to the root of\n    // the Cobalt registry, for instance\n    // \"fuchsia/test_app2/application_names.txt\". String candidate files should\n    // ideally be placed in the same registry and directory as the project that\n    // uses it.\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 644,
+                "startChar": 0,
+                "endLine": 645,
+                "endChar": 0
+              },
+              "replacement": "    // This is a required field for aggregates of string fields when the global\n    // aggregation function is GROUP_BY.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6dd3c1_de3333df",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-10T20:29:09Z",
+      "side": 1,
+      "message": "we can mention that this is set to the value of it in STRUCT metric definition if not set.",
+      "fixSuggestions": [
+        {
+          "fixId": "052784d8_227f02c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 644,
+                "startChar": 0,
+                "endLine": 644,
+                "endChar": 0
+              },
+              "replacement": "    // If this field is not set, it will be set to the value of the\n    // string_candidate_file field in the STRUCT metric definition.\n    //\n"
+            }
+          ]
+        }
+      ],
       "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
