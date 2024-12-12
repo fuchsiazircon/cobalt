@@ -381,6 +381,24 @@
       ],
       "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97739ef_b20ca1e0",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-12T22:17:17Z",
+      "side": 1,
+      "message": "Also, can value of `string_candidate_file` in the report differ from the value of `string_candidate_file` from the metric?",
+      "parentUuid": "dc6dd3c1_de3333df",
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
