@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd4512d_16635603",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-14T00:11:51Z",
+      "side": 1,
+      "message": "As is, we don\u0027t want customers setting the field in their YAML files. Validation would catch the integer and float values being different if it were to happen, but that\u0027s indirect. Alex, is it easy to check whether the field is set in the YAML?",
+      "range": {
+        "startLine": 46,
+        "startChar": 96,
+        "endLine": 46,
+        "endChar": 112
+      },
+      "revId": "1d89b847a6b7b274b0e0b4a40f7c6033b8a0e3b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c75044b_0b506fe9",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-14T00:11:51Z",
+      "side": 1,
+      "message": "Will you clarify that an impossible bucket will be zero-width and in the below examples also show the buckets pre-ceiling, like the buckets would be:\n\n```\n[\u0027(0.00, 1.00]\u0027, \u0027(1.00, 1.10]\u0027, \u0027(1.10, 1.21]\u0027]\n[\u0027(0, 1]\u0027, \u0027(1, 2]\u0027, \u0027(2, 2.00]\u0027]\n```",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 829,
+        "endChar": 47
+      },
+      "revId": "1d89b847a6b7b274b0e0b4a40f7c6033b8a0e3b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00992282_6bec87ea",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-14T00:11:51Z",
+      "side": 1,
+      "message": "Use a `^` to point out the impossible bucket in the list. `[IMPOSSIBLE]` reads like its own bucket",
+      "range": {
+        "startLine": 839,
+        "startChar": 41,
+        "endLine": 839,
+        "endChar": 53
+      },
+      "revId": "1d89b847a6b7b274b0e0b4a40f7c6033b8a0e3b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e9f0d1_5e180beb",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-14T00:11:51Z",
+      "side": 1,
+      "message": "client code needs to support it too",
+      "range": {
+        "startLine": 858,
+        "startChar": 67,
+        "endLine": 858,
+        "endChar": 74
+      },
+      "revId": "1d89b847a6b7b274b0e0b4a40f7c6033b8a0e3b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
