@@ -47,6 +47,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fafafd9_06e6e3c8",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-16T23:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b54a3eb_8cff94ef",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 98
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea6a0c4_f5b32008",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-16T23:21:34Z",
+      "side": 1,
+      "message": "According to the description of int_buckets:\n```\n  // A specification of integer-range buckets for a histogram.\n  //\n  // This field is for reports of type UNIQUE_DEVICE_HISTOGRAMS,\n  // HOURLY_VALUE_HISTOGRAMS, and FLEETWIDE_HISTOGRAMS -- but for\n  // FLEETWIDE_HISTOGRAMS only with metrics of type INTEGER, not with metrics of\n  // type INTEGER_HISTOGRAM, because in that case the MetricDefinition already\n  // contains an instance of IntegerBuckets\n```\nA FLEETWIDE_HISTOGRAMS report in an INTEGER_HISTOGRAM metric should not have int_buckets redefined. The config_validator also checks it (https://fuchsia.googlesource.com/cobalt/+/refs/heads/main/src/bin/config_parser/src/config_validator/int_buckets.go#16).",
+      "parentUuid": "1b4dbf80_092ba60d",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 98
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7059c16e_423d818b",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-12-16T22:25:13Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32107166_b0d024ca",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-16T23:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7059c16e_423d818b",
       "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -94,6 +160,30 @@
       "writtenOn": "2024-12-16T22:25:13Z",
       "side": 1,
       "message": "nit: will you make sure we use the same number of decimals in these values?",
+      "range": {
+        "startLine": 839,
+        "startChar": 55,
+        "endLine": 839,
+        "endChar": 57
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44654e85_05f96bd1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-16T23:21:34Z",
+      "side": 1,
+      "message": "since for the bucket 0, it should be (-infinity, floor), bukect 1 (floor,floor + initial_step), both floor and initial_step are integer, so I did not use decimals for them just to preserve the sense of \"we have not got into decimal step_multiplier calculation yet\".\n\nIt also makes sense to use the same number of decimals to keep consistency, if the above intent is less noticeable, what do you think as a viewer?",
+      "parentUuid": "5a772e91_fa2dd914",
       "range": {
         "startLine": 839,
         "startChar": 55,
