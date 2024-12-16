@@ -16,6 +16,67 @@
       "message": "ptal",
       "revId": "1d2ab8f22f2f2078364f22f84480dd389578fc87",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6395d99d_a6b475c6",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-16T19:52:06Z",
+      "side": 1,
+      "message": "Does validation capture the case when `string_candidate_file` in metric and reports are different?",
+      "range": {
+        "startLine": 478,
+        "startChar": 5,
+        "endLine": 478,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6afc2e0d_c3fa8259",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/config_validator/report_definitions.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"os\"\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_validator/report_definitions.go",
+              "range": {
+                "startLine": 507,
+                "startChar": 0,
+                "endLine": 507,
+                "endChar": 0
+              },
+              "replacement": "\n\tif err :\u003d validateStringCandidateFile(m, r); err !\u003d nil {\n\t\tvErrors.addError(\"string_candidate_file\", err)\n\t}\n"
+            },
+            {
+              "path": "src/bin/config_parser/src/config_validator/report_definitions.go",
+              "range": {
+                "startLine": 582,
+                "startChar": 0,
+                "endLine": 582,
+                "endChar": 0
+              },
+              "replacement": "\nfunc validateStringCandidateFile(m *config.MetricDefinition, r *config.ReportDefinition) error {\n\tif len(r.StringCandidateFile) \u003d\u003d 0 {\n\t\treturn nil\n\t}\n\n\tif _, err :\u003d os.Stat(r.StringCandidateFile); err !\u003d nil {\n\t\treturn fmt.Errorf(\"string_candidate_file %s does not exist\", r.StringCandidateFile)\n\t}\n\n\treturn nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d2ab8f22f2f2078364f22f84480dd389578fc87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
