@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b54a3eb_8cff94ef",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-16T22:25:13Z",
+      "side": 1,
+      "message": "Small comment: your code is clear and it\u0027s obvious what\u0027s being done! When writing comments focus on the why, e.g. Do nothing because ...",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 98
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4dbf80_092ba60d",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-16T22:25:13Z",
+      "side": 1,
+      "message": "Why is the `(INTEGER_HISTOGRAM, FLEETWIDE_HISTOGRAMS)` combination excluded?",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 98
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7059c16e_423d818b",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-16T22:25:13Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841f560d_1a514461",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-16T22:25:13Z",
+      "side": 1,
+      "message": "Will you split each of these report types into their own test cases?",
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a772e91_fa2dd914",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-16T22:25:13Z",
+      "side": 1,
+      "message": "nit: will you make sure we use the same number of decimals in these values?",
+      "range": {
+        "startLine": 839,
+        "startChar": 55,
+        "endLine": 839,
+        "endChar": 57
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
