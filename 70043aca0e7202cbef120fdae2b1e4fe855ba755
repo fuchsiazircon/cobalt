@@ -136,6 +136,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c6cbc4_3eb89735",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-16T19:36:34Z",
+      "side": 1,
+      "message": "Yes, I think that could be very helpful.",
+      "parentUuid": "6cf6ca24_1974889e",
+      "revId": "70043aca0e7202cbef120fdae2b1e4fe855ba755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf92a14_2c164a35",
