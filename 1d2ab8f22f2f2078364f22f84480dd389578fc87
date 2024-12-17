@@ -77,6 +77,30 @@
       ],
       "revId": "1d2ab8f22f2f2078364f22f84480dd389578fc87",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc70860_8633e9fc",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-17T19:58:37Z",
+      "side": 1,
+      "message": "I don\u0027t think there is any special validation that needs to be done for that. Internally, we only care that the report\u0027s string_candidate_file field is set. It is either set directly in the report, or implicitly by setting metric\u0027s string_candidate_file which is then copied to the report.",
+      "parentUuid": "6395d99d_a6b475c6",
+      "range": {
+        "startLine": 478,
+        "startChar": 5,
+        "endLine": 478,
+        "endChar": 28
+      },
+      "revId": "1d2ab8f22f2f2078364f22f84480dd389578fc87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
