@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18208fae_8ba73f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-17T00:24:03Z",
+      "side": 1,
+      "message": "Generally LGTM!",
+      "revId": "c968ba2efc045759a0c0ab4a9b3fbdbbd0732823",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aea3f13_1ef3c2dc",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-17T00:24:03Z",
+      "side": 1,
+      "message": "Will you move the \"no bucket\" report to its own test too? Each test should be checking one behavior and as is this one does both the if statement and copy",
+      "revId": "c968ba2efc045759a0c0ab4a9b3fbdbbd0732823",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

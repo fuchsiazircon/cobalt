@@ -210,6 +210,30 @@
       },
       "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5432b4e_eb381fd7",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-17T00:24:03Z",
+      "side": 1,
+      "message": "Ah, that makes sense 😊",
+      "parentUuid": "44654e85_05f96bd1",
+      "range": {
+        "startLine": 839,
+        "startChar": 55,
+        "endLine": 839,
+        "endChar": 57
+      },
+      "revId": "78b6e7e84a66f6086cfbbd1e9ae76428b8b4edb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
