@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c1fdc47_4b3522ad",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-17T00:31:24Z",
+      "side": 1,
+      "message": "What\u0027s the use case for a report having a string candidate list different from a metrics?",
+      "parentUuid": "a228b4f7_fa286a1a",
+      "revId": "55994598454aea37ec8a5bf3f024dbebba00d41c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8555d7fa_a039530a",
         "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
         "patchSetId": 15
