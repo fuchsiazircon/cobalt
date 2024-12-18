@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bdb4ba3_bbbb5734",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-18T00:09:51Z",
+      "side": 1,
+      "message": "Since we\u0027re setting the field there, I recommend we check if the field is already non-zero and return an error if that\u0027s the case.",
+      "parentUuid": "6cd4512d_16635603",
+      "range": {
+        "startLine": 46,
+        "startChar": 96,
+        "endLine": 46,
+        "endChar": 112
+      },
+      "revId": "1d89b847a6b7b274b0e0b4a40f7c6033b8a0e3b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c75044b_0b506fe9",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 4

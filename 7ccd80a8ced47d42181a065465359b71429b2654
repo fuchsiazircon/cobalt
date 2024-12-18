@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b845fe0_23265325",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-18T00:09:51Z",
+      "side": 1,
+      "message": "\u003e \"interger\" is a possible misspelling of \"integer\".\n\nPlease fix.",
+      "parentUuid": "414089db_67ec6bf5",
+      "range": {
+        "startLine": 117,
+        "startChar": 111,
+        "endLine": 117,
+        "endChar": 119
+      },
+      "revId": "7ccd80a8ced47d42181a065465359b71429b2654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a543791_d650eb12",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-18T00:09:51Z",
+      "side": 1,
+      "message": "\u003e \"occurence\" is a possible misspelling of \"occurrence\".\n\nPlease fix.",
+      "parentUuid": "4aef6ff1_7bd1077e",
+      "range": {
+        "startLine": 117,
+        "startChar": 120,
+        "endLine": 117,
+        "endChar": 129
+      },
+      "revId": "7ccd80a8ced47d42181a065465359b71429b2654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5610de8f_0ffe211d",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2024-12-18T00:09:51Z",
+      "side": 1,
+      "message": "\u003e \"interger\" is a possible misspelling of \"integer\".\n\nPlease fix.",
+      "parentUuid": "7e02c3ab_4e457f86",
+      "range": {
+        "startLine": 143,
+        "startChar": 88,
+        "endLine": 143,
+        "endChar": 96
+      },
+      "revId": "7ccd80a8ced47d42181a065465359b71429b2654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
