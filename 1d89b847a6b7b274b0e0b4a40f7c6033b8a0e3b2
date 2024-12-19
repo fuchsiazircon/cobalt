@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04bb6c1_1ade3396",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-19T21:53:39Z",
+      "side": 1,
+      "message": "Returns error if the field is set and added tests for it.",
+      "parentUuid": "2bdb4ba3_bbbb5734",
+      "range": {
+        "startLine": 46,
+        "startChar": 96,
+        "endLine": 46,
+        "endChar": 112
+      },
+      "revId": "1d89b847a6b7b274b0e0b4a40f7c6033b8a0e3b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c75044b_0b506fe9",
