@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d88039_c80a4888",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-19T22:53:03Z",
+      "side": 1,
+      "message": "Early return if `bucket_value \u003d\u003d nil` to simplify the first if-statement and make the second one redundant",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "e7e61239b06f640109439007c8cde0eec9776a27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d9286a_ffc2f1e7",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2024-12-19T22:53:03Z",
+      "side": 1,
+      "message": "Same comment as above",
+      "revId": "e7e61239b06f640109439007c8cde0eec9776a27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
