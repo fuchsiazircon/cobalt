@@ -49,6 +49,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08d42ee_d2550599",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-19T20:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b845fe0_23265325",
+      "range": {
+        "startLine": 117,
+        "startChar": 111,
+        "endLine": 117,
+        "endChar": 119
+      },
+      "revId": "7ccd80a8ced47d42181a065465359b71429b2654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5151db7a_81a7b77d",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-19T20:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a543791_d650eb12",
+      "range": {
+        "startLine": 117,
+        "startChar": 120,
+        "endLine": 117,
+        "endChar": 129
+      },
+      "revId": "7ccd80a8ced47d42181a065465359b71429b2654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5610de8f_0ffe211d",
@@ -63,6 +111,30 @@
       "side": 1,
       "message": "\u003e \"interger\" is a possible misspelling of \"integer\".\n\nPlease fix.",
       "parentUuid": "7e02c3ab_4e457f86",
+      "range": {
+        "startLine": 143,
+        "startChar": 88,
+        "endLine": 143,
+        "endChar": 96
+      },
+      "revId": "7ccd80a8ced47d42181a065465359b71429b2654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de5aa61_3ce0361c",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-19T20:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5610de8f_0ffe211d",
       "range": {
         "startLine": 143,
         "startChar": 88,
