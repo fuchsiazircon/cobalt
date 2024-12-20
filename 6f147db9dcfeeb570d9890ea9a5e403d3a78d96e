@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab26b1ea_e2f75135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-20T01:50:04Z",
+      "side": 1,
+      "message": "Thanks for the comments! I will send another cl to fix them",
+      "parentUuid": "d505f4bd_ea2bc284",
+      "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58d5442_586958ea",
