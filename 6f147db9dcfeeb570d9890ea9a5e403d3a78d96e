@@ -53,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5726ab67_274bafd6",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-20T23:26:58Z",
+      "side": 1,
+      "message": "Done in https://fuchsia-review.googlesource.com/c/cobalt/+/1178562",
+      "parentUuid": "f58d5442_586958ea",
+      "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7364523_27f70aa4",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-12-20T01:06:19Z",
       "side": 1,
       "message": "I think this is the wrong Bug ID.",
+      "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf26a2d4_9c6741f8",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-12-20T23:26:58Z",
+      "side": 1,
+      "message": "Done in https://fuchsia-review.googlesource.com/c/cobalt/+/1178562",
+      "parentUuid": "f7364523_27f70aa4",
       "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
