@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d505f4bd_ea2bc284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-12-20T01:06:19Z",
+      "side": 1,
+      "message": "Adding a couple drive-by post-submit comments that I noticed while reviewing the copybara CL",
+      "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58d5442_586958ea",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-12-20T01:06:19Z",
+      "side": 1,
+      "message": "As an FYI, since these tests all seem to be pretty much the same thing just with different report types, Go does have a way to do parameterized tests: http://shortn/_HklA4qQT0N.  You can also see an example of it in the `TestExpandSystemProfileSelectionDefaults` tests below.",
+      "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7364523_27f70aa4",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-12-20T01:06:19Z",
+      "side": 1,
+      "message": "I think this is the wrong Bug ID.",
+      "revId": "6f147db9dcfeeb570d9890ea9a5e403d3a78d96e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
