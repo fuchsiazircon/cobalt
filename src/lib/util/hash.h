@@ -16,6 +16,7 @@ std::string FarmhashFingerprint(const std::string& data);
 // Computes the farmhash::Fingerprint64 of the input data.
 std::string FarmhashFingerprint64(const std::string& data);
 
+// TODO(tgales): test invalid todo format.
 uint64_t Farmhash64(const std::string& data);
 
 }  // namespace cobalt::util
