@@ -25,6 +25,7 @@ source_set("buckets_config_test") {
     ":buckets_config",
     "$cobalt_root/src:logging",
     "//third_party/googletest:gtest",
+    "//third_party/googletest:gmock",
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }
