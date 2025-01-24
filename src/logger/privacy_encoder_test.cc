@@ -91,6 +91,12 @@ class PrivacyEncoderTest : public testing::Test {
     return privacy_encoder_->AddNoise(indices, metric_def, report_def);
   }
 
+  lib::statusor::StatusOr<uint64_t> RemoveImpossibleIndicesForHistogramReport(
+    const std::vector<uint64_t> &indices, const MetricDefinition &metric_def,
+    const ReportDefinition &report_def) {
+    return privacy_encoder_->RemoveImpossibleIndicesForHistogramReport(indices, metric_def, report_def);
+  }
+
   lib::statusor::StatusOr<std::vector<std::unique_ptr<Observation>>> MakePrivateObservations(
       const Observation *observation, const MetricDefinition &metric_def,
       const ReportDefinition &report_def) {
