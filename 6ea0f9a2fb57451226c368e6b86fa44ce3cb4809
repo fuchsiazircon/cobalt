@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eebf5d5_45fddbb7",
+        "filename": "src/lib/client/cpp/buckets_config.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-01-24T19:29:08Z",
+      "side": 1,
+      "message": "No it\u0027s a value (basically a local variable). `const` here signifies that `index` won\u0027t be mutated",
+      "parentUuid": "b2f71689_ca50e170",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "6ea0f9a2fb57451226c368e6b86fa44ce3cb4809",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c47800b_8e9cee76",
         "filename": "src/lib/client/cpp/buckets_config.cc",
         "patchSetId": 41
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "I got lint error:\n```\n../src/lib/client/cpp/buckets_config.cc:114:48: error: narrowing conversion from \u0027int64_t\u0027 (aka \u0027long\u0027) to \u0027double\u0027 [bugprone-narrowing-conversions,-warnings-as-errors]\n  114 |     floors[i] \u003d static_cast\u003cint64_t\u003e(std::ceil(floor + offset));\n      |                                                ^\n```\nso `offset` has to be long double to not narrow convert int64_t `floor`",
       "parentUuid": "2b4c38a4_48060da1",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "6ea0f9a2fb57451226c368e6b86fa44ce3cb4809",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71db231c_21e060ea",
+        "filename": "src/lib/client/cpp/buckets_config.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-01-24T19:29:08Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not too familiar with this part of C++, why would the be a narrowing conversion?",
+      "parentUuid": "d02352d5_0cdedaa9",
       "range": {
         "startLine": 114,
         "startChar": 2,
