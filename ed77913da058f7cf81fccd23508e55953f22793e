@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "005be988_f9352407",
+        "filename": "src/lib/client/cpp/buckets_config.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-24T22:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da01011_ca3aaabe",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 93
+      },
+      "revId": "ed77913da058f7cf81fccd23508e55953f22793e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a11d93b_af177c18",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "054103cf_08379c70",
+        "filename": "src/lib/client/cpp/buckets_config_test.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-24T22:56:39Z",
+      "side": 1,
+      "message": "`0` does not work\n```\nIn file included from ../src/lib/client/cpp/buckets_config_test.cc:7:\n../third_party/googletest/src/googletest/include/gtest/gtest.h:1369:11: error: comparison of integers of different signs: \u0027const int\u0027 and \u0027const unsigned int\u0027 [-Werror,-Wsign-compare]\n 1369 |   if (lhs \u003d\u003d rhs) {\n      |       ~~~ ^  ~~~\n../third_party/googletest/src/googletest/include/gtest/gtest.h:1388:12: note: in instantiation of function template specialization \u0027testing::internal::CmpHelperEQ\u003cint, unsigned int\u003e\u0027 requested here\n 1388 |     return CmpHelperEQ(lhs_expression, rhs_expression, lhs, rhs);\n      |            ^\n../src/lib/client/cpp/buckets_config_test.cc:310:3: note: in instantiation of function template specialization \u0027testing::internal::EqHelper::Compare\u003cint, unsigned int, nullptr\u003e\u0027 requested here\n  310 |   EXPECT_EQ(0, int_bucket_config-\u003eUnderflowBucket());\n      |   ^\n../third_party/googletest/src/googletest/include/gtest/gtest.h:1859:54: note: expanded from macro \u0027EXPECT_EQ\u0027\n 1859 |   EXPECT_PRED_FORMAT2(::testing::internal::EqHelper::Compare, val1, val2)\n      |                                  \n```\nbut `0u` works.\n\nI prefer to perserve the consistency of format `uint32_t()` since it is widely used in this test file. What\u0027s your thought?",
+      "parentUuid": "4a11d93b_af177c18",
+      "range": {
+        "startLine": 310,
+        "startChar": 12,
+        "endLine": 310,
+        "endChar": 23
+      },
+      "revId": "ed77913da058f7cf81fccd23508e55953f22793e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7344e342_d72a98f1",
         "filename": "src/lib/client/cpp/buckets_config_test.cc",
         "patchSetId": 43
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-24T20:20:35Z",
       "side": 1,
       "message": "Spit this into it\u0027s own test",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 57
+      },
+      "revId": "ed77913da058f7cf81fccd23508e55953f22793e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea762ac_710c448d",
+        "filename": "src/lib/client/cpp/buckets_config_test.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-24T22:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7344e342_d72a98f1",
       "range": {
         "startLine": 330,
         "startChar": 0,
