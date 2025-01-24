@@ -91,6 +91,12 @@ class PrivacyEncoderTest : public testing::Test {
     return privacy_encoder_->AddNoise(indices, metric_def, report_def);
   }
 
+  lib::statusor::StatusOr<std::vector<uint64_t>> RemoveImpossibleIndicesForHistogramReport(
+    const std::vector<uint64_t> &indices, const MetricDefinition &metric_def,
+    const ReportDefinition &report_def) {
+    return privacy_encoder_->RemoveImpossibleIndicesForHistogramReport(indices, metric_def, report_def);
+  }
+
   lib::statusor::StatusOr<std::vector<std::unique_ptr<Observation>>> MakePrivateObservations(
       const Observation *observation, const MetricDefinition &metric_def,
       const ReportDefinition &report_def) {
@@ -1263,6 +1269,49 @@ TEST_F(PrivacyEncoderTest, AddNoisePoissonOnly) {
 
   auto status_or = AddNoise(indices, metric_def, report_def);
   EXPECT_TRUE(status_or.ok());
+}
+
+TEST_F(PrivacyEncoderTest, RemoveImpossibleIndicesForPerDeviceHistogramReport) {
+  // |metric_def| has 11 valid event vectors.
+  MetricDefinition metric_def;
+  metric_def.set_metric_type(MetricDefinition::OCCURRENCE);
+  MetricDefinition::MetricDimension *metric_dim = metric_def.add_metric_dimensions();
+  metric_dim->set_dimension("dimension 0");
+  metric_dim->set_max_event_code(10);
+
+  // Counting the underflow and overflow buckets, |int_buckets| has 4 + 2 = 6 valid bucket indices.
+  //
+  // The expected buckets are:
+  // (-infinity, 0), [0, 1), [1, 2), ^[2, 2)^, ^[2, 2)^, [2, infinity)
+  //where bucket 3 and 4 are impossible.
+  ExponentialIntegerBuckets exp_buckets;
+  exp_buckets.set_floor(0);
+  exp_buckets.set_num_buckets(4);
+  exp_buckets.set_initial_step(1);
+  exp_buckets.set_step_multiplier(2);  // Test-only value. step_multiplier and step_multiplier_float must
+                                       // be the same value in the registry.
+  exp_buckets.set_step_multiplier_float(1.1f);
+
+  ReportDefinition report_def;
+  *report_def.mutable_int_buckets()->mutable_exponential() = exp_buckets;
+  report_def.set_report_type(ReportDefinition::HOURLY_VALUE_HISTOGRAMS);
+
+  // The corresponding bucket indices are:
+  // event_code_0 = index_0 % num_event_vectors = 14 % 11 = 3
+  // bucket_index_0 = (index_0 - event_code_0) / num_event_vectors = (14 - 3) / 11 = 1
+  // event_code_1 = index_1 % num_event_vectors = 23 % 11 = 1
+  // bucket_index_1 = (index_1 - event_code_1) / num_event_vectors = (23 - 1) / 11 = 2
+  // event_code_2 = index_2 % num_event_vectors = 36 % 11 = 3
+  // bucket_index_2 = (index_2 - event_code_2) / num_event_vectors = (36 - 3) / 11 = 3, which is impossible.
+  // event_code_3 = index_3 % num_event_vectors = 45 % 11 = 1
+  // bucket_index_3 = (index_3 - event_code_3) / num_event_vectors = (45 - 1) / 11 = 4, which is impossible.
+  std::vector<uint64_t> indices_with_impossible_buckets = {14, 23, 36, 42};
+
+  std::vector<uint64_t> expected_indices = {14, 23};
+  auto status_or_indices =
+      RemoveImpossibleIndicesForHistogramReport(indices_with_impossible_buckets, metric_def, report_def);
+  ASSERT_TRUE(status_or_indices.ok());
+  EXPECT_EQ(status_or_indices.value(), expected_indices);
 }
 
 TEST_F(PrivacyEncoderTest, ClipValue) {
