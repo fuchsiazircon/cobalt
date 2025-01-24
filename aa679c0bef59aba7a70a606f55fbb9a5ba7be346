@@ -16,6 +16,24 @@
       "message": "It\u0027s not clear from looking at the code why this is correct. There needs to be a comment explaining why this is the check that\u0027s performed and ideally an example.",
       "revId": "aa679c0bef59aba7a70a606f55fbb9a5ba7be346",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0633575_0ed1dc2a",
+        "filename": "src/lib/client/cpp/buckets_config.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-24T20:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed86ff4_dbf24e35",
+      "revId": "aa679c0bef59aba7a70a606f55fbb9a5ba7be346",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
