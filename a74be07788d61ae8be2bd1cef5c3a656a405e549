@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386dadcd_eea14c1a",
+        "filename": "src/lib/client/cpp/buckets_config_test.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-01-25T00:04:48Z",
+      "side": 1,
+      "message": "nit: should also check that `int_bucket_config-\u003eIsImpossibleBucket(6)` returns true, since the docstring mentions that invalid buckets will also return as an impossible bucket.",
+      "fixSuggestions": [
+        {
+          "fixId": "88903a4e_fcf52d2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/lib/client/cpp/buckets_config_test.cc",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_TRUE(int_bucket_config-\u003eIsImpossibleBucket(6));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a74be07788d61ae8be2bd1cef5c3a656a405e549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
