@@ -34,6 +34,24 @@
       ],
       "revId": "a74be07788d61ae8be2bd1cef5c3a656a405e549",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e558ae_29a44d74",
+        "filename": "src/lib/client/cpp/buckets_config_test.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-27T18:07:38Z",
+      "side": 1,
+      "message": "Thanks for catching that! Done.",
+      "parentUuid": "386dadcd_eea14c1a",
+      "revId": "a74be07788d61ae8be2bd1cef5c3a656a405e549",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
