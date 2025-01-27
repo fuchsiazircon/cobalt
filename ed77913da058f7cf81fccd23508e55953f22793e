@@ -95,6 +95,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4e06fe_3218b460",
+        "filename": "src/lib/client/cpp/buckets_config_test.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-01-27T17:55:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "054103cf_08379c70",
+      "range": {
+        "startLine": 310,
+        "startChar": 12,
+        "endLine": 310,
+        "endChar": 23
+      },
+      "revId": "ed77913da058f7cf81fccd23508e55953f22793e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7344e342_d72a98f1",
