@@ -16,6 +16,24 @@
       "message": "At least when I search, I don\u0027t see this used anywhere. I\u0027ll let CQ sort out whether it\u0027s actually still used or not.",
       "revId": "974c151acdaa9477357dcd1de1a06c6875774e49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c14f96c_caa01d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 48959
+      },
+      "writtenOn": "2025-01-29T15:44:45Z",
+      "side": 1,
+      "message": "Oh, actually I just realized that this compiled_action.gni depends on the [gn_run_binary.sh](https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/build/gn_run_binary.sh;l\u003d14;drc\u003de323c09b74854844df95da7e05647dfb97cb98c9) in //third_party/cobalt. I created this thinking my modification to `//build/gn_run_binary.sh` in-tree would affect this template. We\u0027ll cross the bridge of making them match if we decide to go with https://fxrev.dev/c/fuchsia/+/1195475/2.",
+      "parentUuid": "adefc8b4_0a2c520c",
+      "revId": "974c151acdaa9477357dcd1de1a06c6875774e49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
