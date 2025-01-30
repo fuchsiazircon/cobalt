@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1a5c09_731a5b53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-30T19:00:38Z",
+      "side": 1,
+      "message": "My local build succeed. The error message looks unrelated to this change:\n```\nACTION //src/pb:pb_gen(//build/toolchain:clang)\nFAILED: gen/src/pb/common.pb.h gen/src/pb/common.pb.cc gen/src/pb/encrypted_message.pb.h gen/src/pb/encrypted_message.pb.cc gen/src/pb/envelope.pb.h gen/src/pb/envelope.pb.cc gen/src/pb/event.pb.h gen/src/pb/event.pb.cc gen/src/pb/key.pb.h gen/src/pb/key.pb.cc gen/src/pb/observation.pb.h gen/src/pb/observation.pb.cc gen/src/pb/observation_batch.pb.h gen/src/pb/observation_batch.pb.cc \n/usr/bin/env ../build/secondary/third_party/protobuf/protoc_wrapper.py src/pb/common.proto src/pb/encrypted_message.proto src/pb/envelope.proto src/pb/event.proto src/pb/key.proto src/pb/observation.proto src/pb/observation_batch.proto --depfile gen/src/pb/pb_gen.d --depfile-outputs gen/src/pb/pb_protoc_outputs.protoc_output_info --protoc ./protoc --proto-in-dir ../ --cc-out-dir gen/ --cc-options lite --import-dir\u003d../ --import-dir\u003d../third_party/protobuf/src\nsrc/pb/common.proto: This file uses editions, but --experimental_editions has not been enabled. This syntax is experimental and should be avoided.\nProtoc has returned non-zero status: 1 .\n```",
+      "revId": "fae288eebe9167e4dfb3db70fe8428babf62ab2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
