@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "042ec5ab_47ef7bf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-01-31T20:58:13Z",
+      "side": 1,
+      "message": "What do you mean by change the encoding/decoding logic? Like instead of filter it out, we filter it when encoding/decoding the indices?",
+      "parentUuid": "125a421a_e2e6c008",
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e1cbf20_500f905d",
         "filename": "src/logger/privacy_encoder.cc",
         "patchSetId": 22
