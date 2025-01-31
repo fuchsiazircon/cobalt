@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c44ab0_55030505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2025-01-31T23:51:29Z",
+      "side": 1,
+      "message": "Yes, basically, if bucket i is impossible, map something that should go in bucket i+1 to i and i+2 to i+1 and so on. That way, there are no indices that correspond to impossible buckets. But you can disregard. I spent a while thinking about it and have now convinced myself I was wrong.",
+      "parentUuid": "042ec5ab_47ef7bf1",
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1cbf20_500f905d",
