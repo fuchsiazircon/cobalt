@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125a421a_e2e6c008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2025-01-31T20:06:25Z",
+      "side": 1,
+      "message": "Is it too late to change the encoding/decoding logic to skip over impossible buckets?",
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1cbf20_500f905d",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2025-01-31T20:06:25Z",
+      "side": 1,
+      "message": "Can you break this up into 3 methods?\n\n1. FilterIndices with the big case statement.\n2. FilterImpossibleUniqueDeviceHistogramsBuckets\n3. FilterImpossibleHistogramBuckets\n\nI think that would more closely match the way methods are broken up in this class.\nThen split the tests for the three different methods?",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 66,
+        "endChar": 104
+      },
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
