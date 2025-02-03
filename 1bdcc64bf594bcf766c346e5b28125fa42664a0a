@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b7c341_996d6afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-02-03T22:50:07Z",
+      "side": 1,
+      "message": "Okie",
+      "parentUuid": "c2c44ab0_55030505",
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1cbf20_500f905d",
@@ -67,6 +85,30 @@
       "writtenOn": "2025-01-31T20:06:25Z",
       "side": 1,
       "message": "Can you break this up into 3 methods?\n\n1. FilterIndices with the big case statement.\n2. FilterImpossibleUniqueDeviceHistogramsBuckets\n3. FilterImpossibleHistogramBuckets\n\nI think that would more closely match the way methods are broken up in this class.\nThen split the tests for the three different methods?",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 66,
+        "endChar": 104
+      },
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2bad91_f09c21f8",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-02-03T22:50:07Z",
+      "side": 1,
+      "message": "Since it is just return the indices for the big case statement, does it still worth to have a method for it?",
+      "parentUuid": "3e1cbf20_500f905d",
       "range": {
         "startLine": 66,
         "startChar": 63,
