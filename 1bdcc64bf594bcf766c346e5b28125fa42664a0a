@@ -165,6 +165,30 @@
       },
       "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef6b575_63562291",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-02-04T20:45:02Z",
+      "side": 1,
+      "message": "Done. Thanks for clarification!",
+      "parentUuid": "a691fa9b_915131bc",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 66,
+        "endChar": 104
+      },
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
