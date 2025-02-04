@@ -117,6 +117,30 @@
       },
       "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801fd446_d56ca8c9",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-02-04T00:09:54Z",
+      "side": 1,
+      "message": "For breaking up into 3 methods, do you mean instead of having `RemoveImpossibleIndicesForHistogramReport`, we move the switch statement into `MakePrivateObservations` and call the breaked up methods for different report type,\n\nor we want to keep `RemoveImpossibleIndicesForHistogramReport` and have the switch statement in it?",
+      "parentUuid": "da2bad91_f09c21f8",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 66,
+        "endChar": 104
+      },
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
