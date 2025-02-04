@@ -141,6 +141,30 @@
       },
       "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a691fa9b_915131bc",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2025-02-04T00:23:52Z",
+      "side": 1,
+      "message": "I was suggesting renaming RemoveImpossibleIndicesForHistogramReport to FilterIndices and have it call the other two methods I mentioned.",
+      "parentUuid": "801fd446_d56ca8c9",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 66,
+        "endChar": 104
+      },
+      "revId": "1bdcc64bf594bcf766c346e5b28125fa42664a0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
