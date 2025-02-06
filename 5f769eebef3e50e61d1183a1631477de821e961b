@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1720c478_9ac5c19e",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-02-06T23:13:04Z",
+      "side": 1,
+      "message": "In the reverted change, the indices used to make observation was still `indices_with_noise` instead of the filtered indices.",
+      "revId": "5f769eebef3e50e61d1183a1631477de821e961b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
