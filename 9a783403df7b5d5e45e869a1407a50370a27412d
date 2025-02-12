@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4104b196_4d200e01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-02-12T17:53:55Z",
+      "side": 1,
+      "message": "For my context, what is the floor of the bucket required for?",
+      "revId": "9a783403df7b5d5e45e869a1407a50370a27412d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1870802_bfef1bdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-02-12T17:53:55Z",
+      "side": 1,
+      "message": "No issues w/ CL context, just missing context :-)",
+      "revId": "9a783403df7b5d5e45e869a1407a50370a27412d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
