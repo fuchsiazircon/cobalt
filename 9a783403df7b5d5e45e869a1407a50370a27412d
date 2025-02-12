@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca13920_6e8956d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-02-12T20:15:07Z",
+      "side": 1,
+      "message": "I plan to still show the rounded, invalid bounary of the impossible buckets\n\nFor example, the buckets\n(-infinity, 0), [0, 1), [1, 2), ^[2, 2)^, ^[2, 2)^, [2, infinity)\n\nlabel will be:\nUnderflow, 0-0, 1-1, Impossible 2-1, Impossible 2-1, Overflow",
+      "parentUuid": "7e55758e_fcac046e",
+      "revId": "9a783403df7b5d5e45e869a1407a50370a27412d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f1870802_bfef1bdf",
