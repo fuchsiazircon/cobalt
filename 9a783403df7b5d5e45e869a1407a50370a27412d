@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e55758e_fcac046e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-02-12T20:00:17Z",
+      "side": 1,
+      "message": "Thanks! That part makes sense.\n\nSo what will the labels of impossible buckets be?",
+      "parentUuid": "d1adc69d_d460cd05",
+      "revId": "9a783403df7b5d5e45e869a1407a50370a27412d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f1870802_bfef1bdf",
