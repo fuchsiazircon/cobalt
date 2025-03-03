@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451a4768_c2122f65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-03-03T20:03:01Z",
+      "side": 1,
+      "message": "nit: Android",
+      "range": {
+        "startLine": 9,
+        "startChar": 105,
+        "endLine": 9,
+        "endChar": 112
+      },
+      "revId": "2f723d103952746ea85dd00ec0e7ca5e940520e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87259fab_6a8c5e77",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-03-03T20:03:01Z",
+      "side": 1,
+      "message": "nit: line breaks",
+      "revId": "2f723d103952746ea85dd00ec0e7ca5e940520e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
