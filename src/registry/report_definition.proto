@@ -934,12 +934,6 @@ message ExponentialIntegerBuckets {
   uint32 initial_step = 3;
 
   // Must be greater than one.
-  //
-  // TODO(https://fxbug.dev/278933884): Deprecate `step_multiplier` after Cobalt's clients and
-  // backend supports `step_multiplier_float`.
-  uint32 step_multiplier = 4;
-
-  // Must be greater than one.
   float step_multiplier_float = 5;
 }
 
