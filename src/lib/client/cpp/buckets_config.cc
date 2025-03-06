@@ -32,8 +32,7 @@ std::unique_ptr<IntegerBucketConfig> IntegerBucketConfig::CreateFromProto(
     case IntegerBuckets::kExponential:
       return CreateExponential(
           int_buckets.exponential().floor(), int_buckets.exponential().num_buckets(),
-          int_buckets.exponential().initial_step(), int_buckets.exponential().step_multiplier(),
-          int_buckets.exponential().step_multiplier_float());
+          int_buckets.exponential().initial_step(), int_buckets.exponential().step_multiplier_float());
 
     case IntegerBuckets::kLinear:
       return CreateLinear(int_buckets.linear().floor(), int_buckets.linear().num_buckets(),
@@ -97,8 +96,7 @@ std::unique_ptr<IntegerBucketConfig> IntegerBucketConfig::CreateLinear(int64_t f
 
 std::unique_ptr<IntegerBucketConfig> IntegerBucketConfig::CreateExponential(
     // TODO(https://fxbug.dev/278930401): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    int64_t floor, uint32_t num_buckets, uint32_t initial_step, uint32_t step_multiplier,
-    float step_multiplier_float) {
+    int64_t floor, uint32_t num_buckets, uint32_t initial_step, float step_multiplier_float) {
   if (num_buckets == 0) {
     LOG(ERROR) << "ExponentialIntegerBucket with 0 buckets.";
     return std::unique_ptr<IntegerBucketConfig>();
@@ -106,11 +104,6 @@ std::unique_ptr<IntegerBucketConfig> IntegerBucketConfig::CreateExponential(
 
   if (initial_step == 0) {
     LOG(ERROR) << "ExponentialIntegerBucket with 0 initial_step.";
-    return std::unique_ptr<IntegerBucketConfig>();
-  }
-
-  if (step_multiplier <= 1) {
-    LOG(ERROR) << "ExponentialIntegerBucket with less or equal to 1 step_multiplier.";
     return std::unique_ptr<IntegerBucketConfig>();
   }
 
