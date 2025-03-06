@@ -279,7 +279,7 @@ func (so *sourceOutputter) writeIntBuckets(buckets *config.IntegerBuckets, name 
 		so.language.writeConstInt64(so, exponential.Floor, append(name, "floor")...)
 		so.language.writeConstUint32(so, exponential.NumBuckets, append(name, "num buckets")...)
 		so.language.writeConstUint32(so, exponential.InitialStep, append(name, "initial step")...)
-		so.language.writeConstUint32(so, exponential.StepMultiplier, append(name, "step multiplier")...)
+		so.language.writeConstUint32(so, exponential.StepMultiplierFloat, append(name, "step multiplier float")...)
 		so.writeLine("")
 	}
 }
