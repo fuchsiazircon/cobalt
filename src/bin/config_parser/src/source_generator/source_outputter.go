@@ -33,6 +33,7 @@ type outputLanguage interface {
 	writeNamespacesEnd(so *sourceOutputter, namespaces []string, outputFilename string)
 	writeConstUint32(so *sourceOutputter, value uint32, name ...string)
 	writeConstInt64(so *sourceOutputter, value int64, name ...string)
+	writeConstFloat(so *sourceOutputter, value float32, name ...string)
 	writeConstMap(so *sourceOutputter, value map[uint32]string, name ...string)
 	writeStringConstant(so *sourceOutputter, value string, name ...string)
 	writeStructBegin(so *sourceOutputter, name ...string)
@@ -279,7 +280,7 @@ func (so *sourceOutputter) writeIntBuckets(buckets *config.IntegerBuckets, name 
 		so.language.writeConstInt64(so, exponential.Floor, append(name, "floor")...)
 		so.language.writeConstUint32(so, exponential.NumBuckets, append(name, "num buckets")...)
 		so.language.writeConstUint32(so, exponential.InitialStep, append(name, "initial step")...)
-		so.language.writeConstUint32(so, exponential.StepMultiplier, append(name, "step multiplier")...)
+		so.language.writeConstFloat(so, exponential.StepMultiplierFloat, append(name, "step multiplier float")...)
 		so.writeLine("")
 	}
 }
