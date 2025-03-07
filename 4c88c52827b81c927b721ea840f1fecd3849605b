@@ -34,6 +34,24 @@
       ],
       "revId": "4c88c52827b81c927b721ea840f1fecd3849605b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01daccc_702b3258",
+        "filename": "src/pb/envelope.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-03-07T23:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e1138d_85d493ba",
+      "revId": "4c88c52827b81c927b721ea840f1fecd3849605b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
