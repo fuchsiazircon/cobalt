@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e1138d_85d493ba",
+        "filename": "src/pb/envelope.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-03-07T23:11:38Z",
+      "side": 1,
+      "message": "nit: Please add a short docstring about how this is used.  i.e. something that specifies that the system profile will be referenced from each observation batch by index.  otherwise new readers might assume that the length of the `batch` and `system_profiles` repeated fields might be the same length and tied together, and iterated over at the same time to tie each batch to the same indexed system profile (which is something that I believe is frowned upon in the style guide, but unfortunately a design pattern we\u0027ve done in a different context before briefly)",
+      "fixSuggestions": [
+        {
+          "fixId": "8882a348_a2a3c84e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/pb/envelope.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\n  // The system profiles are referenced from each observation batch by index.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c88c52827b81c927b721ea840f1fecd3849605b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
