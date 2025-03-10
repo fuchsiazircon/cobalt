@@ -24,6 +24,8 @@ const int exponentialBucketsReportIntBucketsNumBuckets = 3;
 const int exponentialBucketsReportIntBucketsInitialStep = 2;
 // ignore: constant_identifier_names
 const int exponentialBucketsReportIntBucketsStepMultiplier = 2;
+// ignore: constant_identifier_names
+const double exponentialBucketsReportIntBucketsStepMultiplierFloat = 1.10;
 
 // Metric ID Constants
 // the_metric_name
