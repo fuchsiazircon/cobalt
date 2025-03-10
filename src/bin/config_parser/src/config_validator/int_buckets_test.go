@@ -124,54 +124,30 @@ func TestValidateIntBuckets(t *testing.T) {
 	}
 
 	// Test that an Exponential bucket config with invalid num_buckets returns an error.
-	exponential := &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 0, InitialStep: 10, StepMultiplier: 2}
+	exponential := &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 0, InitialStep: 10, StepMultiplierFloat: 2.0}
 	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateIntBuckets(bucket, r); err == nil {
 		t.Errorf("An exponential_bucket with 0 num_buckets should return an error.")
 	}
 
 	// Test that an Exponential bucket config with invalid initial_step returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 10, InitialStep: 0, StepMultiplier: 2}
+	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 10, InitialStep: 0, StepMultiplierFloat: 2.0}
 	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateIntBuckets(bucket, r); err == nil {
 		t.Errorf("An exponential_bucket with 0 initial_step should return an error.")
 	}
-
-	// Test that an Exponential bucket config with invalid step_multiplier returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplier: 0, StepMultiplierFloat: 0.0}
-	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateIntBuckets(bucket, r); err == nil {
-		t.Errorf("An exponential_bucket with 0 step_multipier should return an error.")
-	}
-
-	// Test that an Exponential bucket config with invalid step_multiplier returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplier: 1, StepMultiplierFloat: 1.0}
-	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateIntBuckets(bucket, r); err == nil {
-		t.Errorf("An exponential_bucket with 1 step_multipier should return an error.")
-	}
-
 	// Test that an Exponential bucket config with invalid step_multiplier_float returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplier: 2, StepMultiplierFloat: 0.8}
+	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplierFloat: 0.8}
 	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateIntBuckets(bucket, r); err == nil {
 		t.Errorf("An exponential_bucket with less or equal to 1 step_multiplier_float should return an error.")
 	}
-
-	// Test that an Exponential bucket config with invalid step_multiplier_float returns an error.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 20, InitialStep: 2, StepMultiplier: 2, StepMultiplierFloat: 1.1}
-	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
-	if err := validateIntBuckets(bucket, r); err == nil {
-		t.Errorf("An exponential_bucket with unmatched step_multiplier and step_multiplier_float should return an error.")
-	}
-
 	// Test that a valid Exponential bucket config passes.
-	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 30, InitialStep: 2, StepMultiplier: 2, StepMultiplierFloat: 2.0}
+	exponential = &config.ExponentialIntegerBuckets{Floor: 0, NumBuckets: 30, InitialStep: 2, StepMultiplierFloat: 2.0}
 	bucket.Buckets = &config.IntegerBuckets_Exponential{Exponential: exponential}
 	if err := validateIntBuckets(bucket, r); err != nil {
 		t.Errorf("Rejected a valid exponential int_config: %v", err)
 	}
-
 	// Test that sparse_output can be set on reports with no additional privacy.
 	linear = &config.LinearIntegerBuckets{Floor: 0, NumBuckets: 20, StepSize: 10}
 	bucket.Buckets = &config.IntegerBuckets_Linear{Linear: linear}
@@ -183,6 +159,7 @@ func TestValidateIntBuckets(t *testing.T) {
 	if err := validateIntBuckets(bucket, r); err != nil {
 		t.Errorf("Rejected a valid sparse_output setting on a report with no added privacy: %v", err)
 	}
+
 	// Test that sparse_output can NOT be set on reports WITH additional privacy.
 	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
 	if err := validateIntBuckets(bucket, r); err == nil {
