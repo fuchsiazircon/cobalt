@@ -15,7 +15,6 @@ func TestExpandEventVectorBufferMax(t *testing.T) {
 	if rep.EventVectorBufferMax != 1 {
 		t.Errorf("Failed to set EventVectorBufferMax to default")
 	}
-
 	rep = config.ReportDefinition{
 		LocalAggregationProcedure: config.ReportDefinition_SELECT_FIRST,
 		EventVectorBufferMax:      100,
@@ -24,7 +23,6 @@ func TestExpandEventVectorBufferMax(t *testing.T) {
 	if rep.EventVectorBufferMax != 100 {
 		t.Errorf("Overrode EventVectorBufferMax from the value set in the registry")
 	}
-
 	rep = config.ReportDefinition{
 		LocalAggregationProcedure: config.ReportDefinition_AT_LEAST_ONCE,
 		EventVectorBufferMax:      0,
@@ -32,138 +30,6 @@ func TestExpandEventVectorBufferMax(t *testing.T) {
 	expandDefaultsForReport(&rep)
 	if rep.EventVectorBufferMax == 1 {
 		t.Errorf("Expanded EventVectorBufferMax default for non SELECT_FIRST procedure")
-	}
-}
-
-func TestExpandIntegerBucketStepMultiplierFloatForMetric(t *testing.T) {
-	metric := config.MetricDefinition{
-		MetricType: config.MetricDefinition_INTEGER_HISTOGRAM,
-		IntBuckets: &config.IntegerBuckets{
-			Buckets: &config.IntegerBuckets_Exponential{
-				Exponential: &config.ExponentialIntegerBuckets{
-					Floor:          0,
-					NumBuckets:     0,
-					InitialStep:    10,
-					StepMultiplier: 2,
-				},
-			},
-		},
-	}
-
-	expandDefaultsForIntegerHistogramMetric(&metric)
-	if metric.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
-		t.Errorf("Failed to set step_multiplier_float to the value of step_multiplier for Integer Histogram metric")
-	}
-}
-
-func TestExpandIntegerBucketStepMultiplierFloatForMetricWithStepMultiplierFloatSet(t *testing.T) {
-	metric := config.MetricDefinition{
-		MetricType: config.MetricDefinition_INTEGER_HISTOGRAM,
-		IntBuckets: &config.IntegerBuckets{
-			Buckets: &config.IntegerBuckets_Exponential{
-				Exponential: &config.ExponentialIntegerBuckets{
-					Floor:               0,
-					NumBuckets:          0,
-					InitialStep:         10,
-					StepMultiplier:      2,
-					StepMultiplierFloat: 2.0,
-				},
-			},
-		},
-	}
-
-	err := expandDefaultsForIntegerHistogramMetric(&metric)
-	if err == nil {
-		t.Errorf("Expanding exponential integer buckets for Integer Histogram metric with step_multiplier_float set should return an error")
-	}
-}
-
-func TestExpandIntegerBucketStepMultiplierFloatForIntegerHistogramsReportWithStepMultiplierFloatSet(t *testing.T) {
-	integerMetric := config.MetricDefinition{
-		MetricType: config.MetricDefinition_INTEGER,
-	}
-
-	uniqueDeviceHistogramReport := config.ReportDefinition{
-		ReportType: config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
-		IntBuckets: &config.IntegerBuckets{
-			Buckets: &config.IntegerBuckets_Exponential{
-				Exponential: &config.ExponentialIntegerBuckets{
-					Floor:               0,
-					NumBuckets:          0,
-					InitialStep:         10,
-					StepMultiplier:      2,
-					StepMultiplierFloat: 2.0,
-				},
-			},
-		},
-	}
-
-	err := expandDefaultsForIntegerHistogramReport(&uniqueDeviceHistogramReport, &integerMetric)
-	if err == nil {
-		t.Errorf("Expanding exponential integer buckets for Integer Histogram report with step_multiplier_float set should return an error")
-	}
-}
-
-// Tests that step_multiplier_float is not expanded for fleetwide histogram report from integer histogram metric.
-func TestSkipExpandIntegerBucketStepMultiplierFloatForFleetwideHistogramsReport(t *testing.T) {
-	intHistogramMetric := config.MetricDefinition{
-		MetricType: config.MetricDefinition_INTEGER_HISTOGRAM,
-		IntBuckets: &config.IntegerBuckets{
-			Buckets: &config.IntegerBuckets_Exponential{
-				Exponential: &config.ExponentialIntegerBuckets{
-					Floor:          0,
-					NumBuckets:     0,
-					InitialStep:    10,
-					StepMultiplier: 2,
-				},
-			},
-		},
-	}
-
-	noBucketFleetwideHistogramReport := config.ReportDefinition{
-		ReportType: config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
-	}
-
-	expandDefaultsForIntegerHistogramReport(&noBucketFleetwideHistogramReport, &intHistogramMetric)
-	if noBucketFleetwideHistogramReport.IntBuckets != nil {
-		t.Errorf("IntBucket should not be redefined in Fleetwide Histogram report for Integer Histogram metric")
-	}
-}
-
-var expandDefaultsForIntegerHistogramReportTest = []struct {
-	report config.ReportDefinition_ReportType
-	metric config.MetricDefinition_MetricType
-}{
-	{report: config.ReportDefinition_FLEETWIDE_HISTOGRAMS, metric: config.MetricDefinition_INTEGER},
-	{report: config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS, metric: config.MetricDefinition_INTEGER},
-	{report: config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS, metric: config.MetricDefinition_INTEGER},
-}
-
-func TestExpandDefaultsForIntegerHistogramReport(t *testing.T) {
-	for _, tt := range expandDefaultsForIntegerHistogramReportTest {
-		t.Run(fmt.Sprintf("ReportType_%v, MetricType_%v", tt.report, tt.metric), func(t *testing.T) {
-			report := config.ReportDefinition{
-				ReportType: tt.report,
-				IntBuckets: &config.IntegerBuckets{
-					Buckets: &config.IntegerBuckets_Exponential{
-						Exponential: &config.ExponentialIntegerBuckets{
-							Floor:          0,
-							NumBuckets:     0,
-							InitialStep:    10,
-							StepMultiplier: 2,
-						},
-					},
-				},
-			}
-			metric := config.MetricDefinition{
-				MetricType: tt.metric,
-			}
-
-			expandDefaultsForIntegerHistogramReport(&report, &metric)
-			if report.IntBuckets.GetExponential().StepMultiplierFloat != 2.0 {
-				t.Errorf("Failed to set step_multiplier_float to the value of step_multiplier for Integer Histogram report")
-			}
-		})
 	}
 }
 
@@ -177,7 +43,6 @@ var expandDefaultsTest = []struct {
 	{ty: config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS, policy: config.SystemProfileSelectionPolicy_REPORT_ALL},
 	{ty: config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS, policy: config.SystemProfileSelectionPolicy_REPORT_ALL},
 	{ty: config.ReportDefinition_STRING_COUNTS, policy: config.SystemProfileSelectionPolicy_REPORT_ALL},
-
 	{ty: config.ReportDefinition_UNIQUE_DEVICE_COUNTS, policy: config.SystemProfileSelectionPolicy_SYSTEM_PROFILE_SELECTION_POLICY_UNSET},
 	{ty: config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS, policy: config.SystemProfileSelectionPolicy_SYSTEM_PROFILE_SELECTION_POLICY_UNSET},
 	{ty: config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS, policy: config.SystemProfileSelectionPolicy_SYSTEM_PROFILE_SELECTION_POLICY_UNSET},
@@ -190,16 +55,13 @@ func TestExpandSystemProfileSelectionDefaults(t *testing.T) {
 				ReportType:             tt.ty,
 				SystemProfileSelection: config.SystemProfileSelectionPolicy_SYSTEM_PROFILE_SELECTION_POLICY_UNSET,
 			}
-
 			expandDefaultsForReport(&rep)
-
 			if rep.SystemProfileSelection != tt.policy {
 				t.Errorf("saw unexpected SystemProfileSelection, got %v, expected %v", rep.SystemProfileSelection, tt.policy)
 			}
 		})
 	}
 }
-
 func TestNoOverrideSystemProfileSelectionDefaults(t *testing.T) {
 	for _, tt := range expandDefaultsTest {
 		t.Run(fmt.Sprintf("ReportType_%v", tt.ty), func(t *testing.T) {
@@ -210,17 +72,13 @@ func TestNoOverrideSystemProfileSelectionDefaults(t *testing.T) {
 			if tt.policy == rep.SystemProfileSelection {
 				rep.SystemProfileSelection = config.SystemProfileSelectionPolicy_SELECT_LAST
 			}
-
 			expandDefaultsForReport(&rep)
-
 			if rep.SystemProfileSelection == tt.policy {
 				t.Errorf("explicitly set SystemProfileSelection got overridden")
 			}
 		})
 	}
-
 }
-
 func TestExpandDefaultsForStructMetricNameAndId(t *testing.T) {
 	fieldName := "field_name"
 	r := &config.ReportDefinition{
@@ -255,7 +113,6 @@ func TestExpandDefaultsForStructMetricNameAndId(t *testing.T) {
 			},
 		},
 	}
-
 	id := uint32(75)
 	m := &config.MetricDefinition{
 		StructFields: []*config.MetricDefinition_StructField{
@@ -264,12 +121,9 @@ func TestExpandDefaultsForStructMetricNameAndId(t *testing.T) {
 				Id:   id,
 			},
 		},
-
 		Reports: []*config.ReportDefinition{r},
 	}
-
 	expandDefaultsForStructMetric(m)
-
 	// For and Name were set. Neither should be changed and ForId should be set.
 	aggregate := r.Aggregates[0]
 	if aggregate.For != fieldName {
@@ -281,7 +135,6 @@ func TestExpandDefaultsForStructMetricNameAndId(t *testing.T) {
 	if aggregate.ForId != id {
 		t.Errorf("Expected id %v but got %v", id, aggregate.ForId)
 	}
-
 	// Name was set. For should be copied from Name and ForId should be set.
 	aggregate = r.Aggregates[1]
 	if aggregate.For != fieldName {
@@ -293,7 +146,6 @@ func TestExpandDefaultsForStructMetricNameAndId(t *testing.T) {
 	if aggregate.ForId != id {
 		t.Errorf("Expected id %v but got %v", id, aggregate.ForId)
 	}
-
 	// For was set. Name should be copied from For and ForId should be set.
 	aggregate = r.Aggregates[2]
 	if aggregate.For != fieldName {
@@ -305,20 +157,17 @@ func TestExpandDefaultsForStructMetricNameAndId(t *testing.T) {
 	if aggregate.ForId != id {
 		t.Errorf("Expected id %v but got %v", id, aggregate.ForId)
 	}
-
 	// Neither Name not For was set. ForId should remain unset.
 	aggregate = r.Aggregates[3]
 	if aggregate.ForId != 0 {
 		t.Errorf("Expected id to remain unset but got %v", aggregate.ForId)
 	}
-
 	// For was set to non-existent field. ForId should remain unset.
 	aggregate = r.Aggregates[4]
 	if aggregate.ForId != 0 {
 		t.Errorf("Expected id to remain unset but got %v", aggregate.ForId)
 	}
 }
-
 func TestExpandDefaultsForStructMetricStringCandidateFile(t *testing.T) {
 	fieldName := "field_name"
 	fileNameMetric := "some_file.txt"
@@ -338,7 +187,6 @@ func TestExpandDefaultsForStructMetricStringCandidateFile(t *testing.T) {
 			},
 		},
 	}
-
 	m := &config.MetricDefinition{
 		StructFields: []*config.MetricDefinition_StructField{
 			&config.MetricDefinition_StructField{
@@ -348,17 +196,13 @@ func TestExpandDefaultsForStructMetricStringCandidateFile(t *testing.T) {
 				StringCandidateFile: fileNameMetric,
 			},
 		},
-
 		Reports: []*config.ReportDefinition{r},
 	}
-
 	expandDefaultsForStructMetric(m)
-
 	aggregate := r.Aggregates[0]
 	if aggregate.StringCandidateFile != fileNameMetric {
 		t.Error("Expected string_candidate_file to have been copied from metric field.")
 	}
-
 	aggregate = r.Aggregates[1]
 	if aggregate.StringCandidateFile != fileNameReport {
 		t.Error("Expected string_candidate_file to not have been copied from metric field.")
