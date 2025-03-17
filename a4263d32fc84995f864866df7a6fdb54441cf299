@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b549b15e_a5f2599d",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-03-17T23:00:12Z",
+      "side": 1,
+      "message": "Can you remind me, what is the plan for the `step_multiplier` field?  Will it be completely removed in a future update and all customers would use `step_multiplier_float` instead?  Or would customers choose which one to set?  Either way, it seems confusing to have both `step_multiplier` and `step_multiplier_float` still defined in this test and with values that do not round to each other, unless `step_multiplier` is planned to be deleted in the next CL",
+      "fixSuggestions": [
+        {
+          "fixId": "e73624cd_c8f3b104",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bin/config_parser/src/source_generator/source_generator_test.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "func newOptionsWithNameMaps(metricIDs string) generatorOptions {\n\toptions, _ :\u003d newGeneratorOptions(\"\", metricIDs)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4263d32fc84995f864866df7a6fdb54441cf299",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
