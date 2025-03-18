@@ -34,6 +34,24 @@
       ],
       "revId": "a4263d32fc84995f864866df7a6fdb54441cf299",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbcef40_ad94e10f",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-03-18T15:50:02Z",
+      "side": 1,
+      "message": "`step_multiplier` is planned to be deleted. But before the deletion we need to test the new `step_multiplier_float` in prober. The diff in test is because we did not have a write function to parse the floating point proto field. I added the write funtion to parse the floating point `step_multiplier_float`. But yes `step_multiplier_float: 2.0` should also work for testing purpose and reduce the confusion.",
+      "parentUuid": "b549b15e_a5f2599d",
+      "revId": "a4263d32fc84995f864866df7a6fdb54441cf299",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
