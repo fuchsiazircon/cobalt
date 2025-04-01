@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6ccb75_c9b786e3",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-04-01T23:34:54Z",
+      "side": 1,
+      "message": "Just to double check, how often do we try to send?  Is it just once per hour?  If it tries to send too often, this could get pretty spammy and hamper other developers looking at logs, in which case maybe it would be better to use the LOG_FIRST_N(..) macro, similar to the encrypt error above?",
+      "fixSuggestions": [
+        {
+          "fixId": "fb25955d_81087f26",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/uploader/shipping_manager.cc",
+              "range": {
+                "startLine": 371,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "    VLOG(1) \u003c\u003c \"Key index is set in encrypted message\";\n"
+            },
+            {
+              "path": "src/uploader/shipping_manager.cc",
+              "range": {
+                "startLine": 379,
+                "startChar": 0,
+                "endLine": 380,
+                "endChar": 0
+              },
+              "replacement": "    VLOG(1) \u003c\u003c \"Ciphertext is set in encrypted message\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9de299b5f3f361db885c76b60a0dc77202ee28dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
