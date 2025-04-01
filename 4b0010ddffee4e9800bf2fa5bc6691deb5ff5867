@@ -46,6 +46,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e511a02_2e266076",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-01T23:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cd33fc_eefdf681",
+      "revId": "4b0010ddffee4e9800bf2fa5bc6691deb5ff5867",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b77a4438_e44c2bd8",
@@ -59,6 +77,30 @@
       "writtenOn": "2025-04-01T23:25:49Z",
       "side": 1,
       "message": "https://fxbug.dev/407661362",
+      "range": {
+        "startLine": 377,
+        "startChar": 12,
+        "endLine": 377,
+        "endChar": 23
+      },
+      "revId": "4b0010ddffee4e9800bf2fa5bc6691deb5ff5867",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce608280_af84327e",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-01T23:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77a4438_e44c2bd8",
       "range": {
         "startLine": 377,
         "startChar": 12,
