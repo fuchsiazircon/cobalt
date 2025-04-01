@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cd33fc_eefdf681",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-01T23:25:49Z",
+      "side": 1,
+      "message": "https://fxbug.dev/407661362",
+      "fixSuggestions": [
+        {
+          "fixId": "105b3bd6_322f0f33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/uploader/shipping_manager.cc",
+              "range": {
+                "startLine": 369,
+                "startChar": 0,
+                "endLine": 370,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(https://fxbug.dev/407661362): Remove INFO log after empty state issue has been\n"
+            },
+            {
+              "path": "src/uploader/shipping_manager.cc",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(https://fxbug.dev/407661362): Remove INFO log after empty state issue has been\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b0010ddffee4e9800bf2fa5bc6691deb5ff5867",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77a4438_e44c2bd8",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-01T23:25:49Z",
+      "side": 1,
+      "message": "https://fxbug.dev/407661362",
+      "range": {
+        "startLine": 377,
+        "startChar": 12,
+        "endLine": 377,
+        "endChar": 23
+      },
+      "revId": "4b0010ddffee4e9800bf2fa5bc6691deb5ff5867",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
