@@ -44,6 +44,24 @@
       ],
       "revId": "9de299b5f3f361db885c76b60a0dc77202ee28dc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63da429_ec74ab85",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-01T23:37:55Z",
+      "side": 1,
+      "message": "IIUC it shouldn\u0027t be more than once per hour. The only events that wake up this thread are an impending shutdown or observations being added to the store. Since we only generate observations once per hour, we shouldn\u0027t attempt to upload more than once per hour\n\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/uploader/shipping_manager.cc;l\u003d218-223;drc\u003d7289fcf84c09e4ae7ab8362b9b71e0f6e282ad5a",
+      "parentUuid": "da6ccb75_c9b786e3",
+      "revId": "9de299b5f3f361db885c76b60a0dc77202ee28dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
