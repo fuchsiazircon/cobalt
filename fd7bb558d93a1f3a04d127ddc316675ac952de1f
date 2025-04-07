@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a0e3e0_08136446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-07T17:43:47Z",
+      "side": 1,
+      "message": "I don\u0027t think all uses of `step_multiplier` have been removed yet. There are still matches when code searching for the pattern `step_multiplier\\b`",
+      "revId": "fd7bb558d93a1f3a04d127ddc316675ac952de1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
