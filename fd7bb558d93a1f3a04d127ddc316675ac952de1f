@@ -34,6 +34,24 @@
       "parentUuid": "79a0e3e0_08136446",
       "revId": "fd7bb558d93a1f3a04d127ddc316675ac952de1f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e595e9_09856c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-04-07T23:07:10Z",
+      "side": 1,
+      "message": "The fixes are copybaraed and rolled. Only occurrence of `step_multiplier` left is report_definition in Cobalt core and AOSP",
+      "parentUuid": "f82dfa2a_3a9d758a",
+      "revId": "fd7bb558d93a1f3a04d127ddc316675ac952de1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
