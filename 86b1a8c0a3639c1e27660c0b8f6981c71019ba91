@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff0abf4_9f34fba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-07T18:26:54Z",
+      "side": 1,
+      "message": "Just to make sure I understand, the roll was initially blocked by https://fuchsia-review.googlesource.com/c/fuchsia/+/1243300?",
+      "revId": "86b1a8c0a3639c1e27660c0b8f6981c71019ba91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
