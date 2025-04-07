@@ -34,6 +34,24 @@
       "parentUuid": "4ff0abf4_9f34fba3",
       "revId": "86b1a8c0a3639c1e27660c0b8f6981c71019ba91",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c45f21_719297a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-04-07T18:32:37Z",
+      "side": 1,
+      "message": "So that cobalt core can pick up the latest registry when it runs ./cobaltb.py build-test. For example in my \"remove step_multiplier from report definition cl\", the ./cobaltb.py test fails since the cobalt_registry in cobalt core is not up to date (i.e. it did not pick up the change that removes step_multiplier from the yaml files)",
+      "parentUuid": "0cbd2155_b269bc74",
+      "revId": "86b1a8c0a3639c1e27660c0b8f6981c71019ba91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
