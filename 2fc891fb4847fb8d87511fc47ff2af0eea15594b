@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012ba60c_d9768e0f",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-08T20:24:18Z",
+      "side": 1,
+      "message": "Let\u0027s do `candidate_strings.txt` as a concrete example",
+      "range": {
+        "startLine": 190,
+        "startChar": 34,
+        "endLine": 190,
+        "endChar": 61
+      },
+      "revId": "2fc891fb4847fb8d87511fc47ff2af0eea15594b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
