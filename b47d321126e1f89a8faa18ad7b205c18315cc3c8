@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0ceea9_aca7717b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-04-08T21:27:33Z",
+      "side": 1,
+      "message": "This cl is to pickup the rest of explicit string candidate path examples not covered in https://fuchsia-review.googlesource.com/c/cobalt/+/1248264",
+      "revId": "b47d321126e1f89a8faa18ad7b205c18315cc3c8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
