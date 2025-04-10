@@ -65,7 +65,9 @@ const Envelope& EnvelopeMaker::GetEnvelope(util::EncryptedMessageMaker* encrypte
   for (const auto& batch : batch_map_) {
     i -= 1;
     ObservationBatch* observation_batch = envelope_.mutable_batch(i);
+    MoveSystemProfileToEnvelope(envelope_, *batch.second->mutable_meta_data());
     *observation_batch->mutable_meta_data() = batch.second->meta_data();
+
     for (const StoredObservation& obs : batch.second->observation()) {
       EncryptedMessage* obs_out = observation_batch->add_encrypted_observation();
       if (obs.has_encrypted()) {
