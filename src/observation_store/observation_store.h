@@ -121,6 +121,11 @@ class ObservationStore : public ObservationStoreWriterInterface {
     // this EnvelopeHolder.
     virtual size_t Size() = 0;
 
+    // Adds a copy of each unique system profile to the Envelope level. Clears the system profile
+    // from each ObservationBatch and sets the system profile index to the appropriate value based
+    // on the system profile's location in the envelope.
+    static void MoveSystemProfilesToEnvelope(Envelope& envelope);
+
    private:
     EnvelopeHolder(const EnvelopeHolder&) = delete;
     EnvelopeHolder& operator=(const EnvelopeHolder&) = delete;
