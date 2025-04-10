@@ -63,4 +63,22 @@ void ObservationStore::Disable(bool is_disabled) {
   is_disabled_ = is_disabled;
 }
 
+void ObservationStore::EnvelopeHolder::MoveSystemProfileToEnvelope(Envelope &envelope,
+                                                                   ObservationMetadata &metadata) {
+  const std::string serialized_profile = metadata.system_profile().SerializeAsString();
+
+  // Check if the envelope already contains this system profile.
+  for (int i = 0; i < envelope.system_profiles_size(); ++i) {
+    if (serialized_profile == envelope.system_profiles()[i].SerializeAsString()) {
+      metadata.set_system_profile_index(i);
+      metadata.clear_system_profile();
+      return;
+    }
+  }
+
+  *envelope.add_system_profiles() = metadata.system_profile();
+  metadata.set_system_profile_index(envelope.system_profiles_size() - 1);
+  metadata.clear_system_profile();
+}
+
 }  // namespace cobalt::observation_store
