@@ -121,6 +121,14 @@ class ObservationStore : public ObservationStoreWriterInterface {
     // this EnvelopeHolder.
     virtual size_t Size() = 0;
 
+   protected:
+    // Checks if |envelope| already contains the system profile in |metadata|. If it does, sets the
+    // system_profile_index in the metadata to the appropriate value. Otherwise, will add the system
+    // profile to the envelope and set the system_profile_index to newly added index.
+    //
+    // Clears the system profile in |metadata|.
+    static void MoveSystemProfileToEnvelope(Envelope& envelope, ObservationMetadata& metadata);
+
    private:
     EnvelopeHolder(const EnvelopeHolder&) = delete;
     EnvelopeHolder& operator=(const EnvelopeHolder&) = delete;

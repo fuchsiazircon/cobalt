@@ -400,6 +400,8 @@ const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
         google::protobuf::util::ParseDelimitedFromZeroCopyStream(&stored, iis.get(), &clean_eof)) {
       if (stored.has_meta_data()) {
         std::unique_ptr<ObservationMetadata> current_metadata(stored.release_meta_data());
+
+        MoveSystemProfileToEnvelope(envelope_, *current_metadata);
         current_metadata->SerializeToString(&serialized_metadata);
 
         auto iter = batch_map.find(serialized_metadata);
