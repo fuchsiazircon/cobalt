@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a92446_ef5fd788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-14T23:59:54Z",
+      "side": 1,
+      "message": "Just a comment on when to do the moving. Otherwise everything looks good otherwise",
+      "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360acbb7_aaa784e2",
+        "filename": "src/observation_store/envelope_maker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-14T23:59:54Z",
+      "side": 1,
+      "message": "I\u0027d recommend considering moving system profiles to envelopes after all batches have been added. It has two benefits: \n\n1) we can be smart w.r.t which system profile goes in index 0 to save space, if need be\n2) we can avoid the inner loop in `MoveSystemProfileToEnvelope` that serializes each system profiles in envelope running for each batch.",
+      "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
