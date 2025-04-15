@@ -69,6 +69,24 @@
       "parentUuid": "360acbb7_aaa784e2",
       "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f34b8b_218ec26a",
+        "filename": "src/observation_store/envelope_maker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-04-15T23:27:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "baf5f6fb_710d5862",
+      "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
