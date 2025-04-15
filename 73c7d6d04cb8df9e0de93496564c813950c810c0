@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1790eb0_75fddee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-15T22:22:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e3a92446_ef5fd788",
+      "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "360acbb7_aaa784e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-14T23:59:54Z",
       "side": 1,
       "message": "I\u0027d recommend considering moving system profiles to envelopes after all batches have been added. It has two benefits: \n\n1) we can be smart w.r.t which system profile goes in index 0 to save space, if need be\n2) we can avoid the inner loop in `MoveSystemProfileToEnvelope` that serializes each system profiles in envelope running for each batch.",
+      "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf5f6fb_710d5862",
+        "filename": "src/observation_store/envelope_maker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-15T22:22:19Z",
+      "side": 1,
+      "message": "Done. 1) would make the code quite a bit more complicated, so I deferred on that for now",
+      "parentUuid": "360acbb7_aaa784e2",
       "revId": "73c7d6d04cb8df9e0de93496564c813950c810c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
