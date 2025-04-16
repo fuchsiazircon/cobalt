@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b9c7c7_4a8ee1f7",
+        "filename": "src/observation_store/envelope_maker_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-16T20:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d36daf_27d3ffbc",
+      "range": {
+        "startLine": 424,
+        "startChar": 34,
+        "endLine": 424,
+        "endChar": 68
+      },
+      "revId": "bf0e3a0913bd60882913b22eb8d92c1300720c96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8668e48e_6c9b2595",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ea295e_fa44e411",
+        "filename": "src/observation_store/observation_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-16T20:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8668e48e_6c9b2595",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "bf0e3a0913bd60882913b22eb8d92c1300720c96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b32f80d9_a06b2541",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-04-15T23:27:16Z",
       "side": 1,
       "message": "Will you add a note that the ordering is dependent on the order of batches in the envelope?",
+      "revId": "bf0e3a0913bd60882913b22eb8d92c1300720c96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a4c752_23b12978",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-04-16T20:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32f80d9_a06b2541",
       "revId": "bf0e3a0913bd60882913b22eb8d92c1300720c96",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
