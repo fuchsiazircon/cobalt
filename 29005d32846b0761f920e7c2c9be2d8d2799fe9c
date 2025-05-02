@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9170d5f_02d3ac17",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "nit: should stay 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0ffb15_f143817f",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "`a type of` --IMO category isn\u0027t clear",
+      "range": {
+        "startLine": 12,
+        "startChar": 38,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b83ca6_851c5cc7",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "`the value logged as a part of the event` \n\nEach value is logged alongside an event [1] and the metic type determines the values. If you\u0027re familiar with proto, this could also look like a message like\n\n```\nmessage ExampleOccurrenceMetric {\n    enum Dimension1 { ... }\n    enum Dimension2 { ... }\n\n    // The dimensions of the event.\n    Dimension1 dimension1 \u003d 1;\n    Dimension2 dimension1 \u003d 2;\n\n    // The value capturing the number of occurrences. \n    int64 occurrence_count \u003d 3;\n}\n```\n\n[1] See the FIDL interface definition for an example: https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/fidl/fuchsia.metrics/metric_event_logger.fidl;l\u003d117;drc\u003d4eae0501e94a15718fea7e2410b55ef0e0fef979",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 58
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf78945_de6a5ba1",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "`logged to`",
+      "range": {
+        "startLine": 22,
+        "startChar": 44,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03899391_6c09c2f3",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "`0 or more` is clearer than optional IMO since it\u0027s referring to a list, here and everywhere else",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0deeac68_d2a6468b",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "keep this wording consistent with the others -- either `either field is required` or `required`",
+      "range": {
+        "startLine": 78,
+        "startChar": 45,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4d3c94_87ceb836",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "`occurrence` given observation has meaning elsewhere in Cobalt",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f6f3cf_c72ad1df",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "This field should only be used if a customer is using differential privacy or they aren\u0027t listing event code, e.g. they want to log numbers between 0 and 19 w/o names",
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09200a63_137d7bed",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-05-02T16:37:45Z",
+      "side": 1,
+      "message": "`when the event was logged` -- Cobalt doesn\u0027t use coarse timestamps, even on device. It\u0027s preferable to avoid \"timestamp\" terminology",
+      "range": {
+        "startLine": 189,
+        "startChar": 5,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "29005d32846b0761f920e7c2c9be2d8d2799fe9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
