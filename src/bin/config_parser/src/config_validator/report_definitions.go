@@ -19,6 +19,7 @@ var (
 	noHourlyReports        = flag.Bool("no_hourly_reports", false, "Don't allow reports that send data hourly in the registry.")
 	allowReportingInterval = flag.Bool("allow_reporting_interval", false, "Allow the `reporting_interval` to be set in reports.")
 	validatePoissonMean    = flag.Bool("validate_poisson_mean", true, "Validate that the specified poisson_mean is sufficient to provide the specified privacy level.")
+	allowCookieBucket      = flag.Bool("allow_cookie_bucket", false, "Allow the `cookie_bucket_size`,  `cookie_bucket_scope` to be set in reports.")
 )
 
 // errIllegalHourlyReport is returned in validations when no_hourly_reports is set and an hourly report is encountered.
@@ -273,6 +274,14 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 
 	if err := validateReportExperimentIdSetup(r); err != nil {
 		reportErrors.addError("experiments", err)
+	}
+
+	if err := validateReportCookieBucketIdSetup(r, *allowCookieBucket); err != nil {
+		reportErrors.addError("cookie bucket", err)
+	}
+
+	if err := validateCookieBucketFields(r, *allowCookieBucket); err != nil {
+		reportErrors.addError("cookie_bucket_size or cookie_bucket_scope", err)
 	}
 
 	return reportErrors.err()
@@ -774,9 +783,44 @@ func validateShuffledDpConfig(c *config.ReportDefinition_ShuffledDifferentialPri
 	return nil
 }
 
+func validateCookieBucketFields(r *config.ReportDefinition, allowed bool) error {
+	if r.GetCookieBucketSize() != 0 {
+		if !allowed {
+			return fmt.Errorf("setting `reporting_interval` is not allowed")
+		}
+		if r.GetCookieBucketSize() != 20 {
+			return fmt.Errorf("cookie_bucket_size should be either 0 or 20")
+		}
+		if r.PrivacyMechanism == config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY {
+			return fmt.Errorf("cookie_bucket_size should not be set for reports with privacy enabled")
+		}
+		if len(r.GetExperimentId()) == 0 {
+			return fmt.Errorf("cookie_bucket_size should not be set for reports without experiment_ids")
+		}
+		if r.GetCookieBucketScope() == "" {
+			return fmt.Errorf("cookie_bucket_scope must be set for report with cookie bucket enabled")
+		}
+	} else {
+		if r.GetCookieBucketScope() != "" {
+			return fmt.Errorf("cookie_bucket_scope must not be set for report with cookie bucket disabled")
+		}
+	}
+
+	return nil
+}
+
 func containsExperimentIds(s []config.SystemProfileField) bool {
 	for _, spf := range s {
 		if spf == config.SystemProfileField_EXPERIMENT_IDS {
+			return true
+		}
+	}
+	return false
+}
+
+func containsCookieBucketId(s []config.SystemProfileField) bool {
+	for _, spf := range s {
+		if spf == config.SystemProfileField_COOKIE_BUCKET_ID {
 			return true
 		}
 	}
@@ -791,6 +835,31 @@ func validateReportExperimentIdSetup(r *config.ReportDefinition) error {
 	if has_spf != has_ids {
 		return fmt.Errorf("An experiment_ids system profile field must have " +
 			"at least one experiment id and vice versa")
+	}
+
+	return nil
+}
+
+// Validate that the cookie bucket id system profile field and cookie_bucket_size are set together or not at all.
+// Also validate that when cookie bucket id system profile field is set, experiment ids
+// system profile field is also set.
+func validateReportCookieBucketIdSetup(r *config.ReportDefinition, allowed bool) error {
+	has_cookie_bucket_id_spf := containsCookieBucketId(r.GetSystemProfileField())
+	has_experiment_ids_spf := containsExperimentIds(r.GetSystemProfileField())
+	cookie_bucket_size_set := r.GetCookieBucketSize() != 0
+
+	if has_cookie_bucket_id_spf && !allowed {
+		return fmt.Errorf("Setting cookie_bucket_id system profile field is not allowed")
+	}
+
+	if has_cookie_bucket_id_spf && !has_experiment_ids_spf {
+		return fmt.Errorf("a cookie_bucket_id system profile field can be set " +
+			"only if an experiment_ids system profile filed is set")
+	}
+
+	if has_cookie_bucket_id_spf != cookie_bucket_size_set {
+		return fmt.Errorf("A cookie_bucket_id system profile field must have " +
+			"a non-zero cookie_bucket_size and vice versa")
 	}
 
 	return nil
