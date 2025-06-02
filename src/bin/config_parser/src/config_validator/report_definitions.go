@@ -251,6 +251,10 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 		reportErrors.addError("metric_dimensions, int_buckets, or num_index_points", err)
 	}
 
+	if err := validateCookieBucketFields(r); err != nil {
+		reportErrors.addError("cookie_bucket_size or cookie_bucket_scope", err)
+	}
+
 	switch r.ReportType {
 
 	case config.ReportDefinition_STRING_COUNTS:
@@ -273,6 +277,10 @@ func validateReports(m *config.MetricDefinition, r *config.ReportDefinition) err
 
 	if err := validateReportExperimentIdSetup(r); err != nil {
 		reportErrors.addError("experiments", err)
+	}
+
+	if err := validateReportCookieBucketIdSetup(r); err != nil {
+		reportErrors.addError("cookie bucket", err)
 	}
 
 	return reportErrors.err()
@@ -774,9 +782,41 @@ func validateShuffledDpConfig(c *config.ReportDefinition_ShuffledDifferentialPri
 	return nil
 }
 
+func validateCookieBucketFields(r *config.ReportDefinition) error {
+	if r.GetCookieBucketSize() != 0 {
+		if r.GetCookieBucketSize() != 20 {
+			return fmt.Errorf("cookie_bucket_size should be either 0 or 20")
+		}
+		if r.PrivacyMechanism == config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY {
+			return fmt.Errorf("cookie_bucket_size should not be set for reports with privacy enabled")
+		}
+		if len(r.GetExperimentId()) == 0 {
+			return fmt.Errorf("cookie_bucket_size should not be set for reports without experiment_ids")
+		}
+		if r.GetCookieBucketScope() == "" {
+			return fmt.Errorf("cookie_bucket_scope must be set for report with cookie bucket enabled")
+		}
+	} else {
+		if r.GetCookieBucketScope() != "" {
+			return fmt.Errorf("cookie_bucket_scope must not be set for report with cookie bucket disabled")
+		}
+	}
+
+	return nil
+}
+
 func containsExperimentIds(s []config.SystemProfileField) bool {
 	for _, spf := range s {
 		if spf == config.SystemProfileField_EXPERIMENT_IDS {
+			return true
+		}
+	}
+	return false
+}
+
+func containsCookieBucketId(s []config.SystemProfileField) bool {
+	for _, spf := range s {
+		if spf == config.SystemProfileField_COOKIE_BUCKET_ID {
 			return true
 		}
 	}
@@ -791,6 +831,25 @@ func validateReportExperimentIdSetup(r *config.ReportDefinition) error {
 	if has_spf != has_ids {
 		return fmt.Errorf("An experiment_ids system profile field must have " +
 			"at least one experiment id and vice versa")
+	}
+
+	return nil
+}
+
+// Validate that the cookie bucket id system profile field and cookie bucket size are set together or not at all.
+func validateReportCookieBucketIdSetup(r *config.ReportDefinition) error {
+	has_cookie_bucket_id_spf := containsCookieBucketId(r.GetSystemProfileField())
+	cookie_bucket_enabled := r.GetCookieBucketSize() != 0
+	has_experiment_ids_spf := containsExperimentIds(r.GetSystemProfileField())
+
+	if has_cookie_bucket_id_spf && !has_experiment_ids_spf {
+		return fmt.Errorf("A cookie_bucket_id system profile field can be set " +
+			"only if an experiment_ids system profile filed is set")
+	}
+
+	if has_cookie_bucket_id_spf != cookie_bucket_enabled {
+		return fmt.Errorf("A cookie_bucket_id system profile field must have " +
+			"a non-zero cookie_bucket_size and vice versa")
 	}
 
 	return nil

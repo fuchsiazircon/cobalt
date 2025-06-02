@@ -1,10 +1,9 @@
-edition = "2023";
+syntax = "proto3";
 
 package cobalt;
 
 
 
-option features.field_presence = IMPLICIT;
 option java_multiple_files = true;
 option java_package = "com.google.cobalt";
 
@@ -109,5 +108,5 @@ message SystemProfile {
 
   reserved 3, 6, 7, 10, 12;
 
-  reserved build_level, experiments, realm, experiment_tokens;
+  reserved "build_level", "experiments", "realm", "experiment_tokens";
 }
