@@ -1165,6 +1165,86 @@ func TestValidateReportDefitionForExperimentReports(t *testing.T) {
 	}
 }
 
+func TestValidateReportCookieBucketIdSetup(t *testing.T) {
+	r := makeValidReport()
+	allowed := false
+
+	r.SystemProfileField = []config.SystemProfileField{config.SystemProfileField_COOKIE_BUCKET_ID}
+	if err := validateReportCookieBucketIdSetup(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with a system profile field of COOKIE_BUCKET_ID but cookie bucket is not allowed")
+	}
+	allowed = true
+	if err := validateReportCookieBucketIdSetup(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with a system profile field of COOKIE_BUCKET_ID but no system profile filed EXPERIMENT_IDS")
+	}
+	r.SystemProfileField = []config.SystemProfileField{config.SystemProfileField_COOKIE_BUCKET_ID, config.SystemProfileField_EXPERIMENT_IDS}
+	r.ExperimentId = []int64{1}
+	if err := validateReportCookieBucketIdSetup(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with a system profile field of COOKIE_BUCKET_ID but cookie_bucket_size is 0")
+	}
+
+	r.CookieBucketSize = 20
+	if err := validateReportCookieBucketIdSetup(r, allowed); err != nil {
+		t.Errorf("Failed validation for report definition with a system profile field of COOKIE_BUCKET_ID, EXPERIMENT_IDS and non-zero cookie_bucket_size")
+	}
+
+	r.SystemProfileField = []config.SystemProfileField{config.SystemProfileField_EXPERIMENT_IDS}
+	if err := validateReportCookieBucketIdSetup(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with non-zero cookie_bucket_size but not a system profile field of COOKIE_BUCKET_IDS")
+	}
+}
+
+func TestValidateReportCookieBucketFields(t *testing.T) {
+	r := makeValidReport()
+	allowed := false
+
+	r.PrivacyMechanism = config.ReportDefinition_SHUFFLED_DIFFERENTIAL_PRIVACY
+	if err := validateCookieBucketFields(r, allowed); err != nil {
+		t.Errorf("Rejected private report with cookie bucket disabled")
+	}
+
+	r.CookieBucketSize = 20
+	if err := validateCookieBucketFields(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with cookie bucket enabled but not allowed")
+	}
+
+	allowed = true
+	if err := validateCookieBucketFields(r, allowed); err == nil {
+		t.Errorf("Accepted private report with cookie bucket enabled")
+	}
+
+	r.PrivacyMechanism = config.ReportDefinition_DE_IDENTIFICATION
+	if err := validateCookieBucketFields(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with cookie bucket enabled while experiment ids is empty")
+	}
+
+	r.CookieBucketSize = 19
+	if err := validateCookieBucketFields(r, allowed); err == nil {
+		t.Errorf("Accepted report defintnition with cookie bucket enabled but cookie_bucket_size is not 20")
+	}
+
+	r.CookieBucketSize = 20
+	r.ExperimentId = []int64{1}
+	if err := validateCookieBucketFields(r, allowed); err == nil {
+		t.Errorf("Accepted report definition with cookie bucket enabled while cookie_bucket_scope is empty")
+	}
+
+	r.CookieBucketScope = "scope"
+	if err := validateCookieBucketFields(r, allowed); err != nil {
+		t.Errorf("Rejected report definition with valid cookie bucket fileds for enabled cookie buckets")
+	}
+
+	r.CookieBucketSize = 0
+	if err := validateCookieBucketFields(r, allowed); err == nil {
+		t.Errorf("Accpeted report definition with cookie bucket disabled while scope string is non-empty")
+	}
+
+	r.CookieBucketScope = ""
+	if err := validateCookieBucketFields(r, allowed); err != nil {
+		t.Errorf("Rejected report definition with valid cookie bucket fileds for disabled cookie buckets")
+	}
+}
+
 func TestValidateStructReportDef(t *testing.T) {
 	m := makeValidStructMetric()
 	r := makeValidStructReport()
