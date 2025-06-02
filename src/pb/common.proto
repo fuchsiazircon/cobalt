@@ -106,5 +106,11 @@ message SystemProfile {
      ;
 
   reserved 3, 6, 7, 10, 12;
+<<<<<<< PATCH SET (5f0bb3 [report_definition] Add cookie bucket fields to report defin)
+
+||||||| BASE
+
+=======
+>>>>>>> BASE      (8cb23e No public description)
   reserved "build_level", "experiments", "realm", "experiment_tokens";
 }
