@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f96ea59_4298b414",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 36224
+      },
+      "writtenOn": "2025-06-03T16:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5003e00b_100182ab",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "aea1bd048fb478c3c73144057841d5bf63b1399f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323bc421_0a72f826",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-06T16:35:57Z",
       "side": 1,
       "message": "These rules are only relevant when differential privacy is involved, can we specify that?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "aea1bd048fb478c3c73144057841d5bf63b1399f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c102d606_746834e7",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 36224
+      },
+      "writtenOn": "2025-06-03T16:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323bc421_0a72f826",
       "range": {
         "startLine": 123,
         "startChar": 0,
