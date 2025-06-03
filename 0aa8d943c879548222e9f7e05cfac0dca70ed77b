@@ -16,6 +16,24 @@
       "message": "As discussed offline, let\u0027s also have a flag that let\u0027s us enable / disable cookie buckets for specific client registries (which is determined by whether the client supports them). This will be similar to some of the flags we have, like [1]\n\n[1] https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/bin/config_parser/src/config_validator/report_definitions.go;l\u003d18;drc\u003d2bd27c2c79eb999c57618da591bb820e94e34e92",
       "revId": "0aa8d943c879548222e9f7e05cfac0dca70ed77b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d23a5a7_f36ec66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-03T18:06:11Z",
+      "side": 1,
+      "message": "Thanks for the example! Added flag `allowCookieBucket` and default to false to disallow cookie bucket being set.",
+      "parentUuid": "bbf6e6fc_713e7de9",
+      "revId": "0aa8d943c879548222e9f7e05cfac0dca70ed77b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
