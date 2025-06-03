@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c205534_66efe87c",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "Allow cookie bucket related features to be used by reports",
+      "range": {
+        "startLine": 22,
+        "startChar": 67,
+        "endLine": 22,
+        "endChar": 142
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c536ba5e_a60f33cc",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "nit: check `r.GetCookieBucketSize() \u003d\u003d 0` and related conditions then early return to reduce nesting",
+      "range": {
+        "startLine": 787,
+        "startChar": 1,
+        "endLine": 787,
+        "endChar": 34
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8211dca6_dc6c3ed2",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "using cookie buckets is not allowed",
+      "range": {
+        "startLine": 789,
+        "startChar": 22,
+        "endLine": 789,
+        "endChar": 65
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758c505d_aa1c7edc",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "nit: must",
+      "range": {
+        "startLine": 792,
+        "startChar": 41,
+        "endLine": 792,
+        "endChar": 47
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66b6648_be530516",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "cookie buckets not suggested for reports with shuffled differential privacy",
+      "range": {
+        "startLine": 795,
+        "startChar": 22,
+        "endLine": 795,
+        "endChar": 91
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6271822_a343022f",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "cookie buckets must not be used on non-experiment reports",
+      "range": {
+        "startLine": 798,
+        "startChar": 22,
+        "endLine": 798,
+        "endChar": 93
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34a127a_a7bf6ce7",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "// The number of cookie buckets to be used by the report.\n//\n// Must be 0 (disabled) or 20, which required the report to be for an experiment.",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 82
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f3e422_13a74a30",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-03T20:16:39Z",
+      "side": 1,
+      "message": "// String defining the scope of cookie buckets.\n//\n// Must be the same for all reports that require a device use the same cookie buckets, e.g. multiple reports for the same experiment, and should be different for reports without this requirement.",
+      "range": {
+        "startLine": 674,
+        "startChar": 2,
+        "endLine": 674,
+        "endChar": 97
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
