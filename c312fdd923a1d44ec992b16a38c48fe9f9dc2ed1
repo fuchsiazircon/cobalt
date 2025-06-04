@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afbdbd4_dcb47ba8",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T23:41:10Z",
+      "side": 1,
+      "message": "nit: used",
+      "range": {
+        "startLine": 1195,
+        "startChar": 39,
+        "endLine": 1195,
+        "endChar": 46
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b684db98_d3c51404",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T23:41:10Z",
+      "side": 1,
+      "message": "Cookie buckets used when",
+      "range": {
+        "startLine": 1205,
+        "startChar": 24,
+        "endLine": 1205,
+        "endChar": 50
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7144ba3a_9096f379",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T23:41:10Z",
+      "side": 1,
+      "message": "Cookie buckets used when",
+      "range": {
+        "startLine": 1214,
+        "startChar": 23,
+        "endLine": 1214,
+        "endChar": 49
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3821d59_22092ade",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T23:41:10Z",
+      "side": 1,
+      "message": "is empty or whitespace",
+      "range": {
+        "startLine": 1240,
+        "startChar": 44,
+        "endLine": 1240,
+        "endChar": 69
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
