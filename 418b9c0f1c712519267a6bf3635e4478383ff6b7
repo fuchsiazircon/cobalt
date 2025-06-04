@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14ba349d_e6a7a8e9",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T00:55:36Z",
+      "side": 1,
+      "message": "`num_cookie_buckets`",
+      "range": {
+        "startLine": 672,
+        "startChar": 8,
+        "endLine": 672,
+        "endChar": 26
+      },
+      "revId": "418b9c0f1c712519267a6bf3635e4478383ff6b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78f3e422_13a74a30",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 10
