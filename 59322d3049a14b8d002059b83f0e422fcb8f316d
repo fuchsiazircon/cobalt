@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c237a6_f48ee3bb",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T21:22:30Z",
+      "side": 1,
+      "message": "We can let the num_cookie_buckets field be unset to avoid forcing users to set it to 0",
+      "range": {
+        "startLine": 800,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 2
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30ea6a3_2c25b4fa",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T21:22:30Z",
+      "side": 1,
+      "message": "the `containsExperimentIds` check should handle this",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 2
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3240e772_0dcf2202",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T21:22:30Z",
+      "side": 1,
+      "message": "Check this with `strings.TrimSpace(r.GetCookieBucketScope()) \u003d\u003d \"\"` to avoid accidentally allow whitespace to be used as the scope",
+      "range": {
+        "startLine": 809,
+        "startChar": 3,
+        "endLine": 809,
+        "endChar": 28
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a10a66_056fb106",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T21:22:30Z",
+      "side": 1,
+      "message": "This test is a great candidate for a table-driven test, like the below. Parameterized tests like these are common in go because they\u0027re declarative and make it east to see the expected behavior for the inputs\n\n```\nfunc TestValidateReportCookieBucketFields(t *testing.T) {\n\ttestCases :\u003d []struct {\n\t\tname               string\n\t\tallowed            bool\n\t\tnumCookieBuckets   int\n\t\tcookieBucketScope  string\n\t\tsystemProfileField []config.SystemProfileField\n\t\texperimentID       []int64\n\t\tprivacyMechanism   config.ReportDefinition_PrivacyMechanism\n\t\texpectError        bool\n\t\texpectedError      string\n\t}{\n\t\t{\n\t\t\tname:             \"Cookie buckets enabled when not allowed\",\n\t\t\tallowed:          false,\n\t\t\tnumCookieBuckets: 20,\n\t\t\texpectError:      true,\n\t\t\texpectedError:    \"Accepted report definition with cookie buckets enabled while COOKIE_BUCKET_ID system profile field is not set\",\n\t\t},\n\t\t/* The rest of the test cases */\n\t}\n\n\tfor _, tc :\u003d range testCases {\n\t\tt.Run(tc.name, func(t *testing.T) {\n\t\t\t// Start with a valid report and override fields based on the test case\n\t\t\tr :\u003d makeValidReport()\n\t\t\tr.NumCookieBuckets \u003d tc.numCookieBuckets\n\t\t\tr.CookieBucketScope \u003d tc.cookieBucketScope\n\t\t\tr.SystemProfileField \u003d tc.systemProfileField\n\t\t\tr.ExperimentId \u003d tc.experimentID\n\t\t\t\n\t\t\tif tc.privacyMechanism !\u003d 0 {\n\t\t\t\tr.PrivacyMechanism \u003d tc.privacyMechanism\n\t\t\t} else {\n\t\t\t        r.PrivacyMechanism \u003d DE_IDENTIFICATION \n\t\t\t}\n\n\n\t\t\terr :\u003d validateCookieBucketFields(r, tc.allowed)\n\n\t\t\tif tc.expectError {\n\t\t\t\tif err \u003d\u003d nil {\n\t\t\t\t\tt.Errorf(tc.expectedError)\n\t\t\t\t}\n\t\t\t} else if err !\u003d nil {\n\t\t\t\tt.Errorf(\"Rejected report definition with valid cookie buckets fields, err: %v\", err)\n\t\t\t}\n\t\t})\n\t}\n}\n```",
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e906e2_60957eae",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-04T21:22:30Z",
+      "side": 1,
+      "message": "use `true` / `false` instead of a variable",
+      "range": {
+        "startLine": 1173,
+        "startChar": 41,
+        "endLine": 1173,
+        "endChar": 48
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
