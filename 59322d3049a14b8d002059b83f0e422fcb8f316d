@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaaefef5_a97786fd",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T23:12:31Z",
+      "side": 1,
+      "message": "Discussed offline\n\nThe validation first check whether COOKIE_BUCKET_ID system profile field is unset, if unset, check if num_cookie_bucket is 0 (or unset) and if cookie_bucket_scope is empty, early return if both are not set.\n\nThen for the rest if branches, they are all based on COOKIE_BUCKET_ID system profile field is set.",
+      "parentUuid": "bf96fcb0_8459e198",
+      "range": {
+        "startLine": 800,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 2
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b30ea6a3_2c25b4fa",
@@ -143,6 +167,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b92fbc_e45ab3ec",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T23:12:31Z",
+      "side": 1,
+      "message": "Sounds good! I will take the other option. \n\nFor \"I don\u0027t really want to rely on the `validateReportExperimentIdSetup` here\" I mean, the report validation does call `validateReportExperimentIdSetup` to validate experiment report before `validateCookieBucketFields` is called, so we know that when the `EXPERIMENT_IDS` system profile field is set, `experiment_ids` is definitely not empty because it was already validated in `validateReportExperimentIdSetup`.\n\nBut without knowing it is being validated before `validateCookieBucketFields`, just within this function itself, we cannot assume `experiment_ids` is not empty when `EXPERIMENT_IDS` system profile field is set. So I think it is better to not rely on the assumption/fact they are being validate, just double check within this function to make the requirement more clear. Otherwise a report definition which satisfy all other requirement but just with empty `experiment_ids` will pass `validateCookieBucketFields`",
+      "parentUuid": "804c526f_9e31f06a",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 2
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3240e772_0dcf2202",
@@ -156,6 +204,30 @@
       "writtenOn": "2025-06-04T21:22:30Z",
       "side": 1,
       "message": "Check this with `strings.TrimSpace(r.GetCookieBucketScope()) \u003d\u003d \"\"` to avoid accidentally allow whitespace to be used as the scope",
+      "range": {
+        "startLine": 809,
+        "startChar": 3,
+        "endLine": 809,
+        "endChar": 28
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d45b0e5_6644c971",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T23:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3240e772_0dcf2202",
       "range": {
         "startLine": 809,
         "startChar": 3,
@@ -183,6 +255,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5769ef_53ebdaa0",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T23:12:31Z",
+      "side": 1,
+      "message": "Parameterized tests look definitely more clear, thanks for suggestion! Done",
+      "parentUuid": "31a10a66_056fb106",
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3e906e2_60957eae",
@@ -196,6 +286,30 @@
       "writtenOn": "2025-06-04T21:22:30Z",
       "side": 1,
       "message": "use `true` / `false` instead of a variable",
+      "range": {
+        "startLine": 1173,
+        "startChar": 41,
+        "endLine": 1173,
+        "endChar": 48
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84ab3aa_44bf4112",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T23:12:31Z",
+      "side": 1,
+      "message": "switched to parameterized tests.",
+      "parentUuid": "a3e906e2_60957eae",
       "range": {
         "startLine": 1173,
         "startChar": 41,
