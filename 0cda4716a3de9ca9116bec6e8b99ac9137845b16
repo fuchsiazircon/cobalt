@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b8d98c_ae7d595c",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T20:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5d98b5_430b6633",
+      "range": {
+        "startLine": 22,
+        "startChar": 67,
+        "endLine": 22,
+        "endChar": 143
+      },
+      "revId": "0cda4716a3de9ca9116bec6e8b99ac9137845b16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8adc8c06_c3023ef1",
@@ -41,6 +65,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45084fde_dd02cce4",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T20:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adc8c06_c3023ef1",
+      "revId": "0cda4716a3de9ca9116bec6e8b99ac9137845b16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8e9a5d_f54a1d74",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-04T18:49:05Z",
       "side": 1,
       "message": "These two checks don\u0027t account for num_cookie_buckets being set w/o the system profile field being used. Let\u0027s check both a return an error stating \"cookie buckets can\u0027t be used\" for the conditions of interest.",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 2
+      },
+      "revId": "0cda4716a3de9ca9116bec6e8b99ac9137845b16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9b8571_8ef4f73f",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T20:06:06Z",
+      "side": 1,
+      "message": "I reconstruct the checks when folding system profile filed check into other cookie bucket related fields validation, please check the latest version.",
+      "parentUuid": "8c8e9a5d_f54a1d74",
       "range": {
         "startLine": 853,
         "startChar": 0,
