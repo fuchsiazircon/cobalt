@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "938c48a3_25449c0a",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T21:49:32Z",
+      "side": 1,
+      "message": "if it is unset, won\u0027t it defaulted to 0?",
+      "parentUuid": "b2c237a6_f48ee3bb",
+      "range": {
+        "startLine": 800,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 2
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b30ea6a3_2c25b4fa",
         "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
         "patchSetId": 14
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-04T21:22:30Z",
       "side": 1,
       "message": "the `containsExperimentIds` check should handle this",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 2
+      },
+      "revId": "59322d3049a14b8d002059b83f0e422fcb8f316d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1a38e5_712ff636",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-04T21:49:32Z",
+      "side": 1,
+      "message": "The `containsExperimentIds` only check if `EXPERIMENT_IDS` is set in system profile field.\n\n`validateReportExperimentIdSetup` checks if the `EXPERIMENT_IDS` system profile field and experiment_ids are set together or not at all. And since this function is called before `validateCookieBucketFields` so `EXPERIMENT_IDS` system profile field is set indicates that experiment_ids is non-empty.\n\nBut I don\u0027t really want to rely on the `validateReportExperimentIdSetup` here so I just made this if branch to check that experiment_ids is non-empty.",
+      "parentUuid": "b30ea6a3_2c25b4fa",
       "range": {
         "startLine": 806,
         "startChar": 0,
