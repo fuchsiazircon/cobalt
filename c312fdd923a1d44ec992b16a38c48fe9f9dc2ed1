@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2d0ce8_584403cd",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-05T01:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7afbdbd4_dcb47ba8",
+      "range": {
+        "startLine": 1195,
+        "startChar": 39,
+        "endLine": 1195,
+        "endChar": 46
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b684db98_d3c51404",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-04T23:41:10Z",
       "side": 1,
       "message": "Cookie buckets used when",
+      "range": {
+        "startLine": 1205,
+        "startChar": 24,
+        "endLine": 1205,
+        "endChar": 50
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5222e85c_8000e222",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-05T01:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b684db98_d3c51404",
       "range": {
         "startLine": 1205,
         "startChar": 24,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba5d021_118730e5",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-05T01:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7144ba3a_9096f379",
+      "range": {
+        "startLine": 1214,
+        "startChar": 23,
+        "endLine": 1214,
+        "endChar": 49
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3821d59_22092ade",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-04T23:41:10Z",
       "side": 1,
       "message": "is empty or whitespace",
+      "range": {
+        "startLine": 1240,
+        "startChar": 44,
+        "endLine": 1240,
+        "endChar": 69
+      },
+      "revId": "c312fdd923a1d44ec992b16a38c48fe9f9dc2ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214bc567_9f7812ad",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-06-05T01:00:11Z",
+      "side": 1,
+      "message": "Since test case before this is testing when `cookie_bucket_scope` is empty, I changed this to \"cookie_bucket_scope is whitespace when cookie buckets are enabled\". Done.",
+      "parentUuid": "f3821d59_22092ade",
       "range": {
         "startLine": 1240,
         "startChar": 44,
