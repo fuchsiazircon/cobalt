@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea565637_f26f2587",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-06-10T15:45:08Z",
+      "side": 1,
+      "message": "Let\u0027s rename this function too",
+      "range": {
+        "startLine": 784,
+        "startChar": 5,
+        "endLine": 784,
+        "endChar": 27
+      },
+      "revId": "63802e2a101bc91c8976d72d865b3daf6864b6bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
