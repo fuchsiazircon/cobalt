@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fc92d0_1064ae6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-06-11T00:07:06Z",
+      "side": 1,
+      "message": "FWIW, this _shouldn\u0027t_ have triggered any size increases, as the only thing this CL does is rename a proto enum (bumping its proto ID number in the process) and update all its uses to the new name.  it does not add any new code.",
+      "revId": "0e7602f31c0ebcf5cee4c61308be303523298ec1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
