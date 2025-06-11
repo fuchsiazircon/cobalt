@@ -16,6 +16,24 @@
       "message": "FWIW, this _shouldn\u0027t_ have triggered any size increases, as the only thing this CL does is rename a proto enum (bumping its proto ID number in the process) and update all its uses to the new name.  it does not add any new code.",
       "revId": "0e7602f31c0ebcf5cee4c61308be303523298ec1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7afa59_05c75f5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12756
+      },
+      "writtenOn": "2025-06-11T00:09:57Z",
+      "side": 1,
+      "message": "I thought the same, but we currently don\u0027t have any other candidate patches. This is on the first failure\u0027s blamelist. We can always reland it later.",
+      "parentUuid": "75fc92d0_1064ae6c",
+      "revId": "0e7602f31c0ebcf5cee4c61308be303523298ec1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
