@@ -1,0 +1,13 @@
+diff --git a/src/bin/config_parser/src/source_generator/java.go b/src/bin/config_parser/src/source_generator/java.go
+index 8db2260d..518f692c 100644
+--- a/src/bin/config_parser/src/source_generator/java.go
++++ b/src/bin/config_parser/src/source_generator/java.go
+@@ -90,7 +90,7 @@ func (Java) writeNamespacesEnd(so *sourceOutputter, namespaces []string, outputF
+ }
+ 
+ func (Java) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
+-	so.writeLineFmt("  public static final long %s = %dL;", toUpperSnakeCase(name...), value)
++	so.writeLineFmt("  public static final int %s = %d;", toUpperSnakeCase(name...), value)
+ }
+ 
+ func (Java) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
