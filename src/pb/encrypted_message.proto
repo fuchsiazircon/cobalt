@@ -45,7 +45,6 @@ message EncryptedMessage {
     // type of key used.
     HYBRID_TINK = 2;
   }
-
   // Which scheme was used to encrypt this message?
   EncryptionScheme scheme = 1;
 
