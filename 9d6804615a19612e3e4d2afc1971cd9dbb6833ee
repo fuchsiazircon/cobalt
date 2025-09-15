@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2227a217_9287a13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-09-15T19:58:59Z",
+      "side": 1,
+      "message": "After reviewing sampler code, it does NOT send buckets with 0 count, so no concern of it sending impossible bucket with 0 count.",
+      "revId": "9d6804615a19612e3e4d2afc1971cd9dbb6833ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
