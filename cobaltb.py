@@ -36,6 +36,8 @@ _vmodule = None
 
 # In Python3, the `raw_input` Built-in function was renamed to `input`, so pylint: disable=redefined-builtin
 
+print('START')
+
 try:
   input = raw_input  # type: ignore
 except NameError:

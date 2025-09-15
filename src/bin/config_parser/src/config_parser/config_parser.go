@@ -22,7 +22,7 @@ var (
 type flagList []string
 
 func (f *flagList) String() string {
-	return fmt.Sprintf("%q", *f)
+	return fmt.Sprintf("123 %q", *f)
 }
 
 func (f *flagList) Set(value string) error {
