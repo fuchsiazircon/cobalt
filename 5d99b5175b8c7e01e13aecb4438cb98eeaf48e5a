@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3593de_663a89c1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-10-10T23:55:03Z",
+      "side": 1,
+      "message": "I think it might be helpful to include the actual enum values (here and the others below), so that users that read this don\u0027t then have to do a separate look up to find what the enum value should be to finish writing their config. That would also standardize the documentation more, as in other report types (like for `UNIQUE_DEVICE_COUNTS` below), the local aggregation enums are listed out rather than being described in English",
+      "fixSuggestions": [
+        {
+          "fixId": "5d3548a1_a4880e43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation process: Sum the counts for each (EV, SP) over the\n    //                            local aggregation period\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation procedure options: AT_LEAST_ONCE, SELECT_FIRST, or\n    //                                      SELECT_MOST_COMMON\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation procedure options:\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation procedure options:\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation process: Sum the counts in each int-range bucket for\n    //                            each (EV, SP) over the local aggregation period\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation process: Accumulate the sum and count for each (EV, SP)\n    //                            over the local aggregation period\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 334,
+                "startChar": 0,
+                "endLine": 335,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation procedure options:\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 382,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation procedure options:\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 407,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation process: Sum the counts in each string bucket where the\n    //                            key is hash of the logged string for each\n    //                            (EV, SP) over the local aggregation period\n"
+            },
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": "    // Local aggregation process: For each (EV, SP), increment count by 1 for\n    //                            the string bucket if this string is logged\n    //                            at least once over the local aggregation period\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d99b5175b8c7e01e13aecb4438cb98eeaf48e5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23f0dc7_468dea19",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-10-10T23:55:03Z",
+      "side": 1,
+      "message": "nit: associated",
+      "range": {
+        "startLine": 132,
+        "startChar": 37,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5eea7083_3705bd1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/registry/report_definition.proto",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "    //                               associated event \"is accepted\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d99b5175b8c7e01e13aecb4438cb98eeaf48e5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
