@@ -64,17 +64,19 @@ message ReportDefinition {
 
     REPORT_TYPE_UNSET = 0;
 
-    // For each system_profile SP and each event_vector EV, produces the total
-    // count of all occurrences on all devices in the fleet with system profile
-    // SP of the event associated with EV over the course of the report day.
+    // For each event_vector EV, produces the total count of occurrences of
+    // this event across the fleet on the report day, grouped by system_profile
+    // SP.
     // For example, a report of this type might give the total number of times
-    // a medium, red widget was used across the fleet yesterday.
+    // a medium-red(EV) widget was used across the fleet yesterday.
     //
     // Input metric types: OCCURRENCE
     //
-    // Local aggregation: COUNT
-    // Local aggregation period: 1 hour
-    // Global aggregation: OCCURRENCE_COUNTS
+    // Local aggregation: Sum the counts over the local aggregation period
+    // Local aggregation period:
+    //   - Fuchsia reports: 1 hour
+    //   - Android reports: 1 day
+    // Global aggregation: Sum the counts for each (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: OccurrenceCountReportRow
@@ -84,25 +86,30 @@ message ReportDefinition {
     //    none
     FLEETWIDE_OCCURRENCE_COUNTS = 11;
 
-    // For each system_profile SP and each event_vector EV, produces the count
-    // of the number of unique devices with system profile SP for which EV
-    // “is accepted” during the aggregation period, which must be DAYS_1,
-    // DAYS_7, DAYS_28 or DAYS_30.
+    // For each event_vector EV, produces the number of unique devices with
+    // the same system_profile SP that the logged event “is accepted” during
+    // the aggregation period, which must be DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
     //
-    // There are different versions of what “is accepted” means depending on
-    // which local aggregation procedure is specified:
+    // There are different versions of what an event “is accepted” means
+    // depending on which local aggregation procedure is specified:
     //
-    // AT_LEAST_ONCE. In this case EV is accepted if EV was logged at least once
-    // during the aggregation period. For example, a report of this type might
-    // give the total number of devices with system profile SP on which a
-    // medium, red widget was used at least once in the seven-day period
+    // AT_LEAST_ONCE: In this case event is accepted if it was logged at least
+    // once during the aggregation period. For example, a report of this type
+    // might give the total number of devices with the same SP on which a 
+    // medium-red(EV) widget was used at least once over the seven-day period
     // ending yesterday.
     //
-    // SELECT_FIRST, SELECT_MOST_COMMON. In this case EV is accepted if the
-    // category selection procedure selected EV. For example, a report of this
-    // type using SELECT_MOST_COMMON might give the total number of devices
-    // with system profile SP on which most of the widgets used during the
-    // seven-day period ending yesterday were medium-red.
+    // SELECT_FIRST: In this case event is accepted if it was the first logged
+    // event during the aggregation period. For example, a report of this type
+    // might give the total number of devices with the same SP on which the
+    // first widget used during the seven-day period ending yesterday were
+    // medium-red(EV).
+    //
+    // SELECT_MOST_COMMON: In this case event is accepted if the it was the most
+    // frequently logged event during the aggregation period. For example, a
+    // report of this type might give the total number of devices with the same
+    // SP on which most of the widgets used during the seven-day period ending
+    // yesterday were medium-red(EV).
     //
     // NOTE: Using a local aggregation procedure of AT_LEAST_ONCE or
     // SELECT_FIRST, in combination with setting expedited_sending, results in
@@ -114,7 +121,7 @@ message ReportDefinition {
     //
     // Local aggregation: AT_LEAST_ONCE, SELECT_FIRST, or SELECT_MOST_COMMON
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: OCCURRENCE_COUNTS
+    // Global aggregation: Sum the counts for each (EV, SP) on the report day
     //
     // Output report row type: OccurrenceCountReportRow
     // (See report_row.proto)
@@ -122,38 +129,41 @@ message ReportDefinition {
     // ReportDefinition fields particular to this type:
     //   - local_aggregation_procedure
     //   - local_aggregation_period
-    //   - expedited_sending
-    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
+    //   - expedited_sending (optional)
+    //   - system_profile_selection (SELECT_FIRST and SELECT_LAST will maintain
     //     uniqueness, REPORT_ALL may be useful in some cases)
     UNIQUE_DEVICE_COUNTS = 12;
 
-    // For each system_profile SP and each event_vector EV, produces an
-    // int-range histogram such that in each int range bucket it gives the
-    // number of unique devices with system_profile SP for which an integer
-    // value, aggregated locally on device over the aggregation period,
-    // associated with EV, falls into the bucket.
+    // For each event_vector EV, produces an int-range histogram such that in
+    // each int range bucket it gives the number of unique devices with the
+    // same system_profile SP for which an integer value, aggregated locally
+    // on device over the aggregation period, associated with the event, falls
+    // into the bucket.
     //
-    // There are two versions of this depending on the metric type:
+    // There are two versions of this report depending on the metric type:
     //
     // With metrics of type OCCURRENCE the integer values are occurrence counts.
-    // For example, for the integer bucket 10-100, a report of this type might
-    // give the number of devices with system profile SP on which a medium,
-    // red widget was used between 10 and 100 times in the seven-day period
-    // ending yesterday.
+    // For example, for the integer bucket [10, 100), a report of this type might
+    // give the number of devices with the same SP on which a medium-red(EV)
+    // widget was used between 10 and 100 times over the seven-day period ending
+    // yesterday.
     //
     // With metrics of type INTEGER the integer values are computed statistics.
-    // For example, for the integer bucket 10-100, a report of this type that
-    // specifies the MINIMUM local aggregation procedure might give the number
-    // of devices with system profile SP on which the minimum temperature of a
-    // medium red widget over the seven-day period ending yesterday was between
-    // 10 and 100 degrees.
+    // For example, for the integer bucket [10, 100), a report of this type that
+    // specifies the MIN_PROCEDURE local aggregation procedure might give the
+    // number of devices with the same SP on which the minimum temperature of a
+    // medium-red(EV) widget over the seven-day period ending yesterday was
+    // between 10 and 100 degrees.
     //
     // Input metric types: OCCURRENCE or INTEGER
     //
-    // Local aggregation: COUNT_AS_INTEGER (used with OCCURRENCE metrics) or
-    //                    NUMERIC_STAT (used with INTEGER metrics)
+    // Local aggregation:
+    //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
+    //                      MEDIAN or PERCENTILE_N
+    //   - OCCURRENCE metrics: Sum the counts over the local aggregation period
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: INTEGER_HISTOGRAMS
+    // Global aggregation: Sum the counts in each int-range bucket for each
+    //                     (EV, SP) on the report day
     //
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
@@ -168,38 +178,40 @@ message ReportDefinition {
     //     uniqueness, REPORT_ALL may be useful in some cases)
     UNIQUE_DEVICE_HISTOGRAMS = 13;
 
-    // For each system_profile SP and each event_vector EV, produces an
-    // int-range histogram such that in each int range bucket it gives the
-    // number of values, associated with EV, from devices
-    // with system_profile SP, that fall into the bucket, where each device
-    // computes one such value per hour.
+    // For each event_vector EV, produces an int-range histogram such that in
+    // each int range bucket it gives the number of integer values, aggregated
+    // locally on device over an hour, associated with the event, falls into
+    // the bucket, grouped by system_profile SP.
     //
     // Computationally this report type is identical to
-    // UNQIQUE_DEVICE_HISTOGRAMS except that the local aggregation period
+    // UNIQUE_DEVICE_HISTOGRAMS except that the local aggregation period
     // used is one hour and so the counts in each buckets are not interpreted
-    // as a number of unique devices.
+    // as a number of unique devices, but a number of local aggregated values.
+    // (24 such values per device per day).
     //
-    // There are two versions of this depending on the metric type:
+    // There are two versions of this report depending on the metric type:
     //
     // With metrics of type OCCURRENCE the integer values are occurrence counts.
-    // For example, for the integer bucket 10-100, a report of this type might
-    // give the number of times that the hourly count of medium red widgets
-    // used was between 10 and 100 over devices with system profile SP,
-    // yesterday.
+    // For example, for the integer bucket [10, 100), a report of this type might
+    // give the number of times that the hourly count of medium-red(EV) widgets
+    // used was between 10 and 100 across the fleet yesterday.
     //
     // With metrics of type INTEGER the integer values are computed statistics.
-    // For example, for the integer bucket 10-100, a report of this that
-    // specifies the MINIMUM local aggregation procedure might give the number
-    // of times that the minimum temperature over an hour of all medium red
-    // widgets used was between 10 and 100 degrees over all devices with
-    // system profile SP, yesterday.
+    // For example, for the integer bucket [10, 100), a report of this that
+    // specifies the MIN_PROCEDURE local aggregation procedure might give the
+    // number of times that the minimum temperature over an hour of all
+    // medium-red(EV) widgets used was between 10 and 100 degrees across the
+    // fleet yesterday.
     //
     // Input metric types: OCCURRENCE or INTEGER
     //
-    // Local aggregation: COUNT_AS_INTEGER (used with OCCURRENCE metrics) or
-    //                    NUMERIC_STAT (used with INTEGER metrics)
-    // Local aggregation period: one hour
-    // Global aggregation: INTEGER_HISTOGRAMS
+    // Local aggregation:
+    //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
+    //                      MEDIAN or PERCENTILE_N
+    //   - OCCURRENCE metrics: Sum the counts over the local aggregation period
+    // Local aggregation period: 1 hour
+    // Global aggregation: Sum the counts in each int-range bucket for each
+    //                     (EV, SP) on the report day
     //
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
@@ -213,24 +225,29 @@ message ReportDefinition {
     //     uniqueness, REPORT_ALL may be useful in some cases)
     HOURLY_VALUE_HISTOGRAMS = 14;
 
-    // For each system_profile SP and each event_vector EV, produces an
-    // int-range histogram such that in each int range bucket it gives the
-    // number of integer measurements, associated with EV, logged on devices
-    // with system_profile SP, that fall into the bucket. Here we are counting
-    // each value logged by the instrumented code individually and so the rate
-    // at which values are being recorded is arbitrary and varies from device
-    // to device. For example, for the integer bucket 10-100, a report of this
-    // type might give the number of times that a medium red widget's
+    // For each event_vector EV, produces an int-range histogram such that in
+    // each int range bucket it gives the number of integer measurements,
+    // associated with the event, logged on devices with the same system_profile
+    // SP, that fall into the bucket. 
+    // Here we are counting each value logged by the instrumented code individually
+    // and so the rate at which values are being recorded is arbitrary and varies
+    // from device to device. 
+    // For example, for the integer bucket [10, 100), a report of this
+    // type might give the number of times that a medium-red(EV) widget's
     // temperature was measured as being between 10 and 100 degrees over all
-    // devices with system profile SP, yesterday. The rate at which these
+    // devices with the same SP, yesterday. The rate at which these
     // widget temperature measurements are taken is arbitrary and may vary
     // from device to device.
     //
     // Input metric types: INTEGER or INTEGER_HISTOGRAM
     //
-    // Local aggregation: INTEGER_HISTOGRAM
-    // Local aggregation period: one hour
-    // Global aggregation: INTEGER_HISTOGRAMS
+    // Local aggregation: Sum the counts in each int-range bucket for each
+    //                     (EV, SP) over the local aggregation period
+    // Local aggregation period:
+    //   - Fuchsia reports: 1 hour
+    //   - Android reports: 1 day
+    // Global aggregation: Sum the counts in each int-range bucket for each
+    //                     (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: IntegerHistogramReportRow
@@ -240,21 +257,25 @@ message ReportDefinition {
     //   - int_buckets (Only with metric_type = INTEGER)
     FLEETWIDE_HISTOGRAMS = 15;
 
-    // For each system_profile SP and each event_vector EV, produces the sum
-    // and count of many integer measurements associated with EV, logged on
-    // devices with system_profile SP. Here we are counting each value logged
-    // by the instrumented code individually and so the rate at which values are
-    // being recorded is arbitrary and varies from device to device. This allows
-    // us to  produce a fleetwide mean. For example, a report of this type might
-    // give the mean of all temperature measurements of medium-red widgets
-    // yesterday, across all devices with system profile SP, regardless of how
-    // many temperature measurements were taken on each device individually.
+    // For each event_vector EV, produces the sum and count of many integer
+    // measurements associated with event, logged on devices with the same
+    // system_profile SP.
+    // Here we are counting each value logged by the instrumented code
+    // individually and so the rate at which values are being recorded is
+    // arbitrary and varies from device to device. This allows us to produce
+    // a fleetwide mean.
+    // For example, a report of this type might give the mean of all temperature
+    // measurements of a medium-red(EV) widget across all devices with the same
+    // SP, yesterday. Regardless of how many temperature measurements were
+    // taken on each device individually.
     //
     // Input metric types: INTEGER
     //
-    // Local aggregation: SUM_AND_COUNT
-    // Local aggregation period: one hour
-    // Global aggregation: SUM_AND_COUNTS
+    // Local aggregation: Accumulate the sum and count for each (EV, SP) over
+    //                    the local aggregation period
+    // Local aggregation period: 1 hour
+    // Global aggregation: Accumulate the sum and count for each (EV, SP) on
+    //                     the report day
     // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: SumAndCountReportRow
@@ -264,31 +285,34 @@ message ReportDefinition {
     //   none
     FLEETWIDE_MEANS = 16;
 
-    // For each system_profile SP and each event_vector EV, produces several
-    // numeric statistics (e.g. 95%-ile) over a set of integers associated
-    // with EV, collected from all devices with system_profile SP. Each unique
-    // device contributes a single value and so the distribution of the values
-    // may be thought of as a distribution of unique devices.
+    // For each event_vector EV, produces several numeric statistics
+    // (e.g. 95%-ile) over a set of integers associated with the event,
+    // collected from all devices with the same system_profile SP.
+    // Each unique device contributes a single value and so the distribution
+    // of the values may be thought of as a distribution of unique devices.
     //
-    // There are different versions of this depending on the metric type:
+    // There are different versions of this report depending on the metric type:
     //
-    // With metrics of type OCCURRENCE the integer values are occurrence counts
-    // over the course of the aggregation period. For example a report of this
-    // type might give the 95%-ile of the counts of medium-red widgets used by
-    // each device over the 7-day period ending yesterday.
+    // With metrics of type OCCURRENCE the integer values are occurrence counts.
+    // For example a report of this type might give the 95%-ile of the counts
+    // of a medium-red widget used by all devices with the same SP over the 7-day
+    // period ending yesterday.
     //
     // With metrics of type INTEGER the integer values are computed statistics.
-    // For example, a report of this type that specifies the MINIMUM local
+    // For example, a report of this type that specifies the MIN_PROCEDURE local
     // aggregation procedure might give the 95%-ile of the minimum temperature
-    // over the 7-day period ending yesterday of all medium-red widgets over
-    // all devices with system profile SP.
+    // of the medium-red widget from all devices with the same SP, over the 7-day
+    // period ending yesterday
     //
     // Input metric types: OCCURRENCE or INTEGER
     //
-    // Local aggregation: COUNT_AS_INTEGER (used with OCCURRENCE metrics) or
-    //                    NUMERIC_STAT (used with INTEGER metrics)
+    // Local aggregation: 
+    //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
+    //                      MEDIAN or PERCENTILE_N
+    //   - OCCURRENCE metrics: Sum the counts within the local aggregation period
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: NUMERIC_STATS
+    // Global aggregation: Produce several numeric statistics from uploaded values
+    //                     for each (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: NumericStatsReportRow
@@ -299,11 +323,11 @@ message ReportDefinition {
     //   - local_aggregation_period
     UNIQUE_DEVICE_NUMERIC_STATS = 17;
 
-    // For each system_profile SP and each event_vector EV, produces several
-    // numeric statistics (e.g. 95%-ile) over a set of integers associated
-    // with EV, collected from all devices with system_profile SP. Each unique
-    // device contributes a value every hour and so the distribution of the
-    // values may NOT be thought of as a distribution of unique devices.
+    // For each event_vector EV, produces several numeric statistics
+    // (e.g. 95%-ile) over a set of integers associated with the event,
+    // collected from all devices with the same system_profile SP.
+    // Each unique device contributes a value every hour and so the distribution
+    // of the values may NOT be thought of as a distribution of unique devices.
     //
     // Computationally this report type is identical to
     // UNIQUE_DEVICE_NUMERIC_STATS except that the local aggregation period
