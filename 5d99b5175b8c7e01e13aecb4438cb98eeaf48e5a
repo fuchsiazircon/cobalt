@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60628137_a3af30cb",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2025-10-13T23:29:47Z",
+      "side": 1,
+      "message": "I think it makes the most sense to include both the english description and the ENUM value. This allows people to lookup more information while giving the basics inline.",
+      "parentUuid": "27a43eb5_1d291e81",
+      "revId": "5d99b5175b8c7e01e13aecb4438cb98eeaf48e5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a23f0dc7_468dea19",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 9
