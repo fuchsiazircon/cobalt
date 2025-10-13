@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aa3da64_87d22979",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2025-10-13T22:09:50Z",
+      "side": 1,
+      "message": "Ah, yea, SGTM. I didn\u0027t realize that the field sometimes doesn\u0027t need to be set, specifying when its optional/not needed would be helpful, as I\u0027d think customers would often try to set any field that was explicitly mentioned in the documentation",
+      "parentUuid": "27a43eb5_1d291e81",
+      "revId": "5d99b5175b8c7e01e13aecb4438cb98eeaf48e5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a23f0dc7_468dea19",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 9
