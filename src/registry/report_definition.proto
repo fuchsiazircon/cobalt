@@ -79,6 +79,8 @@ message ReportDefinition {
     // Global aggregation: Sum the counts for each (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: OccurrenceCountReportRow
     // (See report_row.proto)
     //
@@ -119,6 +121,8 @@ message ReportDefinition {
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
     // Global aggregation: Sum the counts for each (EV, SP) on the report day
     //
+    // Device sent observation type: IntegerObservation with value of 1 if the
+    //                               associated event "is accepted"
     // Output report row type: OccurrenceCountReportRow
     // (See report_row.proto)
     //
@@ -162,6 +166,8 @@ message ReportDefinition {
     // Global aggregation: Sum the counts in each int-range bucket for each
     //                     (EV, SP) on the report day
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
     //
@@ -212,6 +218,8 @@ message ReportDefinition {
     // Global aggregation: Sum the counts in each int-range bucket for each
     //                     (EV, SP) on the report day
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
     //
@@ -251,6 +259,8 @@ message ReportDefinition {
     //                     (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
+    // Device sent observation type: IndexHistogramObservation
+    // (See observation.proto)
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
     //
@@ -281,6 +291,8 @@ message ReportDefinition {
     //                     the report day
     // System Profile Selection Policy: REPORT_ALL
     //
+    // Device sent observation type: SumAndCountObservation
+    // (See observation.proto)
     // Output report row type: SumAndCountReportRow
     // (See report_row.proto)
     //
@@ -321,6 +333,8 @@ message ReportDefinition {
     //                     for each (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: NumericStatsReportRow
     // (See report_row.proto)
     //
@@ -365,6 +379,8 @@ message ReportDefinition {
     //                     for each (EV, SP) on the report day
     // System Profile Selection Policy: REPORT_ALL
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: NumericStatsReportRow
     // (See report_row.proto)
     //
@@ -388,6 +404,8 @@ message ReportDefinition {
     //                     (EV, SP) on the repot day
     // System Profile Selection Policy: REPORT_ALL
     //
+    // Device sent observation type: StringHistogramObservation
+    // (See observation.proto)
     // Output report row type: StringCountReportRow
     // (See report_row.proto)
     //
@@ -417,6 +435,8 @@ message ReportDefinition {
     // Global aggregation: Sum the counts for each candidate string for each
     //                     (EV, SP) on the report day
     //
+    // Device sent observation type: StringHistogramObservation
+    // (See observation.proto)
     // Output report row type: StringCountReportRow
     // (See report_row.proto)
     //
