@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c474d48d_31e3883c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-14T01:06:04Z",
+      "side": 1,
+      "message": "Thanks for getting this started! A suggestion: consider splitting documentation updates based on what\u0027s being updated, e.g. a change for descriptions, a change for Observation types, a change for report rows. There\u0027s a lot in this CL and making one focused on each type will let us ensure we\u0027re focused on each type of change and consistent across all enum values",
+      "revId": "8322dd4112df1bd7ca6b09cc3bf9fdec8c2411fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452d7d34_1426116c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-14T01:06:04Z",
+      "side": 1,
+      "message": "Keep as \"medium, red\" -- the \"(EV)\" part is hard to understand\n\nHere and everywhere else",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "8322dd4112df1bd7ca6b09cc3bf9fdec8c2411fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7327ab6f_67117955",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-14T01:06:04Z",
+      "side": 1,
+      "message": "Let\u0027s not incorporate the platform specific details in the registry YAML definition. Differences can be clarified in internal documentation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "8322dd4112df1bd7ca6b09cc3bf9fdec8c2411fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f22c242_14262d14",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 10

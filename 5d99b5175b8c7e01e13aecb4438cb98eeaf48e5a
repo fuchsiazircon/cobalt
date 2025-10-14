@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bee1e01_62ca6584",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-14T01:06:04Z",
+      "side": 1,
+      "message": "The crux of the issue is what to do when an enum doesn\u0027t exist. For example, most procedures can be looked up in the proto but COUNT_AS_INTEGER and OCCURRENCE_COUNTS can\u0027t because they\u0027re implicit.\n\nI don\u0027t think we should refer to values that aren\u0027t real because it\u0027s more confusing IMO. Maybe we state the procedure is \"implicit\" and describe it in English?",
+      "parentUuid": "60628137_a3af30cb",
+      "revId": "5d99b5175b8c7e01e13aecb4438cb98eeaf48e5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a23f0dc7_468dea19",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 9
