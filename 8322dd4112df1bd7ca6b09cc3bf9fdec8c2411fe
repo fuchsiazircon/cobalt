@@ -18,6 +18,23 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc562d28_f9e3bd0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-14T16:34:53Z",
+      "side": 1,
+      "message": "As Alex P. suggested, I will separate this cl into multiple smaller cls, each dedicate to a field/section change",
+      "revId": "8322dd4112df1bd7ca6b09cc3bf9fdec8c2411fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452d7d34_1426116c",
