@@ -71,14 +71,17 @@ message ReportDefinition {
     //
     // Input metric types: OCCURRENCE
     //
-    // Local aggregation: DO NOT SET. Default to sum the counts for each (EV, SP)
-    //                    over the local aggregation period
+    // Local aggregation: DO NOT SET. Defaults to summing the counts for each event
+    //                    over the local aggregation period per system profile
     // Local aggregation period:
-    //   - Fuchsia reports: DO NOT SET. Default to 1 hour
-    //   - Android reports: DO NOT SET. Default to 1 day
-    // Global aggregation: Sum the counts for each (EV, SP) on the report day
-    // System Profile Selection Policy: REPORT_ALL
+    //   - Fuchsia reports: DO NOT SET. Defaults to 1 hour
+    //   - Android reports: DO NOT SET. Defaults to 1 day
+    // Global aggregation: Sums the counts for each event on the report day per
+    //                     system profile
+    // System Profile Selection Policy: Not required. Defaults to REPORT_ALL
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: OccurrenceCountReportRow
     // (See report_row.proto)
     //
@@ -117,8 +120,14 @@ message ReportDefinition {
     //
     // Local aggregation: AT_LEAST_ONCE, SELECT_FIRST, or SELECT_MOST_COMMON
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: Sum the counts for each (EV, SP) on the report day
+    // Global aggregation: Sums the counts for each event on the report day per
+    //                     system profile
+    // System Profile Selection Policy: SELECT_FIRST and SELECT LAST will maintain
+    //                                  uniqueness, REPORT_ALL may be useful in
+    //                                  some cases
     //
+    // Device sent observation type: IntegerObservation with value of 1 if the
+    //                               associated event "is accepted"
     // Output report row type: OccurrenceCountReportRow
     // (See report_row.proto)
     //
@@ -126,8 +135,7 @@ message ReportDefinition {
     //   - local_aggregation_procedure
     //   - local_aggregation_period
     //   - expedited_sending
-    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
-    //     uniqueness, REPORT_ALL may be useful in some cases)
+    //   - system_profile_selection
     UNIQUE_DEVICE_COUNTS = 12;
 
     // For each event, produces an int-range histogram where each bucket
@@ -156,12 +164,18 @@ message ReportDefinition {
     // Local aggregation:
     //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
     //                      MEDIAN or PERCENTILE_N
-    //   - OCCURRENCE metrics: DO NOT SET. Default to sum the counts for each
-    //                         (EV, SP) over the local aggregation period
+    //   - OCCURRENCE metrics: DO NOT SET. Defaults to summing the counts for each
+    //                         event over the local aggregation period per
+    //                         system profile
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: Sum the counts in each int-range bucket for each
-    //                     (EV, SP) on the report day
+    // Global aggregation: Sums the counts in each int-range bucket for each
+    //                     event on the report day per system profile
+    // System Profile Selection Policy: SELECT_FIRST and SELECT LAST will maintain
+    //                                  uniqueness, REPORT_ALL may be useful in
+    //                                  some cases
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
     //
@@ -171,8 +185,7 @@ message ReportDefinition {
     //   - int_buckets (this is used only on the server for reports without
     //     added privacy, but is used on the client for reports with added
     //     privacy)
-    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
-    //     uniqueness, REPORT_ALL may be useful in some cases)
+    //   - system_profile_selection
     UNIQUE_DEVICE_HISTOGRAMS = 13;
 
     // For each event, produces an int-range histogram where each bucket
@@ -206,12 +219,17 @@ message ReportDefinition {
     // Local aggregation:
     //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
     //                      MEDIAN or PERCENTILE_N
-    //   - OCCURRENCE metrics: DO NOT SET. Default to sum the counts for each
-    //                         (EV, SP) over the local aggregation period
-    // Local aggregation period: DO NOT SET. Default to 1 hour
-    // Global aggregation: Sum the counts in each int-range bucket for each
-    //                     (EV, SP) on the report day
+    //   - OCCURRENCE metrics: DO NOT SET. Defaults to summing the counts for each event
+    //                         over the local aggregation period per system profile
+    // Local aggregation period: DO NOT SET. Defaults to 1 hour
+    // Global aggregation: Sums the counts in each int-range bucket for each event
+    //                     on the report day per system profile
+    // System Profile Selection Policy: SELECT_FIRST and SELECT LAST will maintain
+    //                                  uniqueness, REPORT_ALL may be useful in
+    //                                  some cases
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
     //
@@ -220,8 +238,7 @@ message ReportDefinition {
     //   - int_buckets (this is used only on the server for reports without
     //     added privacy, but is used on the client for reports with added
     //     privacy)
-    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
-    //     uniqueness, REPORT_ALL may be useful in some cases)
+    //   - system_profile_selection
     HOURLY_VALUE_HISTOGRAMS = 14;
 
     // For each event, produces an int-range histogram where each bucket counts
@@ -242,15 +259,18 @@ message ReportDefinition {
     //
     // Input metric types: INTEGER or INTEGER_HISTOGRAM
     //
-    // Local aggregation: DO NOT SET. Default to sum the counts in each int-range
-    //                    bucket for each (EV, SP) over the local aggregation period
+    // Local aggregation: DO NOT SET. Defaults to summing the counts in each int-range
+    //                    bucket for each event over the local aggregation period per
+    //                    system profile
     // Local aggregation period:
-    //   - Fuchsia reports: DO NOT SET. Default to 1 hour
-    //   - Android reports: DO NOT SET. Default to 1 day
-    // Global aggregation: Sum the counts in each int-range bucket for each
-    //                     (EV, SP) on the report day
-    // System Profile Selection Policy: REPORT_ALL
+    //   - Fuchsia reports: DO NOT SET. Defaults to 1 hour
+    //   - Android reports: DO NOT SET. Defaults to 1 day
+    // Global aggregation: Sums the counts in each int-range bucket for each event on
+    //                     the report day per system profile
+    // System Profile Selection Policy: Not required. Defaults to REPORT_ALL
     //
+    // Device sent observation type: IndexHistogramObservation
+    // (See observation.proto)
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
     //
@@ -274,13 +294,16 @@ message ReportDefinition {
     //
     // Input metric types: INTEGER
     //
-    // Local aggregation: DO NOT SET. Default to accumulating the sum and count
-    //                    for each (EV, SP) over the local aggregation period
-    // Local aggregation period: DO NOT SET. Default to 1 hour
-    // Global aggregation: Accumulate the sum and count for each (EV, SP) on
-    //                     the report day
-    // System Profile Selection Policy: REPORT_ALL
+    // Local aggregation: DO NOT SET. Defaults to accumulating the sum and count for
+    //                    each event over the local aggregation period per system
+    //                    profile
+    // Local aggregation period: DO NOT SET. Defaults to 1 hour
+    // Global aggregation: Accumulates the sum and count for each event on the report
+    //                     day per system profile
+    // System Profile Selection Policy: Not required. Defaults to REPORT_ALL
     //
+    // Device sent observation type: SumAndCountObservation
+    // (See observation.proto)
     // Output report row type: SumAndCountReportRow
     // (See report_row.proto)
     //
@@ -314,13 +337,16 @@ message ReportDefinition {
     // Local aggregation:
     //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
     //                      MEDIAN or PERCENTILE_N
-    //   - OCCURRENCE metrics: DO NOT SET. Default to summing the counts within
-    //                         the local aggregation period
+    //   - OCCURRENCE metrics: DO NOT SET. Defaults to summing the counts for each
+    //                         event over the local aggregation period per system
+    //                         profile
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: Produce several numeric statistics from uploaded values
-    //                     for each (EV, SP) on the report day
-    // System Profile Selection Policy: REPORT_ALL
+    // Global aggregation: Produces several numeric statistics from uploaded values
+    //                     for each event on the report day per system profile
+    // System Profile Selection Policy: Not required. Defaults to REPORT_ALL
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: NumericStatsReportRow
     // (See report_row.proto)
     //
@@ -358,13 +384,16 @@ message ReportDefinition {
     // Local aggregation:
     //   - INTEGER metrics: SUM_PROCEDURE, MIN_PROCEDURE, MAX_PROCEDURE, MEAN,
     //                      MEDIAN or PERCENTILE_N
-    //   - OCCURRENCE metrics: DO NOT SET. Default to summing the counts within
-    //                         the local aggregation period
-    // Local aggregation period: DO NOT SET. Default to 1 hour
-    // Global aggregation: Produce several numeric statistics from uploaded values
-    //                     for each (EV, SP) on the report day
-    // System Profile Selection Policy: REPORT_ALL
+    //   - OCCURRENCE metrics: DO NOT SET. Defaults to summing the counts for each
+    //                         event over the local aggregation period per system
+    //                         profile
+    // Local aggregation period: DO NOT SET. Defaults to 1 hour
+    // Global aggregation: Produces several numeric statistics from uploaded values
+    //                     for each event on the report day per system profile
+    // System Profile Selection Policy: Not required. Defaults to REPORT_ALL
     //
+    // Device sent observation type: IntegerObservation
+    // (See observation.proto)
     // Output report row type: NumericStatsReportRow
     // (See report_row.proto)
     //
@@ -378,16 +407,19 @@ message ReportDefinition {
     //
     // Input metric types: STRING
     //
-    // Local aggregation: DO NOT SET. Default to summing the counts in each string
-    //                    bucket where the key is the hash of the logged string for
-    //                    each (EV, SP) over the local aggregation period
+    // Local aggregation: DO NOT SET. Defaults to summing the counts in each string
+    //                    bucket (where the key is the hash of the logged string)
+    //                    for each event over the local aggregation period per
+    //                    system profile
     // Local aggregation period:
-    //   - Fuchsia reports: DO NOT SET. Default to 1 hour
-    //   - Android reports: DO NOT SET. Default to 1 day
-    // Global aggregation: Sum the counts for each candidate string for each
-    //                     (EV, SP) on the repot day
-    // System Profile Selection Policy: REPORT_ALL
+    //   - Fuchsia reports: DO NOT SET. Defaults to 1 hour
+    //   - Android reports: DO NOT SET. Defaults to 1 day
+    // Global aggregation: Sums the counts for each candidate string for each event
+    //                     on the report day per system profile
+    // System Profile Selection Policy: Not required. Defaults to REPORT_ALL
     //
+    // Device sent observation type: StringHistogramObservation
+    // (See observation.proto)
     // Output report row type: StringCountReportRow
     // (See report_row.proto)
     //
@@ -396,7 +428,7 @@ message ReportDefinition {
     STRING_COUNTS = 20;
 
     // For each event and candidate string, produces the number of unique devices
-    // with the same system profile SP on which this string was logged, associated
+    // with the same system profile on which this string was logged, associated
     // with this event during the aggregation period ending on the report day,
     // which must be DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
     //
@@ -409,22 +441,26 @@ message ReportDefinition {
     //
     // Input metric types: STRING
     //
-    // Local aggregation procedure: DO NOT SET. For each (EV, SP), increment count
+    // Local aggregation procedure: DO NOT SET. For each event, increments the count
     //                              by 1 for the string bucket if this string is
     //                              logged at least once over the local aggregation
-    //                              period
+    //                              period per system profile
     // Local aggregation period: DAYS_1, DAYS_7, DAYS_28 or DAYS_30.
-    // Global aggregation: Sum the counts for each candidate string for each
-    //                     (EV, SP) on the report day
+    // Global aggregation: Sums the counts for each candidate string for each event
+    //                     on the report day per system profile
+    // System Profile Selection Policy: SELECT_FIRST and SELECT LAST will maintain
+    //                                  uniqueness, REPORT_ALL may be useful in
+    //                                  some cases
     //
+    // Device sent observation type: StringHistogramObservation
+    // (See observation.proto)
     // Output report row type: StringCountReportRow
     // (See report_row.proto)
     //
     // ReportDefinition fields particular to this type:
     //   - local_aggregation_period
     //   - string_buffer_max
-    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
-    //     uniqueness, REPORT_ALL may be useful in some cases)
+    //   - system_profile_selection
     UNIQUE_DEVICE_STRING_COUNTS = 21;
 
     // Experimental. DO NOT USE!
@@ -533,7 +569,7 @@ message ReportDefinition {
   // with the same ObservationMetadata.
   uint32 reporting_threshold = 13;
 
-  // The on-device function used to aggregate logged data over the loca aggregation
+  // The on-device function used to aggregate logged data over the local aggregation
   // period.
   enum LocalAggregationProcedure {
     LOCAL_AGGREGATION_PROCEDURE_UNSET = 0;
@@ -558,7 +594,7 @@ message ReportDefinition {
     SELECT_MOST_COMMON = 9;
   }
 
-  // This field is required for reports of type UNIQUE_DEVICE_COUNTS, and reports
+  // This field is required for reports of type UNIQUE_DEVICE_COUNTS, and for reports
   // of type UNIQUE_DEVICE_HISTOGRAMS, HOURLY_VALUE_HISTOGRAMS,
   // UNIQUE_DEVICE_NUMERIC_STATS, HOURLY_VALUE_NUMERIC_STATS for INTEGER metric.
   // Different report types support different values of this field. See the comments
