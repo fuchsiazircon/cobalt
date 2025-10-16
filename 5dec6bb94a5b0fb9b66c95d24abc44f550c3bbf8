@@ -283,6 +283,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f9dfb3_dca77153",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T16:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a67ecbe_84e8d2ba",
+      "range": {
+        "startLine": 135,
+        "startChar": 75,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf1c8dd_59e969b5",
