@@ -118,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea41ff2_2bf37fc5",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T16:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1773d966_ac14901c",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdecdb2b_e1744a3e",
@@ -141,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4893f419_07e38f34",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T16:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdecdb2b_e1744a3e",
+      "range": {
+        "startLine": 100,
+        "startChar": 56,
+        "endLine": 100,
+        "endChar": 58
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a14b8407_6a9dbd16",
@@ -154,6 +202,30 @@
       "writtenOn": "2025-10-16T00:48:14Z",
       "side": 1,
       "message": "\"only if\" to make it clear not all events are accpted",
+      "range": {
+        "startLine": 106,
+        "startChar": 62,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95f2a3c_bbe7e70e",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T16:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a14b8407_6a9dbd16",
       "range": {
         "startLine": 106,
         "startChar": 62,
