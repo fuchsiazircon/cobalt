@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a4009be_98401ca5",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T19:06:18Z",
+      "side": 1,
+      "message": "Yes I do feel EV and SP confusing to me when I first read the documentations since I don\u0027t have a notion of what is an \"event_vector\" and \"system_profile\". That is also an motivation of change the wording to \"for each event, the report produce a value associate to it, grouped by system_profile of the device\" instead of \"for each SP and EV\" \n\nIntuitively, EV and SP looks like a shorthand/variable that the paragraph may refer in the later part. But the usage is not much, so just use \"event\" and \"system profile\" instead of the variable version should be fine.",
+      "parentUuid": "c8e1634e_b51e99d9",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "cdb795ea357d1ec40366136b6688381a520a78a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f95fdb5_e53ea6b2",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 6
