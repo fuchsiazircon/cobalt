@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a67ecbe_84e8d2ba",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T16:42:48Z",
+      "side": 1,
+      "message": "Looks cleaner. I added some more info about the local aggregation period and the associated event based on your snippet.",
+      "parentUuid": "db7e57d5_1662d869",
+      "range": {
+        "startLine": 135,
+        "startChar": 75,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bf1c8dd_59e969b5",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
@@ -289,6 +313,30 @@
       "writtenOn": "2025-10-16T00:48:14Z",
       "side": 1,
       "message": "@azani@google.com why did we originally refer to rates? It\u0027t not clear to be w/o the original context and I feel like it could be more confusing.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 81
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3513e6_6a5b42c2",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T16:42:48Z",
+      "side": 1,
+      "message": "I guess this paragraph try to differentiate the fleetwide histogram from the unique device and hourly value. For hourly value histogram, the rate of an value is logged is every 1 hour, 24 such values per device per day. But for fleetwide histogram, the value can be logged x times per day, and x can vary from device to device.",
+      "parentUuid": "7f9ba06b_bb262e69",
       "range": {
         "startLine": 225,
         "startChar": 0,
