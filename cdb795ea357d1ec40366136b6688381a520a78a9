@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fe67b64_9307dd5b",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 63134
+      },
+      "writtenOn": "2025-10-16T19:08:17Z",
+      "side": 1,
+      "message": "Yeah, I also tend to slow down when reading those abbreviations.",
+      "parentUuid": "0a4009be_98401ca5",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "cdb795ea357d1ec40366136b6688381a520a78a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f95fdb5_e53ea6b2",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 6
