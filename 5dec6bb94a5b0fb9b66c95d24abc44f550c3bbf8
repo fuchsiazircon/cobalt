@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70a9346d_55f8b247",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T15:53:21Z",
+      "side": 1,
+      "message": "Standing at user perspective, what I want to know from report is \"what is the value associate with the event, e.g. how many times it occurred? what value something returned?\". So event_vector, or \"event\" is the primary key, then system_profile is to make sure the aggregated value are from devices under same setting, which feels secondary to me.\n\nSo I phrase it as \"for each event, here is the value, aggregated from all devices with the same system_profile\".",
+      "parentUuid": "30c9533c_1c67576a",
+      "range": {
+        "startLine": 68,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71bd44d8_e055d673",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
