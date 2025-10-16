@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54d63ccb_c9b09dd3",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T19:11:00Z",
+      "side": 1,
+      "message": "Do you think if we should replace event_vector with just \"event\"? Since event_vector is actually a field name that represents an unique event",
+      "parentUuid": "8fe67b64_9307dd5b",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "cdb795ea357d1ec40366136b6688381a520a78a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f95fdb5_e53ea6b2",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 6
