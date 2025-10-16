@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fcac573_d31fae77",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-16T18:48:08Z",
+      "side": 1,
+      "message": "That\u0027s a correct understanding, it\u0027s more of an opinion thing :-D\n\nI was thinking it\u0027s easier to be consistent with how we word descriptions with this format, but I do like your idea. I\u0027m on board if we can effectively convey the \"grouped by system profile\" part in other descriptions too",
+      "parentUuid": "62e2ddb8_a6b6599b",
+      "range": {
+        "startLine": 68,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71bd44d8_e055d673",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3

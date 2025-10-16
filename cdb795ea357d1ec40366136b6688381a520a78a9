@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e1634e_b51e99d9",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-16T18:48:08Z",
+      "side": 1,
+      "message": "I\u0027ve always found the `EV` and `SP` part hard to follow in the registry comments, but I don\u0027t think we need to change anything in this CL.\n\nAm mainly curious to hear what other folks think",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "cdb795ea357d1ec40366136b6688381a520a78a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f95fdb5_e53ea6b2",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-16T18:48:08Z",
+      "side": 1,
+      "message": "nit: `statistic`",
+      "range": {
+        "startLine": 179,
+        "startChar": 26,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "cdb795ea357d1ec40366136b6688381a520a78a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
