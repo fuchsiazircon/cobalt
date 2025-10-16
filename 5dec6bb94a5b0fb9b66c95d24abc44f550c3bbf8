@@ -96,6 +96,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d877a943_d68f68c8",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T21:16:08Z",
+      "side": 1,
+      "message": "Done, let me know if any of the descriptions looks complicated or confusing.",
+      "parentUuid": "2fcac573_d31fae77",
+      "range": {
+        "startLine": 68,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71bd44d8_e055d673",
@@ -368,6 +392,24 @@
       "writtenOn": "2025-10-16T00:48:14Z",
       "side": 1,
       "message": "I think we can use similar wording to the above (once we land on something)",
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4c62ec_153b0960",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-16T21:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bf1c8dd_59e969b5",
       "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
