@@ -34,6 +34,24 @@
       "parentUuid": "ffcfb085_3aabb3aa",
       "revId": "c3f0fcafef807f2e1f893b08fa42f82eb299c06c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd53fba_ab166fc2",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-21T20:16:50Z",
+      "side": 1,
+      "message": "I think it worth to mention the word \"skews\" since the data can be \"skewed\" because we can\u0027t tell if one or more devices reporting more values.\n\nHow about\n\"It\u0027s impossible to later determine if the dataset has been skewed by one or more devices reporting at a higher frequency because the shuffler breaks links between values uploaded by the same device.\"?",
+      "parentUuid": "1b285a02_d8a0b769",
+      "revId": "c3f0fcafef807f2e1f893b08fa42f82eb299c06c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
