@@ -16,6 +16,24 @@
       "message": "Let\u0027s add in something like Steven and Alex pointed out about not knowing if a single device contributed many values, like \n\n\"Note, it\u0027s not possible to learn if a single device contributed many values because the shuffler breaks links between values uploaded by the same device\"\n\nHere and everywhere else",
       "revId": "c3f0fcafef807f2e1f893b08fa42f82eb299c06c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b285a02_d8a0b769",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-21T20:05:45Z",
+      "side": 1,
+      "message": "For \"everywhere else\", that refers to FLEETWIDE_HISTOGRAMS only?",
+      "parentUuid": "ffcfb085_3aabb3aa",
+      "revId": "c3f0fcafef807f2e1f893b08fa42f82eb299c06c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
