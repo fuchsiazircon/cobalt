@@ -461,6 +461,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458a96c7_46d177c5",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-21T15:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3513e6_6a5b42c2",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 81
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8f120f_efd5c0b6",
@@ -474,6 +498,30 @@
       "writtenOn": "2025-10-16T00:48:14Z",
       "side": 1,
       "message": "Same comment on the rate as above",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 51
+      },
+      "revId": "5dec6bb94a5b0fb9b66c95d24abc44f550c3bbf8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fde92c_2c5fb49f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-10-21T15:33:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "eb8f120f_efd5c0b6",
       "range": {
         "startLine": 251,
         "startChar": 0,
