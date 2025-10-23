@@ -52,6 +52,24 @@
       "parentUuid": "1b285a02_d8a0b769",
       "revId": "c3f0fcafef807f2e1f893b08fa42f82eb299c06c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30afc1d7_ff1794c4",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-10-23T21:58:35Z",
+      "side": 1,
+      "message": "\u003e For \"everywhere else\", that refers to FLEETWIDE_HISTOGRAMS only?\n\nYeah, anywhere else we use rate (only there 😊)\n\nAnd that wording SGTM",
+      "parentUuid": "9bd53fba_ab166fc2",
+      "revId": "c3f0fcafef807f2e1f893b08fa42f82eb299c06c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
