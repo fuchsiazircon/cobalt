@@ -141,17 +141,14 @@ func TestMakeJSONMetric(t *testing.T) {
 
 	emptyReports := []jsonReport{jsonReport{}, jsonReport{}}
 	want := jsonMetric{
-		Name:                name,
-		Id:                  id,
-		MetricType:          "OCCURRENCE",
-		ExpirationDate:      expirationDate,
-		Dimensions:          []string{"test_dimension"},
-		MaxEventCode:        []uint32{3},
-		Semantics:           []string{"CPU", "DATA_SIZE"},
-		Units:               "NANOSECONDS",
-		UnitsOther:          metricUnitOther,
-		StringCandidateFile: candidateFile,
-		Reports:             emptyReports,
+		Name:           name,
+		Id:             id,
+		MetricType:     "OCCURRENCE",
+		ExpirationDate: "2019/11/05",
+		Dimensions:     []string{"test_dimension"},
+		MaxEventCode:   []uint32{uint32(3)},
+		Semantics:      []string{"CPU", "DATA_SIZE"},
+		Reports:        emptyReports,
 	}
 
 	got := jo.makeJSONMetric(&m)
@@ -174,7 +171,6 @@ func TestMakeJSONMetricEmptyMetadata(t *testing.T) {
 	want := jsonMetric{
 		Name:       name,
 		MetricType: "UNSET",
-		Units:      "METRIC_UNITS_OTHER",
 		Reports:    emptyReports,
 	}
 
