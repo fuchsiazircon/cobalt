@@ -35,13 +35,13 @@ type jsonMetric struct {
 	Name                string       `json:"name"`
 	Id                  uint32       `json:"id"`
 	MetricType          string       `json:"metric_type"`
-	ExpirationDate      string       `json:"expiration_date"`
-	Dimensions          []string     `json:"dimensions"`
-	MaxEventCode        []uint32     `json:"max_event_code"`
-	Semantics           []string     `json:"metric_semantics"`
-	Units               string       `json:"metric_units"`
-	UnitsOther          string       `json:"metric_units_other"`
-	StringCandidateFile string       `json:"string_candidate_file"`
+	ExpirationDate      string       `json:"expiration_date,omitempty"`
+	Dimensions          []string     `json:"dimensions,omitempty"`
+	MaxEventCode        []uint32     `json:"max_event_code,omitempty"`
+	Semantics           []string     `json:"metric_semantics,omitempty"`
+	Units               string       `json:"metric_units,omitempty"`
+	UnitsOther          string       `json:"metric_units_other,omitempty"`
+	StringCandidateFile string       `json:"string_candidate_file,omitempty"`
 	Reports             []jsonReport `json:"reports"`
 }
 
@@ -50,14 +50,14 @@ type jsonReport struct {
 	Id                                   uint32   `json:"id"`
 	ReportType                           string   `json:"report_type"`
 	ReportTypeId                         int32    `json:"report_type_id"`
-	PrivacyMechanism                     string   `json:"privacy_mechanism"`
-	EventVectorBufferMax                 uint64   `json:"event_vector_buffer_max"`
-	StringBufferMax                      uint32   `json:"string_buffer_max"`
-	SystemProfileField                   []string `json:"system_profile_field"`
-	LocalAggregationPeriod               int32    `json:"local_aggregation_period"`
-	LocalAggregationProcedure            string   `json:"local_aggregation_procedure"`
-	LocalAggregationProcedurePercentileN uint32   `json:"local_aggregation_procedure_percentile_n"`
-	ExperimentId                         []int64  `json:"experiment_id"`
+	PrivacyMechanism                     string   `json:"privacy_mechanism,omitempty"`
+	EventVectorBufferMax                 uint64   `json:"event_vector_buffer_max,omitempty"`
+	StringBufferMax                      uint32   `json:"string_buffer_max,omitempty"`
+	SystemProfileField                   []string `json:"system_profile_field,omitempty"`
+	LocalAggregationPeriod               int32    `json:"local_aggregation_period,omitempty"`
+	LocalAggregationProcedure            string   `json:"local_aggregation_procedure,omitempty"`
+	LocalAggregationProcedurePercentileN uint32   `json:"local_aggregation_procedure_percentile_n,omitempty"`
+	ExperimentId                         []int64  `json:"experiment_id,omitempty"`
 }
 
 // Generates a list of evenly distributed integer values
@@ -124,19 +124,39 @@ func (jo *jsonOutputter) makeJSONMetric(metric *config.MetricDefinition) jsonMet
 		semantics = append(semantics, s.String())
 	}
 
-	return jsonMetric{
-		Name:                metric.GetMetricName(),
-		Id:                  metric.GetId(),
-		MetricType:          metric.GetMetricType().String(),
-		ExpirationDate:      expirationDate,
-		Dimensions:          dimensions,
-		MaxEventCode:        maxEventCodes,
-		Semantics:           semantics,
-		Units:               metric.GetMetricUnits().String(),
-		UnitsOther:          metric.GetMetricUnitsOther(),
-		StringCandidateFile: metric.GetStringCandidateFile(),
-		Reports:             reports,
+	jm := jsonMetric{
+		Name:           metric.GetMetricName(),
+		Id:             metric.GetId(),
+		MetricType:     metric.GetMetricType().String(),
+		ExpirationDate: expirationDate,
+		Reports:        reports,
 	}
+
+	switch metric.GetMetricType() {
+	case config.MetricDefinition_OCCURRENCE:
+		jm.Dimensions = dimensions
+		jm.MaxEventCode = maxEventCodes
+		jm.Semantics = semantics
+	case config.MetricDefinition_INTEGER:
+		jm.Dimensions = dimensions
+		jm.MaxEventCode = maxEventCodes
+		jm.Semantics = semantics
+		jm.Units = metric.GetMetricUnits().String()
+		jm.UnitsOther = metric.GetMetricUnitsOther()
+	case config.MetricDefinition_INTEGER_HISTOGRAM:
+		jm.Dimensions = dimensions
+		jm.MaxEventCode = maxEventCodes
+		jm.Semantics = semantics
+		jm.Units = metric.GetMetricUnits().String()
+		jm.UnitsOther = metric.GetMetricUnitsOther()
+	case config.MetricDefinition_STRING:
+		jm.Dimensions = dimensions
+		jm.MaxEventCode = maxEventCodes
+		jm.Semantics = semantics
+		jm.StringCandidateFile = metric.GetStringCandidateFile()
+	}
+
+	return jm
 }
 
 func (jo *jsonOutputter) makeJSONProject(project *config.ProjectConfig) jsonProject {
