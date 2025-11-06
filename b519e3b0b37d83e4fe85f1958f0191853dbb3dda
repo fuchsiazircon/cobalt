@@ -46,6 +46,30 @@
       },
       "revId": "b519e3b0b37d83e4fe85f1958f0191853dbb3dda",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f057bb1d_c17166c9",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-11-06T17:06:06Z",
+      "side": 1,
+      "message": "Fixed forward in change 1415254",
+      "parentUuid": "2ee019bf_8d473cd8",
+      "range": {
+        "startLine": 293,
+        "startChar": 40,
+        "endLine": 293,
+        "endChar": 76
+      },
+      "revId": "b519e3b0b37d83e4fe85f1958f0191853dbb3dda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
