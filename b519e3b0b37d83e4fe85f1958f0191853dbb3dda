@@ -22,6 +22,30 @@
       },
       "revId": "b519e3b0b37d83e4fe85f1958f0191853dbb3dda",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee019bf_8d473cd8",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2025-11-06T16:08:08Z",
+      "side": 1,
+      "message": "Thanks for checking, will fix forward. For matching the format, how about `DO NOT SET. Defaults to REPORT_ALL` like what we did for local aggregation period and procedure?",
+      "parentUuid": "c89af31c_b62d5c0e",
+      "range": {
+        "startLine": 293,
+        "startChar": 40,
+        "endLine": 293,
+        "endChar": 76
+      },
+      "revId": "b519e3b0b37d83e4fe85f1958f0191853dbb3dda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
