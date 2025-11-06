@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89af31c_b62d5c0e",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-11-06T00:21:22Z",
+      "side": 1,
+      "message": "More specifically this is \"Must not be set and is implicitly REPORT_ALL`. For this an the other reports too.\n\nSee https://cs.opensource.google/fuchsia/fuchsia/+/main:third_party/cobalt/src/bin/config_parser/src/config_validator/report_definitions.go;l\u003d67;drc\u003d5a4f5cbf8c064e2c63d2fda62da170279374027e",
+      "range": {
+        "startLine": 293,
+        "startChar": 40,
+        "endLine": 293,
+        "endChar": 76
+      },
+      "revId": "b519e3b0b37d83e4fe85f1958f0191853dbb3dda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
