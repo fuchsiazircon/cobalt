@@ -15,6 +15,9 @@ import "src/registry/metric_definition.proto";
 message ProjectConfigFile {
   reserved 1, 2, 3;
 
+  // Cobalt metric templates.
+  repeated MetricDefinition template_definitions = 6;
+
   // Cobalt metric registration.
   repeated MetricDefinition metric_definitions = 4;
 
